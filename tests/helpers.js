@@ -2,6 +2,7 @@ import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { setTaxonomyData } from '../js/taxonomy.js';
+import { setDiagramPhasesOverlay } from '../js/diagram-phases.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const load = (rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'));
@@ -18,7 +19,10 @@ export const data = {
   templates: load('data/session-templates.json'),
   taxonomyIndex: load('data/taxonomy-index.json'),
   taxonomyTags: load('data/taxonomy-tags.json'),
+  diagramPhases: load('data/diagram-phases.json'),
 };
+setDiagramPhasesOverlay(data.diagramPhases);
+
 setTaxonomyData(data.taxonomyIndex, data.taxonomyTags);
 export function baseRequest(over = {}) {
   return {

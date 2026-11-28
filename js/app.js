@@ -10,6 +10,7 @@ import { formatTimelineLine } from './timeline.js';
 import { parseAgeYearsPhrase, formatAgeLabel, selectableAgeCategories, ballSizeForRequest, approxAgeFromCategory, allowedGameSizes, defaultGameSize, resolveYouthSsg } from './ages.js';
 import { validateSession } from './validator.js';
 import { renderDiagram, lookupDiagramSpec } from './diagram.js';
+import { renderDiagramPhases212, wrapDiagramHost212, bindDiagramPhaseTabs, setDiagramPhasesOverlay } from './diagram-phases.js';
 import { saveLastPlan, loadLastPlan } from './last-plan.js';
 import { rebalanceV2, attachV2Doc } from './generator-v2.js';
 import { renderV2Plan, makeV2Face, v2ItemAsDrill, blockLabel, renderV2TopicNotice, bidiIsolateHtml, interpretationLine, renderEssence } from './render-v2.js';
@@ -752,7 +753,7 @@ function renderField() {
       <button class="btn" data-testid="field-timer-reset" type="button">${t('field.timerReset')}</button>
     </div>
     ${renderEssence(d, { lang: getLang(), face: coachFace, testid: 'field-essence' })}
-    <div class="diagram" data-testid="field-diagram">${renderDiagram(d.diagram, { lang: getLang(), widthPx: (typeof window !== 'undefined' && window.innerWidth) || 360, context: { age: d.age, isPhaseOfPlay: d.isPhaseOfPlay, phaseRole: d.phaseRole } })}</div>
+    ${wrapDiagramHost212(d.diagram ? renderDiagramPhases212(d.diagram, { lang: getLang(), widthPx: (typeof window !== 'undefined' && window.innerWidth) || 360, context: { age: d.age, isPhaseOfPlay: d.isPhaseOfPlay, phaseRole: d.phaseRole }, drillId: d.id, hostTestId: 'field-diagram' }, renderDiagram) : '', 'field-diagram')}
     <p data-testid="field-equip"><strong>${t('field.equipment')}:</strong> ${equipLine(d.equipmentCounts)}</p>
     <p><strong>${drillName(d)}</strong></p>
     <p>${coachFace(d.organisation)}</p>
@@ -933,7 +934,10 @@ function render() {
     const id = el.querySelector('svg[data-diagram-id]')?.getAttribute('data-diagram-id');
     return id ? lookupDiagramSpec(id) : null;
   }, getLang);
-
+  bindDiagramPhaseTabs(root, renderDiagram, (el) => {
+    const id = el.querySelector('svg[data-diagram-id]')?.getAttribute('data-diagram-id');
+    return id ? lookupDiagramSpec(id) : null;
+  });
 }
 
 function bind() {
@@ -1231,6 +1235,7 @@ function bind() {
 async function main() {
   await initI18n();
   state.data = await loadAllData('.');
+  setDiagramPhasesOverlay(state.data.diagramPhases);
   state.seed = qsSeed();
   state.request = { ...state.data.defaults };
   if ('serviceWorker' in navigator && typeof location !== 'undefined' && location.protocol !== 'file:') {

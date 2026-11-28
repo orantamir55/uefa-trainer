@@ -1,4 +1,5 @@
 import { renderDiagram, resolveTier } from './diagram.js';
+import { resolvePhases212 } from './diagram-phases.js';
 
 /** Re-render diagrams when the container width or print tier changes. */
 export function bindDiagramHosts(root, lookup, getLang) {
@@ -14,8 +15,15 @@ export function bindDiagramHosts(root, lookup, getLang) {
     const key = `${tier}:${Math.round(widthPx)}:${getLang?.() || 'he'}:${document.body?.className || ''}`;
     if (last.get(el) === key) return;
     last.set(el, key);
-    const printBw = /\bprint-/.test(document.body?.className || '') && /\bbw\b/.test(document.body?.className || '');
-    el.innerHTML = renderDiagram(spec, { ...prev, lang: getLang?.() || prev.lang || 'he', tier, widthPx, printBw });
+    const bodyClass = document.body?.className || '';
+    const printBw = /\bprint-/.test(bodyClass) && /\bbw\b/.test(bodyClass);
+    const onePagePrint = /\bprint-(field|sheet)\b/.test(bodyClass);
+    let phaseOrders = prev.phaseOrders;
+    if (onePagePrint) {
+      const phases = resolvePhases212(spec, prev.drillId);
+      phaseOrders = phases ? phases[0].orders : undefined;
+    }
+    el.innerHTML = renderDiagram(spec, { ...prev, lang: getLang?.() || prev.lang || 'he', tier, widthPx, printBw, phaseOrders });
   };
   const ro = new ResizeObserver((entries) => {
     for (const e of entries) renderOne(e.target);

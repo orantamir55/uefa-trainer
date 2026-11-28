@@ -231,5 +231,7 @@
   "diagram.identicalPitches": "×{n} pitches · {k} per pitch",
   "diagram.facing": "Facing",
   "diagram.drillArea": "Drill area",
-  "diagram.repeat": "Identical pitches"
+  "diagram.repeat": "Identical pitches",
+  "diagram.phase": "Phase {n}",
+  "diagram.phases": "Phases"
 }

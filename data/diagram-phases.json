@@ -1,0 +1,207 @@
+{
+  "_note": "v2.12 product overlay: optional diagram.phases for a few shown drills. Derived mechanically from arrow `order` (cumulative: phase k shows orders 1..k). Professor library (session_framework.pinned.json) and data/drills.json diagrams are not edited.",
+  "date": "2026-11-28",
+  "release": "v2.12",
+  "drills": {
+    "drill-u17-tda-main-8v7-counter": {
+      "source": "arrow-order",
+      "phases": [
+        {
+          "label": {
+            "he": "שלב 1",
+            "en": "Phase 1"
+          },
+          "orders": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 2",
+            "en": "Phase 2"
+          },
+          "orders": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 3",
+            "en": "Phase 3"
+          },
+          "orders": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 4",
+            "en": "Phase 4"
+          },
+          "orders": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "drill-u17-sp-prac-7v6-att-corner": {
+      "source": "arrow-order",
+      "phases": [
+        {
+          "label": {
+            "he": "שלב 1",
+            "en": "Phase 1"
+          },
+          "orders": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 2",
+            "en": "Phase 2"
+          },
+          "orders": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 3",
+            "en": "Phase 3"
+          },
+          "orders": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "drill-u15-ssg-prac-8v8": {
+      "source": "arrow-order",
+      "phases": [
+        {
+          "label": {
+            "he": "שלב 1",
+            "en": "Phase 1"
+          },
+          "orders": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 2",
+            "en": "Phase 2"
+          },
+          "orders": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "drill-u9-rondo-p1-4v2-break": {
+      "source": "arrow-order",
+      "phases": [
+        {
+          "label": {
+            "he": "שלב 1",
+            "en": "Phase 1"
+          },
+          "orders": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 2",
+            "en": "Phase 2"
+          },
+          "orders": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 3",
+            "en": "Phase 3"
+          },
+          "orders": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 4",
+            "en": "Phase 4"
+          },
+          "orders": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "drill-u14-fin-act-4v3-cross": {
+      "source": "arrow-order",
+      "phases": [
+        {
+          "label": {
+            "he": "שלב 1",
+            "en": "Phase 1"
+          },
+          "orders": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 2",
+            "en": "Phase 2"
+          },
+          "orders": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 3",
+            "en": "Phase 3"
+          },
+          "orders": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 4",
+            "en": "Phase 4"
+          },
+          "orders": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    }
+  }
+}

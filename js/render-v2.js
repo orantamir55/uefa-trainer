@@ -6,6 +6,7 @@ import { SCORING_BASIS_LABEL, BLOCK_LABEL } from './generator-v2.js';
 import { scrubCoachTerms, pickLocalized, scriptFitsLang } from './coach-text.js';
 import { taxonomyLabel } from './taxonomy.js';
 import { normalizeDiagram, legendKeys, renderLegendKeys } from './diagram.js';
+import { renderDiagramPhases212, wrapDiagramHost212 } from './diagram-phases.js';
 
 /** Wrap the app's coach-face function with the extra Hebrew scrubs v2 copy needs. */
 export function makeV2Face(baseFace, lang = 'he') {
@@ -243,11 +244,14 @@ export function renderV2Card(item, session, opts) {
   const surplus = V2_SURPLUS[item.playerAllocation?.surplusHandling];
   const squad = { outfield: Number(session.outfieldPlayers ?? ((session.players || 0) - (session.goalkeepers || 0))), gk: Number(session.goalkeepers ?? 0) };
   const squadN = squad.outfield + squad.gk;
-  const diagramSvg = item.diagram ? renderDiagram(item.diagram, {
+  const diagramOpts = {
     lang,
     widthPx: (typeof window !== 'undefined' && window.innerWidth) || 360,
     context: { age: item.age || opts.age || session?.age || session?.ageBand, isPhaseOfPlay: item.isPhaseOfPlay, phaseRole: item.phaseRole || item.phaseId || item.slotRole || item.id || opts.phaseRole, moment: item.moment, outfield: item.outfield, gk: item.gk, isFull11v11: item.isFull11v11 },
-  }) : '';
+    drillId: item.drillId || item.id,
+    hostTestId: `diagram-${id}`,
+  };
+  const diagramSvg = item.diagram ? renderDiagramPhases212(item.diagram, diagramOpts, renderDiagram) : '';
   const orgMain = item.organisationIsOran ? face(item.organisation) : face(item.organisation);
   const name = face(item.name);
   return `
@@ -260,7 +264,7 @@ export function renderV2Card(item, session, opts) {
     </div>`}
     <h3 data-testid="drill-name-${id}">${v2Esc(name)}</h3>
     ${renderEssence(item, { lang, face, testid: `essence-${id}`, shownFields: item.objective ? ['objective'] : [] })}
-    <div class="diagram" data-testid="diagram-${id}">${diagramSvg}</div>${item.diagramNote ? `
+    ${wrapDiagramHost212(diagramSvg, `diagram-${id}`)}${item.diagramNote ? `
     <p class="diagram-note" data-testid="diagram-note-${id}">${v2Esc(face(v2Pick(item.diagramNote, lang)))}</p>` : ''}
     <p data-testid="drill-time-${id}"><strong>${item.durationMin} ${minutesWord}</strong><span class="alloc-inline" data-testid="alloc-inline-${id}" data-alloc-total="${allocationTotal(item.playerAllocation)}"> · ${v2Esc(item.playerAllocation?.formatLabel?.[he ? 'he' : 'en'] || '')} · ${allocationTotal(item.playerAllocation)} ${T('שחקנים, וכולם משחקים', 'players, all playing')}</span>${item.transitionMin ? ` · ${T('כולל', 'incl.')} ${item.transitionMin} ${T('דקות מעבר', 'min transition')}` : ''}${pressure ? ` · <span data-testid="pressure-${id}">${v2Esc(pressure)}</span>` : ''}</p>
     ${item.coachesRequired ? `<p class="v2-staff" data-testid="staff-${id}"><strong>${T('מאמנים', 'Coaches')}:</strong> ${item.coachesRequired}${item.staff?.ideal && item.staff.ideal > item.coachesRequired ? ` ${T(`(מומלץ ${item.staff.ideal})`, `(ideally ${item.staff.ideal})`)}` : ''}</p>` : ''}

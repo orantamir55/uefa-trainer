@@ -23,6 +23,7 @@ const JS_ORDER = [
   'js/diagram-v211-layout.js',
   'js/diagram-v211-labels.js',
   'js/diagram-v211-render.js',
+  'js/diagram-phases.js',
   'js/diagram.js',
   'js/diagram-observe.js',
   'js/diagram-sync.js',
@@ -56,6 +57,7 @@ const DATA_KEYS = {
   'ifa-age-groups.json': 'ifaAgeGroups',
   'taxonomy-index.json': 'taxonomyIndex',
   'taxonomy-tags.json': 'taxonomyTags',
+  'diagram-phases.json': 'diagramPhases',
 };
 
 function stripModuleSyntax(src, file) {

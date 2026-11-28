@@ -95,6 +95,23 @@ h3 { font-size: 1.125rem; font-weight: 700; margin: 0 0 var(--space-2); }
   .diagram > svg { min-height: 360px; max-height: 720px; }
 }
 
+/* v2.12 multi-phase tabs (screen) + stacked copies on print-full */
+.diagram-phase-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-2); }
+.diagram-phase-tabs [role="tab"] {
+  min-height: var(--touch); padding: 8px 14px; border-radius: var(--radius);
+  border: 2px solid var(--color-border); background: var(--color-surface); color: var(--color-text);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.diagram-phase-tabs [role="tab"][aria-selected="true"] {
+  background: var(--color-primary); color: var(--color-primary-ink); border-color: var(--color-primary);
+}
+.diagram-phase-prints { margin: 0; }
+.diagram-phase-print { margin: 0 0 var(--space-4); }
+.diagram-phase-print figcaption { font-weight: 700; margin: 0 0 var(--space-2); }
+@media print {
+  body.print-full .diagram-phases > .diagram { display: none !important; }
+}
+
 /* diagram v2: «המהות» above the diagram; legend (HTML) right under it — design-spec §17 */
 .v2-essence { margin: 4px 0 8px; font-size: 15px; line-height: 1.45; }
 .v2-interpretation { margin: 0 0 var(--space-3); font-size: 13px; }

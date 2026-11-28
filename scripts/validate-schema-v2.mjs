@@ -358,6 +358,7 @@ export function diagramV2Issues(dg) {
     if (!c2.pass) errs.push(`${where}: needs ≥1 pass arrow`);
     if (!c2.move) errs.push(`${where}: needs ≥1 move arrow`);
   }
+  if (dg.phases != null) errs.push(...phasesIssues212(dg.phases, els).map((m) => `phases: ${m}`));
   return errs;
 }
 
@@ -460,4 +461,5 @@ function main() {
 }
 
 import { pathToFileURL } from 'node:url';
+import { phasesIssues212 } from '../js/diagram-phases.js';
 if (import.meta.url === pathToFileURL(process.argv[1]).href) main();

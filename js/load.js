@@ -29,6 +29,7 @@ function inlineKeyFromPath(path) {
     'ifa-age-groups.json': 'ifaAgeGroups',
     'taxonomy-index.json': 'taxonomyIndex',
     'taxonomy-tags.json': 'taxonomyTags',
+    'diagram-phases.json': 'diagramPhases',
   };
   return map[name];
 }
@@ -53,11 +54,12 @@ export async function loadAllData(base = '.') {
       ifaAgeGroups: d.ifaAgeGroups || null,
       taxonomyIndex: d.taxonomyIndex || null,
       taxonomyTags: d.taxonomyTags || null,
+      diagramPhases: d.diagramPhases || null,
     };
   }
   const root = base.replace(/\/$/, '');
   const [
-    config, drills, formats, principles, ages, rules, vocabulary, defaults, lexicon, catalog, templates, ifaAgeGroups, taxonomyIndex, taxonomyTags
+    config, drills, formats, principles, ages, rules, vocabulary, defaults, lexicon, catalog, templates, ifaAgeGroups, taxonomyIndex, taxonomyTags, diagramPhases
   ] = await Promise.all([
     loadJson(`${root}/data/config.json`).catch(() => ({})),
     loadJson(`${root}/data/drills.json`),
@@ -73,8 +75,9 @@ export async function loadAllData(base = '.') {
     loadJson(`${root}/data/ifa-age-groups.json`).catch(() => null),
     loadJson(`${root}/data/taxonomy-index.json`).catch(() => null),
     loadJson(`${root}/data/taxonomy-tags.json`).catch(() => null),
+    loadJson(`${root}/data/diagram-phases.json`).catch(() => null),
   ]);
   if (ages && ifaAgeGroups) ages.ifaAgeGroups = ifaAgeGroups;
   if (taxonomyIndex || taxonomyTags) setTaxonomyData(taxonomyIndex, taxonomyTags);
-  return { config, drills, formats, principles, ages, rules, vocabulary, defaults, lexicon, catalog, templates, ifaAgeGroups, taxonomyIndex, taxonomyTags };
+  return { config, drills, formats, principles, ages, rules, vocabulary, defaults, lexicon, catalog, templates, ifaAgeGroups, taxonomyIndex, taxonomyTags, diagramPhases };
 }

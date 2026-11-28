@@ -1,5 +1,5 @@
-/* v2.11 offline cache — relative paths only, safe for a GitHub Pages subpath */
-const CACHE = 'iman-mutam-v2.11';
+/* v2.12 offline cache — relative paths only, safe for a GitHub Pages subpath */
+const CACHE = 'iman-mutam-v2.12';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './sw.js'];
 
 self.addEventListener('install', (event) => {

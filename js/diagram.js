@@ -17,6 +17,7 @@ import { C, DIAGRAM_TIERS, Ctx, resolveTier } from './diagram-v211-draw.js';
 const V211_C = C;
 import { collapseBySignature, identicalPitchesLabelV211, layoutDiagram, tokensPerPitch } from './diagram-v211-layout.js';
 import { renderSvgV211, legendKeysV211 } from './diagram-v211-render.js';
+import { filterDiagramByOrders212 } from './diagram-phases.js';
 
 export { DIAGRAM_TIERS, resolveTier, layoutDiagram };
 export const DIAGRAM_COLORS = {
@@ -1014,11 +1015,12 @@ const DIAGRAM_REGISTRY = new Map();
 let DIAGRAM_REG_SEQ = 0;
 export function lookupDiagramSpec(id) { return DIAGRAM_REGISTRY.get(id) || null; }
 
-export function renderDiagram(spec, { lang = 'he', printBw = false, stackNarrow = true, collapseIdentical = true, tier, widthPx, context = {}, title = '' } = {}) {
+export function renderDiagram(spec, { lang = 'he', printBw = false, stackNarrow = true, collapseIdentical = true, tier, widthPx, context = {}, title = '', phaseOrders, drillId } = {}) {
   const resolved = (tier && widthPx) ? { tier, widthPx } : resolveTier({ widthPx, printClass: typeof document !== 'undefined' ? document.body?.className : '' });
   const useTier = tier || resolved.tier;
   const useW = widthPx || resolved.widthPx;
-  const collapsed = collapseIdentical ? collapseIdenticalStations(spec) : spec;
+  const source = Array.isArray(phaseOrders) ? filterDiagramByOrders212(spec, phaseOrders) : spec;
+  const collapsed = collapseIdentical ? collapseIdenticalStations(source) : source;
   // After a signature collapse, representatives already sit one per row. stackNarrow still applies to uncollapsed 3-in-a-row pitches.
   const stacked = (collapsed && collapsed._collapsedIdentical) ? collapsed : (stackNarrow ? stackStationsVertically(collapsed) : collapsed);
   const norm = normalizeDiagram(stacked);
@@ -1047,7 +1049,7 @@ export function renderDiagram(spec, { lang = 'he', printBw = false, stackNarrow 
     const keysExtra = { hasFacing: (norm.elements || []).some((e) => e.facing != null || e.facingTo != null), hasRepeat: !!(collapsed && (collapsed._pitchRepeats && Object.keys(collapsed._pitchRepeats).length) || spec?.repeat) };
     const packed = `${drawn.svg}${renderLegend(norm, { lang, printBw, extraKeys: keysExtra })}`;
     const id = `dg${++DIAGRAM_REG_SEQ}`;
-    DIAGRAM_REGISTRY.set(id, { spec, opts: { lang, printBw, stackNarrow, collapseIdentical, tier, widthPx, context, title } });
+    DIAGRAM_REGISTRY.set(id, { spec, opts: { lang, printBw, stackNarrow, collapseIdentical, tier, widthPx, context, title, phaseOrders, drillId } });
     return packed.replace('<svg ', `<svg data-diagram-id="${id}" `);
   }
   const svg = renderSvgV1(stacked && typeof stacked === 'object' ? stacked : {}, norm, { lang, printBw });
