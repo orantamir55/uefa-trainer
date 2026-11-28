@@ -17,6 +17,16 @@ const CONVERTED = [
   'drill-u15-ssg-prac-8v8',
   'drill-u9-rondo-p1-4v2-break',
   'drill-u14-fin-act-4v3-cross',
+  'drill-u9-oop-p3-7v7-compact-game',
+  'drill-u9-fin-p4-3v2-close',
+  'drill-u11-protect-t3-4v4-plus-1gk-protect-goal-goalkeeper',
+  'drill-u11-ip-p1-3v3-plus-1-tempo',
+  'drill-u13-tec-act-4v4-turn',
+  'drill-u15-cond-prac-1v1-shield-and-turn',
+  'drill-u14-oop-11v11-high-press',
+  'drill-senior-mdp1-prac-6v6-circulate',
+  'drill-u17-tad-prac-6v6-rest-defence',
+  'drill-u17-pos-prac-central-midfielder-receive-and-switch',
 ];
 
 const drill = (id) => (data.drills.drills || data.drills).find((d) => d.id === id);
@@ -56,7 +66,7 @@ describe('diagram phases (v2.12)', () => {
     assert.ok(plain.includes('data-testid="diagram-svg"'));
   });
 
-  it('overlay tabs use שלב N / Phase N and wrap 3–5 converted drills', () => {
+  it('overlay tabs use שלב N / Phase N and wrap the converted drills', () => {
     const overlay = getDiagramPhasesOverlay();
     assert.deepEqual(Object.keys(overlay).sort(), [...CONVERTED].sort());
     for (const id of CONVERTED) {

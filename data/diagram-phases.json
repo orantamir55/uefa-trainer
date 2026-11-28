@@ -1,7 +1,7 @@
 {
-  "_note": "v2.12 product overlay: optional diagram.phases for a few shown drills. Derived mechanically from arrow `order` (cumulative: phase k shows orders 1..k). Professor library (session_framework.pinned.json) and data/drills.json diagrams are not edited.",
+  "_note": "v2.12–v2.14 product overlay: optional diagram.phases. Derived mechanically from arrow `order` (cumulative: phase k shows orders 1..k). Professor library (session_framework.pinned.json) and data/drills.json diagrams are not edited. v2.14 adds 10 shown drills.",
   "date": "2026-11-28",
-  "release": "v2.12",
+  "release": "v2.14",
   "drills": {
     "drill-u17-tda-main-8v7-counter": {
       "source": "arrow-order",
@@ -157,6 +157,452 @@
       ]
     },
     "drill-u14-fin-act-4v3-cross": {
+      "source": "arrow-order",
+      "phases": [
+        {
+          "label": {
+            "he": "שלב 1",
+            "en": "Phase 1"
+          },
+          "orders": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 2",
+            "en": "Phase 2"
+          },
+          "orders": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 3",
+            "en": "Phase 3"
+          },
+          "orders": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 4",
+            "en": "Phase 4"
+          },
+          "orders": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "drill-u9-oop-p3-7v7-compact-game": {
+      "source": "arrow-order",
+      "phases": [
+        {
+          "label": {
+            "he": "שלב 1",
+            "en": "Phase 1"
+          },
+          "orders": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 2",
+            "en": "Phase 2"
+          },
+          "orders": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 3",
+            "en": "Phase 3"
+          },
+          "orders": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "drill-u9-fin-p4-3v2-close": {
+      "source": "arrow-order",
+      "phases": [
+        {
+          "label": {
+            "he": "שלב 1",
+            "en": "Phase 1"
+          },
+          "orders": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 2",
+            "en": "Phase 2"
+          },
+          "orders": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 3",
+            "en": "Phase 3"
+          },
+          "orders": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 4",
+            "en": "Phase 4"
+          },
+          "orders": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "drill-u11-protect-t3-4v4-plus-1gk-protect-goal-goalkeeper": {
+      "source": "arrow-order",
+      "phases": [
+        {
+          "label": {
+            "he": "שלב 1",
+            "en": "Phase 1"
+          },
+          "orders": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 2",
+            "en": "Phase 2"
+          },
+          "orders": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 3",
+            "en": "Phase 3"
+          },
+          "orders": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 4",
+            "en": "Phase 4"
+          },
+          "orders": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "drill-u11-ip-p1-3v3-plus-1-tempo": {
+      "source": "arrow-order",
+      "phases": [
+        {
+          "label": {
+            "he": "שלב 1",
+            "en": "Phase 1"
+          },
+          "orders": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 2",
+            "en": "Phase 2"
+          },
+          "orders": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 3",
+            "en": "Phase 3"
+          },
+          "orders": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 4",
+            "en": "Phase 4"
+          },
+          "orders": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "drill-u13-tec-act-4v4-turn": {
+      "source": "arrow-order",
+      "phases": [
+        {
+          "label": {
+            "he": "שלב 1",
+            "en": "Phase 1"
+          },
+          "orders": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 2",
+            "en": "Phase 2"
+          },
+          "orders": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 3",
+            "en": "Phase 3"
+          },
+          "orders": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 4",
+            "en": "Phase 4"
+          },
+          "orders": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "drill-u15-cond-prac-1v1-shield-and-turn": {
+      "source": "arrow-order",
+      "phases": [
+        {
+          "label": {
+            "he": "שלב 1",
+            "en": "Phase 1"
+          },
+          "orders": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 2",
+            "en": "Phase 2"
+          },
+          "orders": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 3",
+            "en": "Phase 3"
+          },
+          "orders": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "drill-u14-oop-11v11-high-press": {
+      "source": "arrow-order",
+      "phases": [
+        {
+          "label": {
+            "he": "שלב 1",
+            "en": "Phase 1"
+          },
+          "orders": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 2",
+            "en": "Phase 2"
+          },
+          "orders": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 3",
+            "en": "Phase 3"
+          },
+          "orders": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 4",
+            "en": "Phase 4"
+          },
+          "orders": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "drill-senior-mdp1-prac-6v6-circulate": {
+      "source": "arrow-order",
+      "phases": [
+        {
+          "label": {
+            "he": "שלב 1",
+            "en": "Phase 1"
+          },
+          "orders": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 2",
+            "en": "Phase 2"
+          },
+          "orders": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 3",
+            "en": "Phase 3"
+          },
+          "orders": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 4",
+            "en": "Phase 4"
+          },
+          "orders": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "drill-u17-tad-prac-6v6-rest-defence": {
+      "source": "arrow-order",
+      "phases": [
+        {
+          "label": {
+            "he": "שלב 1",
+            "en": "Phase 1"
+          },
+          "orders": [
+            1
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 2",
+            "en": "Phase 2"
+          },
+          "orders": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 3",
+            "en": "Phase 3"
+          },
+          "orders": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "label": {
+            "he": "שלב 4",
+            "en": "Phase 4"
+          },
+          "orders": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "drill-u17-pos-prac-central-midfielder-receive-and-switch": {
       "source": "arrow-order",
       "phases": [
         {
