@@ -1,0 +1,63 @@
+{
+  "_note": "v2.13 product-side coordinate nudges. Not applied to the professor's library. Render/measure only.",
+  "overrides": {
+    "drill-u17-tda-prac-6v5-break": {
+      "reason": "Two order badges (5 and 6, station 2) jam at the 560px height cap. Nudge preferred badge positions only (no player/arrow geometry or text changes).",
+      "moves": [
+        {
+          "kind": "arrow",
+          "station": 2,
+          "order": 5,
+          "badgeOffsetM": [
+            0,
+            -3.5
+          ]
+        },
+        {
+          "kind": "arrow",
+          "station": 2,
+          "order": 6,
+          "badgeOffsetM": [
+            -2,
+            0
+          ]
+        }
+      ]
+    },
+    "drill-u15-tad-main-8v7-rest-defence": {
+      "reason": "Station 2 right-edge cones sit under two players. Move both cones 1.8m to the right, staying on the canvas.",
+      "moves": [
+        {
+          "kind": "cone",
+          "station": 2,
+          "x": 38,
+          "y": 71,
+          "dx": 1.8,
+          "dy": 0
+        },
+        {
+          "kind": "cone",
+          "station": 2,
+          "x": 38,
+          "y": 83,
+          "dx": 1.8,
+          "dy": 0
+        }
+      ]
+    },
+    "drill-u17-tad-main-9v9-recover-shape": {
+      "reason": "GK and defense 2 AABB overlap (~2px) while centres are already >=36px. Nudge defense 2 0.9m away from the GK.",
+      "moves": [
+        {
+          "kind": "player",
+          "team": "defense",
+          "n": 2,
+          "x": 64.06,
+          "y": 22.96,
+          "dx": -0.53,
+          "dy": -0.73
+        }
+      ]
+    }
+  }
+}

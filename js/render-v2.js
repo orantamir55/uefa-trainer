@@ -7,6 +7,7 @@ import { scrubCoachTerms, pickLocalized, scriptFitsLang } from './coach-text.js'
 import { taxonomyLabel } from './taxonomy.js';
 import { normalizeDiagram, legendKeys, renderLegendKeys } from './diagram.js';
 import { renderDiagramPhases212, wrapDiagramHost212 } from './diagram-phases.js';
+import { wrapDiagramFs213 } from './diagram-fs.js';
 
 /** Wrap the app's coach-face function with the extra Hebrew scrubs v2 copy needs. */
 export function makeV2Face(baseFace, lang = 'he') {
@@ -264,7 +265,7 @@ export function renderV2Card(item, session, opts) {
     </div>`}
     <h3 data-testid="drill-name-${id}">${v2Esc(name)}</h3>
     ${renderEssence(item, { lang, face, testid: `essence-${id}`, shownFields: item.objective ? ['objective'] : [] })}
-    ${wrapDiagramHost212(diagramSvg, `diagram-${id}`)}${item.diagramNote ? `
+    ${wrapDiagramFs213(diagramSvg, `diagram-${id}`, item.diagram, lang)}${item.diagramNote ? `
     <p class="diagram-note" data-testid="diagram-note-${id}">${v2Esc(face(v2Pick(item.diagramNote, lang)))}</p>` : ''}
     <p data-testid="drill-time-${id}"><strong>${item.durationMin} ${minutesWord}</strong><span class="alloc-inline" data-testid="alloc-inline-${id}" data-alloc-total="${allocationTotal(item.playerAllocation)}"> · ${v2Esc(item.playerAllocation?.formatLabel?.[he ? 'he' : 'en'] || '')} · ${allocationTotal(item.playerAllocation)} ${T('שחקנים, וכולם משחקים', 'players, all playing')}</span>${item.transitionMin ? ` · ${T('כולל', 'incl.')} ${item.transitionMin} ${T('דקות מעבר', 'min transition')}` : ''}${pressure ? ` · <span data-testid="pressure-${id}">${v2Esc(pressure)}</span>` : ''}</p>
     ${item.coachesRequired ? `<p class="v2-staff" data-testid="staff-${id}"><strong>${T('מאמנים', 'Coaches')}:</strong> ${item.coachesRequired}${item.staff?.ideal && item.staff.ideal > item.coachesRequired ? ` ${T(`(מומלץ ${item.staff.ideal})`, `(ideally ${item.staff.ideal})`)}` : ''}</p>` : ''}

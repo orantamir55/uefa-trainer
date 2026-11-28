@@ -24,7 +24,9 @@ const JS_ORDER = [
   'js/diagram-v211-labels.js',
   'js/diagram-v211-render.js',
   'js/diagram-phases.js',
+  'js/diagram-coord-overrides.js',
   'js/diagram.js',
+  'js/diagram-fs.js',
   'js/diagram-observe.js',
   'js/diagram-sync.js',
   'js/topic.js',
@@ -58,6 +60,7 @@ const DATA_KEYS = {
   'taxonomy-index.json': 'taxonomyIndex',
   'taxonomy-tags.json': 'taxonomyTags',
   'diagram-phases.json': 'diagramPhases',
+  'diagram-coord-overrides.json': 'diagramCoordOverrides',
 };
 
 function stripModuleSyntax(src, file) {

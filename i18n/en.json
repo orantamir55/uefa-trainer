@@ -233,5 +233,8 @@
   "diagram.drillArea": "Drill area",
   "diagram.repeat": "Identical pitches",
   "diagram.phase": "Phase {n}",
-  "diagram.phases": "Phases"
+  "diagram.phases": "Phases",
+  "diagram.enlarge": "Enlarge for full spacing",
+  "diagram.enlargeClose": "Close",
+  "diagram.fullscreen": "Full-screen diagram"
 }

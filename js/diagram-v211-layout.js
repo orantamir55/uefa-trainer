@@ -5,6 +5,44 @@ import { DIAGRAM_TIERS, PITCH_L, PITCH_W, resolveTier, Ctx } from './diagram-v21
 
 export const SPREAD_MAX_M = 1.5;
 export const ZOOM_MARGIN_MIN_M = 2.5;
+/** FIFA-style floor for a full 11-a-side pitch (either orientation). By area, not by id. */
+export const FULL_PITCH_LONG_MIN_M = 90;
+export const FULL_PITCH_SHORT_MIN_M = 50;
+/** Landscape fullscreen used by tap-to-enlarge and lint:token-spacing for full pitches. */
+export const FULLSCREEN_WIDTH_PX = 740;
+export const FULLSCREEN_HEIGHT_PX = 360;
+
+export function declaredPitchSizeM211(spec = {}, area = null) {
+  const c = spec?.canvas || {};
+  const a = area || spec?.area || {};
+  const L = Number(c.lengthM ?? a.lengthM ?? a.length);
+  const W = Number(c.widthM ?? a.widthM ?? a.width);
+  return { lengthM: L, widthM: W };
+}
+
+export function isFullPitchArea211(spec = {}, area = null) {
+  const stations = Number(spec?.canvas?.stationCount || spec?.stationCount || 0);
+  const stationSize = spec?.canvas?.stationSizeM || spec?.stationSizeM;
+  // A multi-station sheet (e.g. 60×91 for two 60×64 pitches) is not a full 11-a-side pitch.
+  const size = (stations >= 2 && stationSize)
+    ? { lengthM: Number(stationSize.lengthM), widthM: Number(stationSize.widthM) }
+    : declaredPitchSizeM211(spec, area);
+  const surface = String(spec?.pitch?.surface || spec?.surface || '').toLowerCase();
+  if (surface === 'full' && stations < 2) return true;
+  const { lengthM, widthM } = size;
+  if (!Number.isFinite(lengthM) || !Number.isFinite(widthM) || lengthM <= 0 || widthM <= 0) return false;
+  return Math.max(lengthM, widthM) >= FULL_PITCH_LONG_MIN_M && Math.min(lengthM, widthM) >= FULL_PITCH_SHORT_MIN_M;
+}
+
+/** Landscape ~740×360, with the long canvas axis on the long screen axis (tall pitches layout at 360×740 and rotate in the dialog). */
+export function fullscreenLayoutBox211(spec = {}, area = null, { widthPx = FULLSCREEN_WIDTH_PX, heightPx = FULLSCREEN_HEIGHT_PX } = {}) {
+  const longPx = Math.max(Number(widthPx) || FULLSCREEN_WIDTH_PX, Number(heightPx) || FULLSCREEN_HEIGHT_PX);
+  const shortPx = Math.min(Number(widthPx) || FULLSCREEN_WIDTH_PX, Number(heightPx) || FULLSCREEN_HEIGHT_PX);
+  const { lengthM, widthM } = declaredPitchSizeM211(spec, area);
+  const tall = Number(widthM) > Number(lengthM);
+  if (tall) return { widthPx: shortPx, maxHPx: longPx, rotate: true };
+  return { widthPx: longPx, maxHPx: shortPx, rotate: false };
+}
 
 export function teamOf(e) {
   const t = String(e.team || e.rawTeam || '').toLowerCase();
@@ -446,7 +484,7 @@ export function zoomMargins(tier) {
  * Compute the view crop, scale s (px per metre), and relaxed elements.
  * Never shrinks tokens. If a pair still needs >1.5 m of spread, failedPairs is non-empty.
  */
-export function layoutDiagram(spec, { tier = 'mobile', widthPx = 360, hasRepeatLabel = false, area, surface = 'zoom' } = {}) {
+export function layoutDiagram(spec, { tier = 'mobile', widthPx = 360, hasRepeatLabel = false, area, surface = 'zoom', maxHPx, minHPx } = {}) {
   const T = DIAGRAM_TIERS[tier] || DIAGRAM_TIERS.mobile;
   const smin = T.smin;
   const wPx = widthPx || T.widthDefault;
@@ -570,8 +608,10 @@ export function layoutDiagram(spec, { tier = 'mobile', widthPx = 360, hasRepeatL
   // Height clamp: expand crop vertically if too short, without changing s.
   let cropH = Math.max(0.5, crop.y1 - crop.y0);
   let hPx = cropH * s;
-  const maxH = tier === 'desktop' ? Math.max(T.maxH, 720) : T.maxH;
-  const minH = T.minH;
+  const maxH = Number.isFinite(Number(maxHPx)) && Number(maxHPx) > 0
+    ? Number(maxHPx)
+    : (tier === 'desktop' ? Math.max(T.maxH, 720) : T.maxH);
+  const minH = Number.isFinite(Number(minHPx)) ? Number(minHPx) : T.minH;
   if (hPx < minH) {
     const needH = minH / s;
     const cy = (crop.y0 + crop.y1) / 2;

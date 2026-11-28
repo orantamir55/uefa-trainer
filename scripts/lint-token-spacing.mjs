@@ -7,7 +7,8 @@
  * `.field-mode` + `.diagram` layout after css/styles.css and SVG scaling.
  *
  * Fail a pair when the centre-to-centre distance is below 36px at 360px
- * (designer spec §10ב). Does not edit drill content.
+ * (designer spec §10ב). Full pitches (area, not id) are instead checked at
+ * 36px in a landscape full-screen layout (~740×360). Does not edit drill content.
  *
  * Default: blocking (exit 1 when any pair is below the threshold).
  * --report  Write the report and exit 0 regardless (for investigation).
@@ -20,9 +21,35 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { renderDiagram } from '../js/diagram.js';
+import { renderDiagram, isFullPitchArea211, fullscreenLayoutBox211, FULLSCREEN_WIDTH_PX, FULLSCREEN_HEIGHT_PX } from '../js/diagram.js';
+import { setDiagramCoordOverrides } from '../js/diagram-coord-overrides.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+try {
+  setDiagramCoordOverrides(JSON.parse(readFileSync(join(root, 'data/diagram-coord-overrides.json'), 'utf8')));
+} catch { /* optional overlay */ }
+
+export function tokenSpacingContextFor(spec, cfg = loadTokenSpacingConfig()) {
+  if (isFullPitchArea211(spec)) {
+    const box = fullscreenLayoutBox211(spec);
+    return {
+      viewportWidthPx: box.widthPx,
+      viewportHeightPx: box.maxHPx,
+      minCentreToCentrePx: 36,
+      fullscreen: true,
+      widthPx: box.widthPx,
+      maxHPx: box.maxHPx,
+      rotate: box.rotate,
+    };
+  }
+  return {
+    viewportWidthPx: cfg.viewportWidthPx || 360,
+    viewportHeightPx: 800,
+    minCentreToCentrePx: cfg.minCentreToCentrePx ?? 36,
+    fullscreen: false,
+    widthPx: cfg.viewportWidthPx || 360,
+  };
+}
 export const CONFIG_PATH = join(root, 'data/token-spacing.json');
 
 export function loadTokenSpacingConfig(path = CONFIG_PATH) {
@@ -81,8 +108,16 @@ function escAttr(s) {
 
 function buildPage(items) {
   const sections = items.map((item) => {
-    const html = renderDiagram(item.diagram, { lang: 'he' });
-    return `<section class="probe" data-drill-id="${escAttr(item.id)}" data-title-he="${escAttr(titleHe(item))}">
+    const ctx = tokenSpacingContextFor(item.diagram);
+    const html = renderDiagram(item.diagram, {
+      lang: 'he',
+      drillId: item.id,
+      tier: 'mobile',
+      widthPx: ctx.fullscreen ? FULLSCREEN_WIDTH_PX : ctx.widthPx,
+      context: ctx.fullscreen ? { fullscreen: true, maxHPx: FULLSCREEN_HEIGHT_PX, minHPx: 0 } : {},
+    });
+    const cls = ctx.fullscreen ? (ctx.rotate ? 'probe is-full-pitch is-tall' : 'probe is-full-pitch') : 'probe';
+    return `<section class="${cls}" data-drill-id="${escAttr(item.id)}" data-title-he="${escAttr(titleHe(item))}" data-full-pitch="${ctx.fullscreen ? '1' : '0'}">
   <div class="diagram" data-testid="field-diagram">${html}</div>
 </section>`;
   }).join('\n');
@@ -92,7 +127,16 @@ function buildPage(items) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/css/styles.css">
-  <style>.probe { margin: 0 0 24px; }</style>
+  <style>
+    .field-mode { padding: 0; }
+    .probe { margin: 0 0 24px; width: 360px; }
+    .probe .diagram { width: 360px; margin: 0; border: 0; padding: 0; max-width: none; }
+    .probe .diagram > svg { width: 360px; min-height: 0; max-height: none; }
+    .probe.is-full-pitch { width: 740px; }
+    .probe.is-full-pitch .diagram, .probe.is-full-pitch .diagram > svg { width: 740px; max-height: 360px; }
+    .probe.is-full-pitch.is-tall { width: 360px; }
+    .probe.is-full-pitch.is-tall .diagram, .probe.is-full-pitch.is-tall .diagram > svg { width: 360px; max-height: 740px; }
+  </style>
 </head>
 <body>
   <div class="field-mode" data-testid="field-root">
@@ -182,7 +226,7 @@ function writeReport({ results, cfg, url }) {
     .slice()
     .sort((a, b) => b.failingPairs - a.failingPairs || (a.worst?.dist / a.worst?.min || 0) - (b.worst?.dist / b.worst?.min || 0));
   const lines = [];
-  lines.push('# lint:token-spacing (360px, report)');
+  lines.push('# lint:token-spacing (36px at 360px; full pitches at 36px in 740×360 landscape)');
   lines.push('');
   lines.push(`Viewport: ${cfg.viewportWidthPx}px. Threshold: ${cfg.minCentreToCentrePx}px centre-to-centre (config ${CONFIG_PATH}, ${cfg.setBy || 'default'}).`);
   lines.push('Measurements: getBoundingClientRect() centres in local Chrome, layout `.field-mode` + `.diagram`.');
@@ -223,7 +267,7 @@ async function main() {
       args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'],
     });
     const page = await browser.newPage();
-    await page.setViewport({ width: cfg.viewportWidthPx, height: 800, deviceScaleFactor: 2 });
+    await page.setViewport({ width: Math.max(cfg.viewportWidthPx, FULLSCREEN_WIDTH_PX + 40), height: 900, deviceScaleFactor: 2 });
     await page.goto(url, { waitUntil: 'load', timeout: 120000 });
     await page.waitForSelector('.diagram svg', { timeout: 30000 });
     const results = await page.evaluate(MEASURE_FN, { minPx: cfg.minCentreToCentrePx });

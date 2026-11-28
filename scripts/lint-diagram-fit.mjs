@@ -5,7 +5,9 @@
  *
  * Default (shown product library, data/drills.json — same corpus as lint:token-spacing
  * and lint:mobile-overlap): overflow, spacing and overlap are all blocking. Thresholds
- * are unchanged (36 px centre-to-centre at 360 px, plus overflow). --live lints the
+ * are unchanged (36 px centre-to-centre at 360 px, plus overflow). Full pitches are
+ * checked at 36 px in the landscape full-screen layout (~740×360); overflow is still
+ * checked at 360 px. --live lints the
  * full pinned library (331). --file|--lib PATH (a batch, not loaded): same blocking rules.
  *
  *   node scripts/lint-diagram-fit.mjs [--report FILE] [--quiet]
@@ -15,10 +17,15 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { measureDiagramFit } from '../js/diagram.js';
+import { measureDiagramFit, isFullPitchArea211, fullscreenLayoutBox211, FULLSCREEN_WIDTH_PX, FULLSCREEN_HEIGHT_PX } from '../js/diagram.js';
+import { setDiagramCoordOverrides } from '../js/diagram-coord-overrides.js';
 import { liveLibrary, libraryFromFile } from './lint-counts.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+try {
+  setDiagramCoordOverrides(JSON.parse(readFileSync(resolve(ROOT, 'data/diagram-coord-overrides.json'), 'utf8')));
+} catch { /* optional overlay */ }
+
 export const CSS_WIDTH = 360; // mobile gate width (spec §10ב)
 export const MIN_CENTRE_PX = 36;
 
@@ -35,8 +42,23 @@ export function libraryFitIssues(library, { fileMode = false, cssWidth = CSS_WID
   const drills = library.drillsDoc?.drills || library.drills || [];
   for (const d of drills) {
     if (!d?.diagram) continue;
-    const m = measureDiagramFit(d.diagram, { cssWidth, minCentrePx });
-    for (const iss of m.issues || []) {
+    const full = isFullPitchArea211(d.diagram);
+    const box = full ? fullscreenLayoutBox211(d.diagram) : null;
+    const m = measureDiagramFit(d.diagram, {
+      cssWidth: full ? box.widthPx : cssWidth,
+      minCentrePx,
+      tier: 'mobile',
+      context: full ? { fullscreen: true, maxHPx: box.maxHPx, minHPx: 0, widthPx: FULLSCREEN_WIDTH_PX } : {},
+      drillId: d.id,
+    });
+    const mInline = full ? measureDiagramFit(d.diagram, { cssWidth, minCentrePx: 0, tier: 'mobile', drillId: d.id }) : null;
+    const issues = [...(m.issues || [])];
+    if (mInline) {
+      for (const iss of mInline.issues || []) {
+        if (iss.kind === 'overflow') issues.push(iss);
+      }
+    }
+    for (const iss of issues) {
       const blocking = iss.kind === 'overflow' || iss.kind === 'spacing' || fileMode || iss.kind === 'overlap';
       rows.push({
         kind: 'drill', id: d.id, ...iss,

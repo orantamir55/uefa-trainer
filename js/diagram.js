@@ -15,11 +15,12 @@
  */
 import { C, DIAGRAM_TIERS, Ctx, resolveTier } from './diagram-v211-draw.js';
 const V211_C = C;
-import { collapseBySignature, identicalPitchesLabelV211, layoutDiagram, tokensPerPitch } from './diagram-v211-layout.js';
+import { collapseBySignature, identicalPitchesLabelV211, layoutDiagram, tokensPerPitch, isFullPitchArea211, declaredPitchSizeM211, fullscreenLayoutBox211, FULLSCREEN_WIDTH_PX, FULLSCREEN_HEIGHT_PX } from './diagram-v211-layout.js';
 import { renderSvgV211, legendKeysV211 } from './diagram-v211-render.js';
 import { filterDiagramByOrders212 } from './diagram-phases.js';
+import { applyDiagramCoordOverrides } from './diagram-coord-overrides.js';
 
-export { DIAGRAM_TIERS, resolveTier, layoutDiagram };
+export { DIAGRAM_TIERS, resolveTier, layoutDiagram, isFullPitchArea211, declaredPitchSizeM211, fullscreenLayoutBox211, FULLSCREEN_WIDTH_PX, FULLSCREEN_HEIGHT_PX };
 export const DIAGRAM_COLORS = {
   attack: '#C62828',
   defense: '#1E40AF',
@@ -1016,10 +1017,16 @@ let DIAGRAM_REG_SEQ = 0;
 export function lookupDiagramSpec(id) { return DIAGRAM_REGISTRY.get(id) || null; }
 
 export function renderDiagram(spec, { lang = 'he', printBw = false, stackNarrow = true, collapseIdentical = true, tier, widthPx, context = {}, title = '', phaseOrders, drillId } = {}) {
-  const resolved = (tier && widthPx) ? { tier, widthPx } : resolveTier({ widthPx, printClass: typeof document !== 'undefined' ? document.body?.className : '' });
-  const useTier = tier || resolved.tier;
-  const useW = widthPx || resolved.widthPx;
-  const source = Array.isArray(phaseOrders) ? filterDiagramByOrders212(spec, phaseOrders) : spec;
+  const patched = applyDiagramCoordOverrides(spec, drillId);
+  const fullscreen = !!(context && context.fullscreen);
+  const fsBox = fullscreen ? fullscreenLayoutBox211(patched, null, { widthPx: widthPx || context.widthPx, heightPx: context.maxHPx || FULLSCREEN_HEIGHT_PX }) : null;
+  const resolved = (tier && widthPx && !fullscreen) ? { tier, widthPx } : resolveTier({ widthPx, printClass: typeof document !== 'undefined' ? document.body?.className : '' });
+  const useTier = fullscreen ? 'mobile' : (tier || resolved.tier);
+  const useW = fullscreen ? (fsBox.widthPx) : (widthPx || resolved.widthPx);
+  if (fullscreen) {
+    context = { ...context, fullscreen: true, maxHPx: fsBox.maxHPx, minHPx: context.minHPx != null ? context.minHPx : 0 };
+  }
+  const source = Array.isArray(phaseOrders) ? filterDiagramByOrders212(patched, phaseOrders) : patched;
   const collapsed = collapseIdentical ? collapseIdenticalStations(source) : source;
   // After a signature collapse, representatives already sit one per row. stackNarrow still applies to uncollapsed 3-in-a-row pitches.
   const stacked = (collapsed && collapsed._collapsedIdentical) ? collapsed : (stackNarrow ? stackStationsVertically(collapsed) : collapsed);
@@ -1249,7 +1256,8 @@ export function diagramViewport(norm) {
 }
 
 /** Phone-width fit: player-centre spacing and whether any object falls outside the viewBox. */
-export function measureDiagramFit(spec, { cssWidth = 360, minCentrePx = 36, tier = 'mobile', context = {} } = {}) {
+export function measureDiagramFit(spec, { cssWidth = 360, minCentrePx = 36, tier = 'mobile', context = {}, drillId } = {}) {
+  spec = applyDiagramCoordOverrides(spec, drillId) || spec;
   if (spec && (Number(spec.version) === 2 || isDiagramV2(spec) || isMetreLibraryDiagram(spec))) {
     const collapsed = collapseIdenticalStations(spec);
     const stacked = (collapsed && collapsed._collapsedIdentical) ? collapsed : stackStationsVertically(collapsed);

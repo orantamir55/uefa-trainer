@@ -8,7 +8,7 @@ const drawArrow = arrow;
 import {
   resolveArea, placeAreaOnPitch, resolveSurface, layoutDiagram,
   identicalPitchesLabelV211, identicalPitchesAriaV211, tokensPerPitch,
-  kindOf, teamOf,
+  kindOf, teamOf, isFullPitchArea211, FULLSCREEN_HEIGHT_PX,
 } from './diagram-v211-layout.js';
 import { zoneLabelLayout211 } from './diagram-zone.js';
 import { placeLabels211, estimateTextWidthM211, leaderLine211, boxFromCenter211 } from './diagram-v211-labels.js';
@@ -230,9 +230,12 @@ export function renderSvgV211(norm, { lang = 'he', printBw = false, tier = 'mobi
     if (!b.repeat && repeats[b.station]) b.repeat = repeats[b.station];
   }
   const hasRepeatLabel = boxes.some((b) => Number(b.repeat) >= 2) || Number(norm.repeat?.count) >= 2;
+  const fullscreen = !!(context && context.fullscreen);
   const laid = layoutDiagram({ ...norm, elements: elements0, canvas: { ...(norm.canvas || {}), stationBoxes: boxes } }, {
     tier, widthPx: widthPx || DIAGRAM_TIERS[tier]?.widthDefault || 360,
     hasRepeatLabel, area, surface,
+    maxHPx: fullscreen ? (Number(context.maxHPx) || FULLSCREEN_HEIGHT_PX) : context.maxHPx,
+    minHPx: fullscreen ? (context.minHPx != null ? Number(context.minHPx) : 0) : context.minHPx,
   });
   const X = new Ctx(tier, laid.u, { bw: printBw, pale: (norm.pitch?.theme || context.theme) === 'pale' });
   const colors = grassColors(X);
@@ -262,7 +265,7 @@ export function renderSvgV211(norm, { lang = 'he', printBw = false, tier = 'mobi
   const sourceCanvasW = Number(norm.canvas?.lengthM) || Number(norm.canvas?.L) || area.lengthM;
   const sourceCanvasH = Number(norm.canvas?.widthM) || Number(norm.canvas?.W) || area.widthM;
   const cropped = laid.vw < sourceCanvasW * 0.9 || laid.vh < sourceCanvasH * 0.9;
-  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f(laid.vx)} ${f(laid.vy)} ${f(laid.vw)} ${f(laid.vh)}" width="100%" direction="ltr" style="direction:ltr;display:block;width:100%;height:auto;margin:0 auto" role="img" aria-labelledby="${titleId} ${descId}" data-testid="diagram-svg" data-diagram-version="2" data-tier="${tier}" data-width-px="${Math.round(laid.widthPx)}" data-net-width="${Math.round(laid.widthPx)}" data-s="${Math.round(s * 1000) / 1000}" data-nudged-count="${laid.nudged || 0}" data-surface="${surface}" data-m-per-px="${Math.round(laid.u * 10000) / 10000}" data-canvas="${area.lengthM}x${area.widthM}"${cropped ? ` data-crop="${[laid.vx, laid.vy, laid.vx + laid.vw, laid.vy + laid.vh].map((n) => Math.round(n * 100) / 100).join(' ')}"` : ''}>`);
+  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f(laid.vx)} ${f(laid.vy)} ${f(laid.vw)} ${f(laid.vh)}" width="100%" direction="ltr" style="direction:ltr;display:block;width:100%;height:auto;margin:0 auto" role="img" aria-labelledby="${titleId} ${descId}" data-testid="diagram-svg" data-diagram-version="2" data-tier="${tier}" data-width-px="${Math.round(laid.widthPx)}" data-net-width="${Math.round(laid.widthPx)}" data-s="${Math.round(s * 1000) / 1000}" data-nudged-count="${laid.nudged || 0}" data-surface="${surface}" data-m-per-px="${Math.round(laid.u * 10000) / 10000}" data-canvas="${area.lengthM}x${area.widthM}" data-full-pitch="${isFullPitchArea211(norm, area) ? '1' : '0'}" data-fullscreen="${fullscreen ? '1' : '0'}" data-smin="${laid.smin}"${cropped ? ` data-crop="${[laid.vx, laid.vy, laid.vx + laid.vw, laid.vy + laid.vh].map((n) => Math.round(n * 100) / 100).join(' ')}"` : ''}>`);
   parts.push(`<title id="${titleId}">${esc211(title || (he ? 'תרשים מגרש' : 'Pitch diagram'))}</title>`);
   parts.push(`<desc id="${descId}">${esc211(desc)}</desc>`);
   parts.push('<defs>');
@@ -543,8 +546,13 @@ export function renderSvgV211(norm, { lang = 'he', printBw = false, tier = 'mobi
         const nrmx = -Math.sin(drawn.tang);
         const nrmy = Math.cos(drawn.tang);
         const br = (X.t.badge + 2) * laid.u;
-        const bx0 = mid[0] + nrmx * 13 * laid.u;
-        const by0 = mid[1] + nrmy * 13 * laid.u;
+        let bx0 = mid[0] + nrmx * 13 * laid.u;
+        let by0 = mid[1] + nrmy * 13 * laid.u;
+        const off = e.badgeOffsetM;
+        if (Array.isArray(off) && off.length >= 2) {
+          bx0 += Number(off[0]) || 0;
+          by0 += Number(off[1]) || 0;
+        }
         const ord = e.order;
         labelJobs.push({
           id: `badge-${ord}-${x1}-${y1}`, kind: 'badge', priority: 3,

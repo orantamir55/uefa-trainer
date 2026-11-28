@@ -40,6 +40,10 @@
  *                    drill. Default: /workspace/qa/v29-mobile
  *   --port N         Bind 127.0.0.1 to this port (default: an ephemeral port).
  *
+ * Full pitches (generic area, not ids): centre-to-centre shortfalls are not a
+ * mobile-overlap failure; any AABB overlap still fails. Other diagrams still
+ * include the 36px centre-to-centre check at 360px.
+ *
  * Exits 1 if any overlap remains.
  */
 import { createRequire } from 'node:module';
@@ -50,9 +54,14 @@ import { fileURLToPath } from 'node:url';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
-import { renderDiagram, stationsInARow } from '../js/diagram.js';
+import { renderDiagram, stationsInARow, isFullPitchArea211 } from '../js/diagram.js';
+import { setDiagramCoordOverrides } from '../js/diagram-coord-overrides.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+try {
+  setDiagramCoordOverrides(JSON.parse(readFileSync(join(root, 'data/diagram-coord-overrides.json'), 'utf8')));
+} catch { /* optional overlay */ }
+
 
 export const VIEWPORT_WIDTH_PX = 360;
 export const PLAYER_PLAYER_MIN_OVERLAP_PX = 1;
@@ -103,9 +112,10 @@ function titleHe(item) {
 
 function buildPage(items, { stackNarrow }) {
   const sections = items.map((item) => {
-    const html = renderDiagram(item.diagram, { lang: 'he', stackNarrow });
+    const html = renderDiagram(item.diagram, { lang: 'he', stackNarrow, drillId: item.id });
     const inRow = stationsInARow(item.diagram);
-    return `<section class="probe" data-drill-id="${escAttr(item.id)}" data-in-row="${inRow}" data-title-he="${escAttr(titleHe(item))}">
+    const full = isFullPitchArea211(item.diagram);
+    return `<section class="probe" data-drill-id="${escAttr(item.id)}" data-in-row="${inRow}" data-title-he="${escAttr(titleHe(item))}" data-full-pitch="${full ? '1' : '0'}">
   <div class="diagram" data-testid="field-diagram">${html}</div>
 </section>`;
   }).join('\n');
@@ -221,6 +231,10 @@ const MEASURE_FN = ({ playerMin, coneMin, labelTol, centreMin }) => {
     const playerCone = countPairs(players, cones, coneMin, coneMin, false);
     const labelPlayer = countPairs(labels, players, labelTol + 1e-6, labelTol + 1e-6, false);
     const labelLabel = countPairs(labels, labels, labelTol + 1e-6, labelTol + 1e-6, true);
+    const fullPitch = probe.getAttribute('data-full-pitch') === '1';
+    // Full pitches: inline gate is overlap only (AABB). 36px centre spacing is
+    // lint:token-spacing in the landscape full-screen layout, not here.
+    const total = playerPlayer + playerCone + labelPlayer + labelLabel + (fullPitch ? 0 : centreShort);
     return {
       id: probe.getAttribute('data-drill-id'),
       titleHe: probe.getAttribute('data-title-he'),
@@ -229,8 +243,10 @@ const MEASURE_FN = ({ playerMin, coneMin, labelTol, centreMin }) => {
       playerCone,
       labelPlayer,
       labelLabel,
-      total: playerPlayer + playerCone + labelPlayer + labelLabel + centreShort,
-      centreShort,
+      total,
+      centreShort: fullPitch ? 0 : centreShort,
+      centreShortRaw: centreShort,
+      fullPitch,
       svgWidth: svg ? svg.getBoundingClientRect().width : 0,
     };
   });

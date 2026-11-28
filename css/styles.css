@@ -108,7 +108,41 @@ h3 { font-size: 1.125rem; font-weight: 700; margin: 0 0 var(--space-2); }
 .diagram-phase-prints { margin: 0; }
 .diagram-phase-print { margin: 0 0 var(--space-4); }
 .diagram-phase-print figcaption { font-weight: 700; margin: 0 0 var(--space-2); }
+
+/* v2.13 tap-to-enlarge for full pitches */
+.diagram-fs-host { position: relative; }
+.diagram-enlarge {
+  margin: var(--space-2) 0 0;
+  min-height: var(--touch);
+}
+.diagram-fs-dialog {
+  position: fixed; inset: 0; z-index: 80;
+  display: flex; flex-direction: column;
+  background: #0b1a0b; color: #fff;
+}
+.diagram-fs-chrome {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  padding: 8px 12px; min-height: 52px;
+  background: #0b1a0b; color: #fff;
+}
+.diagram-fs-chrome h2 { margin: 0; font-size: 1.05rem; }
+.diagram-fs-actions { display: flex; gap: var(--space-2); }
+.diagram-fs-actions .btn { background: var(--color-surface); }
+.diagram-fs-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 8px; }
+.diagram-fs-stage .diagram {
+  width: 100%; max-width: none; margin: 0; border-color: #fff; background: #fff;
+}
+.diagram-fs-stage .diagram > svg { min-height: 0; max-height: min(360px, calc(100svh - 68px)); }
+.diagram-fs-stage.is-rotated .diagram > svg { max-height: min(740px, calc(100svw - 68px)); }
+.diagram-fs-stage.is-rotated .diagram { transform: rotate(90deg); transform-origin: center center; }
+html.diagram-fs-rotate .diagram-fs-dialog {
+  width: 100svh; height: 100svw;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center center;
+}
 @media print {
+  .diagram-enlarge, .diagram-fs-dialog { display: none !important; }
   body.print-full .diagram-phases > .diagram { display: none !important; }
 }
 

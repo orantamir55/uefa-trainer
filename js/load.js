@@ -30,6 +30,7 @@ function inlineKeyFromPath(path) {
     'taxonomy-index.json': 'taxonomyIndex',
     'taxonomy-tags.json': 'taxonomyTags',
     'diagram-phases.json': 'diagramPhases',
+    'diagram-coord-overrides.json': 'diagramCoordOverrides',
   };
   return map[name];
 }
@@ -55,11 +56,12 @@ export async function loadAllData(base = '.') {
       taxonomyIndex: d.taxonomyIndex || null,
       taxonomyTags: d.taxonomyTags || null,
       diagramPhases: d.diagramPhases || null,
+      diagramCoordOverrides: d.diagramCoordOverrides || null,
     };
   }
   const root = base.replace(/\/$/, '');
   const [
-    config, drills, formats, principles, ages, rules, vocabulary, defaults, lexicon, catalog, templates, ifaAgeGroups, taxonomyIndex, taxonomyTags, diagramPhases
+    config, drills, formats, principles, ages, rules, vocabulary, defaults, lexicon, catalog, templates, ifaAgeGroups, taxonomyIndex, taxonomyTags, diagramPhases, diagramCoordOverrides
   ] = await Promise.all([
     loadJson(`${root}/data/config.json`).catch(() => ({})),
     loadJson(`${root}/data/drills.json`),
@@ -76,8 +78,9 @@ export async function loadAllData(base = '.') {
     loadJson(`${root}/data/taxonomy-index.json`).catch(() => null),
     loadJson(`${root}/data/taxonomy-tags.json`).catch(() => null),
     loadJson(`${root}/data/diagram-phases.json`).catch(() => null),
+    loadJson(`${root}/data/diagram-coord-overrides.json`).catch(() => null),
   ]);
   if (ages && ifaAgeGroups) ages.ifaAgeGroups = ifaAgeGroups;
   if (taxonomyIndex || taxonomyTags) setTaxonomyData(taxonomyIndex, taxonomyTags);
-  return { config, drills, formats, principles, ages, rules, vocabulary, defaults, lexicon, catalog, templates, ifaAgeGroups, taxonomyIndex, taxonomyTags, diagramPhases };
+  return { config, drills, formats, principles, ages, rules, vocabulary, defaults, lexicon, catalog, templates, ifaAgeGroups, taxonomyIndex, taxonomyTags, diagramPhases, diagramCoordOverrides };
 }

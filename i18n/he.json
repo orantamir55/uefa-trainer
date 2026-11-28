@@ -233,5 +233,8 @@
   "diagram.drillArea": "אזור התרגיל",
   "diagram.repeat": "מגרשים זהים",
   "diagram.phase": "שלב {n}",
-  "diagram.phases": "שלבים"
+  "diagram.phases": "שלבים",
+  "diagram.enlarge": "הגדל לריווח מלא",
+  "diagram.enlargeClose": "סגור",
+  "diagram.fullscreen": "תרשים במסך מלא"
 }

@@ -11,6 +11,8 @@ import { parseAgeYearsPhrase, formatAgeLabel, selectableAgeCategories, ballSizeF
 import { validateSession } from './validator.js';
 import { renderDiagram, lookupDiagramSpec } from './diagram.js';
 import { renderDiagramPhases212, wrapDiagramHost212, bindDiagramPhaseTabs, setDiagramPhasesOverlay } from './diagram-phases.js';
+import { wrapDiagramFs213, bindDiagramFullscreen } from './diagram-fs.js';
+import { setDiagramCoordOverrides } from './diagram-coord-overrides.js';
 import { saveLastPlan, loadLastPlan } from './last-plan.js';
 import { rebalanceV2, attachV2Doc } from './generator-v2.js';
 import { renderV2Plan, makeV2Face, v2ItemAsDrill, blockLabel, renderV2TopicNotice, bidiIsolateHtml, interpretationLine, renderEssence } from './render-v2.js';
@@ -753,7 +755,7 @@ function renderField() {
       <button class="btn" data-testid="field-timer-reset" type="button">${t('field.timerReset')}</button>
     </div>
     ${renderEssence(d, { lang: getLang(), face: coachFace, testid: 'field-essence' })}
-    ${wrapDiagramHost212(d.diagram ? renderDiagramPhases212(d.diagram, { lang: getLang(), widthPx: (typeof window !== 'undefined' && window.innerWidth) || 360, context: { age: d.age, isPhaseOfPlay: d.isPhaseOfPlay, phaseRole: d.phaseRole }, drillId: d.id, hostTestId: 'field-diagram' }, renderDiagram) : '', 'field-diagram')}
+    ${wrapDiagramFs213(d.diagram ? renderDiagramPhases212(d.diagram, { lang: getLang(), widthPx: (typeof window !== 'undefined' && window.innerWidth) || 360, context: { age: d.age, isPhaseOfPlay: d.isPhaseOfPlay, phaseRole: d.phaseRole }, drillId: d.id, hostTestId: 'field-diagram' }, renderDiagram) : '', 'field-diagram', d.diagram, getLang())}
     <p data-testid="field-equip"><strong>${t('field.equipment')}:</strong> ${equipLine(d.equipmentCounts)}</p>
     <p><strong>${drillName(d)}</strong></p>
     <p>${coachFace(d.organisation)}</p>
@@ -937,6 +939,16 @@ function render() {
   bindDiagramPhaseTabs(root, renderDiagram, (el) => {
     const id = el.querySelector('svg[data-diagram-id]')?.getAttribute('data-diagram-id');
     return id ? lookupDiagramSpec(id) : null;
+  });
+  bindDiagramFullscreen(root, {
+    renderSvg: renderDiagram,
+    lookup: (el) => {
+      const id = el?.querySelector?.('svg[data-diagram-id]')?.getAttribute('data-diagram-id');
+      return id ? lookupDiagramSpec(id) : null;
+    },
+    getLang,
+    setLang,
+    onLangChange: () => render(),
   });
 }
 
@@ -1236,6 +1248,7 @@ async function main() {
   await initI18n();
   state.data = await loadAllData('.');
   setDiagramPhasesOverlay(state.data.diagramPhases);
+  setDiagramCoordOverrides(state.data.diagramCoordOverrides);
   state.seed = qsSeed();
   state.request = { ...state.data.defaults };
   if ('serviceWorker' in navigator && typeof location !== 'undefined' && location.protocol !== 'file:') {
