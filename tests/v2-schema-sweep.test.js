@@ -80,18 +80,19 @@ describe('U9–U12 PTP-blocks', () => {
 
 describe("Oran's session-001 is used as is", () => {
   const req = { ageYears: 12, taxonomyCategory: ORAN.taxonomy.mainCategory, taxonomySubCategory: ORAN.taxonomy.subCategory, players: 20, goalkeepers: 2, durationMin: 90 };
-  it('v2.8: session-001 stays the source; hidden oran-t2 and oran-p4 are filled from shown drills', () => {
+  it('v2.9: session-001 stays the source; oran-p4 is shown; oran-t2 is hidden again', () => {
     const s = gen(req);
     const shown = new Set((ctx.drillsDoc.drills || []).map((d) => d.id));
     const items = s.blocks || s.parts || [];
-    const hiddenOran = new Set(['drill-oran-t2-4v3-wide-overlap', 'drill-oran-p4-3v2-four-seconds']);
+    assert.ok(shown.has('drill-oran-p4-3v2-four-seconds'));
+    assert.ok(!shown.has('drill-oran-t2-4v3-wide-overlap'));
     assert.ok(items.length >= 4, 'full session');
     for (const b of items) {
       assert.ok(shown.has(b.drillId), `hidden drill ${b.drillId}`);
-      assert.ok(!hiddenOran.has(b.drillId), b.drillId);
+      assert.notEqual(b.drillId, 'drill-oran-t2-4v3-wide-overlap');
     }
     assert.equal(s.source, 'oran-example');
-    const keptOran = items.filter((b) => String(b.drillId).startsWith('drill-oran-') && !hiddenOran.has(b.drillId));
+    const keptOran = items.filter((b) => String(b.drillId).startsWith('drill-oran-'));
     assert.ok(keptOran.length >= 5, `kept oran drills: ${items.map((b) => b.drillId)}`);
   });
   it("the professor's notes show only in debug", () => {

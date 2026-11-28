@@ -57,6 +57,17 @@
       "slotRole": "P3",
       "source": "professor"
     },
+    "drill-oran-p4-3v2-four-seconds": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "overload-numerical-advantage"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "P4",
+      "source": "professor"
+    },
     "drill-u9-oop-p3-7v7-compact-game": {
       "categoryIds": [
         "out-of-possession"
@@ -178,6 +189,17 @@
       "slotRole": "T1",
       "source": "professor"
     },
+    "drill-u11-ssg-p1-4v4-directional": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "directional-conditioned-ssg"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "P1",
+      "source": "professor"
+    },
     "drill-u11-ssg-p2-5v4-law": {
       "categoryIds": [
         "small-sided-games"
@@ -187,6 +209,17 @@
       ],
       "poolScope": "subCategory",
       "slotRole": "P2",
+      "source": "professor"
+    },
+    "drill-u11-ssg-t1-5v4-step-up": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "directional-conditioned-ssg"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T1",
       "source": "professor"
     },
     "drill-u11-ssg-t2-6v5-toward-9v9": {

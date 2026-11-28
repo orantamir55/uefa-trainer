@@ -119,7 +119,10 @@
     "drill-senior-oop-main-7v7-mid-block-trigger",
     "drill-u15-tad-prac-5v5-plus-2gk-rest-defence",
     "drill-u13-ip-prac-4v4-plus-2-wall-pass-goals",
-    "drill-u11-tec-t1-duels-to-two-gates"
+    "drill-u11-tec-t1-duels-to-two-gates",
+    "drill-oran-p4-3v2-four-seconds",
+    "drill-u11-ssg-p1-4v4-directional",
+    "drill-u11-ssg-t1-5v4-step-up"
   ],
   "shownOnlyMeta": {
     "source": "/workspace/soccer-trainer/docs/hebrew-clear-b1d-review.md#רשימת-סטטוס-לגרסה-v2.6",
@@ -219,6 +222,25 @@
         "drill-u17-sp-act-5v4-corner-short",
         "drill-senior-mdp1-main-8v8-recover"
       ]
+    },
+    "v29": {
+      "date": "2026-11-28",
+      "source": "batch-v29-merged.json md5 40de356958ad97df9182a113ed66e591; captain GO unhide 4 drills that now pass the gates",
+      "unhidden": [
+        "drill-oran-p4-3v2-four-seconds",
+        "drill-u11-ssg-p1-4v4-directional",
+        "drill-u11-ssg-t1-5v4-step-up"
+      ],
+      "stillHidden": [
+        "drill-u15-ssg-main-8v7-cond",
+        "drill-senior-mdp1-main-8v8-recover",
+        "drill-oran-t2-4v3-wide-overlap"
+      ],
+      "shownOnlyCount": 122,
+      "rehidden": [
+        "drill-oran-t2-4v3-wide-overlap"
+      ],
+      "rehiddenReason": "Captain option ב: one label sits on a player on mobile (lint:mobile-overlap, label–player)."
     }
   },
   "hidden": [
@@ -447,22 +469,6 @@
       "release": "v2.6"
     },
     {
-      "id": "drill-u11-ssg-t1-5v4-step-up",
-      "replacedBy": null,
-      "onHidden": "hide",
-      "reason": "v2.8 Captain decision (28.11.2026): hide. A label stays covered at 343 px. Small side station (12 x 10 m) holds 4 players plus the order badges, so the renderer still places a badge or player over a zone letter or the 'N areas' / size label at 343 px. Fixing it needs a bigger station or fewer players there, which changes the area/numbers text (Captain decision). On the v2.9 worklist: enlarge the station and update the text.",
-      "date": "2026-11-28",
-      "release": "v2.8"
-    },
-    {
-      "id": "drill-u11-ssg-p1-4v4-directional",
-      "replacedBy": null,
-      "onHidden": "hide",
-      "reason": "v2.8 Captain decision (28.11.2026): hide. A label stays covered at 343 px. Small side station (12 x 10 m) holds 4 players plus the order badges, so the renderer still places a badge or player over a zone letter or the 'N areas' / size label at 343 px. Fixing it needs a bigger station or fewer players there, which changes the area/numbers text (Captain decision). On the v2.9 worklist: enlarge the station and update the text.",
-      "date": "2026-11-28",
-      "release": "v2.8"
-    },
-    {
       "id": "drill-senior-mdp1-main-8v8-recover",
       "replacedBy": null,
       "onHidden": "hide",
@@ -484,15 +490,8 @@
       "onHidden": "hide",
       "reason": "v2.8 Captain decision (28.11.2026): hide. A label stays covered at 343 px. Three crowded 4v3+GK stations: after local moves, mirroring and arrow trims, a badge still sits on the '25 m' / '3 areas' labels and a player on zone letter A at 343 px. Needs a wider station (text change, Captain decision). On the v2.9 worklist: enlarge the station and update the text.",
       "date": "2026-11-28",
-      "release": "v2.8"
-    },
-    {
-      "id": "drill-oran-p4-3v2-four-seconds",
-      "replacedBy": null,
-      "onHidden": "hide",
-      "reason": "v2.8 Captain decision (28.11.2026): hide. A label stays covered at 343 px. Four 12 m-wide 3v2+wall stations: the wall W stands on the '16 m' size label and a badge on '12 m' at 343 px; moving the wall off its line breaks the drill's organisation. Needs a wider station (text change, Captain decision). On the v2.9 worklist: enlarge the station and update the text.",
-      "date": "2026-11-28",
-      "release": "v2.8"
+      "release": "v2.8",
+      "v29": "v2.9 Captain decision (28.11.2026, option ב): hidden again, because one label sits on a player on mobile (lint:mobile-overlap, label–player)."
     }
   ],
   "hiddenTemplates": [

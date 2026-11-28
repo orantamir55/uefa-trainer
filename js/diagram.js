@@ -90,6 +90,141 @@ export function resolveDiagramCanvas(spec) {
   };
 }
 
+
+/** Station rectangles in metres (origin + size). */
+export function stationBoxesOf(spec) {
+  const safe = spec && typeof spec === 'object' ? spec : {};
+  const canvas = resolveDiagramCanvas({
+    ...(safe.canvas || safe),
+    canvas: safe.canvas || safe,
+    stationOrigins: safe.stationOrigins || safe.canvas?.stationOrigins,
+    stationBoxes: safe.stationBoxes || safe.canvas?.stationBoxes,
+  });
+  const boxes = (canvas.stationBoxes || []).filter((b) => b && Number.isFinite(Number(b.lengthM)) && Number.isFinite(Number(b.widthM)));
+  if (boxes.length) {
+    return boxes.map((b) => ({
+      station: Number(b.station) || 1,
+      x: Number(b.x) || 0,
+      y: Number(b.y) || 0,
+      lengthM: Number(b.lengthM),
+      widthM: Number(b.widthM),
+    }));
+  }
+  const sL = canvas.stationSizeM?.lengthM || canvas.lengthM;
+  const sW = canvas.stationSizeM?.widthM || canvas.widthM;
+  return (canvas.origins || [{ station: 1, x: 0, y: 0 }]).map((o) => ({
+    station: Number(o.station) || 1,
+    x: Number(o.x) || 0,
+    y: Number(o.y) || 0,
+    lengthM: sL,
+    widthM: sW,
+  }));
+}
+
+/** Stations that overlap vertically belong in the same row (a slightly inset smaller pitch still counts). */
+export function stationRows(spec) {
+  const boxes = stationBoxesOf(spec).slice().sort((a, b) => a.y - b.y || a.x - b.x);
+  const rows = [];
+  for (const b of boxes) {
+    const y0 = b.y;
+    const y1 = b.y + b.widthM;
+    const row = rows.find((r) => r.stations.some((s) => Math.min(s.y + s.widthM, y1) - Math.max(s.y, y0) > Math.min(s.widthM, b.widthM) * 0.25));
+    if (row) row.stations.push(b);
+    else rows.push({ y: b.y, stations: [b] });
+  }
+  return rows;
+}
+
+/** How many pitches / stations sit side by side in the widest row. */
+export function stationsInARow(spec) {
+  const rows = stationRows(spec);
+  return rows.reduce((m, r) => Math.max(m, r.stations.length), 0) || 1;
+}
+
+/**
+ * Display-only reflow for narrow screens: when more than 2 stations sit in one
+ * row, restack them. Prefer a single vertical column (one pitch under the next).
+ * If that column would be more than STACK_COLUMN_ASPECT_MAX times taller than
+ * it is wide, wrap to at most 2 stations per row instead — a very tall skinny
+ * canvas is capped at DIAGRAM_MAX_H, which inflates the fixed-pixel player
+ * circles until they overlap inside a small square. Does not mutate the source.
+ */
+export const STACK_COLUMN_ASPECT_MAX = 3;
+
+export function stackStationsVertically(spec) {
+  if (!spec || typeof spec !== 'object') return spec;
+  const boxes = stationBoxesOf(spec);
+  if (stationsInARow(spec) <= 2 || boxes.length < 3) return spec;
+  const out = JSON.parse(JSON.stringify(spec));
+  const gap = Number(out.canvas?.gapM ?? out.gapM ?? 4) || 4;
+  const ordered = boxes.slice().sort((a, b) => a.y - b.y || a.x - b.x);
+  const colL = Math.max(...ordered.map((b) => b.lengthM));
+  const colW = ordered.reduce((s, b) => s + b.widthM, 0) + gap * (ordered.length - 1);
+  const perRow = (colW / Math.max(0.01, colL) > STACK_COLUMN_ASPECT_MAX) ? 2 : 1;
+  const rows = [];
+  for (let i = 0; i < ordered.length; i += perRow) rows.push(ordered.slice(i, i + perRow));
+  const map = new Map();
+  const newBoxes = [];
+  const newOrigins = [];
+  let y = 0;
+  let maxRowL = 0;
+  for (const row of rows) {
+    let x = 0;
+    const rowH = Math.max(...row.map((b) => b.widthM));
+    for (const b of row) {
+      const nx = x;
+      const ny = y;
+      map.set(b.station, { dx: nx - b.x, dy: ny - b.y, from: b });
+      newBoxes.push({ ...((out.stationBoxes || out.canvas?.stationBoxes || []).find((s) => Number(s.station) === b.station) || {}), station: b.station, x: nx, y: ny, lengthM: b.lengthM, widthM: b.widthM });
+      newOrigins.push({ station: b.station, x: nx, y: ny });
+      x += b.lengthM + gap;
+    }
+    maxRowL = Math.max(maxRowL, x - gap);
+    y += rowH + gap;
+  }
+  const height = y - gap;
+  const shift = (x, y, station) => {
+    let m = station != null ? map.get(Number(station)) : null;
+    if (!m) {
+      const hit = ordered.find((b) => x >= b.x - 0.01 && x <= b.x + b.lengthM + 0.01 && y >= b.y - 0.01 && y <= b.y + b.widthM + 0.01)
+        || ordered.find((b) => x >= b.x - 0.01 && x <= b.x + b.lengthM + 0.01)
+        || ordered[0];
+      m = map.get(hit.station);
+    }
+    return { x: x + m.dx, y: y + m.dy };
+  };
+  const moveEl = (e) => {
+    const st = e.station;
+    if (Number.isFinite(Number(e.x)) && Number.isFinite(Number(e.y))) {
+      const p = shift(Number(e.x), Number(e.y), st);
+      e.x = p.x; e.y = p.y;
+    }
+    if (Number.isFinite(Number(e.x1)) && Number.isFinite(Number(e.y1))) {
+      const p = shift(Number(e.x1), Number(e.y1), st);
+      e.x1 = p.x; e.y1 = p.y;
+    }
+    if (Number.isFinite(Number(e.x2)) && Number.isFinite(Number(e.y2))) {
+      const p = shift(Number(e.x2), Number(e.y2), st);
+      e.x2 = p.x; e.y2 = p.y;
+    }
+    if (Array.isArray(e.from) && e.from.length >= 2) {
+      const p = shift(Number(e.from[0]), Number(e.from[1]), st);
+      e.from = [p.x, p.y];
+    }
+    if (Array.isArray(e.to) && e.to.length >= 2) {
+      const p = shift(Number(e.to[0]), Number(e.to[1]), st);
+      e.to = [p.x, p.y];
+    }
+  };
+  for (const e of out.elements || []) moveEl(e);
+  const canvas = { ...(out.canvas || {}), lengthM: maxRowL, widthM: height, layout: perRow === 1 ? 'along-width' : 'along-length', stationCount: ordered.length, gapM: gap, stationOrigins: newOrigins, stationBoxes: newBoxes, stationSizeM: out.canvas?.stationSizeM };
+  out.canvas = canvas;
+  out.stationBoxes = newBoxes;
+  out.stationOrigins = newOrigins;
+  out._stackedNarrow = true;
+  return out;
+}
+
 /**
  * Team of a legacy/v2 player group → 'A' | 'B' | 'N' | 'GK'. Word-level matching (the old /def|b|blue/ painted
  * goalkeepers and neutrals as A and matched any string containing a «b»).
@@ -682,9 +817,10 @@ function directionArrow(x1, y1, x2, y2, both, P) {
 }
 
 // ---------------------------------------------------------------- renderers
-export function renderDiagram(spec, { lang = 'he', printBw = false } = {}) {
-  const norm = normalizeDiagram(spec);
-  const svg = norm.version === 2 ? renderSvgV2(norm, { lang, printBw }) : renderSvgV1(spec && typeof spec === 'object' ? spec : {}, norm, { lang, printBw });
+export function renderDiagram(spec, { lang = 'he', printBw = false, stackNarrow = true } = {}) {
+  const stacked = stackNarrow ? stackStationsVertically(spec) : spec;
+  const norm = normalizeDiagram(stacked);
+  const svg = norm.version === 2 ? renderSvgV2(norm, { lang, printBw }) : renderSvgV1(stacked && typeof stacked === 'object' ? stacked : {}, norm, { lang, printBw });
   return `${svg}${renderLegend(norm, { lang, printBw })}`;
 }
 

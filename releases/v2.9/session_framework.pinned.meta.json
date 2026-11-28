@@ -1,0 +1,22 @@
+{
+  "_note": "Last professor library version that passed validate:v2 with 0 errors and 0 warnings. Builds/imports use THIS file, never the live one directly.",
+  "sourcePath": "/workspace/team-handoff/session_framework-v29-load.json",
+  "sourceMtime": "2026-11-28T10:55:12.624Z",
+  "sourceMtimeIsrael": "2026-11-28 12:55:12 Asia/Jerusalem",
+  "pinnedAt": "2026-11-28T10:55:29.383Z",
+  "pinnedAtIsrael": "2026-11-28 12:55:29 Asia/Jerusalem",
+  "sha256": "d8c495d4e2eb7237cd6c81c00cf0d0343d6b87c9b029a825b06bc10691f215c4",
+  "validateV2": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "merge.source": {
+    "en": "76d9fbabc2e136465d1a5c2132e1f034",
+    "he": "3a414562c686bf4aef06321aac37ad35",
+    "merged": "40de356958ad97df9182a113ed66e591",
+    "rule": "geometry from English; Hebrew diagram labels by object id; en/he teamLabels pairs",
+    "batch": "/workspace/team-handoff/batch-v29-merged.json",
+    "base": "releases/v2.8/session_framework.pinned.json md5 274fa7f4e16778161672bf68a1983bd9 (= 32c84519024a9083ccb1b0d72fd96f57 + v2.7 + v2.8 batch overlays)",
+    "unmappedHebrewLabels": 0
+  }
+}

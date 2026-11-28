@@ -105,19 +105,22 @@ function main() {
     for (const x of h.hidden || []) if (x?.id) hiddenIds.add(x.id);
   }
 
-  const laterDiagram = {};
+  // Later batches win: a later drills[] entry or diagramOverride replaces the earlier expected value.
+  const laterDrill = {};
   const batchDocs = batchPaths.map((bp) => ({ path: bp, label: bp.split('/').pop(), doc: JSON.parse(readFileSync(bp, 'utf8')) }));
   for (const b of batchDocs) {
-    for (const [id, ov] of Object.entries(b.doc.diagramOverrides || {})) laterDiagram[id] = ov;
+    for (const d of b.doc.drills || []) if (d?.id) laterDrill[d.id] = { ...(laterDrill[d.id] || {}), ...d };
+    for (const [id, ov] of Object.entries(b.doc.diagramOverrides || {})) {
+      laterDrill[id] = { ...(laterDrill[id] || {}), diagram: (ov && ov.diagram) || ov };
+    }
   }
   const failures = [];
   let checked = 0;
   for (const { label, doc: batch } of batchDocs) {
     for (const raw of batch.drills || []) {
       checked++;
-      const ov = laterDiagram[raw.id];
-      const dg = ov && (ov.diagram || ov);
-      const d = dg ? { ...raw, diagram: dg } : raw;
+      const later = laterDrill[raw.id];
+      const d = later ? { ...raw, ...later } : raw;
       const inShown = shown[d.id];
       if (inShown) {
         const diffs = compareBatchToLoaded(d, inShown);

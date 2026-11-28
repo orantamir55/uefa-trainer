@@ -15,11 +15,12 @@ const ids = new Set(lib.map((d) => d.id));
 
 describe('hidden drills (v2.5)', () => {
   it('every entry is documented (reason, date) and the drill left data/drills.json and every template', () => {
-    // v2.8: cover-p3 and five of seven drill-oran-* stay shown; oran-t2 and oran-p4 are hidden (notReady). 28 overlays stay hidden.
+    // v2.9: cover-p3 and six drill-oran-* are shown; oran-t2 is hidden again (label–player on mobile).
+    // u15-ssg-main and senior-mdp1-main stay hidden until the area is enlarged.
     assert.ok(!hidden.some((h) => h.id.includes('cover-p3')));
-    const oranStillShown = ['drill-oran-p1-4v4-plus-2n', 'drill-oran-p2-5v5-plus-1n-directional', 'drill-oran-p3-9v9-plus-4n', 'drill-oran-t1-3v2-to-4v3', 'drill-oran-t3-5v4-gk-waves'];
-    assert.ok(!hidden.some((h) => oranStillShown.includes(h.id)));
-    for (const id of ['drill-oran-t2-4v3-wide-overlap', 'drill-oran-p4-3v2-four-seconds']) {
+    const oranShown = ['drill-oran-p1-4v4-plus-2n', 'drill-oran-p2-5v5-plus-1n-directional', 'drill-oran-p3-9v9-plus-4n', 'drill-oran-t1-3v2-to-4v3', 'drill-oran-t3-5v4-gk-waves', 'drill-oran-p4-3v2-four-seconds'];
+    assert.ok(!hidden.some((h) => oranShown.includes(h.id)));
+    for (const id of ['drill-u15-ssg-main-8v7-cond', 'drill-senior-mdp1-main-8v8-recover', 'drill-oran-t2-4v3-wide-overlap']) {
       assert.ok(hidden.some((h) => h.id === id), id);
     }
     for (const h of hidden) {
@@ -98,10 +99,10 @@ describe('hidden drills (v2.5)', () => {
     assert.equal(aliases['u13-intermediate-11v11-building-up'], 'u13-intermediate-four-part-ip-buildup');
     assert.equal(aliases['u11-u12-intermediate-ptp-pressing'], 'u11-u12-intermediate-ptp-blocks-def-compactness');
   });
-  it('v2.8 shownOnly allowlist is 119 (v2.7 75, minus 6 notReady, plus 50 new); overlays stay hidden', () => {
+  it('v2.9 shownOnly allowlist is 122 (v2.8 119 plus 3 unhidden; oran-t2 hidden again); overlays stay hidden', () => {
     const allow = hiddenDoc.shownOnly || [];
-    assert.equal(allow.length, 119);
-    assert.equal(hidden.filter((h) => h.release === 'v2.8').length, 6);
+    assert.equal(allow.length, 122);
+    assert.equal(hidden.filter((h) => h.release === 'v2.8').length, 3);
     assert.equal((hiddenDoc.shownOnlyMeta?.fullyPassed || []).length, 3);
     assert.equal((hiddenDoc.shownOnlyMeta?.awaitingBasisNoteLabel || []).length, 21);
     const pinned = JSON.parse(readFileSync(new URL('../data/session_framework.pinned.json', import.meta.url), 'utf8'));
@@ -111,17 +112,17 @@ describe('hidden drills (v2.5)', () => {
     for (const id of shownIds) assert.ok(allow.includes(id), `shown ${id} is not on the allowlist`);
     for (const h of hidden) assert.ok(!ids.has(h.id), `${h.id} still shown`);
     assert.ok(ids.has('drill-u15-ssg-prac-8v8'));
-    // v2.8: cover-p3 and five drill-oran-* stay shown; oran-t2 and oran-p4 are hidden
-    for (const id of ['drill-u11-cover-p3-8v8-plus-2gk-cover-all-time', 'drill-u9-cover-p3-7v7-cover-all-time', 'drill-oran-p1-4v4-plus-2n', 'drill-oran-p2-5v5-plus-1n-directional', 'drill-oran-p3-9v9-plus-4n', 'drill-oran-t1-3v2-to-4v3', 'drill-oran-t3-5v4-gk-waves']) {
+    // v2.9: cover-p3, six oran-* (not t2), and u11-ssg-t1 / u11-ssg-p1 / oran-p4 are shown
+    for (const id of ['drill-u11-cover-p3-8v8-plus-2gk-cover-all-time', 'drill-u9-cover-p3-7v7-cover-all-time', 'drill-oran-p1-4v4-plus-2n', 'drill-oran-p2-5v5-plus-1n-directional', 'drill-oran-p3-9v9-plus-4n', 'drill-oran-t1-3v2-to-4v3', 'drill-oran-t3-5v4-gk-waves', 'drill-oran-p4-3v2-four-seconds', 'drill-u11-ssg-p1-4v4-directional', 'drill-u11-ssg-t1-5v4-step-up']) {
       assert.ok(allow.includes(id), id);
       assert.ok(ids.has(id), id);
     }
-    for (const id of ['drill-oran-t2-4v3-wide-overlap', 'drill-oran-p4-3v2-four-seconds']) {
+    for (const id of ['drill-u15-ssg-main-8v7-cond', 'drill-senior-mdp1-main-8v8-recover', 'drill-oran-t2-4v3-wide-overlap']) {
       assert.ok(!allow.includes(id), id);
       assert.ok(!ids.has(id), id);
       assert.ok(hidden.some((h) => h.id === id), id);
     }
-    assert.equal(shownIds.length, 119);
+    assert.equal(shownIds.length, 122);
   });
   it('templates that cannot build a full session from the shown drills are hidden and redirected', () => {
     const shownT = new Set((data.templates.templates || []).map((t) => t.id));

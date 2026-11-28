@@ -266,7 +266,7 @@ describe('goals: width, outsideM, offCentre', () => {
 
 describe('stations: origins and placement', () => {
   it('along-length: 3 pitches at x = 0, 18, 36 (15 m + 3 m gap); elements stay in their station', () => {
-    const svg = svgOnly(renderDiagram(byId('fixture-stations-passing').diagram));
+    const svg = svgOnly(renderDiagram(byId('fixture-stations-passing').diagram, { stackNarrow: false }));
     const rects = [...svg.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"[^>]*data-pitch="1"/g)].map((m) => m.slice(1).map(Number));
     assert.deepEqual(rects, [[0, 0, 15, 10], [18, 0, 15, 10], [36, 0, 15, 10]]);
     for (const e of byId('fixture-stations-passing').diagram.elements.filter((x) => x.kind === 'player')) {
