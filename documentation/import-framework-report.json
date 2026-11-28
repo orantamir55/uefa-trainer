@@ -1,17 +1,17 @@
 {
-  "importedAt": "2026-11-28T11:00:26.772Z",
+  "importedAt": "2026-11-28T12:22:20.223Z",
   "frameworkPath": "/workspace/soccer-trainer-v2/data/session_framework.pinned.json",
-  "sha256": "d8c495d4e2eb7237cd6c81c00cf0d0343d6b87c9b029a825b06bc10691f215c4",
+  "sha256": "7b38b2ed201d6e9c196994b73a0fabda0b33f1a917aac2643fd6717d9976addf",
   "schemaVersion": "2.0",
   "counts": {
-    "realDrills": 122,
+    "realDrills": 125,
     "professorDrills": 331,
     "productOverlays": [],
     "placeholdersKept": [],
     "templates": 46,
     "diagramsDevGenerated": 101,
     "diagramsExpertReviewed": 2,
-    "taxonomySubsCovered": 122,
+    "taxonomySubsCovered": 125,
     "coverageGaps": 6
   },
   "coverageGaps": [

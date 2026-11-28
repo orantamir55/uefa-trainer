@@ -1,22 +1,22 @@
 {
   "_note": "Last professor library version that passed validate:v2 with 0 errors and 0 warnings. Builds/imports use THIS file, never the live one directly.",
-  "sourcePath": "/workspace/team-handoff/session_framework-v29-load.json",
-  "sourceMtime": "2026-11-28T10:55:12.624Z",
-  "sourceMtimeIsrael": "2026-11-28 12:55:12 Asia/Jerusalem",
-  "pinnedAt": "2026-11-28T10:55:29.383Z",
-  "pinnedAtIsrael": "2026-11-28 12:55:29 Asia/Jerusalem",
-  "sha256": "d8c495d4e2eb7237cd6c81c00cf0d0343d6b87c9b029a825b06bc10691f215c4",
+  "sourcePath": "/workspace/team-handoff/session_framework-v210-load.json",
+  "sourceMtime": "2026-11-28T12:21:20.996Z",
+  "sourceMtimeIsrael": "2026-11-28 14:21:20 Asia/Jerusalem",
+  "pinnedAt": "2026-11-28T12:21:31.435Z",
+  "pinnedAtIsrael": "2026-11-28 14:21:31 Asia/Jerusalem",
+  "sha256": "7b38b2ed201d6e9c196994b73a0fabda0b33f1a917aac2643fd6717d9976addf",
   "validateV2": {
     "errors": 0,
     "warnings": 0
   },
   "merge.source": {
-    "en": "76d9fbabc2e136465d1a5c2132e1f034",
-    "he": "3a414562c686bf4aef06321aac37ad35",
-    "merged": "40de356958ad97df9182a113ed66e591",
+    "en": "f7d7e6d222badbe7798f7644f3b20b71",
+    "he": "967266688f4783d9d68be71c77e050ff",
+    "merged": "18aeef3c7c28d3da88cb4d7d3ef55e41",
     "rule": "geometry from English; Hebrew diagram labels by object id; en/he teamLabels pairs",
-    "batch": "/workspace/team-handoff/batch-v29-merged.json",
-    "base": "releases/v2.8/session_framework.pinned.json md5 274fa7f4e16778161672bf68a1983bd9 (= 32c84519024a9083ccb1b0d72fd96f57 + v2.7 + v2.8 batch overlays)",
+    "batch": "/workspace/team-handoff/batch-v210-merged.json",
+    "base": "data/session_framework.pinned.json md5 b13039de557b3ac682ed9a1a1d4ea80f (v2.9 pin; never 1e)",
     "unmappedHebrewLabels": 0
   }
 }

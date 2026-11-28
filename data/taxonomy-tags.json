@@ -35,6 +35,17 @@
       "slotRole": "T1",
       "source": "professor"
     },
+    "drill-oran-t2-4v3-wide-overlap": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "overload-numerical-advantage"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T2",
+      "source": "professor"
+    },
     "drill-oran-t3-5v4-gk-waves": {
       "categoryIds": [
         "in-possession"
@@ -585,6 +596,17 @@
       "slotRole": "practice",
       "source": "professor"
     },
+    "drill-u15-ssg-main-8v7-cond": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "directional-conditioned-ssg"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "mainTraining",
+      "source": "professor"
+    },
     "drill-u15-ssg-11v11-conditioned": {
       "categoryIds": [
         "small-sided-games"
@@ -682,6 +704,17 @@
       ],
       "poolScope": "subCategory",
       "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-senior-mdp1-main-8v8-recover": {
+      "categoryIds": [
+        "match-day-minus"
+      ],
+      "subCategoryIds": [
+        "md-plus-1"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "mainTraining",
       "source": "professor"
     },
     "drill-u13-low-prac-6v6-block": {

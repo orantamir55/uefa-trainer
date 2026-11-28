@@ -276,7 +276,7 @@ function baseShape(d, item) {
   return { attack: Math.max(1, attack || 3), defense: Math.max(1, defense || 3), neutrals, gk: Math.min(2, gk) };
 }
 
-export { allocatePlayers, allocate };
+export { allocatePlayers, allocate, equipmentFor };
 
 function scaleArea(areaM, basePlayers, areaPlayers) {
   const len = Number(areaM?.length || areaM?.lengthM) || 30;
@@ -335,12 +335,15 @@ function equipmentFor(d, alloc, ballSize, item = null) {
   const per = Object.fromEntries(Object.entries(d.equipmentCounts || {}).map(([k0, v]) => [k0, Math.ceil(Number(v || 0) / ownPitches)]));
   const k = alloc.perArea.length;
   const N = alloc.perArea.reduce((a, p) => a + p.players, 0);
+  // equipmentFormula.perUnit (on alloc.equipment) wins for keys it names, including miniGoals
+  const formula = alloc.equipment || {};
+  const qty = (key) => (formula[key] != null ? Number(formula[key] || 0) : Number(per[key] || 0) * k);
   const counts = {
-    balls: Math.max(Number(per.balls || 0) * k, Math.ceil(N / 2)),
-    cones: Math.max(Number(per.cones || 0) * k, 8 * k),
-    bibs: Math.max(Number(per.bibs || 0) * k, N),
-    goals: Number(per.goals || 0) * k,
-    miniGoals: Number(per.miniGoals || 0) * k,
+    balls: Math.max(qty('balls'), Math.ceil(N / 2)),
+    cones: Math.max(qty('cones'), 8 * k),
+    bibs: Math.max(qty('bibs'), N),
+    goals: qty('goals'),
+    miniGoals: qty('miniGoals'),
   };
   const he = [`${counts.balls} כדורים`, `${counts.cones} קונוסים`, `${counts.bibs} גופיות`];
   const en = [`${counts.balls} balls`, `${counts.cones} cones`, `${counts.bibs} bibs`];

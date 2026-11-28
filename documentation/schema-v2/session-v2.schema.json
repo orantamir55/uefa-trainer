@@ -3943,6 +3943,10 @@
                 "goals": {
                   "type": "integer",
                   "minimum": 0
+                },
+                "miniGoals": {
+                  "type": "integer",
+                  "minimum": 0
                 }
               },
               "additionalProperties": false

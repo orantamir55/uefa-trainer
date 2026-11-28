@@ -12,7 +12,7 @@ const unitDrill = (over = {}) => ({ id: 'syn-unit', minPlayers: 6, maxPlayers: 2
   unit: { attack: { base: 4, min: 2, max: 7 }, defense: { base: 3, min: 1, max: 6 }, neutrals: { base: 1, min: 0, max: 2 }, gk: { base: 1, min: 0, max: 1 } },
   ratio: { attackMinusDefense: 1 }, unitSize: { min: 4, max: 13 }, units: { min: 1, max: 4 },
   surplus: ['addNeutral', 'addTargetPlayer', 'addToAttack', 'addUnit'], shortage: ['removeNeutral', 'removeFromAttack', 'useSmallerVariant', 'removeUnit'],
-  areaPerPlayerM2: { min: 40, max: 90 }, gkPolicy: 'optional', noGkReplacement: 'smallGoals', equipmentFormula: { perUnit: { cones: 8, bibs: 8, goals: 2 } }, ...over } });
+  areaPerPlayerM2: { min: 40, max: 90 }, gkPolicy: 'optional', noGkReplacement: 'smallGoals', equipmentFormula: { perUnit: { cones: 8, bibs: 8, goals: 2, miniGoals: 2 } }, ...over } });
 
 it('allocate(): deterministic, exact sum, zero waiting, ratio kept, area per player in range, equipment per unit', () => {
   for (let N = 6; N <= 26; N++) for (let gk = 0; gk <= 2; gk++) {
@@ -28,6 +28,8 @@ it('allocate(): deterministic, exact sum, zero waiting, ratio kept, area per pla
       assert.ok(per >= 34 && per <= 100, `N=${N} area/player ${per}`);
     }
     assert.equal(a.equipment.cones, 8 * a.units.length);
+    assert.equal(a.equipment.miniGoals, 2 * a.units.length);
+    assert.equal(a.equipment.goals, 2 * a.units.length);
     assert.match(a.formatLabel.he, /\d+ נגד \d+/);
   }
   const st = { id: 'syn-st', minPlayers: 6, maxPlayers: 24, scaling: { stations: { count: { min: 2, max: 6 }, perStation: { min: 3, max: 6 } } } };

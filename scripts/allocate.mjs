@@ -10,7 +10,7 @@
  *   units:{min,max}, surplus:[addNeutral|addTargetPlayer|addToAttack|addToDefense|addUnit],
  *   shortage:[removeNeutral|removeFromAttack|removeFromDefense|removeUnit|useSmallerVariant],
  *   areaPerPlayerM2:{min,max}, gkPolicy: required|optional|none, noGkReplacement: smallGoals|fieldPlayer,
- *   equipmentFormula:{perUnit:{cones,bibs,goals}}, stations?:{count:{min,max}, perStation:{min,max}} }
+ *   equipmentFormula:{perUnit:{cones,bibs,goals,miniGoals}}, stations?:{count:{min,max}, perStation:{min,max}} }
  */
 const allocInt = (v, d = 0) => (Number.isFinite(Number(v)) ? Math.trunc(Number(v)) : d);
 
