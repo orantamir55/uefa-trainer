@@ -1,0 +1,770 @@
+{
+  "_schemaVersion": "1.0",
+  "_note": "Drop-in replacement for soccer-trainer/data/rules-config.json. All original numeric field names are preserved so the validator can read them. Numeric thresholds remain expert/checklist values unless a UEFA or national-association source states the same figure. See _verdicts and checklist_verdict.md. licenceLevels is an addition (no existing key in the placeholder). Full 11v11 also needs 20 outfield + 2 GKs (full11v11Requirements); otherwise fallback to phase-of-play (field coach rule, Chief of Staff approved, 2026-11-06).",
+  "_source": {
+    "ingestedFrom": "uefa-framework",
+    "overlays": [
+      "full11v11MinOutfield",
+      "full11v11MinGK",
+      "ssg U11-12"
+    ]
+  },
+  "maxQueueWaitSec": 30,
+  "transitionMinDefault": 3,
+  "transitionMinRebuild": 4,
+  "drinkBreakEveryMin": 18,
+  "drinkBreakEveryMinHot": 12,
+  "hotTempC": 28,
+  "lateArrivalBufferMin": 5,
+  "closingTalkMin": 3,
+  "minActivePlayRatio": 0.6,
+  "minGameRatioAges9to12": 0.4,
+  "maxDrillMinByAge": {
+    "9-10": 12,
+    "11-12": 15,
+    "13-15": 18,
+    "16+": 20
+  },
+  "forbidBallLessFitnessMaxAge": 12,
+  "minGapBetweenStationsM": 3,
+  "areaPerPlayerPossessionM2": {
+    "min": 30,
+    "max": 60
+  },
+  "maxExplainSentences": 4,
+  "maxCoachingPointsYoung": 2,
+  "maxCoachingPointsDefault": 3,
+  "offlineGraceHours": 72,
+  "alternativesPerPhase": 3,
+  "pitchPresetsM": {
+    "full": {
+      "length": 100,
+      "width": 64
+    },
+    "half": {
+      "length": 50,
+      "width": 64
+    },
+    "half7": {
+      "length": 45,
+      "width": 32
+    },
+    "quarter": {
+      "length": 40,
+      "width": 30
+    },
+    "small-sided": {
+      "length": 40,
+      "width": 25
+    },
+    "indoor": {
+      "length": 40,
+      "width": 20
+    }
+  },
+  "pitchPresetsNote": {
+    "full": "100x64 m matches The FA recommended size without runoff for U17/U18/open age (FA Guide to Pitch and Goalpost Safety 2024 and FA Future Fit 2026/27). IFAB Law 1 allows 90–120 x 45–90 m (international 100–110 x 64–75 m).",
+    "half": "50x64 is half of that 100x64 recommendation, cutting length. A 'half pitch' cut the other way would be ~100x32. Confirm against the coach's actual space.",
+    "half7": "IFA official 7v7 pitch (תקנון האליפות אוגוסט 2026 נספח ו': טרום ב'/ג' play 7v7 'במחצית מהמגרש לרוחבו' at 40–50 m length × 30–35 m width; goals 5×2). Preset uses the midpoint 45×32. Same range in IFA 7v7 coaching handbook (ages 8–9). Replaces the unsourced 30×25 placeholder. URL: https://www.football.org.il/files/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F%20%D7%94%D7%90%D7%9C%D7%99%D7%A4%D7%95%D7%AA%20-%20%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98%202026.pdf ; https://www.football.org.il/files/SiteCollectionDocuments/FTP/eitan/IFA/hadraca/2020/IFA-7v7-HEB-22_09_2020-SIMPLE-HD.pdf",
+    "sourceStatus": "mixed-official-and-placeholder; half7 now ifa-official",
+    "half7Source": {
+      "status": "ifa-official-range-midpoint",
+      "rangeLengthM": {
+        "min": 40,
+        "max": 50
+      },
+      "rangeWidthM": {
+        "min": 30,
+        "max": 35
+      },
+      "presetLengthM": 45,
+      "presetWidthM": 32,
+      "urls": [
+        "https://www.football.org.il/files/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F%20%D7%94%D7%90%D7%9C%D7%99%D7%A4%D7%95%D7%AA%20-%20%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98%202026.pdf",
+        "https://www.football.org.il/files/SiteCollectionDocuments/FTP/eitan/IFA/hadraca/2020/IFA-7v7-HEB-22_09_2020-SIMPLE-HD.pdf"
+      ]
+    }
+  },
+  "_verdicts": {
+    "areaPerPlayerPossessionM2": {
+      "verdict": "no official source, expert practice only",
+      "detail": "No UEFA or national-association document states 30–60 m2 per player for possession. Research often cites ~320–325 m2 as match-derived (105x68 / 22) and ~100–150 m2 as typical SSG. 30–60 describes a compact rondo/possession grid only."
+    },
+    "transitionMinDefault": {
+      "verdict": "no official source, expert practice only",
+      "detail": "PPP and FA/US session-plan documents do not prescribe 2–3 minute transitions."
+    },
+    "transitionMinRebuild": {
+      "verdict": "no official source, expert practice only"
+    },
+    "drinkBreakEveryMin": {
+      "verdict": "adjust wording: confirmed as drink-every-~20-min in U.S. Soccer heat guidance citing AAP; not a UEFA all-weather session rule",
+      "detail": "U.S. Soccer Youth Soccer Heat Stress Guidelines (citing AAP): enforce periodic drinking; every 20 minutes consume ~5 oz (<=90 lb) or ~9 oz (>90 lb). FIFA elite-match cooling breaks are around minutes 30 and 75 in heat, which is a different context."
+    },
+    "drinkBreakEveryMinHot": {
+      "verdict": "no official source, expert practice only",
+      "detail": "No sourced pairing of '~28 C → every 10–15 minutes'."
+    },
+    "hotTempC": {
+      "verdict": "no official source for 28 C as the checklist threshold",
+      "detail": "FIFA cooling-break discussions use WBGT thresholds around 32 C for elite matches, not 28 C ambient for grassroots training."
+    },
+    "minGameRatioAges9to12": {
+      "verdict": "no official source, expert practice only",
+      "detail": "Play-Practice-Play implies substantial play at both ends but never states 40%."
+    },
+    "minActivePlayRatio": {
+      "verdict": "no official source, expert practice only"
+    },
+    "maxQueueWaitSec": {
+      "verdict": "no official source, expert practice only"
+    },
+    "maxDrillMinByAge": {
+      "verdict": "no official UEFA minute caps; related session-length guidance exists from US Youth Soccer (U10 60–75 min total session, U12 75, etc.), not per-drill caps"
+    },
+    "forbidBallLessFitnessMaxAge": {
+      "verdict": "no official UEFA ban of that form; consistent with grassroots 'game as teacher' (UEFA C / PPP) — kept as a safety/development rule from the checklist"
+    },
+    "full11v11MinAge": {
+      "verdict": "product decision aligned with IFA match format",
+      "detail": "Oran (final, 2026-11-06): full 11v11 training starts at U13 / IFA ילדים ב' (born 2014). FA Future Fit 2026/27 starts 11v11 at U14 — documented difference, not the product threshold. Ball size 4 through U13, size 5 from U14 (IFA annex)."
+    }
+  },
+  "licenceLevels": [
+    {
+      "id": "C",
+      "uefaName": "UEFA C",
+      "pathway": "core",
+      "minHoursTotal": 60,
+      "minHoursOffPitch": 30,
+      "minHoursOnPitch": 30,
+      "admission": {
+        "requires": null,
+        "note": "Foundation diploma; first step of the core pathway."
+      },
+      "target": {
+        "he": "מאמני כדורגל עממי (Grassroots): ילדים, בני נוער, בוגרים חובבים, ותיקים, שחקנים עם מוגבלות וקהלים חובבניים אחרים.",
+        "en": "Grassroots coaches: children, teenagers, amateur adults, veterans, disabled players and other amateur groups."
+      },
+      "sessionDesignCompetencies": {
+        "he": [
+          "לתכנן אימונים בקפידה, להעביר אותם ולהפיק מהם לקחים",
+          "שיטות בסיסיות: תרגול טכני (בלי התנגדות), תרגול מיומנות (רב-כיווני עם התנגדות), תרגול דמוי-משחק (כיוון אחד לקבוצה)",
+          "עקרונות אימון בסיסיים: ספציפיות והתקדמות (progression)",
+          "ללמד עקרונות בסיסיים של התקפה, הגנה ומעברים",
+          "לתכנן פורמטי משחק מגוונים (11 נגד 11, משחקים מוקטנים, פסטיבלים) ולשמור על זמן משחק"
+        ],
+        "en": [
+          "Plan sessions carefully, deliver them and review them",
+          "Basic methods: technical practice (unopposed), skill practice (multi-directional with opposition), game-related practice (one-directional team practice)",
+          "Basic training principles: specificity and progression",
+          "Teach basic principles of attacking, defending and transitions",
+          "Design various game formats (11v11, small-sided games, festivals) and apply playing time"
+        ]
+      },
+      "contentDepthRules": {
+        "terminology": {
+          "he": "שפה פשוטה וממוקדת-שחקן: הנאה, טכניקה בסיסית, קבלת החלטות. בלי תוכנית משחק מול יריב ספציפי ובלי מונחי ניטור עומסים.",
+          "en": "Simple, player-centred language: enjoyment, basic technique, decision-making. No opponent-specific match plan and no load-monitoring jargon."
+        },
+        "maxConstraints": 1,
+        "tacticalComplexity": {
+          "he": "עקרונות בסיסיים בלבד (התקפה / הגנה / מעברים) ומודעות משחק ראשונית לעמדות.",
+          "en": "Basic principles only (attack / defence / transition) and first game-awareness of positions."
+        },
+        "interventionStyle": {
+          "he": "גישה ממוקדת-משתתף, הדגמה, משוב חיובי, ניהול התנהגות. ב־PPP: לצפות קודם בשלב המשחק הראשון ורק אחר כך להתערב במילים קצרות ובשאלות מנחות.",
+          "en": "Participant-centred, demonstration, positive feedback, behaviour management. In PPP: observe the first play phase first, then intervene with key words and guided questions."
+        },
+        "maxCoachingPoints": 2,
+        "sourceStatus": "Competencies are from the UEFA C syllabus 2020. Numeric limits (maxConstraints, maxCoachingPoints) are expert rules derived from that profile plus the practicality checklist for ages 9–12 — UEFA does not publish those numbers."
+      },
+      "sourceIds": [
+        "src-uefa-convention-2020",
+        "src-uefa-c-2020",
+        "src-uefa-licences-page"
+      ]
+    },
+    {
+      "id": "B",
+      "uefaName": "UEFA B",
+      "pathway": "core",
+      "minHoursTotal": 120,
+      "minHoursOffPitch": 60,
+      "minHoursOnPitch": 60,
+      "admission": {
+        "requires": "C",
+        "experience": "Minimum six months’ coaching experience by the course start date (long-serving professionals may enter at B without C)."
+      },
+      "target": {
+        "he": "נוער עד בוגרים חובבים; פיתוח שחקנים וקבוצות לפי גיל ויכולת.",
+        "en": "Youth through senior amateur; develop players and teams according to age and ability."
+      },
+      "sessionDesignCompetencies": {
+        "he": [
+          "לתכנן ולהעביר אימונים מאתגרים שמתאימים ליחיד, לקבוצות ולקבוצה כולה",
+          "לשלב היבטים של כושר באימון",
+          "לפתח מתודולוגיה ברורה: מה ללמד ואיך",
+          "לזהות ולתקן טעויות בשיטות התערבות שונות",
+          "להעריך ביצועי אימון ומשחק ולתת משוב"
+        ],
+        "en": [
+          "Plan and deliver challenging sessions that meet individual, unit and team needs",
+          "Integrate physical-performance aspects into sessions",
+          "Develop a clear methodology of what and how to teach",
+          "Identify and correct errors using different intervention methods",
+          "Evaluate training and match performance and give feedback"
+        ]
+      },
+      "contentDepthRules": {
+        "terminology": {
+          "he": "מותרים מונחי עקרונות משחק, יחידות ותנאים (conditioned games). עדיין לא שבוע יריב מקצועי.",
+          "en": "Principles-of-play language, units and conditioned games are appropriate. Not yet a professional opponent-week plan."
+        },
+        "maxConstraints": 2,
+        "tacticalComplexity": {
+          "he": "משחק קבוצתי לפי גיל ויכולת, כולל 11 נגד 11 ברמות החובבים, בלי מודל משחק מלא ברמת Pro.",
+          "en": "Age- and ability-specific team play, including 11v11 at amateur level, without a Pro-level full game model."
+        },
+        "interventionStyle": {
+          "he": "מגוון סגנונות הוראה; זיהוי ותיקון טעויות; עבודה עם צוות תומך.",
+          "en": "A range of teaching styles; identify and correct errors; work with support staff."
+        },
+        "maxCoachingPoints": 3,
+        "sourceStatus": "Profile and competencies from the UEFA B syllabus 2020 (official Spanish edition on editorial.uefa.com) and UEFA.com B diploma pages. Numeric depth limits are expert derivations."
+      },
+      "sourceIds": [
+        "src-uefa-convention-2020",
+        "src-uefa-b-2020",
+        "src-uefa-b-page"
+      ]
+    },
+    {
+      "id": "A",
+      "uefaName": "UEFA A",
+      "pathway": "core",
+      "minHoursTotal": 180,
+      "minHoursOffPitch": 90,
+      "minHoursOnPitch": 90,
+      "minCourseDuration": "six months",
+      "admission": {
+        "requires": "B",
+        "experience": "At least one year’s experience after the B licence as a coach in 11-a-side football."
+      },
+      "target": {
+        "he": "מאמן ראשי ברוב ברמות החובבים הגבוהות, או איש צוות ברמה מקצועית.",
+        "en": "Primarily head coach of top amateur teams, or in some cases a member of the staff at professional level."
+      },
+      "sessionDesignCompetencies": {
+        "he": [
+          "לתכנן אימונים מוכווני-משחק ביחס ליריב, ללחץ ולעצימות",
+          "לתכנן, להעביר ולנתח אימונים לפי פילוסופיית המשחק של המועדון",
+          "להכין תוכנית משחק לפי הפילוסופיה ובהתחשב ביריב",
+          "גישה רב-תחומית לכושר (יחד עם אנליסטים, דיאטנים/מדעני ספורט, צוות רפואי כשאפשר)"
+        ],
+        "en": [
+          "Plan game-oriented sessions in terms of opponents, pressure and intensity",
+          "Plan, deliver and review sessions according to the club’s playing philosophy",
+          "Prepare a match plan according to the club philosophy, taking the opponent into account",
+          "Interdisciplinary approach to physical preparation where possible"
+        ]
+      },
+      "contentDepthRules": {
+        "terminology": {
+          "he": "שפת תוכנית משחק, יריב, לחץ, עצימות, מדיניות טכנית של המועדון.",
+          "en": "Match-plan language: opponent, pressure, intensity, club technical policy."
+        },
+        "maxConstraints": 3,
+        "tacticalComplexity": {
+          "he": "11 נגד 11 מלא, יחידות, התאמה ליריב, תרחישי לחץ.",
+          "en": "Full 11v11, units, opponent-specific adjustments, pressure scenarios."
+        },
+        "interventionStyle": {
+          "he": "מנהיגות ואימון באיכות גבוהה ברמת החובבים הבכירה; שילוב שחקנים בתהליך הלמידה.",
+          "en": "Leadership and high-quality coaching at top amateur level; involve players in the learning process."
+        },
+        "maxCoachingPoints": 3,
+        "sourceStatus": "Competencies from the UEFA A syllabus 2020 (official Spanish edition) and UEFA.com. Numeric limits expert-derived."
+      },
+      "sourceIds": [
+        "src-uefa-convention-2020",
+        "src-uefa-a-2020",
+        "src-uefa-licences-page"
+      ]
+    },
+    {
+      "id": "Pro",
+      "uefaName": "UEFA Pro",
+      "pathway": "core",
+      "minHoursTotal": 360,
+      "minHoursOffPitch": 140,
+      "minHoursOnPitch": 220,
+      "minCourseDuration": "one complete season",
+      "admission": {
+        "requires": "A",
+        "experience": "At least one year’s experience after the A licence as a head coach at elite youth or senior amateur level, or as an assistant coach in professional football."
+      },
+      "target": {
+        "he": "מאמן ראשי של קבוצה ראשונה מקצועית, או איש צוות ברמה מקצועית.",
+        "en": "Head coach of a professional first team, or in some cases a member of the staff at professional level."
+      },
+      "sessionDesignCompetencies": {
+        "he": [
+          "לתכנן אימונים טקטיים מוכווני-משחק ביחס ליריב, ללחץ ולעצימות",
+          "לתכנן תוכנית טקטית וגופנית עונתית לפי לוח המשחקים ומטרות המועדון",
+          "להבין איך עיצוב האימון משפיע על ביצוע ברמה מקצועית",
+          "ניטור וניהול עומסים באמצעות טכנולוגיה"
+        ],
+        "en": [
+          "Design game-oriented (team tactical) sessions in terms of opponents, pressure and intensity",
+          "Design a seasonal team-tactical and physical plan according to the competition schedule and club objectives",
+          "Understand how session design affects performance at professional level",
+          "Analyse how technology can monitor and manage individual physical loads"
+        ]
+      },
+      "contentDepthRules": {
+        "terminology": {
+          "he": "מודל משחק, מחזור אימונים שבועי, מעקב אחרי עומס, יריב ספציפי, תרבות ביצוע גבוה.",
+          "en": "Game model, microcycle, load monitoring, opponent-specific work, high-performance culture."
+        },
+        "maxConstraints": 4,
+        "tacticalComplexity": {
+          "he": "תוכנית שבועית מול יריב, התאמות בתוך המשחק, שילוב צוות רב-תחומי.",
+          "en": "Opponent-week planning, in-game adjustments, multidisciplinary staff integration."
+        },
+        "interventionStyle": {
+          "he": "מנהיגות מקצועית, החלטות קשות, ניהול מדיה וסגל; לערב שחקנים בוויסות עצמי.",
+          "en": "Professional leadership, tough decisions, media and squad management; involve players in self-regulation."
+        },
+        "maxCoachingPoints": 3,
+        "sourceStatus": "Competencies from the UEFA Pro syllabus 2020 (English). Numeric limits expert-derived."
+      },
+      "sourceIds": [
+        "src-uefa-convention-2020",
+        "src-uefa-pro-2020",
+        "src-uefa-licences-page"
+      ]
+    },
+    {
+      "id": "YouthB",
+      "uefaName": "UEFA Youth B",
+      "pathway": "specialist",
+      "minHoursTotal": 60,
+      "minHoursOffPitch": 30,
+      "minHoursOnPitch": 30,
+      "admission": {
+        "requires": "B"
+      },
+      "target": {
+        "he": "שחקנים צעירים עם פוטנציאל במעבר מכדורגל עממי או חובבני לכדורגל עילית, לפני ובמהלך תקופת הגדילה וההבשלה הביולוגית.",
+        "en": "Potentially talented young players transitioning from grassroots or amateur to elite level, just before and during biological growth and maturation."
+      },
+      "sessionDesignCompetencies": {
+        "he": [
+          "להתאים תוכניות אימון בתקופת קפיצת הגדילה (PHV) כדי להפחית בעיות הקשורות לגדילה",
+          "לשים דגש על השחקן יותר מאשר על הקבוצה כולה",
+          "פיתוח לפני מנטליות של ניצחון; זמן משחק שווה",
+          "תוכניות פיתוח אישיות; תכנון שבועי וחודשי"
+        ],
+        "en": [
+          "Adjust programmes during peak height velocity to reduce growth-related issues",
+          "Focus particularly on players rather than the team as a whole",
+          "Development rather than a winning-team mentality; equal playing time",
+          "Personal development plans; weekly and monthly planning"
+        ]
+      },
+      "contentDepthRules": {
+        "terminology": {
+          "he": "שפת התפתחות, הבשלה, גיל יחסי, קפיצת גדילה — לא «חובה לנצח השבוע».",
+          "en": "Development, maturation, relative age, growth-spurt language — not 'must win this week'."
+        },
+        "maxConstraints": 2,
+        "tacticalComplexity": {
+          "he": "טקטיקה מותאמת לגיל ולהבשלה, עם זהירות בעומס בתקופת PHV.",
+          "en": "Age- and maturity-appropriate tactics, with load caution around PHV."
+        },
+        "interventionStyle": {
+          "he": "סביבת למידה חיובית, מעורבות הורים, דגש על ביטחון וזמן משחק שווה.",
+          "en": "Positive learning climate, parent involvement, confidence and equal playing time."
+        },
+        "maxCoachingPoints": 3,
+        "sourceStatus": "Admission and hours from the Convention 2020 and UEFA.com Youth B course page. Detailed profile points (PHV, equal playing time, development over winning) appear in the official 2020 Youth B syllabus text (English), as published by UEFA and republished by convention parties."
+      },
+      "sourceIds": [
+        "src-uefa-convention-2020",
+        "src-uefa-youth-b-page"
+      ]
+    },
+    {
+      "id": "EliteYouthA",
+      "uefaName": "UEFA Elite Youth A",
+      "pathway": "specialist",
+      "minHoursTotal": 120,
+      "minHoursOffPitch": 60,
+      "minHoursOnPitch": 60,
+      "admission": {
+        "requires": "Youth B + one year, or A licence"
+      },
+      "target": {
+        "he": "שחקני נוער עילית בדרך לכדורגל מקצועי, בגיל ההתבגרות עד הבגרות; מאמן ראשי של קבוצות נוער עילית. תכנון מסלול במיוחד בטווח 17–23.",
+        "en": "Elite youth players preparing for professional football, from adolescence to adulthood; head coach of elite youth teams. Pathway planning especially in the 17–23 range."
+      },
+      "sessionDesignCompetencies": {
+        "he": [
+          "לתכנן אימונים מוכווני-משחק (יריב, לחץ, עצימות)",
+          "הבנת אימון בביצוע גבוה, כולל עומס, התאוששות ובדיקות כושר",
+          "ליצור מנטליות מנצחת ותרבות ביצוע גבוה — וגם לפתח שחקנים"
+        ],
+        "en": [
+          "Design game-oriented sessions (opponent, pressure, intensity)",
+          "Understand high-performance training, including load, recovery and fitness testing",
+          "Create a winning mentality and high-performance culture — while still developing players"
+        ]
+      },
+      "contentDepthRules": {
+        "terminology": {
+          "he": "מסלול לשחקן, חזרה למשחק אחרי פציעה, ניטור עומס, תרבות ביצוע — בשילוב פיתוח.",
+          "en": "Player pathway, return-to-play, load monitoring, performance culture — combined with development."
+        },
+        "maxConstraints": 3,
+        "tacticalComplexity": {
+          "he": "קרוב לרמת A/Pro בטקטיקה, עם רגישות לגיל ולמסלול אל הקבוצה הבוגרת.",
+          "en": "Close to A/Pro tactical depth, with sensitivity to age and the pathway into the first team."
+        },
+        "interventionStyle": {
+          "he": "מנהיגות בנוער עילית; שיתוף צוות רב-תחומי ומנהל מחלקה; התמודדות עם לחץ, מיעוט דקות ומדיה.",
+          "en": "Leadership in elite youth; work with multidisciplinary staff and the academy director; handle pressure, limited minutes and media."
+        },
+        "maxCoachingPoints": 3,
+        "sourceStatus": "From the UEFA Elite Youth A syllabus 2020 (English) and Convention admission/hours tables. Numeric limits expert-derived."
+      },
+      "sourceIds": [
+        "src-uefa-convention-2020",
+        "src-uefa-eya-2020"
+      ]
+    }
+  ],
+  "full11v11MinAge": 13,
+  "forbidFull11v11MaxAge": 12,
+  "ssgByAge": {
+    "13": [
+      "9v9",
+      "11v11",
+      "phase-of-play"
+    ],
+    "9-10": [
+      "7v7",
+      "5v5"
+    ],
+    "11-12": [
+      "9v9",
+      "7v7"
+    ],
+    "13+": [
+      "11v11",
+      "9v9",
+      "phase-of-play"
+    ]
+  },
+  "_ifaMergeNote": "2026-11-06: merged approved IFA half7 preset 45×32 (midpoint of official 40–50 × 30–35). All other numeric fields, licenceLevels, ssgByAge training list and 11v11 min-age rules kept.",
+  "sessionConstraints": {
+    "_note": "Free-text contextTerms can set these constraints. Does not change pitchPresetsM values.",
+    "environment": {
+      "indoor": {
+        "pitchType": "indoor",
+        "limitAreaToPreset": "indoor",
+        "note": "When the coach mentions an indoor hall (אולם), cap the usable area to pitchPresetsM.indoor. The indoor preset itself is unchanged."
+      }
+    },
+    "staffing": {
+      "soloCoach": {
+        "maxDifferentParallelStations": 1,
+        "allowIdenticalRepeatedGrids": true,
+        "note": "Checklist hard rule 4.1: a single coach cannot run different simultaneous stations. Identical copies of the same activity that one coach can see as one shared session remain allowed."
+      }
+    }
+  },
+  "full11v11Requirements": {
+    "minOutfieldPlayers": 20,
+    "minGoalkeepers": 2,
+    "fallbackFormat": "phase-of-play",
+    "note": {
+      "he": "אימון 11 נגד 11 מלא דורש לפחות 20 שחקני שדה + 2 שוערים (שתי קבוצות שלמות). אחרת יורדים ל־phase-of-play.",
+      "en": "A full 11v11 session needs at least 20 outfield players + 2 goalkeepers (two complete teams). Otherwise it falls back to a phase of play."
+    },
+    "sourceType": "expert-design",
+    "sourceNote": "Field coach rule, approved by the Chief of Staff (2026-11-06). The phase-of-play shape follows The FA UEFA B practice definitions (full width, reduced length): https://www.thefa.com/news/2014/feb/01/uefa-b-coaching-practice-definitions"
+  },
+  "full11v11MinOutfield": 20,
+  "full11v11MinGK": 2,
+  "ssgDefaultByAge": {
+    "13": "11v11",
+    "9-10": "7v7",
+    "11-12": "9v9",
+    "13+": "11v11"
+  },
+  "areaPerPlayerRanges": {
+    "_howComputed": "areaOfStationM2 / playersOnPitch (organisationNumbers.totalOnPitch). Multi-station drills use the area of one station, not area/maxPlayers.",
+    "_source": {
+      "he": "המלצה מקצועית",
+      "en": "expert recommendation"
+    },
+    "_note": {
+      "he": "אין תקן UEFA לשטח לשחקן. מחקר מציין כ־320–325 מ״ר למשחק מלא (105×68/22) וכ־100–150 מ״ר למשחקון טיפוסי. הטווחים כאן הם המלצה מקצועית לפי סוג תרגיל, אלא אם צוין מקור אחר.",
+      "en": "There is no UEFA standard for area per player. Research often cites ~320–325 m² as match-derived (105×68/22) and ~100–150 m² as a typical SSG. Ranges below are expert recommendations by drill category unless another source is named."
+    },
+    "ranges": {
+      "rondo": {
+        "min": 15,
+        "max": 40,
+        "source": "המלצה מקצועית",
+        "sourceEn": "expert recommendation",
+        "note": "Compact possession grid, e.g. 10×10 for 4v1 = 20 m², 12×12 for 4v2 = 24 m²."
+      },
+      "technique": {
+        "min": 8,
+        "max": 120,
+        "source": "המלצה מקצועית",
+        "sourceEn": "expert recommendation",
+        "note": "Unopposed passing, receiving, or combination work on a small grid."
+      },
+      "duel-1v1": {
+        "min": 20,
+        "max": 80,
+        "source": "המלצה מקצועית",
+        "sourceEn": "expert recommendation",
+        "note": "One channel; 12×8 for two active players = 48 m²."
+      },
+      "ssg-small": {
+        "min": 50,
+        "max": 150,
+        "source": "המלצה מקצועית",
+        "sourceEn": "expert recommendation",
+        "note": "2v2 to 4v4 with goals. Field guidance: ~60–150 m²; opening games ~25×20 for 4v4."
+      },
+      "finishing": {
+        "min": 40,
+        "max": 200,
+        "source": "המלצה מקצועית",
+        "sourceEn": "expert recommendation",
+        "note": "2v1 / 4v3 shooting toward one goal, same direction."
+      },
+      "finishing-crossing": {
+        "min": 80,
+        "max": 450,
+        "source": "המלצה מקצועית",
+        "sourceEn": "expert recommendation",
+        "note": "Wide crossing and finishing on a large half; 50×64 / 8 = 400 m² is legitimate."
+      },
+      "ssg": {
+        "min": 80,
+        "max": 220,
+        "source": "המלצה מקצועית",
+        "sourceEn": "expert recommendation",
+        "note": "Directional 5v5–9v9. Typical SSG ~100–150 m²; 9v9 at 68×50 / 18 ≈ 189 m²."
+      },
+      "set-pieces": {
+        "min": 30,
+        "max": 300,
+        "source": "המלצה מקצועית",
+        "sourceEn": "expert recommendation",
+        "note": "Throw-in grids can be compact (~37 m²); corners use the real penalty-area width."
+      },
+      "transition": {
+        "min": 50,
+        "max": 200,
+        "source": "המלצה מקצועית",
+        "sourceEn": "expert recommendation",
+        "note": "Press-after-loss, recover/delay, counter-after-regain."
+      },
+      "defending-unit": {
+        "min": 40,
+        "max": 150,
+        "source": "המלצה מקצועית",
+        "sourceEn": "expert recommendation",
+        "note": "Compact block vs a smaller attacking group, e.g. 6v4 on 30×25."
+      },
+      "phase-of-play": {
+        "min": 120,
+        "max": 350,
+        "source": "המלצה מקצועית",
+        "sourceEn": "expert recommendation",
+        "note": "Full width, reduced length (FA UEFA B). ~160–240 m² is typical."
+      },
+      "full-11v11": {
+        "min": 150,
+        "max": 350,
+        "source": "המלצה מקצועית",
+        "sourceEn": "expert recommendation",
+        "note": "Full 11v11: 90×55 / 22 ≈ 225 m² (IFA youth small end); 105×68 / 22 ≈ 325 m² (match)."
+      },
+      "cooldown": {
+        "min": 8,
+        "max": 80,
+        "source": "המלצה מקצועית",
+        "sourceEn": "expert recommendation",
+        "note": "Walking with a ball; density is not a playing-area concern."
+      }
+    }
+  },
+  "pitchChips": {
+    "_note": "BINDING source: docs/coach-equipment-pitch-ranges.md (IFA-aligned)",
+    "full11": {
+      "label": {
+        "he": "מגרש 11 מלא (105×68)",
+        "en": "Full 11 pitch (105×68)"
+      },
+      "lengthM": 105,
+      "widthM": 68,
+      "minAgeFor11v11Session": 13
+    },
+    "half11": {
+      "label": {
+        "he": "חצי מגרש 11 (52×68)",
+        "en": "Half 11 (52×68)"
+      },
+      "lengthM": 52,
+      "widthM": 68
+    },
+    "third11": {
+      "label": {
+        "he": "שליש מגרש 11 (35×68)",
+        "en": "Third 11 (35×68)"
+      },
+      "lengthM": 35,
+      "widthM": 68
+    },
+    "quarter11": {
+      "label": {
+        "he": "רבע מגרש 11 (52×34)",
+        "en": "Quarter 11 (52×34)"
+      },
+      "lengthM": 52,
+      "widthM": 34
+    },
+    "pitch9": {
+      "label": {
+        "he": "מגרש 9 (68×50)",
+        "en": "9v9 pitch (68×50)"
+      },
+      "lengthM": 68,
+      "widthM": 50
+    },
+    "half7": {
+      "label": {
+        "he": "מגרש 7 (45×32)",
+        "en": "7v7 pitch (45×32)"
+      },
+      "lengthM": 45,
+      "widthM": 32
+    },
+    "indoor": {
+      "label": {
+        "he": "אולם (40×20)",
+        "en": "Indoor (40×20)"
+      },
+      "lengthM": 40,
+      "widthM": 20
+    }
+  },
+  "areaPerPlayerByType": {
+    "_note": "Rules of thumb / practical recommendation (כלל אצבע) — NOT a UEFA standard. From coach checklist + field practice; pending further research.",
+    "possession": {
+      "min": 30,
+      "max": 60,
+      "source": "rule-of-thumb",
+      "label": {
+        "he": "כלל אצבע — החזקה/רונדו",
+        "en": "Rule of thumb — possession/rondo"
+      }
+    },
+    "directional-ssg": {
+      "min": 100,
+      "max": 150,
+      "source": "rule-of-thumb",
+      "label": {
+        "he": "כלל אצבע — משחק מצומצם כיווני",
+        "en": "Rule of thumb — directional SSG"
+      }
+    },
+    "phase-of-play-11v11": {
+      "min": 250,
+      "max": 320,
+      "source": "rule-of-thumb",
+      "label": {
+        "he": "כלל אצבע — שלב משחק בסגנון 11נ11",
+        "en": "Rule of thumb — 11v11-style phase of play"
+      }
+    }
+  },
+  "goalSizesM": {
+    "_note": "BINDING coach-equipment-pitch-ranges.md / IFA",
+    "7v7": {
+      "width": 5,
+      "height": 2
+    },
+    "9v9": {
+      "width": 5,
+      "height": 2
+    },
+    "11v11": {
+      "width": 7.32,
+      "height": 2.44
+    },
+    "5v5_training": {
+      "width": 3.6,
+      "height": 1.8,
+      "_note": "FA fallback for training 5v5 only"
+    }
+  },
+  "playerCountMin": 6,
+  "playerCountMax": 26,
+  "goalkeepersMin": 0,
+  "goalkeepersMax": 2,
+  "coachesMin": 1,
+  "coachesMax": 4,
+  "durationOptionsMin": [
+    45,
+    60,
+    75,
+    90,
+    105,
+    120
+  ],
+  "full11v11ProductNote": {
+    "he": "החלטת מוצר סופית (אורן, 2026-11-06): אימון 11נ11 מלא מ-U13 (ילדים ב׳, ילידי 2014 בעונת 2026/27). U9–U12 = משחקים מצומצמים המקושרים לעקרונות 11נ11 בלבד; בקשת 11נ11 ב-U12 ומטה → שלבי משחק ממוקדים + הסבר. זה כלל מוצר לאימון (תואם פורמט משחק IFA בילדים ב׳; שונה מ-FA Future Fit שמתחיל ב-U14).",
+    "en": "Final product decision (Oran, 2026-11-06): full 11v11 training from U13 (ילדים ב׳, born 2014 in 2026/27). U9–U12 = SSG linked to 11v11 principles only; an 11v11 request at U12 or younger → focused phases of play + explanation. Training product rule (matches IFA MATCH start at ילדים ב׳; differs from FA Future Fit U14)."
+  },
+  "_numbersGateNote": {
+    "keys": {
+      "full11v11MinOutfield": 20,
+      "full11v11MinGK": 2
+    },
+    "source": "uefa-framework"
+  },
+  "ssgSizeRequirements": {
+    "5v5": {
+      "minOutfieldPlayers": 8
+    },
+    "7v7": {
+      "minOutfieldPlayers": 12
+    },
+    "9v9": {
+      "minOutfieldPlayers": 16
+    },
+    "11v11": {
+      "minOutfieldPlayers": 20
+    }
+  },
+  "_ssgProductOverride": {
+    "9-10": {
+      "list": [
+        "7v7",
+        "5v5"
+      ],
+      "default": "7v7",
+      "source": "Chief of Staff product decision 2026-11-06",
+      "reason": "FA league logic: U9–U10 default 7v7 (same pattern as U11–12 default 9v9). 5v5 remains allowed for not-enough-players or more-touches objectives (1v1 / dribbling / ball mastery)."
+    }
+  }
+}

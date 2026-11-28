@@ -1,0 +1,4236 @@
+{
+  "source": "/workspace/uefa-framework/session-taxonomy.json",
+  "schemaVersion": "1.0",
+  "updated": "2026-11-11",
+  "logicNote": "Slim search index derived from the professor's taxonomy. Do not fork product rules; read age/format rules from the taxonomy and age-categories sources. Extra synonyms are football-knowledge expansions of the taxonomy labels and definitions.",
+  "warmUpAndFinalGameRule": {
+    "he": "P1 / הפעלה ו-P4 / משחק סיום מחוברים לנושא האימון; מותרת תגית קטגוריית האב (לא נושא אחר).",
+    "en": "P1 / activation and P4 / final game stay on the session topic; the parent category tag is allowed (not a different topic)."
+  },
+  "categories": [
+    {
+      "id": "in-possession",
+      "label": {
+        "he": "התקפה / בהחזקת הכדור",
+        "en": "In possession / attacking"
+      },
+      "definition": {
+        "he": "אימונים שעיקרם הרגע שבו לקבוצה יש את הכדור: בנייה, התקדמות, יצירת מצבים וכיבוש. זה רגע המשחק, לא שיטת תרגול — בתוך האימון יופיעו רונדו, משחקונים ו-phase of play לפי הגיל.",
+        "en": "Sessions whose main topic is the moment the team has the ball: building, progressing, creating chances and scoring. This is a game moment, not a method — rondos, small-sided games and phases of play sit inside the session by age."
+      },
+      "subIds": [
+        "build-up-from-the-back",
+        "play-between-the-lines",
+        "switching-play",
+        "wide-play-and-crossing",
+        "combination-and-creating-chances",
+        "overload-numerical-advantage",
+        "possession-and-tempo"
+      ],
+      "synonyms": {
+        "he": [
+          "התקפה",
+          "בהחזקה",
+          "עם הכדור",
+          "און דה בול",
+          "possession",
+          "פוזשן",
+          "בנייה",
+          "יצירת מצבים",
+          "כשיש לנו כדור",
+          "כשהכדור אצלנו"
+        ],
+        "en": [
+          "attacking",
+          "in possession",
+          "on the ball",
+          "possession",
+          "build-up",
+          "creating chances",
+          "when we have the ball",
+          "on the ball session"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-play-forward",
+        "ip-spread-out",
+        "ip-create-passing-options",
+        "ip-support-attack",
+        "ip-create-overload",
+        "ip-change-point-of-attack",
+        "ip-change-pace",
+        "ip-switch-positions",
+        "ip-create-chances",
+        "ip-score-goals"
+      ]
+    },
+    {
+      "id": "out-of-possession",
+      "label": {
+        "he": "הגנה / מחוץ להחזקה",
+        "en": "Out of possession / defending"
+      },
+      "definition": {
+        "he": "אימונים שעיקרם הרגע שבו לקבוצה אין את הכדור: הגנה על השער, קומפקטיות, לחץ-כיסוי-איזון, לחץ ומניעת בנייה, מצבים וכיבוש. גובה הבלוק (גבוה / אמצעי / נמוך) הוא בחירת ארגון, לא רגע משחק נפרד.",
+        "en": "Sessions whose main topic is the moment the team does not have the ball: protecting the goal, compactness, pressure-cover-balance, pressing, and preventing build-up, chances and goals. Block height (high / mid / low) is an organisational choice, not a separate game moment."
+      },
+      "subIds": [
+        "high-press",
+        "mid-block",
+        "low-block-defending",
+        "defending-1v1",
+        "compactness-and-shape",
+        "pressure-cover-balance",
+        "defending-the-box"
+      ],
+      "synonyms": {
+        "he": [
+          "הגנה",
+          "בהגנה",
+          "בלי כדור",
+          "מחוץ להחזקה",
+          "לחיצה",
+          "פרסינג",
+          "קומפקטיות",
+          "בלוק",
+          "בלי הכדור",
+          "כשאין לנו כדור",
+          "לא ללחוץ סתם"
+        ],
+        "en": [
+          "defending",
+          "out of possession",
+          "without the ball",
+          "pressing",
+          "compactness",
+          "block",
+          "when we don't have the ball",
+          "off the ball defending"
+        ]
+      },
+      "gameMoments": [
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "oop-protect-goal",
+        "oop-steal-ball",
+        "oop-make-compact",
+        "oop-keep-compact",
+        "oop-pressure-cover-balance",
+        "oop-outnumber",
+        "oop-stay-involved",
+        "oop-mark",
+        "oop-prevent-build-up",
+        "oop-prevent-chances",
+        "oop-prevent-scoring",
+        "oop-progressive-defending"
+      ]
+    },
+    {
+      "id": "transition-defence-to-attack",
+      "label": {
+        "he": "מעבר מהגנה להתקפה",
+        "en": "Transition: defence to attack"
+      },
+      "definition": {
+        "he": "אימונים שעיקרם השניות שאחרי החזרת הכדור: לזהות אם ההתקפה המהירה פתוחה, לשחק קדימה במהירות, לנצל חוסר ארגון — או לאבטח החזקה כשהמסלול קדימה סגור.",
+        "en": "Sessions whose main topic is the seconds after regaining the ball: recognising whether the fast break is on, playing forward quickly, exploiting disorganisation — or securing possession when the forward route is closed."
+      },
+      "subIds": [
+        "counter-attack",
+        "play-forward-on-regain",
+        "secure-possession-on-regain"
+      ],
+      "synonyms": {
+        "he": [
+          "מעבר להתקפה",
+          "מעבר חיובי",
+          "אחרי חטיפה",
+          "התקפת נגד",
+          "קאונטר",
+          "קונטרה",
+          "ריגעין",
+          "טרנזישן להתקפה",
+          "אחרי שאנחנו חוטפים",
+          "ברגע הזכייה",
+          "ברגע החטיפה",
+          "מעבר מהגנה להתקפה",
+          "מעבר הגנה להתקפה",
+          "מעבר הגנה-התקפה",
+          "במעבר מהגנה להתקפה",
+          "אימון מעברים"
+        ],
+        "en": [
+          "transition to attack",
+          "defence to attack",
+          "positive transition",
+          "counter-attack",
+          "on the regain",
+          "break",
+          "after we win it",
+          "after winning the ball",
+          "on the steal",
+          "transition from defence to attack",
+          "transition from defense to attack",
+          "d2a"
+        ]
+      },
+      "gameMoments": [
+        "transitionDefenceToAttack"
+      ],
+      "principleIds": [
+        "tda-attack-quickly",
+        "tda-play-forward-fast",
+        "tda-exploit-disorganisation",
+        "tda-secure-possession"
+      ]
+    },
+    {
+      "id": "transition-attack-to-defence",
+      "label": {
+        "he": "מעבר מהתקפה להגנה",
+        "en": "Transition: attack to defence"
+      },
+      "definition": {
+        "he": "אימונים שעיקרם השניות שאחרי איבוד הכדור: לחץ מיידי, חזרה למבנה או השהיה, ו־rest defence — המבנה שמאחורי הכדור כבר בזמן ההחזקה.",
+        "en": "Sessions whose main topic is the seconds after losing the ball: an immediate counter-press, recovering into shape or delaying, and rest defence — the structure already behind the ball while the team is still attacking."
+      },
+      "subIds": [
+        "counter-press",
+        "recover-or-delay",
+        "rest-defence"
+      ],
+      "synonyms": {
+        "he": [
+          "מעבר להגנה",
+          "מעבר שלילי",
+          "אחרי איבוד",
+          "קאונטר-פרס",
+          "גגנפרס",
+          "הגנת מנוחה",
+          "רסט דיפנס",
+          "חזרה למבנה",
+          "ברגע האיבוד",
+          "אחרי שאיבדנו",
+          "תגובה לאיבוד",
+          "מעבר מהתקפה להגנה",
+          "מעבר התקפה להגנה",
+          "מעבר התקפה-הגנה",
+          "במעבר מהתקפה להגנה",
+          "מעבר להתקפה להגנה"
+        ],
+        "en": [
+          "transition to defence",
+          "attack to defence",
+          "negative transition",
+          "counter-press",
+          "gegenpress",
+          "rest defence",
+          "recover shape",
+          "after we lose it",
+          "after losing the ball",
+          "react after losing it",
+          "transition from attack to defence",
+          "transition from attack to defense",
+          "a2d"
+        ]
+      },
+      "gameMoments": [
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "tad-defend-immediately",
+        "tad-immediate-counterpress",
+        "tad-recover-or-delay",
+        "tad-rest-defence"
+      ]
+    },
+    {
+      "id": "set-pieces",
+      "label": {
+        "he": "מצבים נייחים",
+        "en": "Set pieces"
+      },
+      "definition": {
+        "he": "אימונים שעיקרם חידוש משחק נייח: קרנות, בעיטות חופשיות, הוצאות חוץ, בעיטות עונשין ובעיטות שער — בהתקפה ובהגנה. בפורמטים הצעירים חלק מהחידושים הם מסירה פנימה או כדרור פנימה במקום זרקה.",
+        "en": "Sessions whose main topic is a restart: corners, free kicks, throw-ins, penalties and goal kicks — attacking and defending. In younger formats some restarts are a pass-in or dribble-in instead of a throw-in."
+      },
+      "subIds": [
+        "corners-attacking",
+        "corners-defending",
+        "free-kicks-attacking",
+        "free-kicks-defending",
+        "throw-ins",
+        "pass-in-dribble-in",
+        "penalties",
+        "goal-kicks"
+      ],
+      "synonyms": {
+        "he": [
+          "מצבים נייחים",
+          "מצב נייח",
+          "סט פיס",
+          "כדורים נייחים",
+          "קרן",
+          "קורנר",
+          "חופשית",
+          "הוצאת חוץ",
+          "פנדל",
+          "בעיטת שער",
+          "כדור מת",
+          "חידוש משחק"
+        ],
+        "en": [
+          "set pieces",
+          "set plays",
+          "dead balls",
+          "restarts",
+          "corners",
+          "free kicks",
+          "throw-ins",
+          "penalties",
+          "goal kicks",
+          "set-piece",
+          "set piece",
+          "dead-ball",
+          "restart"
+        ]
+      },
+      "gameMoments": [
+        "setPieces"
+      ],
+      "principleIds": [
+        "sp-corners",
+        "sp-free-kicks",
+        "sp-throw-ins",
+        "sp-goal-kicks"
+      ]
+    },
+    {
+      "id": "technique",
+      "label": {
+        "he": "טכניקה",
+        "en": "Technique"
+      },
+      "definition": {
+        "he": "אימונים שעיקרם איכות המגע: מסירה וקבלה, כדרור ו-1 נגד 1, משחק עם הגב לשער, שליטה בכדור, בעיטה והגבהה בגיל המתאים. ברף אורן הטכניקה תמיד בתוך מצב משחק ולחץ מתאים — לא שורות יבשות. ב-U13+ תקן 11v11 אוסר טכניקה מבודדת: נושא טכני מועבר בארבעת החלקים, בקישור למשחק.",
+        "en": "Sessions whose main topic is the quality of the action: passing and receiving, dribbling and 1v1, playing with the back to goal, ball mastery, shooting and age-appropriate heading. At Oran's bar, technique always sits inside a game situation at the right pressure — not dry lines. From U13 the 11v11 standard forbids isolated technique: a technical topic is delivered in the four parts, linked to the game."
+      },
+      "subIds": [
+        "passing-and-receiving",
+        "dribbling-and-1v1",
+        "playing-with-back-to-goal",
+        "ball-mastery",
+        "shooting-technique",
+        "heading"
+      ],
+      "synonyms": {
+        "he": [
+          "טכניקה",
+          "טכני",
+          "שליטה בכדור",
+          "מסירה",
+          "קבלה",
+          "כדרור",
+          "בעיטה",
+          "כדורגל טכני",
+          "עבודה טכנית",
+          "איכות מגע"
+        ],
+        "en": [
+          "technique",
+          "technical",
+          "ball mastery",
+          "passing",
+          "receiving",
+          "dribbling",
+          "first touch",
+          "technical work",
+          "technical session"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "ip-play-forward",
+        "ip-play-forward-pass",
+        "ip-play-forward-dribble",
+        "ip-create-passing-options",
+        "ip-1v1-attack",
+        "ip-score-goals",
+        "ip-shoot",
+        "ip-finish"
+      ]
+    },
+    {
+      "id": "rondos",
+      "label": {
+        "he": "רונדו",
+        "en": "Rondos"
+      },
+      "definition": {
+        "he": "תרגול החזקה במרחב מוגדר, בדרך כלל עם עדיפות מספרית (למשל 4 נגד 1, 4 נגד 2, 5 נגד 2, 4v4+2). הרונדו הוא שיטת תרגול וגם סוג אימון שמאמנים מבקשים בשמו. הוא יכול לשרת החזקה, בנייה, מעבר או משחק עמדתי — בלי להעתיק מערכים מוגנים.",
+        "en": "A possession practice in a defined space, usually with a numerical advantage (for example 4v1, 4v2, 5v2, 4v4+2). The rondo is both a method and a session type coaches ask for by name. It can serve possession, build-up, transition or positional play — without copying protected plans."
+      },
+      "subIds": [
+        "possession-rondo",
+        "positional-rondo",
+        "transitional-rondo",
+        "directional-rondo"
+      ],
+      "synonyms": {
+        "he": [
+          "רונדו",
+          "רונדוס",
+          "rondo",
+          "4 נגד 1",
+          "4 נגד 2",
+          "5 נגד 2",
+          "משחק החזקה בריבוע",
+          "פוזשן סקוור",
+          "ריבוע החזקה",
+          "רונדואי"
+        ],
+        "en": [
+          "rondo",
+          "rondos",
+          "4v1",
+          "4v2",
+          "5v2",
+          "possession box",
+          "keep-ball square",
+          "rondo session",
+          "possession boxes"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "transitionAttackToDefence",
+        "transitionDefenceToAttack"
+      ],
+      "principleIds": [
+        "ip-create-passing-options",
+        "ip-support-angles",
+        "ip-third-man",
+        "ip-change-pace",
+        "tad-press-after-loss",
+        "tda-play-forward-on-regain"
+      ]
+    },
+    {
+      "id": "small-sided-games",
+      "label": {
+        "he": "משחקונים",
+        "en": "Small-sided games"
+      },
+      "definition": {
+        "he": "משחקים מוקטנים לשערים או ליעדים, עם או בלי תנאים, כאימון שלם או כבלוקי P. במוצר: U9–U10 ברירת מחדל 7 נגד 7 (5 נגד 5 אופציה); U11–U12 ברירת מחדל 9 נגד 9 (7 נגד 7 אופציה). משחקון הוא גם שיטה בתוך אימון נושא.",
+        "en": "Small-sided games to goals or targets, with or without conditions, as a whole session or as P blocks. In this product: U9–U10 default 7v7 (5v5 as an option); U11–U12 default 9v9 (7v7 as an option). An SSG is also a method inside a topic session."
+      },
+      "subIds": [
+        "ssg-5v5",
+        "ssg-7v7",
+        "ssg-9v9",
+        "directional-conditioned-ssg",
+        "possession-ssg"
+      ],
+      "synonyms": {
+        "he": [
+          "משחקון",
+          "משחקונים",
+          "משחק קטן",
+          "SSG",
+          "5 נגד 5",
+          "7 נגד 7",
+          "9 נגד 9",
+          "משחק מוקטן",
+          "משחק קטן לשערים",
+          "משחקי צד"
+        ],
+        "en": [
+          "small-sided games",
+          "SSG",
+          "small sided game",
+          "5v5",
+          "7v7",
+          "9v9",
+          "mini game",
+          "small sided",
+          "small-sided",
+          "mini-sided games"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "ip-play-forward",
+        "ip-spread-out",
+        "oop-protect-goal",
+        "oop-make-compact",
+        "tda-attack-quickly",
+        "tad-defend-immediately"
+      ]
+    },
+    {
+      "id": "finishing",
+      "label": {
+        "he": "סיומת",
+        "en": "Finishing"
+      },
+      "definition": {
+        "he": "אימונים שעיקרם הבקעת שער במצב משחק: ברחבה, אחרי הרמה, אחרי שילוב, ותחת לחץ או שעון. לא תור בעיטות יבשות.",
+        "en": "Sessions whose main topic is scoring in a game situation: in the box, after a cross, after a combination, and under pressure or a clock. Not a queue of dry shots."
+      },
+      "subIds": [
+        "box-finishing",
+        "crossing-and-finishing",
+        "combination-to-finish",
+        "finishing-under-pressure"
+      ],
+      "synonyms": {
+        "he": [
+          "סיומת",
+          "סיום",
+          "גימור",
+          "פיניש",
+          "מול השוער",
+          "הבקעה",
+          "לכבוש",
+          "לסיים לשער",
+          "אימון סיום"
+        ],
+        "en": [
+          "finishing",
+          "finish",
+          "scoring",
+          "clinical finish",
+          "end product",
+          "in the box",
+          "finishing session",
+          "scoring practice"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "transitionDefenceToAttack"
+      ],
+      "principleIds": [
+        "ip-score-goals",
+        "ip-shoot",
+        "ip-finish",
+        "ip-create-chances",
+        "ip-crossing",
+        "ip-cutback",
+        "ip-zone-14"
+      ]
+    },
+    {
+      "id": "goalkeeping",
+      "label": {
+        "he": "שוערים",
+        "en": "Goalkeeping"
+      },
+      "definition": {
+        "he": "אימונים שעיקרם השוער: עצירות, 1 נגד 1 ויציאה, מסירות ובנייה, שליטה ברחבה, ושילוב השוער במשחק הקבוצה. אפשר אימון שוער ייעודי או תחנות שוער בתוך אימון קבוצה.",
+        "en": "Sessions whose main topic is the goalkeeper: shot-stopping, 1v1 and starting off the line, distribution and build-up, command of the box, and integrating the goalkeeper into team play. This can be a dedicated goalkeeper session or goalkeeper stations inside a team session."
+      },
+      "subIds": [
+        "shot-stopping",
+        "one-v-one-and-sweeper",
+        "distribution-and-build-up",
+        "crosses-and-area-command",
+        "goalkeeper-in-team-play"
+      ],
+      "synonyms": {
+        "he": [
+          "חיזוק שוערים",
+          "משחק רגליים לשוער",
+          "יציאה מהשער",
+          "אימון שוער",
+          "עבודת שוערים"
+        ],
+        "en": [
+          "goalkeeping",
+          "shot stopping",
+          "sweeper keeper",
+          "distribution",
+          "gk session",
+          "keepers session",
+          "goalkeeper training"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence",
+        "setPieces"
+      ],
+      "principleIds": [
+        "ip-play-out-from-back",
+        "sp-goal-kicks",
+        "oop-protect-goal",
+        "oop-prevent-scoring"
+      ]
+    },
+    {
+      "id": "ball-conditioning",
+      "label": {
+        "he": "כושר עם כדור",
+        "en": "Ball conditioning (fitness with the ball)"
+      },
+      "definition": {
+        "he": "אימונים שעיקרם העומס הגופני, אבל תמיד עם כדור ובמצב משחק: סבולת, מהירות וחזרתיות, או האצות ושינוי כיוון במרחב קטן. עד כולל גיל 12 אין כושר בלי כדור (כלל מוצר, לא איסור UEFA).",
+        "en": "Sessions whose main topic is the physical load, but always with a ball and in a game situation: endurance, speed and repeatability, or accelerations and changes of direction in a small space. Through age 12 inclusive there is no ball-less fitness (a product rule, not a UEFA ban)."
+      },
+      "subIds": [
+        "aerobic-with-ball",
+        "speed-repeated-sprint-with-ball",
+        "strength-cod-with-ball"
+      ],
+      "synonyms": {
+        "he": [
+          "כושר עם כדור",
+          "כושר",
+          "אימון גופני",
+          "סבולת",
+          "מהירות",
+          "לחיצות",
+          "conditioning",
+          "פיזי",
+          "כושר דרך כדור",
+          "אימון גופני עם כדור"
+        ],
+        "en": [
+          "ball conditioning",
+          "fitness with the ball",
+          "conditioned games",
+          "speed",
+          "endurance",
+          "physical",
+          "fitness with a ball",
+          "physical with the ball"
+        ]
+      },
+      "gameMoments": [],
+      "principleIds": [
+        "ip-change-pace",
+        "tda-attack-quickly",
+        "tad-recovery-runs"
+      ]
+    },
+    {
+      "id": "positional-unit",
+      "label": {
+        "he": "אימוני קו, יחידה ועמדה",
+        "en": "Positional and unit sessions"
+      },
+      "definition": {
+        "he": "אימונים שעיקרם קו או יחידה (הגנה, קישור, התקפה) או תפקיד ספציפי (בלם, מגן, קשר, קיצוני, חלוץ). לא מחליפים את רגע המשחק — הם הזווית הארגונית של אותו רגע.",
+        "en": "Sessions whose main topic is a line or unit (defensive line, midfield, front line) or a specific role (centre-back, full-back, midfielder, winger, striker). They do not replace the game moment — they are the organisational angle on that moment."
+      },
+      "subIds": [
+        "defensive-line",
+        "midfield-unit",
+        "front-line",
+        "by-position-centre-back",
+        "by-position-full-back",
+        "by-position-central-midfield",
+        "by-position-winger",
+        "by-position-striker"
+      ],
+      "synonyms": {
+        "he": [
+          "אימון קו",
+          "אימון יחידה",
+          "אימון עמדות",
+          "קו הגנה",
+          "קישור",
+          "קו התקפה",
+          "בלמים",
+          "מגנים",
+          "קשרים",
+          "חלוצים",
+          "פונקציונלי",
+          "אימון לפי קו",
+          "עבודה יחידתית"
+        ],
+        "en": [
+          "unit session",
+          "positional session",
+          "defensive line",
+          "back four",
+          "midfield unit",
+          "front line",
+          "by position",
+          "functional practice",
+          "unit work",
+          "line session"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "ip-play-out-from-back",
+        "ip-create-chances",
+        "oop-make-compact",
+        "oop-pressure-cover-balance",
+        "tad-rest-defence",
+        "tda-attack-quickly"
+      ]
+    },
+    {
+      "id": "match-day-minus",
+      "label": {
+        "he": "אימוני ימי המחזור והתאוששות",
+        "en": "Match-day-minus sessions and recovery"
+      },
+      "definition": {
+        "he": "אימונים שמסווגים לפי מקומם בשבוע התחרותי: MD-4, MD-3, MD-2, MD-1, MD+1, והתאוששות. זו שכבת תכנון, לא רגע משחק: כל יום עדיין חייב נושא משחקי (התקפה, הגנה, מעבר, מצבים נייחים).",
+        "en": "Sessions classified by their place in the competitive week: MD-4, MD-3, MD-2, MD-1, MD+1, and recovery. This is a planning layer, not a game moment: every day still needs a game topic (attack, defence, transition, set pieces)."
+      },
+      "subIds": [
+        "md-minus-4",
+        "md-minus-3",
+        "md-minus-2",
+        "md-minus-1",
+        "md-plus-1",
+        "recovery"
+      ],
+      "synonyms": {
+        "he": [
+          "MD-1",
+          "MD-2",
+          "MD-3",
+          "MD-4",
+          "MD+1",
+          "מיקרו מחזור",
+          "מחזור שבועי",
+          "יום לפני משחק",
+          "התאוששות",
+          "recovery",
+          "tactical periodisation",
+          "שבוע משחק",
+          "לפי יום במחזור"
+        ],
+        "en": [
+          "MD-1",
+          "MD-2",
+          "MD-3",
+          "MD-4",
+          "MD+1",
+          "microcycle",
+          "match-day minus",
+          "eve of the game",
+          "recovery",
+          "tactical periodisation",
+          "match week session",
+          "microcycle day"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence",
+        "setPieces"
+      ],
+      "principleIds": []
+    },
+    {
+      "id": "perception-decision-making",
+      "label": {
+        "he": "סריקה וקבלת החלטות",
+        "en": "Scanning and decision-making"
+      },
+      "definition": {
+        "he": "אימונים שעיקרם התפיסה וההחלטה: סריקה לפני קבלת הכדור, בחירה בין מסירה/כדרור/בעיטה, זיהוי טריגרים, ומבנה גוף. ברף 11v11 של אורן אלה עקרונות מודרניים חובה בכל אימון; הקטגוריה הזו מיועדת לאימון שזה הנושא הראשי שלו.",
+        "en": "Sessions whose main topic is perception and the decision: scanning before receiving, choosing to pass, dribble or shoot, recognising triggers, and body shape. In Oran's 11v11 bar these modern principles are required in every session; this category is for a session whose primary topic is that work."
+      },
+      "subIds": [
+        "scanning",
+        "decision-making",
+        "recognising-cues-and-triggers",
+        "body-shape-and-orientation"
+      ],
+      "synonyms": {
+        "he": [
+          "סריקה",
+          "סקאנינג",
+          "scanning",
+          "קבלת החלטות",
+          "החלטה",
+          "טריגרים",
+          "מבנה גוף",
+          "גוף פתוח",
+          "מודעות",
+          "ללמד להחליט",
+          "קריאה של המשחק"
+        ],
+        "en": [
+          "scanning",
+          "scan",
+          "decision-making",
+          "decision making",
+          "perception",
+          "awareness",
+          "body shape",
+          "triggers",
+          "cues",
+          "perception session",
+          "make better decisions"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "ip-play-forward",
+        "ip-create-passing-options",
+        "ip-change-pace",
+        "oop-pressing-triggers",
+        "tda-look-play-run-forward",
+        "tda-exploit-disorganisation"
+      ]
+    },
+    {
+      "id": "fun-games",
+      "label": {
+        "he": "משחקי הנאה ותחרות לילדים",
+        "en": "Fun games and competitions for young players"
+      },
+      "definition": {
+        "he": "משחקים קצרים, תחרותיים ומהנים — בעיקר לסיום אימון PTP (P4) ולשמירת ההנאה ב-U9–U12. עדיין עם כדור, כיוון או יעד, ובלי להפוך את האימון ליום «כיף» בלי למידה. ב-U13+ משחק הסיום הוא תחרותי עם קריטריון הצלחה, לא בשפת ילדים קטנים.",
+        "en": "Short, competitive, enjoyable games — mainly as the PTP closer (P4) and to keep enjoyment high at U9–U12. Still with a ball, a direction or a target, and without turning the session into a 'fun day' with no learning. From U13 the final game is competitive with a success criterion, not in small-children language."
+      },
+      "subIds": [
+        "fun-competitions",
+        "multi-goal-and-festival-games",
+        "free-play-inspired-games"
+      ],
+      "synonyms": {
+        "he": [
+          "משחק מהנה",
+          "משחקי ילדים",
+          "תחרות סיום",
+          "P4",
+          "כיף",
+          "פסטיבל",
+          "funino",
+          "משחק גמר קצר",
+          "משחק כיפי",
+          "לסיים בהנאה"
+        ],
+        "en": [
+          "fun games",
+          "mini competitions",
+          "P4",
+          "festival",
+          "fun game",
+          "end-of-session competition",
+          "Funino",
+          "fun closer",
+          "enjoyable games"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack"
+      ],
+      "principleIds": [
+        "ip-play-forward",
+        "ip-score-goals",
+        "ip-1v1-attack",
+        "oop-protect-goal"
+      ]
+    }
+  ],
+  "subCategories": [
+    {
+      "id": "build-up-from-the-back",
+      "categoryId": "in-possession",
+      "label": {
+        "he": "בניית משחק מאחור / יציאה מאחור",
+        "en": "Build-up from the back / playing out"
+      },
+      "definition": {
+        "he": "יציאה מאורגנת מהשליש ההגנתי: שוער ושחקני הגנה בונים תחת לחץ מדורג, יוצרים זוויות, ומתקדמים במסירה או בכדרור במקום בעיטה ארוכה כברירת מחדל.",
+        "en": "Organised exit from the defensive third: the goalkeeper and defenders build under a graded press, create angles, and progress with a pass or a dribble rather than a long kick as the default."
+      },
+      "synonyms": {
+        "he": [
+          "יציאה מאחור",
+          "לצאת מאחור",
+          "משחק משוער",
+          "בנייה מהשוער",
+          "פליינג אאוט",
+          "playing out",
+          "בנייה מהר",
+          "יציאה מאחורה",
+          "לבנות מאחור",
+          "הוצאה מסודרת",
+          "בניית משחק מאחור",
+          "בנייה מאחור",
+          "בניית משחק מהשוער",
+          "בניית התקפה מאחור",
+          "בנייה מהקו האחורי",
+          "בניית משחק מהקו האחורי"
+        ],
+        "en": [
+          "play out from the back",
+          "playing out",
+          "build from the goalkeeper",
+          "build-up",
+          "build from the back",
+          "build up from the back",
+          "play out from goalkeeper",
+          "construct from the back",
+          "building from the back",
+          "build-out"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-play-out-from-back",
+        "ip-build-up-own-half",
+        "ip-play-forward",
+        "ip-create-passing-options",
+        "ip-support-angles",
+        "ip-spread-out"
+      ]
+    },
+    {
+      "id": "play-between-the-lines",
+      "categoryId": "in-possession",
+      "label": {
+        "he": "משחק בין הקווים",
+        "en": "Play between the lines"
+      },
+      "definition": {
+        "he": "קבלת כדור בכיסים בין קווי היריב (קשרים, חלוץ ראש, אזור 14), גוף פתוח, שחקן שלישי ותזמון הכניסה לרווח — לא רק מסירה לרגל על אותו קו.",
+        "en": "Receiving in the pockets between the opponent's lines (midfielders, a withdrawn forward, zone 14), with an open body, a third man and timed arrival in the gap — not only a pass to feet on the same line."
+      },
+      "synonyms": {
+        "he": [
+          "בין הקווים",
+          "בין הקוים",
+          "בכיס",
+          "אזור 14",
+          "זון 14",
+          "קבלת כדור בין קווים",
+          "half space",
+          "חצי רווח",
+          "בין הקווים שלהם",
+          "לקבל בין קווים"
+        ],
+        "en": [
+          "between the lines",
+          "play between the lines",
+          "pockets",
+          "zone 14",
+          "half-space",
+          "receive between lines",
+          "receive between the lines",
+          "in the pockets"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-create-passing-options",
+        "ip-support-angles",
+        "ip-third-man",
+        "ip-depth",
+        "ip-zone-14",
+        "ip-support-attack",
+        "ip-forward-runs"
+      ]
+    },
+    {
+      "id": "switching-play",
+      "categoryId": "in-possession",
+      "label": {
+        "he": "העברת צד / שינוי נקודת ההתקפה",
+        "en": "Switching play / changing the point of attack"
+      },
+      "definition": {
+        "he": "משיכת ההגנה לצד אחד והעברה מהירה לצד החלש — במסירה ארוכה, במשולש או דרך שחקן אמצע — כדי לתקוף רוחב פנוי או לייצר 2 נגד 1 חדש.",
+        "en": "Drawing the defence to one side and switching quickly to the weak side — with a long pass, a triangle or through a central player — to attack free width or create a new 2v1."
+      },
+      "synonyms": {
+        "he": [
+          "העברת צד",
+          "להעביר צד",
+          "סוויץ",
+          "סוויץ'",
+          "switch",
+          "שינוי נקודת התקפה",
+          "כדור ארוך לצד השני",
+          "להעביר אגף",
+          "צד חלש",
+          "להחליף צד",
+          "החלפת משחק",
+          "צד לצד"
+        ],
+        "en": [
+          "switch play",
+          "switch the play",
+          "change the point of attack",
+          "switch",
+          "weak side",
+          "switch it",
+          "find the weak side",
+          "change flanks"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-change-point-of-attack",
+        "ip-switch-play",
+        "ip-width",
+        "ip-spread-out",
+        "ip-change-pace",
+        "ip-tempo"
+      ]
+    },
+    {
+      "id": "wide-play-and-crossing",
+      "categoryId": "in-possession",
+      "label": {
+        "he": "משחק באגפים והגבהות",
+        "en": "Wide play and crossing"
+      },
+      "definition": {
+        "he": "תקיפת האגף: ריווח, 1 נגד 1 או overlap, הגעה לקו, הרמה, קאטבק, וכניסות לרחבה לעמדות שונות.",
+        "en": "Attacking the flank: width, a 1v1 or an overlap, reaching the byline, a cross, a cut-back, and box runs into different zones."
+      },
+      "synonyms": {
+        "he": [
+          "אגף",
+          "משחק באגפים",
+          "הרמה",
+          "הגבהה",
+          "קרוס",
+          "קרוסס",
+          "כדור רוחב",
+          "קאטבק",
+          "cut-back",
+          "overlap",
+          "חפיפה",
+          "משחק רחב",
+          "לאגפים",
+          "להרים כדור",
+          "כדורים רחבים",
+          "חפיפה באגף"
+        ],
+        "en": [
+          "wide play",
+          "crossing",
+          "cross",
+          "cut-back",
+          "cutback",
+          "byline",
+          "overlap",
+          "wing play",
+          "wide delivery",
+          "play wide",
+          "get it wide",
+          "crosses",
+          "put it in the box",
+          "flank play",
+          "wing play and crosses"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-width",
+        "ip-crossing",
+        "ip-cutback",
+        "ip-create-chances",
+        "ip-create-overload",
+        "ip-1v1-attack",
+        "ip-2v1",
+        "ip-forward-runs",
+        "ip-finish"
+      ]
+    },
+    {
+      "id": "combination-and-creating-chances",
+      "categoryId": "in-possession",
+      "label": {
+        "he": "משחק משולב ויצירת מצבים",
+        "en": "Combination play and creating chances"
+      },
+      "definition": {
+        "he": "שילובי 1-2, קיר, שחקן שלישי וחדירה לשליש ההתקפי כדי לייצר בעיטה, הרמה או כניסה לרחבה — לא החזקה לשם החזקה.",
+        "en": "One-twos, wall passes, third-man combinations and penetration of the attacking third to produce a shot, a cross or an entry into the box — not possession for its own sake."
+      },
+      "synonyms": {
+        "he": [
+          "משחק משולב",
+          "קומבינציה",
+          "וואן-טו",
+          "אחד-שניים",
+          "משחק קיר",
+          "יצירת מצבים",
+          "שחקן שלישי",
+          "לייצר מצבים",
+          "משחק משולב לשער",
+          "וואן טו"
+        ],
+        "en": [
+          "combination play",
+          "one-two",
+          "give and go",
+          "wall pass",
+          "creating chances",
+          "third man",
+          "create chances",
+          "give-and-go",
+          "combinations to create"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-create-chances",
+        "ip-combination-play",
+        "ip-third-man",
+        "ip-zone-14",
+        "ip-support-attack",
+        "ip-play-forward",
+        "ip-score-goals"
+      ]
+    },
+    {
+      "id": "overload-numerical-advantage",
+      "categoryId": "in-possession",
+      "label": {
+        "he": "יתרון מספרי בהתקפה",
+        "en": "Overload / numerical advantage in attack"
+      },
+      "definition": {
+        "he": "יצירת 2 נגד 1 או עדיפות באזור, זיהוי מתי לנצל אותה במהירות (מסירה, כדרור או חדירה) ומתי לשמור על הכדור. זה נושא אימון מספר 1 של אורן.",
+        "en": "Creating a 2v1 or a local overload, and reading when to exploit it quickly (pass, dribble or penetration) and when to keep the ball. This is the topic of Oran's official session #1."
+      },
+      "synonyms": {
+        "he": [
+          "יתרון מספרי",
+          "עדיפות מספרית",
+          "עומס",
+          "overload",
+          "2 נגד 1",
+          "3 נגד 2",
+          "4 נגד 3",
+          "נייטרל",
+          "עודף מספרי",
+          "שניים נגד אחד",
+          "שלושה נגד שניים",
+          "לעמוס"
+        ],
+        "en": [
+          "numerical advantage",
+          "overload",
+          "overnumber",
+          "2v1",
+          "3v2",
+          "4v3",
+          "neutral player",
+          "numbers up",
+          "2 on 1",
+          "3 on 2",
+          "create an overload"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-create-overload",
+        "ip-2v1",
+        "ip-1v1-attack",
+        "ip-play-forward",
+        "ip-change-pace"
+      ]
+    },
+    {
+      "id": "possession-and-tempo",
+      "categoryId": "in-possession",
+      "label": {
+        "he": "החזקה ושליטה בקצב",
+        "en": "Possession and tempo"
+      },
+      "definition": {
+        "he": "שמירה על הכדור מתוך מטרה משחקית: לשנות קצב, למשוך את היריב, להכין חדירה או להרגיע אחרי לחץ — לא מסירות בלי כיוון.",
+        "en": "Keeping the ball with a game purpose: changing tempo, drawing the opponent, preparing a penetration, or calming the game after pressure — not aimless circulation."
+      },
+      "synonyms": {
+        "he": [
+          "החזקה",
+          "שמירת כדור",
+          "פוזשן",
+          "קצב",
+          "טמפו",
+          "שינוי קצב",
+          "סבלנות",
+          "לשמור על הכדור",
+          "לשלוט בקצב",
+          "סבלנות עם הכדור",
+          "שמירה על הכדור",
+          "שמירה על כדור",
+          "לשמור על כדור",
+          "להחזיק בכדור",
+          "החזקה בכדור",
+          "אחזקת כדור"
+        ],
+        "en": [
+          "possession",
+          "keep-ball",
+          "tempo",
+          "change of pace",
+          "rhythm",
+          "circulate",
+          "keep the ball",
+          "control the tempo",
+          "possession work",
+          "possession retention",
+          "ball retention",
+          "retain possession",
+          "retaining possession",
+          "keep possession",
+          "keeping possession",
+          "keeping the ball",
+          "retain the ball",
+          "hold the ball"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-change-pace",
+        "ip-tempo",
+        "ip-create-passing-options",
+        "ip-spread-out",
+        "ip-switch-positions"
+      ]
+    },
+    {
+      "id": "high-press",
+      "categoryId": "out-of-possession",
+      "label": {
+        "he": "לחץ גבוה",
+        "en": "High press"
+      },
+      "definition": {
+        "he": "לחץ מאורגן בשליש ההתקפי שלנו (השליש ההגנתי של היריב): קווים גבוהים ומחוברים, טריגרים ברורים, וניסיון לחטוף גבוה או להכריח את היריב אחורה/החוצה.",
+        "en": "An organised press in our attacking third (the opponent's defensive third): high, connected lines, clear triggers, and an attempt to win the ball high or force the opponent backwards or wide."
+      },
+      "synonyms": {
+        "he": [
+          "לחיצה גבוהה",
+          "פרס גבוה",
+          "פרסינג גבוה",
+          "high press",
+          "לחיצה בשליש ההתקפי",
+          "שיבוש בנייה",
+          "לחיצה בשליש שלהם",
+          "ללחוץ גבוה",
+          "על הבנייה שלהם",
+          "לחיצה עליונה"
+        ],
+        "en": [
+          "high press",
+          "high pressing",
+          "press high",
+          "press their build-up",
+          "high block",
+          "press in their half",
+          "press the build-up",
+          "press them high up"
+        ]
+      },
+      "gameMoments": [
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "oop-prevent-build-up",
+        "oop-pressure",
+        "oop-pressing-triggers",
+        "oop-pressure-cover-balance",
+        "oop-steal-ball",
+        "oop-keep-compact",
+        "oop-outnumber"
+      ]
+    },
+    {
+      "id": "mid-block",
+      "categoryId": "out-of-possession",
+      "label": {
+        "he": "בלוק אמצעי",
+        "en": "Mid-block"
+      },
+      "definition": {
+        "he": "מבנה הגנתי מאורגן בשליש האמצעי (או האמצעי וההגנתי): קומפקטי וצר, סוגר את המרכז, דוחק את היריב החוצה או אחורה, ולוחץ לפי טריגרים — בלי בהכרח ללחוץ גבוה על כל יציאה.",
+        "en": "An organised defensive shape in the middle third (or the middle and defensive thirds): compact and narrow, denying the centre, forcing the opponent wide or backwards, and pressing on triggers — without necessarily pressing every exit high."
+      },
+      "synonyms": {
+        "he": [
+          "בלוק אמצעי",
+          "מיד בלוק",
+          "mid block",
+          "לחיצה אמצעית",
+          "הגנה בשליש האמצעי",
+          "בלוק באמצע",
+          "לחיצה באמצע המגרש",
+          "מיד-בלוק",
+          "קו אמצעי",
+          "בלוק אמצע",
+          "בלוק בינוני",
+          "לחיצה מאוחרת",
+          "לחץ מאוחר",
+          "לחיצה בינונית",
+          "לחיצה בגובה בינוני",
+          "לחיצה בחצי שלנו",
+          "מיד פרס"
+        ],
+        "en": [
+          "mid-block",
+          "mid block",
+          "middle block",
+          "mid press",
+          "compact in midfield",
+          "midblock",
+          "mid block press",
+          "press in midfield",
+          "medium block",
+          "late press",
+          "late pressing",
+          "medium press",
+          "middle press",
+          "mid-press",
+          "press in our half"
+        ]
+      },
+      "gameMoments": [
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "oop-make-compact",
+        "oop-keep-compact",
+        "oop-prevent-chances",
+        "oop-pressure-cover-balance",
+        "oop-pressing-triggers",
+        "oop-mark-area",
+        "oop-progressive-defending"
+      ]
+    },
+    {
+      "id": "low-block-defending",
+      "categoryId": "out-of-possession",
+      "label": {
+        "he": "הגנה בבלוק נמוך",
+        "en": "Low-block defending"
+      },
+      "definition": {
+        "he": "מבנה מאורגן, קומפקטי וצר בשליש ההגנתי: צמצום המרחב ליד השער, הגנה על הרחבה, ומוכנות להתקפת נגד אחרי החטיפה. לא «חניה» בלי תוכנית אחרי הזכייה בכדור.",
+        "en": "An organised, compact, narrow shape in the defensive third: shrinking the space near goal, protecting the box, and being ready to counter-attack after the regain. Not 'parking the bus' with no plan after winning the ball."
+      },
+      "synonyms": {
+        "he": [
+          "בלוק נמוך",
+          "לואו בלוק",
+          "low block",
+          "הגנה נמוכה",
+          "הגנה על הרחבה",
+          "לשמור תוצאה",
+          "להגן נמוך",
+          "לשמור על הרחבה",
+          "בלוק עמוק",
+          "להגן עמוק",
+          "למנוע בעיטות",
+          "לחסום בעיטות",
+          "מניעת בעיטות"
+        ],
+        "en": [
+          "low block",
+          "low-block",
+          "deep block",
+          "defend deep",
+          "low press",
+          "protect the box",
+          "defend in a low block",
+          "deep defending",
+          "sit deep",
+          "protect the penalty area",
+          "prevent shots",
+          "deny shots",
+          "block shots",
+          "stop shots"
+        ]
+      },
+      "gameMoments": [
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "oop-protect-goal",
+        "oop-prevent-scoring",
+        "oop-prevent-chances",
+        "oop-make-compact",
+        "oop-keep-compact",
+        "oop-mark",
+        "oop-pressure-cover-balance"
+      ]
+    },
+    {
+      "id": "defending-1v1",
+      "categoryId": "out-of-possession",
+      "label": {
+        "he": "הגנה 1 נגד 1",
+        "en": "Defending 1v1"
+      },
+      "definition": {
+        "he": "גוף, מרחק וזווית מול נושא הכדור: להכריח לצד החלש, לתזמן תיקול, ולהישאר על הרגליים. תמיד עם כיסוי של שחקן שני ברקע כשהמספרים מאפשרים.",
+        "en": "Body shape, distance and angle on the ball-carrier: showing to the weak side, timing the tackle, and staying on your feet. Always with a covering teammate in the picture when numbers allow."
+      },
+      "synonyms": {
+        "he": [
+          "הגנה 1 נגד 1",
+          "1 נגד 1 בהגנה",
+          "דו-קרב הגנתי",
+          "תיקול",
+          "גוף מול כדור",
+          "defending 1v1",
+          "להגן אחד על אחד",
+          "1v1 בהגנה",
+          "לשמור על שחקן",
+          "תיקול נכון",
+          "עמידת גוף",
+          "עמידת הגוף",
+          "עמידה נכונה בהגנה",
+          "עמידת גוף בהגנה",
+          "תנוחת גוף בהגנה"
+        ],
+        "en": [
+          "defending 1v1",
+          "1v1 defending",
+          "one v one defending",
+          "tackle",
+          "jockey",
+          "show inside",
+          "show outside",
+          "1 v 1 defending",
+          "defend 1 against 1",
+          "jockey the attacker",
+          "1on1 defending",
+          "body shape",
+          "defensive body shape",
+          "defensive stance"
+        ]
+      },
+      "gameMoments": [
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "oop-pressure",
+        "oop-cover",
+        "oop-protect-goal",
+        "oop-steal-ball",
+        "oop-stay-involved"
+      ]
+    },
+    {
+      "id": "compactness-and-shape",
+      "categoryId": "out-of-possession",
+      "label": {
+        "he": "קומפקטיות ומבנה",
+        "en": "Compactness and shape"
+      },
+      "definition": {
+        "he": "סגירת רווחים בין שחקנים ובין קווים, שמירה על מבנה כשהכדור זז, ואיזון הצד הרחוק — כדי שלא ייפתח מסדרון למסירה או לכדרור.",
+        "en": "Closing gaps between players and between lines, keeping shape as the ball moves, and balancing the far side — so a corridor does not open for a pass or a dribble."
+      },
+      "synonyms": {
+        "he": [
+          "קומפקטיות",
+          "להתכווץ",
+          "לסגור מרווחים",
+          "מבנה הגנתי",
+          "איזון",
+          "הצד החלש בהגנה",
+          "להישאר קומפקטיים",
+          "לסגור רווחים",
+          "לשמור מבנה"
+        ],
+        "en": [
+          "compactness",
+          "get compact",
+          "keep shape",
+          "squeeze",
+          "balance",
+          "close the gaps",
+          "stay compact",
+          "keep the shape",
+          "don't get stretched"
+        ]
+      },
+      "gameMoments": [
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "oop-make-compact",
+        "oop-keep-compact",
+        "oop-balance",
+        "oop-outnumber",
+        "oop-stay-involved"
+      ]
+    },
+    {
+      "id": "pressure-cover-balance",
+      "categoryId": "out-of-possession",
+      "label": {
+        "he": "לחץ, כיסוי ואיזון",
+        "en": "Pressure, cover and balance"
+      },
+      "definition": {
+        "he": "השחקן הראשון לוחץ את נושא הכדור, השני מכסה, והשאר מאזנים את המגרש. זה עקרון יסוד בהגנה, לא תחליף לבלוק או ללחץ גבוה.",
+        "en": "The first defender presses the ball-carrier, the second covers, and the rest balance the pitch. A basic defending principle, not a substitute for a block or a high press."
+      },
+      "synonyms": {
+        "he": [
+          "לחץ כיסוי איזון",
+          "לחץ וכיסוי",
+          "שחקן ראשון ושני",
+          "first defender",
+          "cover",
+          "לוחץ ומכסה",
+          "לחץ כיסוי",
+          "שחקן ראשון לוחץ",
+          "קפיצה קרובה",
+          "קפיצה לכדור",
+          "קפיצה על הכדור",
+          "לקפוץ על המחזיק",
+          "השחקן הקרוב קופץ",
+          "הקרוב קופץ",
+          "הקרוב לכדור לוחץ",
+          "סגירה על המחזיק",
+          "לסגור את המחזיק",
+          "כיסוי",
+          "לחץ ראשון",
+          "לחץ ראשוני",
+          "מגן ראשון",
+          "מגן שני",
+          "יסודות הגנה",
+          "יסודות ההגנה",
+          "הגנה בסיסית",
+          "בסיס ההגנה"
+        ],
+        "en": [
+          "pressure cover balance",
+          "pressure and cover",
+          "first defender",
+          "second defender",
+          "cover and balance",
+          "press and cover",
+          "first and second defender",
+          "pcb",
+          "nearest player jumps",
+          "has to jump",
+          "jump to the ball",
+          "jump out to the ball",
+          "close down the ball",
+          "close down the ball carrier",
+          "nearest defender presses",
+          "nearest player presses",
+          "step out to press",
+          "first pressure",
+          "defending basics",
+          "basics of defending",
+          "defending fundamentals",
+          "defensive basics"
+        ]
+      },
+      "gameMoments": [
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "oop-pressure-cover-balance",
+        "oop-pressure",
+        "oop-cover",
+        "oop-balance",
+        "oop-outnumber"
+      ]
+    },
+    {
+      "id": "defending-the-box",
+      "categoryId": "out-of-possession",
+      "label": {
+        "he": "הגנה על הרחבה ועל השער",
+        "en": "Defending the box and the goal"
+      },
+      "definition": {
+        "he": "מניעת מצבי הבקעה: סימון ברחבה, הגנה על הקו, חסימות, והתמודדות עם הרמות וקאטבקים — בלי לאבד את המבנה.",
+        "en": "Preventing scoring chances: marking in the box, defending the line, blocks, and dealing with crosses and cut-backs — without losing shape."
+      },
+      "synonyms": {
+        "he": [
+          "הגנה על הרחבה",
+          "הגנה על השער",
+          "חסימה",
+          "סימון ברחבה",
+          "הגנת קו",
+          "לשמור על הרחבה",
+          "להגן על השער",
+          "לחסום ברחבה"
+        ],
+        "en": [
+          "defending the box",
+          "protect the goal",
+          "penalty-area defending",
+          "defend the cross",
+          "goal-line",
+          "box defending",
+          "defend inside the area",
+          "protect our goal"
+        ]
+      },
+      "gameMoments": [
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "oop-protect-goal",
+        "oop-prevent-scoring",
+        "oop-prevent-chances",
+        "oop-mark",
+        "oop-mark-player",
+        "oop-mark-area"
+      ]
+    },
+    {
+      "id": "counter-attack",
+      "categoryId": "transition-defence-to-attack",
+      "label": {
+        "he": "התקפת נגד",
+        "en": "Counter-attack"
+      },
+      "definition": {
+        "he": "אחרי החטיפה: מבט קדימה, מעט מגעים, מסירה למרחב, ריצה מאחורי קו לא מאורגן, וניצול יתרון מספרי לפני שהיריב חוזר למבנה.",
+        "en": "After the regain: look forward, take few touches, pass into space, run in behind a disorganised line, and use a numerical advantage before the opponent recovers shape."
+      },
+      "synonyms": {
+        "he": [
+          "התקפת נגד",
+          "קאונטר",
+          "קונטרה",
+          "counter",
+          "לצאת להתקפת נגד",
+          "שבירת לחץ",
+          "לצאת לקונטרה",
+          "התקפה מהירה אחרי חטיפה",
+          "לשבור קדימה",
+          "קונטרה אחרי חטיפה",
+          "קונטרות מהירות",
+          "לצאת מהר קדימה"
+        ],
+        "en": [
+          "counter-attack",
+          "counter attack",
+          "counterattack",
+          "break",
+          "on the break",
+          "fast break",
+          "go counter",
+          "counter quickly",
+          "break forward",
+          "fast attack after a regain",
+          "after winning the ball",
+          "after the steal"
+        ]
+      },
+      "gameMoments": [
+        "transitionDefenceToAttack"
+      ],
+      "principleIds": [
+        "tda-counter-attack",
+        "tda-play-forward-fast",
+        "tda-look-play-run-forward",
+        "tda-few-touches-forward",
+        "tda-pass-into-space",
+        "tda-exploit-disorganisation",
+        "tda-attack-before-they-recover",
+        "tda-use-numerical-superiority",
+        "tda-attack-space-in-behind",
+        "tda-stretch-on-the-break",
+        "tda-positive-first-touch"
+      ]
+    },
+    {
+      "id": "play-forward-on-regain",
+      "categoryId": "transition-defence-to-attack",
+      "label": {
+        "he": "לשחק קדימה אחרי החטיפה",
+        "en": "Play forward on the regain"
+      },
+      "definition": {
+        "he": "ההרגל הראשון אחרי הזכייה בכדור: גוף פתוח, מגע ראשון חיובי, מסירה או כדרור קדימה כשהמסלול פתוח — לפני שהיריב מתארגן.",
+        "en": "The first habit after winning the ball: an open body, a positive first touch, and a forward pass or dribble when the route is on — before the opponent organises."
+      },
+      "synonyms": {
+        "he": [
+          "לשחק קדימה אחרי חטיפה",
+          "מעבר חיובי",
+          "מגע ראשון חיובי",
+          "להסתכל קדימה",
+          "מבט קדימה אחרי חטיפה",
+          "המגע הראשון קדימה",
+          "לשחק קדימה מהר",
+          "מסירה ראשונה קדימה",
+          "לעלות מהר קדימה"
+        ],
+        "en": [
+          "play forward on the regain",
+          "positive transition",
+          "forward on the win",
+          "first look forward",
+          "look forward after the regain",
+          "play forward quickly after winning it",
+          "look forward after the steal",
+          "pass forward and run forward"
+        ]
+      },
+      "gameMoments": [
+        "transitionDefenceToAttack"
+      ],
+      "principleIds": [
+        "tda-attack-quickly",
+        "tda-play-forward-on-regain",
+        "tda-play-forward-fast",
+        "tda-look-play-run-forward",
+        "tda-positive-first-touch"
+      ]
+    },
+    {
+      "id": "secure-possession-on-regain",
+      "categoryId": "transition-defence-to-attack",
+      "label": {
+        "he": "אבטחת הכדור כשההתקפה המהירה סגורה",
+        "en": "Secure possession when the break is not on"
+      },
+      "definition": {
+        "he": "אם המסלול קדימה סגור: לשחק הרחק מהלחץ, למחזר, לפתוח זווית ולהחזיק — במקום לאבד את הכדור בחיפזון.",
+        "en": "If the forward route is closed: play away from pressure, recycle, open a body angle and keep the ball — instead of giving it away in a rush."
+      },
+      "synonyms": {
+        "he": [
+          "לאבטח החזקה",
+          "אבטחת כדור",
+          "למחזר",
+          "לשחק הרחק מהלחץ",
+          "ההתקפה סגורה",
+          "אם הקונטרה סגורה",
+          "לא לאבד בחיפזון",
+          "לאבטח אחרי חטיפה",
+          "החזקה בטוחה",
+          "החזקת כדור בטוחה",
+          "שמירת כדור בטוחה",
+          "לאבטח את הכדור"
+        ],
+        "en": [
+          "secure the ball",
+          "secure possession",
+          "recycle",
+          "play away from pressure",
+          "break not on",
+          "if the break is off",
+          "keep it after the regain",
+          "don't force the counter"
+        ]
+      },
+      "gameMoments": [
+        "transitionDefenceToAttack"
+      ],
+      "principleIds": [
+        "tda-secure-possession",
+        "tda-secure-ball",
+        "tda-play-away-from-pressure",
+        "tda-recycle-if-blocked",
+        "tda-open-body-to-keep"
+      ]
+    },
+    {
+      "id": "counter-press",
+      "categoryId": "transition-attack-to-defence",
+      "label": {
+        "he": "לחץ מיידי אחרי איבוד",
+        "en": "Counter-press / press after loss"
+      },
+      "definition": {
+        "he": "השחקן הקרוב לוחץ מיד את נושא הכדור, הקבוצה סוגרת מרחב ואפשרויות מסירה, ושואפת ליתרון מספרי סביב נקודת האיבוד כדי להחזיר את הכדור או לאלץ בעיטה לביטחון.",
+        "en": "The nearest player immediately presses the ball-carrier, the team closes space and passing options, and they look for a numerical advantage around the point of loss to win the ball back or force a safety clearance."
+      },
+      "synonyms": {
+        "he": [
+          "קאונטר-פרס",
+          "קאונטר פרס",
+          "גגנפרס",
+          "gegenpress",
+          "לחיצה מיידית",
+          "פרס אחרי איבוד",
+          "counterpress",
+          "לחץ מחדש",
+          "ללחוץ מיד אחרי איבוד",
+          "לחיצה מחדש"
+        ],
+        "en": [
+          "counter-press",
+          "counterpress",
+          "gegenpress",
+          "gegenpressing",
+          "press after loss",
+          "press immediately",
+          "press again after losing it",
+          "react after losing it",
+          "immediate press after a loss",
+          "counter press"
+        ]
+      },
+      "gameMoments": [
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "tad-immediate-counterpress",
+        "tad-press-after-loss",
+        "tad-defend-immediately",
+        "tad-nearest-player-presses",
+        "tad-close-space-options",
+        "tad-overnumber-on-loss",
+        "tad-force-poor-clearance"
+      ]
+    },
+    {
+      "id": "recover-or-delay",
+      "categoryId": "transition-attack-to-defence",
+      "label": {
+        "he": "חזרה למבנה או השהיה",
+        "en": "Recover into shape or delay"
+      },
+      "definition": {
+        "he": "כשאי אפשר ללחוץ מיד אחרי האיבוד: ריצות חזרה, בלוק קומפקטי, שלילת המרחב מאחורי הקו, דחיקת היריב החוצה והגנה על המרכז — או השהיה של ההתקפה עד שהקבוצה מתארגנת.",
+        "en": "When an immediate press is not on: recovery runs, a compact block, denying the space in behind, forcing the opponent wide and protecting the centre — or delaying the attack until the team is organised."
+      },
+      "synonyms": {
+        "he": [
+          "חזרה למבנה",
+          "ריצת חזרה",
+          "השהיה",
+          "דיליי",
+          "recover or delay",
+          "לא ללחוץ בשישית",
+          "לחזור למבנה אחרי איבוד",
+          "להשהות את ההתקפה",
+          "ריצות חזרה"
+        ],
+        "en": [
+          "recover shape",
+          "recovery runs",
+          "delay",
+          "recover or delay",
+          "drop into a block",
+          "deny the space in behind",
+          "get back into shape",
+          "delay the attack",
+          "recovery after losing it"
+        ]
+      },
+      "gameMoments": [
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "tad-recover-or-delay",
+        "tad-recover-shape",
+        "tad-delay",
+        "tad-recovery-runs",
+        "tad-form-compact-block",
+        "tad-deny-space-behind",
+        "tad-force-play-wide",
+        "tad-protect-centre"
+      ]
+    },
+    {
+      "id": "rest-defence",
+      "categoryId": "transition-attack-to-defence",
+      "label": {
+        "he": "rest defence",
+        "en": "Rest defence"
+      },
+      "definition": {
+        "he": "המבנה שנשמר מאחורי הכדור כבר בזמן ההחזקה: מי תופס את האזורים מאחורי ההתקפה, ואיך זה יוצר בסיס לקאונטר-פרס או לחזרה למבנה אחרי איבוד.",
+        "en": "The structure kept behind the ball already while attacking: who occupies the spaces behind the attack, and how that becomes a platform for a counter-press or a recovery into shape after a loss."
+      },
+      "synonyms": {
+        "he": [
+          "הגנת מנוחה",
+          "רסט דיפנס",
+          "rest defence",
+          "מבנה מאחורי הכדור",
+          "הגנה בזמן החזקה",
+          "הגנה מאחורי הכדור",
+          "מבנה בזמן התקפה",
+          "רסט-דיפנס"
+        ],
+        "en": [
+          "rest defence",
+          "rest defense",
+          "rest-defence",
+          "structure behind the ball",
+          "offensive rest defence",
+          "defensive rest",
+          "structure behind the attack"
+        ]
+      },
+      "gameMoments": [
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "tad-rest-defence",
+        "tad-structure-behind-ball",
+        "tad-occupy-rest-spaces",
+        "tad-platform-to-counterpress"
+      ]
+    },
+    {
+      "id": "corners-attacking",
+      "categoryId": "set-pieces",
+      "label": {
+        "he": "קרנות בהתקפה",
+        "en": "Attacking corners"
+      },
+      "definition": {
+        "he": "ארגון הגעה לרחבה, שגרות פשוטות, כדור קרוב/רחוק, משחק קצר, וסיום — כולל הכנה לכדור חוזר.",
+        "en": "Organising arrivals in the box, simple routines, near- and far-post deliveries, a short corner, and a finish — including the second ball."
+      },
+      "synonyms": {
+        "he": [
+          "קרן בהתקפה",
+          "קרן התקפית",
+          "קורנר התקפי",
+          "short corner",
+          "קרן קצרה",
+          "קרן שלנו",
+          "קרנות להתקפה",
+          "קורנר שלנו"
+        ],
+        "en": [
+          "attacking corner",
+          "offensive corner",
+          "short corner",
+          "corner routine",
+          "our corner",
+          "corners we take",
+          "attacking at corners"
+        ]
+      },
+      "gameMoments": [
+        "setPieces",
+        "inPossession"
+      ],
+      "principleIds": [
+        "sp-corners",
+        "sp-corner-attack",
+        "ip-score-goals",
+        "ip-finish"
+      ]
+    },
+    {
+      "id": "corners-defending",
+      "categoryId": "set-pieces",
+      "label": {
+        "he": "קרנות בהגנה",
+        "en": "Defending corners"
+      },
+      "definition": {
+        "he": "ארגון הגנתי בקרן: סימון אישי / אזורי / משולב, הגנה על הקו, השוער, והיציאה להתקפה אחרי הבעיטה החוצה.",
+        "en": "Defensive organisation at a corner: man, zonal or mixed marking, defending the line, the goalkeeper, and the exit into attack after the clearance."
+      },
+      "synonyms": {
+        "he": [
+          "קרן בהגנה",
+          "הגנת קרן",
+          "סימון בקרן",
+          "אזורי בקרן",
+          "קרן נגדם",
+          "להגן בקרן",
+          "קרן של היריב"
+        ],
+        "en": [
+          "defending corners",
+          "defensive corner",
+          "zonal marking",
+          "man marking at corners",
+          "their corner",
+          "defend a corner",
+          "defending at corners"
+        ]
+      },
+      "gameMoments": [
+        "setPieces",
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "sp-corners",
+        "sp-corner-defend",
+        "oop-protect-goal",
+        "oop-mark",
+        "oop-prevent-scoring"
+      ]
+    },
+    {
+      "id": "free-kicks-attacking",
+      "categoryId": "set-pieces",
+      "label": {
+        "he": "בעיטות חופשיות בהתקפה",
+        "en": "Attacking free kicks"
+      },
+      "definition": {
+        "he": "חופשית ישירה ועקיפה: מתי לבעוט, מתי לשלב, מיקום החומה והרחבה, וסיום מהכדור השני.",
+        "en": "Direct and indirect free kicks: when to shoot, when to combine, wall and box positions, and finishing the second ball."
+      },
+      "synonyms": {
+        "he": [
+          "חופשית התקפית",
+          "בעיטה חופשית",
+          "פרי קיק",
+          "חופשית ישירה",
+          "חופשית עקיפה",
+          "בעיטה חופשית שלנו",
+          "חופשית לשער",
+          "פריקיק התקפי"
+        ],
+        "en": [
+          "attacking free kick",
+          "direct free kick",
+          "indirect free kick",
+          "free-kick routine",
+          "our free kick",
+          "free kicks we take",
+          "shoot from a free kick"
+        ]
+      },
+      "gameMoments": [
+        "setPieces",
+        "inPossession"
+      ],
+      "principleIds": [
+        "sp-free-kicks",
+        "sp-fk-direct",
+        "sp-fk-indirect",
+        "ip-score-goals",
+        "ip-shoot"
+      ]
+    },
+    {
+      "id": "free-kicks-defending",
+      "categoryId": "set-pieces",
+      "label": {
+        "he": "בעיטות חופשיות בהגנה",
+        "en": "Defending free kicks"
+      },
+      "definition": {
+        "he": "חומה, ארגון הרחבה, השוער, והיציאה אחרי הבעיטה או הריבאונד.",
+        "en": "The wall, box organisation, the goalkeeper, and the exit after the shot or rebound."
+      },
+      "synonyms": {
+        "he": [
+          "הגנת חופשית",
+          "חומה",
+          "wall",
+          "בעיטה חופשית בהגנה",
+          "להגן על חופשית",
+          "לבנות חומה",
+          "חופשית נגדם"
+        ],
+        "en": [
+          "defending free kicks",
+          "the wall",
+          "defensive free kick",
+          "defend a free kick",
+          "set the wall",
+          "their free kick"
+        ]
+      },
+      "gameMoments": [
+        "setPieces",
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "sp-free-kicks",
+        "oop-protect-goal",
+        "oop-prevent-scoring",
+        "oop-mark"
+      ]
+    },
+    {
+      "id": "throw-ins",
+      "categoryId": "set-pieces",
+      "label": {
+        "he": "הוצאות חוץ (זריקות חוץ)",
+        "en": "Throw-ins"
+      },
+      "definition": {
+        "he": "זרקה כהזדמנות להתקדם או לאבטח: תנועה לקבלת הכדור, הכנסה קדימה או אחורה, ולחץ אחרי זרקת היריב.",
+        "en": "A throw-in as a chance to progress or to secure the ball: movement to receive, a throw forward or back, and pressure after the opponent's throw."
+      },
+      "synonyms": {
+        "he": [
+          "הוצאת חוץ",
+          "זרקה",
+          "ת'רו אין",
+          "דרואין",
+          "throw in",
+          "זרקות חוץ",
+          "הוצאות מהקו",
+          "תרואין"
+        ],
+        "en": [
+          "throw-in",
+          "throw in",
+          "long throw",
+          "throw-in routine",
+          "throw ins",
+          "long throws",
+          "restart from the touchline"
+        ]
+      },
+      "gameMoments": [
+        "setPieces"
+      ],
+      "principleIds": [
+        "sp-throw-ins"
+      ]
+    },
+    {
+      "id": "pass-in-dribble-in",
+      "categoryId": "set-pieces",
+      "label": {
+        "he": "מסירה פנימה / כדרור פנימה",
+        "en": "Pass-in / dribble-in"
+      },
+      "definition": {
+        "he": "בפורמטים הצעירים: חידוש מהקו במסירה או בכדרור במקום זרקה, כדי להגביר מהירות משחק ונגיעות.",
+        "en": "In younger formats: restarting from the line with a pass or a dribble instead of a throw-in, to keep the game fast and increase touches."
+      },
+      "synonyms": {
+        "he": [
+          "מסירה פנימה",
+          "כדרור פנימה",
+          "פאס אין",
+          "דריבל אין",
+          "pass-in",
+          "במקום זרקה",
+          "מסירה פנימה מהקו",
+          "במקום הוצאת חוץ"
+        ],
+        "en": [
+          "pass-in",
+          "dribble-in",
+          "pass in",
+          "dribble in",
+          "uncontested restart",
+          "pass in from the line",
+          "dribble in restart"
+        ]
+      },
+      "gameMoments": [
+        "setPieces",
+        "inPossession"
+      ],
+      "principleIds": [
+        "sp-throw-ins",
+        "sp-pass-dribble-in"
+      ]
+    },
+    {
+      "id": "penalties",
+      "categoryId": "set-pieces",
+      "label": {
+        "he": "בעיטות עונשין",
+        "en": "Penalties"
+      },
+      "definition": {
+        "he": "בעיטת 11 מטרים ודו-קרב פנדלים: שגרת הבועט, עמדת השוער, והתנהגות הקבוצה מסביב — בלי להפוך את האימון לטורניר בעיטות בלבד.",
+        "en": "The penalty kick and a shoot-out: the taker's routine, the goalkeeper's starting position, and the team's behaviour around it — without turning the session into a shooting contest only."
+      },
+      "synonyms": {
+        "he": [
+          "פנדל",
+          "פנדלים",
+          "בעיטת 11",
+          "בעיטת עונשין",
+          "דו-קרב פנדלים",
+          "נקודת הפנדל",
+          "11 מטר"
+        ],
+        "en": [
+          "penalty",
+          "penalties",
+          "penalty kick",
+          "shoot-out",
+          "spot kick",
+          "from the spot",
+          "penalty kicks"
+        ]
+      },
+      "gameMoments": [
+        "setPieces"
+      ],
+      "principleIds": [
+        "sp-free-kicks",
+        "ip-score-goals",
+        "ip-shoot",
+        "oop-protect-goal"
+      ]
+    },
+    {
+      "id": "goal-kicks",
+      "categoryId": "set-pieces",
+      "label": {
+        "he": "בעיטות שער / הוצאת שוער",
+        "en": "Goal kicks / goalkeeper distribution"
+      },
+      "definition": {
+        "he": "הוצאה מ-16 או משוער: בנייה קצרה, בינונית או ארוכה, לפי לחץ היריב, וארגון הקבוצה לקבל את הכדור.",
+        "en": "A restart from the six-yard box or the goalkeeper: a short, medium or long exit, according to the opponent's press, and the team's organisation to receive the ball."
+      },
+      "synonyms": {
+        "he": [
+          "בעיטת שער",
+          "הוצאת שוער",
+          "גוול קיק",
+          "השוער מוציא",
+          "מסירת שוער",
+          "הוצאה מ-16",
+          "השוער פותח"
+        ],
+        "en": [
+          "goal kick",
+          "goal-kick",
+          "goalkeeper distribution",
+          "from the keeper",
+          "restart from the six",
+          "from the six-yard box",
+          "goalkeeper restart"
+        ]
+      },
+      "gameMoments": [
+        "setPieces",
+        "inPossession"
+      ],
+      "principleIds": [
+        "sp-goal-kicks",
+        "ip-play-out-from-back",
+        "ip-build-up-own-half",
+        "ip-create-passing-options"
+      ]
+    },
+    {
+      "id": "passing-and-receiving",
+      "categoryId": "technique",
+      "label": {
+        "he": "מסירה וקבלת כדור",
+        "en": "Passing and receiving"
+      },
+      "definition": {
+        "he": "דיוק, עוצמה ומשקל המסירה; מגע ראשון; גוף פתוח; קבלה לכיוון המשחק הבא. תמיד עם זווית, תנועה ולחץ מדורג.",
+        "en": "Accuracy, weight and pace of the pass; first touch; an open body; receiving towards the next action. Always with an angle, movement and graded pressure."
+      },
+      "synonyms": {
+        "he": [
+          "מסירה",
+          "מסירות",
+          "קבלה",
+          "קבלת כדור",
+          "מגע ראשון",
+          "first touch",
+          "פאסינג",
+          "ריסיבינג",
+          "מסירות וקבלות",
+          "משקל מסירה",
+          "גוף פתוח במסירה"
+        ],
+        "en": [
+          "passing",
+          "receiving",
+          "first touch",
+          "pass and receive",
+          "weight of pass",
+          "open body",
+          "passing and first touch",
+          "pass and receive work"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-play-forward-pass",
+        "ip-create-passing-options",
+        "ip-support-angles",
+        "ip-play-forward"
+      ]
+    },
+    {
+      "id": "dribbling-and-1v1",
+      "categoryId": "technique",
+      "label": {
+        "he": "כדרור ו-1 נגד 1",
+        "en": "Dribbling and 1v1"
+      },
+      "definition": {
+        "he": "כדרור להתקדם או לנצח שחקן: הכרעה מתי לכדרר ומתי למסור, שינוי כיוון וקצב, ושמירה על הכדור תחת לחץ. כולל את צד ההתקפה של הדו-קרב; הגנה 1 נגד 1 בקטגוריית ההגנה.",
+        "en": "Dribbling to progress or to beat a player: the decision of when to dribble and when to pass, a change of direction and pace, and keeping the ball under pressure. Covers the attacking side of the duel; defending 1v1 sits under out of possession."
+      },
+      "synonyms": {
+        "he": [
+          "כדרור",
+          "דריבל",
+          "1 נגד 1",
+          "אחד על אחד",
+          "לקחת שחקן",
+          "לעבור שחקן",
+          "1v1",
+          "1 על 1 בהתקפה",
+          "לנצח שחקן",
+          "כדרור התקפי",
+          "1v1 בהתקפה"
+        ],
+        "en": [
+          "dribbling",
+          "dribble",
+          "1v1",
+          "take a player on",
+          "beat your man",
+          "running with the ball",
+          "1v1 attacking",
+          "attacking 1v1",
+          "take players on",
+          "1 v 1 attacking"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-play-forward-dribble",
+        "ip-1v1-attack",
+        "ip-create-overload",
+        "ip-change-pace"
+      ]
+    },
+    {
+      "id": "playing-with-back-to-goal",
+      "categoryId": "technique",
+      "label": {
+        "he": "משחק עם הגב לשער",
+        "en": "Playing with the back to goal"
+      },
+      "definition": {
+        "he": "קבלת כדור בגב לשער (חלוץ, קשר התקפי או מגן תחת לחץ): מגע ראשון, הגנה על הכדור, פנייה, מסירה לקיר או שחקן שלישי, והכרעה מתי להחזיק ומתי לשחרר.",
+        "en": "Receiving with the back to goal (a striker, an attacking midfielder, or a defender under pressure): first touch, shielding, a turn, a wall pass or a third man, and the decision of when to hold and when to release."
+      },
+      "synonyms": {
+        "he": [
+          "עם הגב לשער",
+          "גב לשער",
+          "פיבוט",
+          "pivot",
+          "חלוץ מטרה",
+          "target man",
+          "להגן על הכדור",
+          "סיבוב",
+          "לקבל עם הגב",
+          "להחזיק את הכדור עם הגב"
+        ],
+        "en": [
+          "back to goal",
+          "back-to-goal",
+          "pivot",
+          "target man",
+          "hold up play",
+          "shield",
+          "receive and turn",
+          "receive with back to goal",
+          "hold the ball up"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-create-passing-options",
+        "ip-support-angles",
+        "ip-third-man",
+        "ip-combination-play",
+        "ip-play-forward",
+        "tda-open-body-to-keep"
+      ]
+    },
+    {
+      "id": "ball-mastery",
+      "categoryId": "technique",
+      "label": {
+        "he": "שליטה בכדור",
+        "en": "Ball mastery"
+      },
+      "definition": {
+        "he": "מגע יומיומי עם הכדור: שני רגליים, מעברים, שליטה במרחב קטן. במוצר זה נשאר קצר ומחובר למשחק (P1 או תחנות קצרות), לא מעגל טכניקה ארוך במקום משחק.",
+        "en": "Everyday comfort on the ball: both feet, moves, close control. In this product it stays short and tied to the game (P1 or brief stations), not a long technique circle instead of playing."
+      },
+      "synonyms": {
+        "he": [
+          "שליטה בכדור",
+          "כדורגל טכני",
+          "ball mastery",
+          "שני רגליים",
+          "רגליים",
+          "שליטה בכדור בשתי רגליים",
+          "מגע עם הכדור"
+        ],
+        "en": [
+          "ball mastery",
+          "ball control",
+          "close control",
+          "both feet",
+          "moves",
+          "ball work",
+          "mastery with the ball"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-play-forward-dribble",
+        "ip-change-pace"
+      ]
+    },
+    {
+      "id": "shooting-technique",
+      "categoryId": "technique",
+      "label": {
+        "he": "טכניקת בעיטה",
+        "en": "Shooting technique"
+      },
+      "definition": {
+        "he": "איכות הבעיטה: בחירת חלקי הרגל, גוף, משטח, דיוק מול עוצמה. תמיד עם סיום אחרי פעולה משחקית (מסירה, קבלה, 1 נגד 1), לא רק כדורים מונחים בתור.",
+        "en": "The quality of the strike: choice of surface, body shape, placement versus power. Always after a game action (a pass, a receive, a 1v1), not only placed balls in a queue."
+      },
+      "synonyms": {
+        "he": [
+          "טכניקת בעיטה",
+          "בעיטה",
+          "לבעוט נכון",
+          "פנים כף הרגל",
+          "שוט",
+          "ללמוד לבעוט",
+          "טכניקה של בעיטה"
+        ],
+        "en": [
+          "shooting technique",
+          "striking",
+          "placement",
+          "laces",
+          "inside of the foot",
+          "how to strike the ball",
+          "shooting form"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-shoot",
+        "ip-finish",
+        "ip-score-goals"
+      ]
+    },
+    {
+      "id": "heading",
+      "categoryId": "technique",
+      "label": {
+        "he": "משחק ראש",
+        "en": "Heading"
+      },
+      "definition": {
+        "he": "משחק ראש הגנתי והתקפי, בגיל ובנפח המתאימים, עם טכניקה בטוחה (עיניים פתוחות, תזמון, בחירת כדור). לא אימון נפח גבוה של הכדור לראש.",
+        "en": "Defensive and attacking heading, at an appropriate age and volume, with safe technique (eyes open, timing, choice of ball). Not a high-volume session of balls thrown at the head."
+      },
+      "synonyms": {
+        "he": [
+          "משחק ראש",
+          "כדור בראש",
+          "heading",
+          "הגבהה לראש",
+          "ניקוי בראש",
+          "לכאות בראש",
+          "לנקות בראש"
+        ],
+        "en": [
+          "heading",
+          "header",
+          "aerial duel",
+          "attacking header",
+          "defensive header",
+          "headers",
+          "heading practice"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "setPieces"
+      ],
+      "principleIds": [
+        "ip-finish",
+        "oop-protect-goal",
+        "oop-prevent-scoring",
+        "sp-corners"
+      ]
+    },
+    {
+      "id": "possession-rondo",
+      "categoryId": "rondos",
+      "label": {
+        "he": "רונדו החזקה",
+        "en": "Possession rondo"
+      },
+      "definition": {
+        "he": "עדיפות מספרית לשמירת הכדור: זוויות, משולשים, מגבלת נגיעות, והחלפה אחרי איבוד. מטרה: איכות מסירה וקבלה תחת לחץ קרוב.",
+        "en": "A numerical advantage to keep the ball: angles, triangles, a touch limit, and a switch of roles after a loss. The aim is passing and receiving quality under close pressure."
+      },
+      "synonyms": {
+        "he": [
+          "רונדו החזקה",
+          "4 נגד 1",
+          "4 נגד 2",
+          "5 נגד 2",
+          "שמירת כדור בריבוע",
+          "רונדו לשמירת כדור"
+        ],
+        "en": [
+          "possession rondo",
+          "keep-ball rondo",
+          "4v1",
+          "4v2",
+          "5v2",
+          "keep ball rondo"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-create-passing-options",
+        "ip-support-angles",
+        "ip-third-man",
+        "ip-change-pace"
+      ]
+    },
+    {
+      "id": "positional-rondo",
+      "categoryId": "rondos",
+      "label": {
+        "he": "רונדו עמדתי",
+        "en": "Positional rondo"
+      },
+      "definition": {
+        "he": "רונדו או משחק החזקה שבו שחקנים שומרים על עמדות / משבצות (juego de posición ברעיון, לא בהעתקה): קבלת כדור בין קווים, רוחב ועומק, ושבירת לחץ במבנה.",
+        "en": "A rondo or keep-ball game in which players hold positions or grids (juego de posición as an idea, not a copy): receiving between lines, width and depth, and breaking a press in a structure."
+      },
+      "synonyms": {
+        "he": [
+          "רונדו עמדתי",
+          "משחק עמדתי",
+          "juego de posicion",
+          "פוזישיונל",
+          "משבצות",
+          "רונדו לפי עמדות"
+        ],
+        "en": [
+          "positional rondo",
+          "positional play",
+          "juego de posición",
+          "positional game",
+          "grids",
+          "positional play rondo"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-spread-out",
+        "ip-width",
+        "ip-depth",
+        "ip-create-passing-options",
+        "ip-switch-positions",
+        "ip-play-out-from-back"
+      ]
+    },
+    {
+      "id": "transitional-rondo",
+      "categoryId": "rondos",
+      "label": {
+        "he": "רונדו מעברים",
+        "en": "Transitional rondo"
+      },
+      "definition": {
+        "he": "אחרי איבוד: לחץ מיידי להחזרת הכדור; אחרי זכייה: מסירה קדימה ליעד או פריצה. הרונדו מלמד את שני המעברים במרחב קטן.",
+        "en": "After a loss: an immediate press to win the ball back; after a regain: a forward pass to a target or a break. The rondo trains both transitions in a small space."
+      },
+      "synonyms": {
+        "he": [
+          "רונדו מעברי",
+          "רונדו עם לחץ אחרי איבוד",
+          "רונדו ליעדים",
+          "transition rondo",
+          "רונדו עם מעברים"
+        ],
+        "en": [
+          "transitional rondo",
+          "rondo with press on loss",
+          "rondo to targets",
+          "transition box",
+          "rondo with transitions"
+        ]
+      },
+      "gameMoments": [
+        "transitionAttackToDefence",
+        "transitionDefenceToAttack",
+        "inPossession"
+      ],
+      "principleIds": [
+        "tad-press-after-loss",
+        "tad-immediate-counterpress",
+        "tda-play-forward-on-regain",
+        "tda-secure-ball"
+      ]
+    },
+    {
+      "id": "directional-rondo",
+      "categoryId": "rondos",
+      "label": {
+        "he": "רונדו כיווני",
+        "en": "Directional rondo"
+      },
+      "definition": {
+        "he": "החזקה עם כיוון: לשבור קו, להגיע לקו קצה או ליעד, לא רק לספור מסירות במעגל.",
+        "en": "Possession with a direction: break a line, reach an end line or a target, not only counting passes in a circle."
+      },
+      "synonyms": {
+        "he": [
+          "רונדו כיווני",
+          "החזקה כיוונית",
+          "לשבור קו",
+          "יעד ברונדו",
+          "רונדו עם כיוון"
+        ],
+        "en": [
+          "directional rondo",
+          "directional possession",
+          "break the line",
+          "rondo to end line",
+          "rondo to a target"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-play-forward",
+        "ip-depth",
+        "ip-create-passing-options",
+        "ip-change-point-of-attack"
+      ]
+    },
+    {
+      "id": "ssg-5v5",
+      "categoryId": "small-sided-games",
+      "label": {
+        "he": "משחקון 5 נגד 5",
+        "en": "5v5 small-sided game"
+      },
+      "definition": {
+        "he": "משחק 5 נגד 5 כאופציית אימון: יותר נגיעות והחלטות. ב-U9–U10 זה לא פורמט הליגה של ההתאחדות — רק כשחסרים שחקנים או כשרוצים יותר נגיעות.",
+        "en": "A 5v5 game as a training option: more touches and decisions. At U9–U10 it is not the IFA league format — only when numbers are short or more touches are wanted."
+      },
+      "synonyms": {
+        "he": [
+          "5 נגד 5",
+          "5v5",
+          "חמישה נגד חמישה",
+          "משחקון קטן",
+          "חמישה על חמישה"
+        ],
+        "en": [
+          "5v5",
+          "5 v 5",
+          "five-a-side",
+          "small SSG",
+          "five v five",
+          "5 on 5"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "ip-play-forward",
+        "ip-spread-out",
+        "oop-protect-goal",
+        "ip-1v1-attack"
+      ]
+    },
+    {
+      "id": "ssg-7v7",
+      "categoryId": "small-sided-games",
+      "label": {
+        "he": "משחקון 7 נגד 7",
+        "en": "7v7 small-sided game"
+      },
+      "definition": {
+        "he": "משחק 7 נגד 7: ברירת המחדל ב-U9–U10 (פורמט הליגה), ואופציית אימון ב-U11–U12.",
+        "en": "A 7v7 game: the default at U9–U10 (the league format), and a training option at U11–U12."
+      },
+      "synonyms": {
+        "he": [
+          "7 נגד 7",
+          "7v7",
+          "שבעה נגד שבעה",
+          "שבעה על שבעה"
+        ],
+        "en": [
+          "7v7",
+          "7 v 7",
+          "seven-a-side",
+          "seven v seven",
+          "7 on 7"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "ip-play-forward",
+        "ip-play-out-from-back",
+        "ip-spread-out",
+        "oop-protect-goal",
+        "oop-make-compact"
+      ]
+    },
+    {
+      "id": "ssg-9v9",
+      "categoryId": "small-sided-games",
+      "label": {
+        "he": "משחקון 9 נגד 9",
+        "en": "9v9 small-sided game"
+      },
+      "definition": {
+        "he": "משחק 9 נגד 9: ברירת המחדל ב-U11–U12 (פורמט הליגה). ב-U13 זה פורמט אימון / נפילה לצד 11 נגד 11 ו-phase of play.",
+        "en": "A 9v9 game: the default at U11–U12 (the league format). At U13 it is a training / fallback format alongside 11v11 and phase of play."
+      },
+      "synonyms": {
+        "he": [
+          "9 נגד 9",
+          "9v9",
+          "תשעה נגד תשעה",
+          "תשעה על תשעה"
+        ],
+        "en": [
+          "9v9",
+          "9 v 9",
+          "nine-a-side",
+          "nine v nine",
+          "9 on 9"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "ip-build-up-own-half",
+        "ip-create-chances",
+        "oop-prevent-build-up",
+        "oop-make-compact"
+      ]
+    },
+    {
+      "id": "directional-conditioned-ssg",
+      "categoryId": "small-sided-games",
+      "label": {
+        "he": "משחקון כיווני עם תנאים",
+        "en": "Directional conditioned SSG"
+      },
+      "definition": {
+        "he": "משחק לשערים או ליעדים, עם תנאי אחד שמחזק את נושא האימון (למשל חובה לגעת באגף, שער מיתרון שווה יותר). לא להעמיס חוקים.",
+        "en": "A game to goals or targets, with one condition that reinforces the session topic (for example a touch in the wide channel, or extra points for a goal from an overload). Do not overload the rules."
+      },
+      "synonyms": {
+        "he": [
+          "משחקון כיווני",
+          "משחק עם תנאי",
+          "משחק מותנה",
+          "conditioned game",
+          "שערים קטנים",
+          "משחקון עם חוק",
+          "משחק לשערים עם תנאי"
+        ],
+        "en": [
+          "directional SSG",
+          "conditioned game",
+          "conditioned SSG",
+          "rules to goals",
+          "small goals",
+          "conditioned small sided game",
+          "SSG with a rule"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "ip-play-forward",
+        "ip-create-overload",
+        "ip-width",
+        "oop-protect-goal"
+      ]
+    },
+    {
+      "id": "possession-ssg",
+      "categoryId": "small-sided-games",
+      "label": {
+        "he": "משחקון החזקה (לא כיווני)",
+        "en": "Possession SSG (non-directional)"
+      },
+      "definition": {
+        "he": "שמירת כדור במגרש גדול יותר מרונדו, לעיתים בלי שערים, עם נטרלים. צריך סיבה משחקית (למשוך לחץ, לשנות קצב) ולא להחליף משחק כיווני כבלוק הסיום.",
+        "en": "Keep-ball on a larger pitch than a rondo, sometimes without goals, with neutrals. It needs a game reason (to draw a press, to change tempo) and should not replace a directional game as the closing block."
+      },
+      "synonyms": {
+        "he": [
+          "משחק החזקה",
+          "פוזשן גדול",
+          "בלי שערים",
+          "נייטרלים",
+          "משחק החזקה גדול"
+        ],
+        "en": [
+          "possession SSG",
+          "non-directional SSG",
+          "keep-ball game",
+          "neutrals",
+          "large possession game"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-create-passing-options",
+        "ip-spread-out",
+        "ip-change-pace",
+        "ip-tempo"
+      ]
+    },
+    {
+      "id": "box-finishing",
+      "categoryId": "finishing",
+      "label": {
+        "he": "סיום ברחבה",
+        "en": "Box finishing"
+      },
+      "definition": {
+        "he": "סיום מאזור הרחבה אחרי קבלה, חיתוך, כדור חוזר או קאטבק — עם תנועה לשטחים שונים, לא רק בעיטה ממקום קבוע.",
+        "en": "Finishing from the box after a receive, a cut, a rebound or a cut-back — with movement into different spaces, not only a shot from a fixed spot."
+      },
+      "synonyms": {
+        "he": [
+          "סיום ברחבה",
+          "ברחבה",
+          "כדור חוזר",
+          "ריבאונד",
+          "קאטבק",
+          "לסיים מתוך הרחבה"
+        ],
+        "en": [
+          "box finishing",
+          "in the box",
+          "rebound",
+          "cut-back finish",
+          "poacher",
+          "finishing in the box"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-finish",
+        "ip-shoot",
+        "ip-score-goals",
+        "ip-cutback",
+        "ip-zone-14"
+      ]
+    },
+    {
+      "id": "crossing-and-finishing",
+      "categoryId": "finishing",
+      "label": {
+        "he": "הגבהה וסיום",
+        "en": "Crossing and finishing"
+      },
+      "definition": {
+        "he": "הגעה לאגף, הגבהה או קאטבק, וכניסות לרחבה לעמדות שונות — תוקפים ומגינים פעילים.",
+        "en": "Arriving on the flank, a cross or a cut-back, and box runs into different zones — with attackers and defenders both active."
+      },
+      "synonyms": {
+        "he": [
+          "הרמה וסיום",
+          "קרוס וסיום",
+          "סיום מהאגף",
+          "כניסות לרחבה",
+          "להרים ולסיים",
+          "סיום מהרמה"
+        ],
+        "en": [
+          "crossing and finishing",
+          "cross and finish",
+          "wide finishing",
+          "deliveries into the box",
+          "cross and finish session"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-crossing",
+        "ip-cutback",
+        "ip-width",
+        "ip-finish",
+        "ip-forward-runs",
+        "ip-create-chances"
+      ]
+    },
+    {
+      "id": "combination-to-finish",
+      "categoryId": "finishing",
+      "label": {
+        "he": "שילוב לסיום",
+        "en": "Combination to a finish"
+      },
+      "definition": {
+        "he": "1-2, קיר או שחקן שלישי שמסתיימים בבעיטה — הקשר בין משחק משולב לבין הבקעה.",
+        "en": "A one-two, a wall pass or a third man that ends in a shot — the link between combination play and scoring."
+      },
+      "synonyms": {
+        "he": [
+          "שילוב לסיום",
+          "וואן-טו לסיום",
+          "שחקן שלישי לסיום",
+          "משחק משולב לסיום"
+        ],
+        "en": [
+          "combination to finish",
+          "one-two to finish",
+          "third man to shoot",
+          "combine and finish"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-combination-play",
+        "ip-third-man",
+        "ip-finish",
+        "ip-create-chances",
+        "ip-zone-14"
+      ]
+    },
+    {
+      "id": "finishing-under-pressure",
+      "categoryId": "finishing",
+      "label": {
+        "he": "סיום תחת לחץ וזמן",
+        "en": "Finishing under pressure and time"
+      },
+      "definition": {
+        "he": "סיום עם הגנה פעילה ושעון (למשל «4 שניות להכרעה» בדוגמה של אורן): החלטה מהירה, תנועה בלי כדור, ותחרותיות.",
+        "en": "Finishing against a live defence and a clock (for example Oran's '4 seconds to decide'): a quick decision, movement off the ball, and competitiveness."
+      },
+      "synonyms": {
+        "he": [
+          "סיום תחת לחץ",
+          "סיום מהיר",
+          "4 שניות",
+          "שעון",
+          "הכרעה מהירה",
+          "לסיים נגד הגנה",
+          "סיום עם שעון"
+        ],
+        "en": [
+          "finishing under pressure",
+          "timed finishing",
+          "quick finish",
+          "four seconds",
+          "end-product under pressure",
+          "finish under pressure"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "transitionDefenceToAttack"
+      ],
+      "principleIds": [
+        "ip-finish",
+        "ip-change-pace",
+        "tda-few-touches-forward",
+        "tda-attack-before-they-recover"
+      ]
+    },
+    {
+      "id": "shot-stopping",
+      "categoryId": "goalkeeping",
+      "label": {
+        "he": "עצירות ובעיטות לשער",
+        "en": "Shot-stopping"
+      },
+      "definition": {
+        "he": "עמדת מוצא, צעדים, ידיים ורגליים, בעיטות ממרחק ומקרוב, וכדורים חוזרים — בתוך תרחיש, לא רק בעיטות חוזרות בתור.",
+        "en": "Starting position, footwork, hands and feet, shots from distance and close in, and rebounds — inside a scenario, not only repeated shots in a queue."
+      },
+      "synonyms": {
+        "he": [
+          "עצירות",
+          "שוט סטופינג",
+          "לתפוס כדור",
+          "להדוף",
+          "כדור חוזר",
+          "עצירת בעיטות"
+        ],
+        "en": [
+          "shot-stopping",
+          "shot stopping",
+          "diving",
+          "handling",
+          "rebounds",
+          "stopping shots"
+        ]
+      },
+      "gameMoments": [
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "oop-protect-goal",
+        "oop-prevent-scoring"
+      ]
+    },
+    {
+      "id": "one-v-one-and-sweeper",
+      "categoryId": "goalkeeping",
+      "label": {
+        "he": "1 נגד 1 ויציאה מהשער",
+        "en": "1v1 and sweeper-keeper"
+      },
+      "definition": {
+        "he": "יציאה נכונה מול חלוץ, הקטנת הזווית, וסגירת כדורים מאחורי קו ההגנה כשהקו גבוה.",
+        "en": "Coming out correctly against a striker, narrowing the angle, and sweeping balls in behind when the line is high."
+      },
+      "synonyms": {
+        "he": [
+          "שוער 1 נגד 1",
+          "יציאה מהשער",
+          "סוויפר",
+          "sweeper keeper",
+          "לצאת על חלוץ",
+          "שוער מול חלוץ",
+          "יציאות של שוער"
+        ],
+        "en": [
+          "goalkeeper 1v1",
+          "coming off the line",
+          "sweeper-keeper",
+          "sweeper keeper",
+          "narrow the angle",
+          "keeper 1v1",
+          "sweeper keeper work"
+        ]
+      },
+      "gameMoments": [
+        "outOfPossession",
+        "inPossession"
+      ],
+      "principleIds": [
+        "oop-protect-goal",
+        "oop-prevent-scoring"
+      ]
+    },
+    {
+      "id": "distribution-and-build-up",
+      "categoryId": "goalkeeping",
+      "label": {
+        "he": "מסירות ובנייה מהשוער",
+        "en": "Distribution and build-up from the goalkeeper"
+      },
+      "definition": {
+        "he": "משחק רגליים וידיים: מסירה קצרה, בינונית וארוכה, קבלת כדור חזרה, והחלטה תחת לחץ מתי לבנות ומתי לשחק ארוך.",
+        "en": "Feet and hands: short, medium and long distribution, receiving a back-pass, and the decision under pressure of when to build and when to go long."
+      },
+      "synonyms": {
+        "he": [
+          "משחק רגליים",
+          "מסירת שוער",
+          "הוצאת שוער",
+          "בנייה מהשוער",
+          "distribution",
+          "משחק רגליים לשוער"
+        ],
+        "en": [
+          "goalkeeper distribution",
+          "playing from the back",
+          "goalkeeper with the feet",
+          "back-pass",
+          "go long",
+          "keeper with feet",
+          "distribute from the back"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "setPieces"
+      ],
+      "principleIds": [
+        "ip-play-out-from-back",
+        "ip-create-passing-options",
+        "sp-goal-kicks"
+      ]
+    },
+    {
+      "id": "crosses-and-area-command",
+      "categoryId": "goalkeeping",
+      "label": {
+        "he": "הגבהות ושליטה ברחבה",
+        "en": "Crosses and command of the area"
+      },
+      "definition": {
+        "he": "החלטה לצאת או להישאר, תפיסה או הדיפה, ארגון ההגנה ברחבה, ותקשורת.",
+        "en": "The decision to come or stay, a catch or a punch, organising the defence in the box, and communication."
+      },
+      "synonyms": {
+        "he": [
+          "שליטה ברחבה",
+          "יציאה להרמה",
+          "לתפוס הרמה",
+          "ארגון רחבה",
+          "punch",
+          "שוער על הרמות"
+        ],
+        "en": [
+          "command of the box",
+          "claim the cross",
+          "punch",
+          "come for the cross",
+          "area dominance",
+          "claiming crosses"
+        ]
+      },
+      "gameMoments": [
+        "outOfPossession",
+        "setPieces"
+      ],
+      "principleIds": [
+        "oop-protect-goal",
+        "oop-prevent-scoring",
+        "sp-corner-defend"
+      ]
+    },
+    {
+      "id": "goalkeeper-in-team-play",
+      "categoryId": "goalkeeping",
+      "label": {
+        "he": "השוער במשחק הקבוצה",
+        "en": "The goalkeeper in team play"
+      },
+      "definition": {
+        "he": "שילוב השוער באימון קבוצה: בנייה, קו גבוה, מצבים נייחים ומעברים — לא רק תחנת שוער בצד המגרש.",
+        "en": "Integrating the goalkeeper into the team session: build-up, a high line, set pieces and transitions — not only a goalkeeper station at the side of the pitch."
+      },
+      "synonyms": {
+        "he": [
+          "שוער במשחק",
+          "שילוב שוער",
+          "שוער כחלק מהקבוצה",
+          "לשלב את השוער באימון",
+          "שוער כשחקן שדה",
+          "שוער במשחק הקבוצה",
+          "השוער במשחק הקבוצתי",
+          "שוער כחלק מהמשחק"
+        ],
+        "en": [
+          "integrated goalkeeper",
+          "goalkeeper in the team",
+          "GK in the session",
+          "gk in the team session",
+          "goalkeeper in team play",
+          "goalkeeper as part of team play",
+          "keeper in team play",
+          "goalkeeper as an extra outfield player",
+          "sweeper keeper in team play",
+          "goalkeeper as part of the team"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence",
+        "setPieces"
+      ],
+      "principleIds": [
+        "ip-play-out-from-back",
+        "oop-protect-goal",
+        "tda-attack-quickly",
+        "tad-recover-shape"
+      ]
+    },
+    {
+      "id": "aerobic-with-ball",
+      "categoryId": "ball-conditioning",
+      "label": {
+        "he": "סבולת עם כדור",
+        "en": "Aerobic work with the ball"
+      },
+      "definition": {
+        "he": "עומס אירובי דרך משחקונים או רצף מצבים עם כדור, עם יחסי עבודה-מנוחה ברורים — לא ריצת חימום ארוכה בלי כדור.",
+        "en": "An aerobic load through small-sided games or a sequence of on-the-ball situations, with clear work-rest ratios — not a long ball-less warm-up run."
+      },
+      "synonyms": {
+        "he": [
+          "סבולת עם כדור",
+          "אירובי עם כדור",
+          "כושר אירובי",
+          "סבולת דרך משחק"
+        ],
+        "en": [
+          "aerobic with the ball",
+          "endurance with the ball",
+          "fitness SSG",
+          "aerobic games"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "ip-change-pace",
+        "oop-stay-involved"
+      ]
+    },
+    {
+      "id": "speed-repeated-sprint-with-ball",
+      "categoryId": "ball-conditioning",
+      "label": {
+        "he": "מהירות וחזרתיות עם כדור",
+        "en": "Speed and repeated sprints with the ball"
+      },
+      "definition": {
+        "he": "פעולות מהירות ואיכותיות עם כדור (פריצה, מסירה לעומק, ריצת חזרה) ומנוחה מספקת בין מאמצים. נפח נמוך, איכות גבוהה.",
+        "en": "High-quality speed actions with the ball (a break, a ball in behind, a recovery run) and enough rest between efforts. Low volume, high quality."
+      },
+      "synonyms": {
+        "he": [
+          "מהירות עם כדור",
+          "ספרינטים עם כדור",
+          "חזרתיות",
+          "speed day"
+        ],
+        "en": [
+          "speed with the ball",
+          "repeated sprints",
+          "speed endurance with the ball",
+          "explosive actions",
+          "sprint work with the ball"
+        ]
+      },
+      "gameMoments": [
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence",
+        "inPossession"
+      ],
+      "principleIds": [
+        "tda-attack-quickly",
+        "tda-look-play-run-forward",
+        "tad-recovery-runs",
+        "ip-forward-runs"
+      ]
+    },
+    {
+      "id": "strength-cod-with-ball",
+      "categoryId": "ball-conditioning",
+      "label": {
+        "he": "האצות ושינוי כיוון עם כדור",
+        "en": "Accelerations and changes of direction with the ball"
+      },
+      "definition": {
+        "he": "עומס של האצות, בלימות ושינוי כיוון במרחבים קטנים עם כדור (רונדו אינטנסיבי, משחקונים צפופים, דו-קרבות) — לא חדר כושר כתחליף לאימון כדורגל ב-U9–U16.",
+        "en": "A load of accelerations, decelerations and changes of direction in small spaces with the ball (an intense rondo, tight SSGs, duels) — not a gym session as a substitute for football training at U9–U16."
+      },
+      "synonyms": {
+        "he": [
+          "שינוי כיוון",
+          "האצות",
+          "כוח עם כדור",
+          "COD",
+          "משחקים במרחב קטן",
+          "שינוי כיוון עם כדור"
+        ],
+        "en": [
+          "accelerations with the ball",
+          "change of direction",
+          "COD",
+          "strength day with the ball",
+          "tight spaces",
+          "COD with a ball"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "ip-change-pace",
+        "ip-1v1-attack",
+        "oop-pressure"
+      ]
+    },
+    {
+      "id": "defensive-line",
+      "categoryId": "positional-unit",
+      "label": {
+        "he": "קו ההגנה",
+        "en": "Defensive line"
+      },
+      "definition": {
+        "he": "עבודת הקו: גובה, הטיית צד, החלפות, יציאה למצב נבדל (מ-U13, בפורמט שיש בו נבדל), בניית משחק מאחור, ו־rest defence.",
+        "en": "Work of the line: height, shifting, switches, holding or dropping the offside line (from U13, in a format that has offside), building from the back, and rest defence."
+      },
+      "synonyms": {
+        "he": [
+          "קו הגנה",
+          "קו האחורי",
+          "רביעייה",
+          "back four",
+          "בלמים ומגנים",
+          "הטיית הגנה",
+          "עבודת הקו האחורי"
+        ],
+        "en": [
+          "defensive line",
+          "back line",
+          "back four",
+          "back three",
+          "defensive unit",
+          "the line",
+          "work with the back line"
+        ]
+      },
+      "gameMoments": [
+        "outOfPossession",
+        "inPossession",
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "oop-make-compact",
+        "oop-keep-compact",
+        "oop-cover",
+        "oop-balance",
+        "ip-play-out-from-back",
+        "tad-rest-defence",
+        "tad-deny-space-behind"
+      ]
+    },
+    {
+      "id": "midfield-unit",
+      "categoryId": "positional-unit",
+      "label": {
+        "he": "יחידת הקישור",
+        "en": "Midfield unit"
+      },
+      "definition": {
+        "he": "קשרים כגוש: זוויות לבנייה, משחק בין הקווים, סגירת המרכז, טריגרים ללחץ, ותמיכה בשני המעברים.",
+        "en": "Midfielders as a unit: angles for the build-up, play between the lines, closing the centre, pressing triggers, and support in both transitions."
+      },
+      "synonyms": {
+        "he": [
+          "קישור",
+          "קשרים",
+          "ציר",
+          "מספר 6",
+          "מספר 8",
+          "מספר 10",
+          "midfield unit",
+          "עבודת הקישור"
+        ],
+        "en": [
+          "midfield unit",
+          "midfield",
+          "double pivot",
+          "number 6",
+          "number 8",
+          "number 10",
+          "midfield line work"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "ip-create-passing-options",
+        "ip-third-man",
+        "ip-zone-14",
+        "oop-pressure-cover-balance",
+        "oop-pressing-triggers",
+        "tda-play-forward-on-regain",
+        "tad-immediate-counterpress"
+      ]
+    },
+    {
+      "id": "front-line",
+      "categoryId": "positional-unit",
+      "label": {
+        "he": "קו ההתקפה",
+        "en": "Front line"
+      },
+      "definition": {
+        "he": "חלוצים וקיצוניים כיחידה: לחץ מלפנים, תנועה בלי כדור, כניסות לרחבה, משחק עם הגב לשער, וסיום.",
+        "en": "Forwards and wide attackers as a unit: pressing from the front, movement off the ball, box runs, play with the back to goal, and finishing."
+      },
+      "synonyms": {
+        "he": [
+          "קו התקפה",
+          "חלוצים",
+          "קיצוניים",
+          "לחץ מלפנים",
+          "כניסות לרחבה",
+          "עבודת החלוצים כקו"
+        ],
+        "en": [
+          "front line",
+          "forward line",
+          "attacking unit",
+          "front three",
+          "press from the front",
+          "forward line work"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack"
+      ],
+      "principleIds": [
+        "ip-create-chances",
+        "ip-forward-runs",
+        "ip-finish",
+        "ip-crossing",
+        "oop-pressing-triggers",
+        "oop-prevent-build-up",
+        "tda-attack-space-in-behind"
+      ]
+    },
+    {
+      "id": "by-position-centre-back",
+      "categoryId": "positional-unit",
+      "label": {
+        "he": "לפי עמדה: בלם",
+        "en": "By position: centre-back"
+      },
+      "definition": {
+        "he": "תפקיד הבלם: בנייה, כיסוי, דו-קרבות, תקשורת בקו, ומשחק אווירי בגיל המתאים.",
+        "en": "The centre-back's role: build-up, cover, duels, communication in the line, and aerial play at an appropriate age."
+      },
+      "synonyms": {
+        "he": [
+          "בלם",
+          "בלמים",
+          "סנטר בק",
+          "מספר 4",
+          "מספר 5",
+          "אימון בלמים"
+        ],
+        "en": [
+          "centre-back",
+          "center back",
+          "central defender",
+          "number 4",
+          "number 5",
+          "centre back session",
+          "cb work"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "ip-play-out-from-back",
+        "oop-cover",
+        "oop-protect-goal",
+        "oop-mark"
+      ]
+    },
+    {
+      "id": "by-position-full-back",
+      "categoryId": "positional-unit",
+      "label": {
+        "he": "לפי עמדה: מגן / מגן התקפי",
+        "en": "By position: full-back / wing-back"
+      },
+      "definition": {
+        "he": "תפקיד המגן: יציאה לבנייה, overlap או underlap, הגנה 1 נגד 1 באגף, וחזרה למבנה.",
+        "en": "The full-back's role: exiting in the build-up, an overlap or underlap, defending the 1v1 out wide, and recovering into shape."
+      },
+      "synonyms": {
+        "he": [
+          "מגן",
+          "מגן ימני",
+          "מגן שמאלי",
+          "ווינג בק",
+          "full-back",
+          "overlap",
+          "אימון מגנים",
+          "מגן אגפי",
+          "מגנים אגפיים",
+          "מגן צד",
+          "מגני צד"
+        ],
+        "en": [
+          "full-back",
+          "fullback",
+          "wing-back",
+          "right back",
+          "left back",
+          "overlap",
+          "full back session"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "ip-width",
+        "ip-crossing",
+        "ip-2v1",
+        "oop-pressure",
+        "tad-recovery-runs"
+      ]
+    },
+    {
+      "id": "by-position-central-midfield",
+      "categoryId": "positional-unit",
+      "label": {
+        "he": "לפי עמדה: קשר מרכזי",
+        "en": "By position: central midfielder"
+      },
+      "definition": {
+        "he": "תפקידי 6 / 8 / 10 לפי מודל הקבוצה: פנייה קדימה, הגנה על המרכז, חיבור בין קווים, ומסירה שוברת קו.",
+        "en": "The 6 / 8 / 10 roles according to the team's game model: a forward-facing body, protecting the centre, linking lines, and a line-breaking pass."
+      },
+      "synonyms": {
+        "he": [
+          "קשר",
+          "קשר מרכזי",
+          "קשר אחורי",
+          "קשר התקפי",
+          "מספר 6",
+          "מספר 8",
+          "מספר 10",
+          "אימון קשרים"
+        ],
+        "en": [
+          "central midfielder",
+          "defensive midfielder",
+          "number 6",
+          "number 8",
+          "number 10",
+          "pivot",
+          "cm session",
+          "midfielder session"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "ip-create-passing-options",
+        "ip-third-man",
+        "ip-zone-14",
+        "oop-cover",
+        "oop-pressing-triggers"
+      ]
+    },
+    {
+      "id": "by-position-winger",
+      "categoryId": "positional-unit",
+      "label": {
+        "he": "לפי עמדה: קיצוני / חלוץ צד",
+        "en": "By position: winger / wide forward"
+      },
+      "definition": {
+        "he": "תפקיד השחקן הרחב: 1 נגד 1, הגעה לקו, כניסה פנימה, לחץ באגף, וסיום.",
+        "en": "The wide player's role: 1v1, reaching the byline, coming inside, pressing on the flank, and finishing."
+      },
+      "synonyms": {
+        "he": [
+          "קיצוני",
+          "חלוץ צד",
+          "אגפי",
+          "ווינגר",
+          "מספר 7",
+          "מספר 11",
+          "אימון קיצוניים"
+        ],
+        "en": [
+          "winger",
+          "wide forward",
+          "wide attacker",
+          "number 7",
+          "number 11",
+          "wingers session"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "ip-1v1-attack",
+        "ip-crossing",
+        "ip-cutback",
+        "ip-width",
+        "oop-pressure",
+        "ip-finish"
+      ]
+    },
+    {
+      "id": "by-position-striker",
+      "categoryId": "positional-unit",
+      "label": {
+        "he": "לפי עמדה: חלוץ",
+        "en": "By position: striker"
+      },
+      "definition": {
+        "he": "תפקיד החלוץ: תנועה ברחבה, משחק עם הגב לשער, טריגר ללחץ, וסיום.",
+        "en": "The striker's role: movement in the box, play with the back to goal, a pressing trigger, and finishing."
+      },
+      "synonyms": {
+        "he": [
+          "חלוץ",
+          "חלוץ מרכזי",
+          "מספר 9",
+          "סטרייקר",
+          "אימון חלוצים"
+        ],
+        "en": [
+          "striker",
+          "centre-forward",
+          "number 9",
+          "centre forward",
+          "strikers session"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "ip-finish",
+        "ip-forward-runs",
+        "oop-pressing-triggers",
+        "ip-create-chances"
+      ]
+    },
+    {
+      "id": "md-minus-4",
+      "categoryId": "match-day-minus",
+      "label": {
+        "he": "ארבעה ימים לפני המשחק",
+        "en": "MD-4"
+      },
+      "definition": {
+        "he": "יום רחוק יחסית מהמשחק הבא, אחרי התאוששות. בדפוס נפוץ לשבוע של משחק אחד: מרחבים קטנים יותר, האצות ושינוי כיוון, רונדו ומשחקונים צפופים, בנושא משחקי של הקבוצה. לא חובה לקרוא לזה «יום כוח».",
+        "en": "A day relatively far from the next match, after recovery. In a common one-match-week pattern: smaller spaces, accelerations and changes of direction, rondos and tight SSGs, on a team game topic. It is not mandatory to call this a 'strength day'."
+      },
+      "synonyms": {
+        "he": [
+          "MD-4",
+          "מחר מינוס 4",
+          "ארבעה ימים לפני משחק",
+          "יום כוח",
+          "ארבעה ימים לפני"
+        ],
+        "en": [
+          "MD-4",
+          "MD minus 4",
+          "four days before the match",
+          "strength day",
+          "four days out"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "ip-create-passing-options",
+        "tad-press-after-loss"
+      ]
+    },
+    {
+      "id": "md-minus-3",
+      "categoryId": "match-day-minus",
+      "label": {
+        "he": "שלושה ימים לפני המשחק",
+        "en": "MD-3"
+      },
+      "definition": {
+        "he": "יום רכישה עיקרי בדפוס נפוץ: מרחבים גדולים יותר, נפח ואינטנסיביות גבוהים יחסית, טקטיקה קבוצתית ומעברים — עדיין סביב נושא משחקי, לא ריצה בלי כדור.",
+        "en": "The main acquisition day in a common pattern: larger spaces, relatively high volume and intensity, team tactics and transitions — still around a game topic, not ball-less running."
+      },
+      "synonyms": {
+        "he": [
+          "MD-3",
+          "מחר מינוס 3",
+          "שלושה ימים לפני משחק",
+          "יום סבולת",
+          "שלושה ימים לפני"
+        ],
+        "en": [
+          "MD-3",
+          "MD minus 3",
+          "three days before the match",
+          "endurance day",
+          "three days out"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "ip-create-chances",
+        "oop-prevent-build-up",
+        "tda-attack-quickly",
+        "tad-immediate-counterpress"
+      ]
+    },
+    {
+      "id": "md-minus-2",
+      "categoryId": "match-day-minus",
+      "label": {
+        "he": "יומיים לפני המשחק",
+        "en": "MD-2"
+      },
+      "definition": {
+        "he": "יום הורדת נפח בדפוס נפוץ: איכות פעולה, מהירות, תיקונים טקטיים, ולעיתים התחלת מצבים נייחים. מאמנים חולקים על מידת העומס ביום הזה (FIFA, אסנר).",
+        "en": "A volume-reduction day in a common pattern: quality of action, speed, tactical fine-tuning, and sometimes the start of set-piece work. Coaches disagree on how hard this day should be (FIFA, Aznar)."
+      },
+      "synonyms": {
+        "he": [
+          "MD-2",
+          "מחר מינוס 2",
+          "יומיים לפני משחק",
+          "יום מהירות",
+          "יומיים לפני"
+        ],
+        "en": [
+          "MD-2",
+          "MD minus 2",
+          "two days before the match",
+          "speed day",
+          "taper",
+          "two days out"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "setPieces",
+        "transitionDefenceToAttack"
+      ],
+      "principleIds": [
+        "ip-change-pace",
+        "sp-corners",
+        "tda-play-forward-fast"
+      ]
+    },
+    {
+      "id": "md-minus-1",
+      "categoryId": "match-day-minus",
+      "label": {
+        "he": "יום לפני המשחק",
+        "en": "MD-1"
+      },
+      "definition": {
+        "he": "יום לפני המשחק: אימון קצר, עומס נמוך, הפעלה, רענון אסטרטגי ומצבים נייחים. בלי נפח גבוה ובלי תרגילים חדשים מורכבים.",
+        "en": "The day before the match: a short, low-load session, activation, a strategic refresh and set pieces. No high volume and no new, complex exercises."
+      },
+      "synonyms": {
+        "he": [
+          "MD-1",
+          "מחר מינוס 1",
+          "ערב משחק",
+          "יום לפני משחק",
+          "הפעלה לפני משחק",
+          "יום לפני המשחק"
+        ],
+        "en": [
+          "MD-1",
+          "MD minus 1",
+          "eve of the game",
+          "pre-match",
+          "activation",
+          "day before the match",
+          "the day before the game"
+        ]
+      },
+      "gameMoments": [
+        "setPieces",
+        "inPossession",
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "sp-corners",
+        "sp-free-kicks",
+        "sp-throw-ins",
+        "ip-create-chances",
+        "oop-protect-goal"
+      ]
+    },
+    {
+      "id": "md-plus-1",
+      "categoryId": "match-day-minus",
+      "label": {
+        "he": "יום אחרי המשחק",
+        "en": "MD+1"
+      },
+      "definition": {
+        "he": "היום שאחרי המשחק: התאוששות פעילה לשחקנים ששיחקו דקות רבות, ולעיתים השלמת עומס לשחקנים ששיחקו מעט. עם כדור ובנפח נמוך; בלי מפורמט 11 נגד 11 מלא.",
+        "en": "The day after the match: active recovery for players who played many minutes, and sometimes a top-up for those who played few. With a ball and at low volume; not a full 11v11."
+      },
+      "synonyms": {
+        "he": [
+          "MD+1",
+          "מחר פלוס 1",
+          "יום אחרי משחק",
+          "התאוששות פעילה",
+          "יום אחרי המשחק"
+        ],
+        "en": [
+          "MD+1",
+          "MD plus 1",
+          "day after the match",
+          "active recovery",
+          "regeneration",
+          "the day after the game"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence",
+        "setPieces"
+      ],
+      "principleIds": []
+    },
+    {
+      "id": "recovery",
+      "categoryId": "match-day-minus",
+      "label": {
+        "he": "יום התאוששות",
+        "en": "Recovery"
+      },
+      "definition": {
+        "he": "מפגש שעיקרו התאוששות: עבודה קלה עם כדור, ניידות, ומשחק בנפח נמוך. יכול לחפוף ל-MD+1 או לעמוד בנפרד (למשל אחרי משחק באמצע שבוע). MD+2 בדפוס נפוץ הוא לעיתים יום מנוחה — לא בהכרח אימון במאגר.",
+        "en": "A session whose main aim is recovery: light work with a ball, mobility, and a low-volume game. It may overlap with MD+1 or stand alone (for example after a midweek match). In a common pattern MD+2 is often a rest day — not necessarily a library session."
+      },
+      "synonyms": {
+        "he": [
+          "התאוששות",
+          "ריקברי",
+          "recovery",
+          "רגנרציה",
+          "MD+2",
+          "יום מנוחה",
+          "יום התאוששות"
+        ],
+        "en": [
+          "recovery",
+          "regeneration",
+          "active recovery",
+          "MD+2",
+          "rest day",
+          "recovery day"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence",
+        "setPieces"
+      ],
+      "principleIds": []
+    },
+    {
+      "id": "scanning",
+      "categoryId": "perception-decision-making",
+      "label": {
+        "he": "סריקה",
+        "en": "Scanning"
+      },
+      "definition": {
+        "he": "מבט מחוץ לכדור לפני ואחרי המגע: איפה החברים, איפה היריב, לאן הפנוי. מתורגל ברונדו, בקבלה בין קווים ובבנייה.",
+        "en": "A look away from the ball before and after the touch: where teammates are, where the opponent is, where the space is. Trained in a rondo, in receiving between the lines, and in the build-up."
+      },
+      "synonyms": {
+        "he": [
+          "סריקה",
+          "סקאנינג",
+          "להביט מסביב",
+          "לבדוק כתף",
+          "shoulder check",
+          "לסרוק לפני הקבלה"
+        ],
+        "en": [
+          "scanning",
+          "scan",
+          "shoulder check",
+          "check your shoulder",
+          "look away from the ball",
+          "scan before you receive"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "ip-create-passing-options",
+        "ip-play-forward",
+        "ip-support-angles"
+      ]
+    },
+    {
+      "id": "decision-making",
+      "categoryId": "perception-decision-making",
+      "label": {
+        "he": "קבלת החלטות",
+        "en": "Decision-making"
+      },
+      "definition": {
+        "he": "הבחירה בזמן אמת: מסירה, כדרור או בעיטה; לשחק מהר או למשוך; לתקוף או לאבטח. האימון יוצר בעיות, לא פתרונות מוכתבים מראש.",
+        "en": "The live choice: pass, dribble or shoot; play quickly or draw the opponent; attack or secure the ball. The session poses problems; it does not prescribe the answer in advance."
+      },
+      "synonyms": {
+        "he": [
+          "קבלת החלטות",
+          "החלטה",
+          "מתי למסור",
+          "מתי לכדרר",
+          "מתי לבעוט",
+          "לבחור נכון"
+        ],
+        "en": [
+          "decision-making",
+          "decision making",
+          "when to pass",
+          "when to dribble",
+          "when to shoot",
+          "choices",
+          "better decisions on the ball"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "ip-play-forward",
+        "ip-create-overload",
+        "ip-change-pace",
+        "tda-secure-possession",
+        "tda-attack-quickly"
+      ]
+    },
+    {
+      "id": "recognising-cues-and-triggers",
+      "categoryId": "perception-decision-making",
+      "label": {
+        "he": "זיהוי רמזים וטריגרים",
+        "en": "Recognising cues and triggers"
+      },
+      "definition": {
+        "he": "מתי ללחוץ, מתי ההתקפה המהירה פתוחה, מתי הכדור הלא מדויק הוא סימן לחטוף — קריאה משותפת, לא אילתור של שחקן אחד.",
+        "en": "When to press, when the fast break is on, when a poor pass is the cue to steal the ball — a shared read, not one player's improvisation."
+      },
+      "synonyms": {
+        "he": [
+          "טריגרים",
+          "סימני לחיצה",
+          "רמזים",
+          "מתי ללחוץ",
+          "ההתקפה פתוחה",
+          "מתי יש טריגר",
+          "לקרוא את הסימן"
+        ],
+        "en": [
+          "pressing triggers",
+          "cues",
+          "triggers",
+          "when to press",
+          "the break is on",
+          "recognition",
+          "recognise the trigger",
+          "when the cue is on"
+        ]
+      },
+      "gameMoments": [
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "oop-pressing-triggers",
+        "tda-exploit-disorganisation",
+        "tda-attack-before-they-recover",
+        "tad-nearest-player-presses"
+      ]
+    },
+    {
+      "id": "body-shape-and-orientation",
+      "categoryId": "perception-decision-making",
+      "label": {
+        "he": "מבנה גוף וכיוון",
+        "en": "Body shape and orientation"
+      },
+      "definition": {
+        "he": "גוף פתוח לקבלת כדור, זווית הגנה, פתיחת פרופיל לסריקה, והכנה למגע הבא — הבסיס הגופני לסריקה ולהחלטה.",
+        "en": "An open body to receive, a defensive angle, opening the profile to scan, and preparing the next touch — the physical basis of scanning and of the decision."
+      },
+      "synonyms": {
+        "he": [
+          "מבנה גוף",
+          "גוף פתוח",
+          "זווית",
+          "אוריינטציה",
+          "body shape",
+          "פרופיל פתוח",
+          "לפתוח את הגוף"
+        ],
+        "en": [
+          "body shape",
+          "open body",
+          "orientation",
+          "hip orientation",
+          "side on",
+          "open profile",
+          "open your body"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "ip-support-angles",
+        "tda-open-body-to-keep",
+        "tda-positive-first-touch",
+        "oop-pressure"
+      ]
+    },
+    {
+      "id": "fun-competitions",
+      "categoryId": "fun-games",
+      "label": {
+        "he": "משחקי תחרות קצרים",
+        "en": "Short competitive games"
+      },
+      "definition": {
+        "he": "משחק קצר עם ניקוד ברור, רוטציה מהירה וכולם פעילים — כמו «4 שניות להכרעה» בדוגמה של אורן. שומר על נושא האימון אבל נגמר בחיוך.",
+        "en": "A short game with clear scoring, fast rotation and everyone involved — like Oran's '4 seconds to decide'. It keeps the session topic but ends with a smile."
+      },
+      "synonyms": {
+        "he": [
+          "תחרות סיום",
+          "משחק גמר",
+          "ניקוד קבוצתי",
+          "4 שניות",
+          "P4",
+          "תחרות קצרה בסיום"
+        ],
+        "en": [
+          "end competition",
+          "mini tournament",
+          "team scoring",
+          "P4",
+          "fun competition",
+          "short competition to finish"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "transitionDefenceToAttack"
+      ],
+      "principleIds": [
+        "ip-score-goals",
+        "ip-finish",
+        "ip-1v1-attack"
+      ]
+    },
+    {
+      "id": "multi-goal-and-festival-games",
+      "categoryId": "fun-games",
+      "label": {
+        "he": "משחקים עם כמה שערים / פסטיבל",
+        "en": "Multi-goal and festival games"
+      },
+      "definition": {
+        "he": "משחקים קטנים על כמה מגרשים, כמה שערים, זמן נטו גבוה — לפי עקרון DFB (הנאה, עצמה, חזרה) ופסטיבלים בסילבוס UEFA C. כותבים מערך מקורי; לא מעתיקים את Funino או תרשימי DFB.",
+        "en": "Small games on several pitches, several goals, high net time — following the DFB principle (enjoyment, intensity, repetition) and festivals in the UEFA C syllabus. Write an original plan; do not copy Funino or DFB diagrams."
+      },
+      "synonyms": {
+        "he": [
+          "פסטיבל",
+          "כמה שערים",
+          "מיני שערים",
+          "funino",
+          "כמה מגרשים",
+          "זמן נטו",
+          "משחק עם כמה שערים"
+        ],
+        "en": [
+          "festival",
+          "multi-goal",
+          "mini goals",
+          "Funino",
+          "several pitches",
+          "high net time",
+          "festival games",
+          "many small goals"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession"
+      ],
+      "principleIds": [
+        "ip-play-forward",
+        "ip-score-goals",
+        "ip-spread-out",
+        "oop-protect-goal"
+      ]
+    },
+    {
+      "id": "free-play-inspired-games",
+      "categoryId": "fun-games",
+      "label": {
+        "he": "משחקים בהשראת משחק חופשי",
+        "en": "Free-play-inspired games"
+      },
+      "definition": {
+        "he": "משחק עם מעט חוקים, הרבה החלטות והנאה (עקרון «המשחק כמורה» / England DNA: play). עדיין עם מסגרת בטיחות וכולם פעילים, לא הפקרות.",
+        "en": "A game with few rules, many decisions and enjoyment (the 'game as teacher' / England DNA play principle). Still with a safety frame and everyone involved, not a free-for-all."
+      },
+      "synonyms": {
+        "he": [
+          "משחק חופשי",
+          "סטריט",
+          "כדורגל חופשי",
+          "play",
+          "לשחק כדי ללמוד",
+          "כדורגל רחוב"
+        ],
+        "en": [
+          "free play",
+          "street football",
+          "unstructured play",
+          "play as learning",
+          "just play",
+          "street-style play"
+        ]
+      },
+      "gameMoments": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence"
+      ],
+      "principleIds": [
+        "ip-play-forward",
+        "ip-create-overload",
+        "oop-steal-ball"
+      ]
+    }
+  ]
+}

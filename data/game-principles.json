@@ -1,0 +1,1065 @@
+{
+  "_schemaVersion": "1.0",
+  "_note": "Game-moment keys requested by the developer. Core principle names for in/out of possession come from U.S. Soccer Play-Practice-Play (attacking and defending player actions). UEFA C 2020 requires teaching basic principles of attacking, defending and transitions but does not publish this named list. Nested subPrinciples sit under each principle. Items tagged src-expert are coach-language expansions, not extra official lists. Transition moments were expanded (ids added only) using FIFA Training Centre defensive/attacking-transition pages, FIFA rest-defence analysis, England Football Learning transition defending, and a UEFA technical-report example of counter-pressing versus structure behind the ball. Added (ids only, 2026-11-06): ip-cutback, ip-zone-14, oop-pressing-triggers, oop-progressive-defending.",
+  "inPossession": {
+    "id": "inPossession",
+    "label": {
+      "he": "בהחזקת הכדור",
+      "en": "In possession"
+    },
+    "principles": [
+      {
+        "id": "ip-play-forward",
+        "label": {
+          "he": "להתקדם קדימה (מסירה או כדרור)",
+          "en": "Pass or dribble forward"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": [
+          {
+            "id": "ip-play-forward-pass",
+            "label": {
+              "he": "מסירה קדימה",
+              "en": "Pass forward"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp"
+            ]
+          },
+          {
+            "id": "ip-play-forward-dribble",
+            "label": {
+              "he": "כדרור קדימה",
+              "en": "Dribble forward"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp"
+            ]
+          },
+          {
+            "id": "ip-build-up-own-half",
+            "label": {
+              "he": "בנייה מהחצי שלנו",
+              "en": "Building up from own half"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp"
+            ]
+          },
+          {
+            "id": "ip-play-out-from-back",
+            "label": {
+              "he": "יציאה מאחור / משחק משוער",
+              "en": "Playing out from the back"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp",
+              "src-expert"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ip-spread-out",
+        "label": {
+          "he": "להתפרס",
+          "en": "Spread out"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": [
+          {
+            "id": "ip-width",
+            "label": {
+              "he": "רוחב",
+              "en": "Width"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp",
+              "src-expert"
+            ]
+          },
+          {
+            "id": "ip-depth",
+            "label": {
+              "he": "עומק",
+              "en": "Depth"
+            },
+            "sourceIds": [
+              "src-expert"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ip-create-passing-options",
+        "label": {
+          "he": "ליצור אפשרויות מסירה",
+          "en": "Create passing options"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": [
+          {
+            "id": "ip-support-angles",
+            "label": {
+              "he": "זוויות תמיכה",
+              "en": "Support angles"
+            },
+            "sourceIds": [
+              "src-expert"
+            ]
+          },
+          {
+            "id": "ip-third-man",
+            "label": {
+              "he": "שחקן שלישי",
+              "en": "Third-man support"
+            },
+            "sourceIds": [
+              "src-expert"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ip-support-attack",
+        "label": {
+          "he": "לתמוך בהתקפה",
+          "en": "Support the attack"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": [
+          {
+            "id": "ip-forward-runs",
+            "label": {
+              "he": "ריצות קדימה",
+              "en": "Forward runs"
+            },
+            "sourceIds": [
+              "src-expert"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ip-create-overload",
+        "label": {
+          "he": "ליצור עדיפות מספרית או 1 נגד 1",
+          "en": "Create a 2v1 or 1v1"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": [
+          {
+            "id": "ip-1v1-attack",
+            "label": {
+              "he": "1 נגד 1 בהתקפה",
+              "en": "Attacking 1v1"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp"
+            ]
+          },
+          {
+            "id": "ip-2v1",
+            "label": {
+              "he": "2 נגד 1",
+              "en": "2v1 overload"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ip-change-point-of-attack",
+        "label": {
+          "he": "שינוי נקודת ההתקפה",
+          "en": "Change the point of attack"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": [
+          {
+            "id": "ip-switch-play",
+            "label": {
+              "he": "העברת צד",
+              "en": "Switch play"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ip-change-pace",
+        "label": {
+          "he": "שינוי קצב / מקצב",
+          "en": "Change the pace/rhythm"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": [
+          {
+            "id": "ip-tempo",
+            "label": {
+              "he": "שליטה בקצב",
+              "en": "Tempo control"
+            },
+            "sourceIds": [
+              "src-expert"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ip-switch-positions",
+        "label": {
+          "he": "החלפת עמדות",
+          "en": "Switch positions"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": []
+      },
+      {
+        "id": "ip-create-chances",
+        "label": {
+          "he": "יצירת מצבים בחצי היריב",
+          "en": "Create chances in the opponent’s half"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": [
+          {
+            "id": "ip-combination-play",
+            "label": {
+              "he": "משחק משולב",
+              "en": "Combination play"
+            },
+            "sourceIds": [
+              "src-expert"
+            ]
+          },
+          {
+            "id": "ip-crossing",
+            "label": {
+              "he": "הגבהה",
+              "en": "Crossing"
+            },
+            "sourceIds": [
+              "src-expert"
+            ]
+          },
+          {
+            "id": "ip-cutback",
+            "label": {
+              "he": "cut-back (קאטבק)",
+              "en": "Cut-back from the byline"
+            },
+            "sourceIds": [
+              "src-fifa-cutback-2024",
+              "src-uefa-euro-2024-cutbacks"
+            ]
+          },
+          {
+            "id": "ip-zone-14",
+            "label": {
+              "he": "אזור 14 (הכיס המרכזי מול הרחבה)",
+              "en": "Zone 14 (central pocket outside the box)"
+            },
+            "sourceIds": [
+              "src-expert"
+            ],
+            "sourceNote": "Zone 14 is established coaching vocabulary for the central space just outside the opponent penalty area. No UEFA/FIFA document that numbers the pitch into Zone 14 was found; tagged expert. Distinct from UEFA's 'cutback zone' near the byline."
+          }
+        ]
+      },
+      {
+        "id": "ip-score-goals",
+        "label": {
+          "he": "כיבוש שערים",
+          "en": "Score goals"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": [
+          {
+            "id": "ip-shoot",
+            "label": {
+              "he": "בעיטה לשער",
+              "en": "Shoot"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp"
+            ]
+          },
+          {
+            "id": "ip-finish",
+            "label": {
+              "he": "סיום מול שער",
+              "en": "Finishing"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "outOfPossession": {
+    "id": "outOfPossession",
+    "label": {
+      "he": "מחוץ להחזקה / בהגנה",
+      "en": "Out of possession"
+    },
+    "principles": [
+      {
+        "id": "oop-protect-goal",
+        "label": {
+          "he": "להגן על השער",
+          "en": "Protect the goal"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": []
+      },
+      {
+        "id": "oop-steal-ball",
+        "label": {
+          "he": "לחטוף את הכדור",
+          "en": "Steal the ball"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": []
+      },
+      {
+        "id": "oop-make-compact",
+        "label": {
+          "he": "להתכווץ / ליצור קומפקטיות",
+          "en": "Make it compact"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": []
+      },
+      {
+        "id": "oop-keep-compact",
+        "label": {
+          "he": "לשמור על קומפקטיות",
+          "en": "Keep it compact"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": []
+      },
+      {
+        "id": "oop-pressure-cover-balance",
+        "label": {
+          "he": "לחץ, כיסוי ואיזון",
+          "en": "Pressure, cover, balance"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": [
+          {
+            "id": "oop-pressure",
+            "label": {
+              "he": "לחץ",
+              "en": "Pressure / press"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp"
+            ]
+          },
+          {
+            "id": "oop-cover",
+            "label": {
+              "he": "כיסוי",
+              "en": "Cover"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp"
+            ]
+          },
+          {
+            "id": "oop-balance",
+            "label": {
+              "he": "איזון הגנתי",
+              "en": "Balance"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp"
+            ]
+          },
+          {
+            "id": "oop-pressing-triggers",
+            "label": {
+              "he": "טריגרים ללחץ",
+              "en": "Pressing triggers"
+            },
+            "sourceIds": [
+              "src-fifa-zonal-progressive",
+              "src-fifa-mid-block"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oop-outnumber",
+        "label": {
+          "he": "עדיפות מספרית בהגנה",
+          "en": "Outnumber the opponent"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": []
+      },
+      {
+        "id": "oop-stay-involved",
+        "label": {
+          "he": "להישאר מעורב",
+          "en": "Stay involved"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": []
+      },
+      {
+        "id": "oop-mark",
+        "label": {
+          "he": "שמירה על שחקן או על אזור",
+          "en": "Mark the player / mark the area"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": [
+          {
+            "id": "oop-mark-player",
+            "label": {
+              "he": "שמירה אישית",
+              "en": "Mark the player"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp"
+            ]
+          },
+          {
+            "id": "oop-mark-area",
+            "label": {
+              "he": "הגנה אזורית",
+              "en": "Mark the area / zonal defending"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oop-prevent-build-up",
+        "label": {
+          "he": "למנוע מהיריב לבנות מהחצי שלו",
+          "en": "Prevent the opponent from building up in their own half"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": []
+      },
+      {
+        "id": "oop-prevent-chances",
+        "label": {
+          "he": "למנוע יצירת מצבים בחצי שלנו",
+          "en": "Prevent the opponent from creating chances in our half"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": []
+      },
+      {
+        "id": "oop-prevent-scoring",
+        "label": {
+          "he": "למנוע מהיריב לכבוש",
+          "en": "Prevent the opponent from scoring"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": []
+      },
+      {
+        "id": "oop-progressive-defending",
+        "label": {
+          "he": "הגנה הדרגתית",
+          "en": "Progressive defending"
+        },
+        "sourceIds": [
+          "src-fifa-zonal-progressive"
+        ],
+        "subPrinciples": []
+      }
+    ]
+  },
+  "transitionAttackToDefence": {
+    "id": "transitionAttackToDefence",
+    "label": {
+      "he": "מעבר מהתקפה להגנה",
+      "en": "Transition: attack to defence"
+    },
+    "principles": [
+      {
+        "id": "tad-defend-immediately",
+        "label": {
+          "he": "להגן מהר ככל האפשר",
+          "en": "Defend as quickly as possible"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": [
+          {
+            "id": "tad-press-after-loss",
+            "label": {
+              "he": "לחץ מיידי אחרי איבוד",
+              "en": "Press immediately after losing the ball"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp",
+              "src-expert"
+            ]
+          },
+          {
+            "id": "tad-recover-shape",
+            "label": {
+              "he": "חזרה למבנה",
+              "en": "Recover shape"
+            },
+            "sourceIds": [
+              "src-expert"
+            ]
+          },
+          {
+            "id": "tad-delay",
+            "label": {
+              "he": "האטה / השהיה של ההתקפה",
+              "en": "Delay the counter"
+            },
+            "sourceIds": [
+              "src-expert"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tad-immediate-counterpress",
+        "label": {
+          "he": "לחץ מיידי אחרי איבוד",
+          "en": "Immediate counter-press"
+        },
+        "sourceIds": [
+          "src-fifa-defensive-transitions",
+          "src-fifa-reaction-losing-ball",
+          "src-uefa-uecl-2023-pressing",
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": [
+          {
+            "id": "tad-nearest-player-presses",
+            "label": {
+              "he": "השחקן הקרוב ביותר לוחץ מיד על נושא הכדור",
+              "en": "Nearest player presses the ball carrier immediately"
+            },
+            "sourceIds": [
+              "src-fifa-defensive-transitions",
+              "src-fifa-reaction-losing-ball"
+            ]
+          },
+          {
+            "id": "tad-close-space-options",
+            "label": {
+              "he": "לסגור מרחב ואפשרויות מסירה",
+              "en": "Close space and passing options"
+            },
+            "sourceIds": [
+              "src-fifa-reaction-losing-ball"
+            ]
+          },
+          {
+            "id": "tad-overnumber-on-loss",
+            "label": {
+              "he": "עדיפות מספרית סביב הכדור אחרי האיבוד",
+              "en": "Create a numerical advantage around the ball after the loss"
+            },
+            "sourceIds": [
+              "src-fifa-defensive-transitions"
+            ]
+          },
+          {
+            "id": "tad-force-poor-clearance",
+            "label": {
+              "he": "לאלץ מסירה גרועה או בעיטה לביטחון",
+              "en": "Force a poor pass or a safety-first clearance"
+            },
+            "sourceIds": [
+              "src-fifa-reaction-losing-ball"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tad-recover-or-delay",
+        "label": {
+          "he": "חזרה למבנה או השהיה",
+          "en": "Recover into shape or delay"
+        },
+        "sourceIds": [
+          "src-fifa-defensive-transitions",
+          "src-fa-england-defend-transition"
+        ],
+        "subPrinciples": [
+          {
+            "id": "tad-recovery-runs",
+            "label": {
+              "he": "ריצות חזרה מהירות",
+              "en": "Immediate recovery runs"
+            },
+            "sourceIds": [
+              "src-fa-england-defend-transition"
+            ]
+          },
+          {
+            "id": "tad-form-compact-block",
+            "label": {
+              "he": "לחזור לבלוק קומפקטי",
+              "en": "Recover into a compact defensive block"
+            },
+            "sourceIds": [
+              "src-fifa-defensive-transitions"
+            ]
+          },
+          {
+            "id": "tad-deny-space-behind",
+            "label": {
+              "he": "לשלול מרחב מאחורי הקו",
+              "en": "Deny the space in behind"
+            },
+            "sourceIds": [
+              "src-fa-england-defend-transition"
+            ]
+          },
+          {
+            "id": "tad-force-play-wide",
+            "label": {
+              "he": "לדחוק את היריב החוצה לצדדים",
+              "en": "Force the opponent to play wide"
+            },
+            "sourceIds": [
+              "src-fifa-defensive-transitions",
+              "src-fa-england-defend-transition"
+            ]
+          },
+          {
+            "id": "tad-protect-centre",
+            "label": {
+              "he": "להגן על המרכז",
+              "en": "Protect central areas"
+            },
+            "sourceIds": [
+              "src-fifa-defensive-transitions",
+              "src-fa-england-defend-transition"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tad-rest-defence",
+        "label": {
+          "he": "rest defence (מבנה מאחורי הכדור תוך כדי החזקה)",
+          "en": "Rest defence"
+        },
+        "sourceIds": [
+          "src-fifa-rest-defence",
+          "src-uefa-uecl-2023-pressing"
+        ],
+        "subPrinciples": [
+          {
+            "id": "tad-structure-behind-ball",
+            "label": {
+              "he": "לשמור מבנה מאחורי הכדור בזמן החזקה",
+              "en": "Keep a defensive structure behind the ball while attacking"
+            },
+            "sourceIds": [
+              "src-fifa-rest-defence"
+            ]
+          },
+          {
+            "id": "tad-occupy-rest-spaces",
+            "label": {
+              "he": "לתפוס את האזורים שמאחורי ההתקפה",
+              "en": "Occupy the spaces behind the attack"
+            },
+            "sourceIds": [
+              "src-fifa-rest-defence"
+            ]
+          },
+          {
+            "id": "tad-platform-to-counterpress",
+            "label": {
+              "he": "לבנות בסיס שמאפשר לחץ מיידי אחרי איבוד",
+              "en": "Build a platform for an effective counter-press"
+            },
+            "sourceIds": [
+              "src-fifa-rest-defence"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "transitionDefenceToAttack": {
+    "id": "transitionDefenceToAttack",
+    "label": {
+      "he": "מעבר מהגנה להתקפה",
+      "en": "Transition: defence to attack"
+    },
+    "principles": [
+      {
+        "id": "tda-attack-quickly",
+        "label": {
+          "he": "לעלות מהר קדימה אחרי החזרת הכדור",
+          "en": "Attack quickly after regaining the ball"
+        },
+        "sourceIds": [
+          "src-ussoccer-ppp",
+          "src-expert"
+        ],
+        "subPrinciples": [
+          {
+            "id": "tda-counter-attack",
+            "label": {
+              "he": "התקפת נגד",
+              "en": "Counter-attack"
+            },
+            "sourceIds": [
+              "src-expert"
+            ]
+          },
+          {
+            "id": "tda-secure-ball",
+            "label": {
+              "he": "אבטחת הכדור אחרי החטיפה",
+              "en": "Secure the ball on the regain"
+            },
+            "sourceIds": [
+              "src-expert"
+            ]
+          },
+          {
+            "id": "tda-play-forward-on-regain",
+            "label": {
+              "he": "לשחק קדימה אחרי החטיפה",
+              "en": "Play forward on the regain"
+            },
+            "sourceIds": [
+              "src-ussoccer-ppp",
+              "src-expert"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tda-play-forward-fast",
+        "label": {
+          "he": "לשחק קדימה מהר אחרי החזרת הכדור",
+          "en": "Play forward quickly after the regain"
+        },
+        "sourceIds": [
+          "src-fifa-transition-into-attack",
+          "src-fifa-counter-attacking",
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": [
+          {
+            "id": "tda-look-play-run-forward",
+            "label": {
+              "he": "להסתכל קדימה, למסור קדימה ולרוץ קדימה",
+              "en": "Look forward, play forward and run forward"
+            },
+            "sourceIds": [
+              "src-fifa-transition-into-attack"
+            ]
+          },
+          {
+            "id": "tda-few-touches-forward",
+            "label": {
+              "he": "מעט מגעים כדי להתקדם קדימה",
+              "en": "Take as few touches as possible to play forward"
+            },
+            "sourceIds": [
+              "src-fifa-counter-attacking"
+            ]
+          },
+          {
+            "id": "tda-positive-first-touch",
+            "label": {
+              "he": "מגע ראשון חיובי לכיוון השער",
+              "en": "Positive first touch towards the opponents’ goal"
+            },
+            "sourceIds": [
+              "src-fifa-counter-attacking"
+            ]
+          },
+          {
+            "id": "tda-pass-into-space",
+            "label": {
+              "he": "מסירה למרחב ולא רק לרגל",
+              "en": "Pass into space rather than only into feet"
+            },
+            "sourceIds": [
+              "src-fifa-counter-attacking"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tda-exploit-disorganisation",
+        "label": {
+          "he": "לנצל את חוסר הארגון של היריב",
+          "en": "Exploit the opponent’s disorganisation"
+        },
+        "sourceIds": [
+          "src-fifa-counter-attacking",
+          "src-fifa-recognising-att-transitions",
+          "src-fifa-transition-into-attack"
+        ],
+        "subPrinciples": [
+          {
+            "id": "tda-attack-before-they-recover",
+            "label": {
+              "he": "לתקוף לפני שהיריב חוזר למבנה",
+              "en": "Attack before the opponents recover their organisation"
+            },
+            "sourceIds": [
+              "src-fifa-counter-attacking"
+            ]
+          },
+          {
+            "id": "tda-use-numerical-superiority",
+            "label": {
+              "he": "לנצל עדיפות מספרית בהתקפת נגד",
+              "en": "Use numerical superiority on the counter"
+            },
+            "sourceIds": [
+              "src-fifa-counter-attacking",
+              "src-fifa-recognising-att-transitions"
+            ]
+          },
+          {
+            "id": "tda-attack-space-in-behind",
+            "label": {
+              "he": "לתקוף את המרחב מאחורי הקו",
+              "en": "Attack the space in behind a disorganised back line"
+            },
+            "sourceIds": [
+              "src-fifa-recognising-att-transitions",
+              "src-fifa-counter-attacking"
+            ]
+          },
+          {
+            "id": "tda-stretch-on-the-break",
+            "label": {
+              "he": "לפרוס את המגרש בשבירת הלחץ",
+              "en": "Stretch the pitch so gaps appear on the break"
+            },
+            "sourceIds": [
+              "src-fifa-transition-into-attack"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tda-secure-possession",
+        "label": {
+          "he": "לאבטח החזקה כשההתקפה המהירה סגורה",
+          "en": "Secure possession when the fast break is not on"
+        },
+        "sourceIds": [
+          "src-fifa-transition-into-attack",
+          "src-ussoccer-ppp"
+        ],
+        "subPrinciples": [
+          {
+            "id": "tda-play-away-from-pressure",
+            "label": {
+              "he": "לשחק את הכדור הרחק מהלחץ",
+              "en": "Play the ball away from pressure"
+            },
+            "sourceIds": [
+              "src-fifa-opening-space-counter"
+            ]
+          },
+          {
+            "id": "tda-recycle-if-blocked",
+            "label": {
+              "he": "למחזר את הכדור אם המסלול קדימה סגור",
+              "en": "Recycle the ball if the forward route is closed"
+            },
+            "sourceIds": [
+              "src-fifa-transition-into-attack"
+            ]
+          },
+          {
+            "id": "tda-open-body-to-keep",
+            "label": {
+              "he": "גוף פתוח כדי לשמור על הכדור תחת לחץ",
+              "en": "Open body shape to keep the ball under pressure"
+            },
+            "sourceIds": [
+              "src-fifa-recognising-att-transitions"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "setPieces": {
+    "id": "setPieces",
+    "label": {
+      "he": "מצבים נייחים",
+      "en": "Set pieces"
+    },
+    "principles": [
+      {
+        "id": "sp-corners",
+        "label": {
+          "he": "קרנות",
+          "en": "Corners"
+        },
+        "sourceIds": [
+          "src-fa-futurefit",
+          "src-expert"
+        ],
+        "subPrinciples": [
+          {
+            "id": "sp-corner-attack",
+            "label": {
+              "he": "קרן בהתקפה",
+              "en": "Attacking corner"
+            },
+            "sourceIds": [
+              "src-expert"
+            ]
+          },
+          {
+            "id": "sp-corner-defend",
+            "label": {
+              "he": "קרן בהגנה",
+              "en": "Defending corner"
+            },
+            "sourceIds": [
+              "src-expert"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sp-free-kicks",
+        "label": {
+          "he": "בעיטות חופשיות",
+          "en": "Free kicks"
+        },
+        "sourceIds": [
+          "src-expert"
+        ],
+        "subPrinciples": [
+          {
+            "id": "sp-fk-direct",
+            "label": {
+              "he": "חופשית ישירה",
+              "en": "Direct free kick"
+            },
+            "sourceIds": [
+              "src-expert"
+            ]
+          },
+          {
+            "id": "sp-fk-indirect",
+            "label": {
+              "he": "חופשית עקיפה",
+              "en": "Indirect free kick"
+            },
+            "sourceIds": [
+              "src-expert"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sp-throw-ins",
+        "label": {
+          "he": "זריקות חוץ",
+          "en": "Throw-ins"
+        },
+        "sourceIds": [
+          "src-fa-futurefit",
+          "src-expert"
+        ],
+        "subPrinciples": [
+          {
+            "id": "sp-pass-dribble-in",
+            "label": {
+              "he": "מסירה פנימה או כדרור פנימה במקום זריקת חוץ",
+              "en": "Pass-in / dribble-in (younger formats)"
+            },
+            "sourceIds": [
+              "src-fa-futurefit"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sp-goal-kicks",
+        "label": {
+          "he": "בעיטות שער / מסירת שוער",
+          "en": "Goal kicks / goalkeeper distribution"
+        },
+        "sourceIds": [
+          "src-fa-futurefit",
+          "src-expert"
+        ],
+        "subPrinciples": []
+      }
+    ]
+  },
+  "_source": {
+    "ingestedFrom": "uefa-framework",
+    "path": "game-principles.json"
+  }
+}

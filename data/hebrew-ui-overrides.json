@@ -1,0 +1,43 @@
+{
+  "_note": "Product Hebrew wording for app data copied from /workspace/uefa-framework on library:load (game-principles, rules-config, session-formats, age-categories). scripts/import-framework.mjs applies these exact replacements to every Hebrew string after the copy, so the rewrite survives a new load. Drill and template texts are NOT here (they come from the professor).",
+  "replace": {
+    "data/game-principles.json": [
+      {
+        "from": "הוצאות חוץ (זרקות)",
+        "to": "זריקות חוץ"
+      }
+    ],
+    "data/rules-config.json": [
+      {
+        "from": "מאמני גראסרוטס: ",
+        "to": "מאמני כדורגל עממי (Grassroots): "
+      },
+      {
+        "from": "לתכנן אימונים בקפידה, להעביר אותם ולבצע רפלקציה",
+        "to": "לתכנן אימונים בקפידה, להעביר אותם ולהפיק מהם לקחים"
+      },
+      {
+        "from": "מודל משחק, מיקרו-סייקל, ניטור עומס,",
+        "to": "מודל משחק, מחזור אימונים שבועי, מעקב אחרי עומס,"
+      },
+      {
+        "from": "במעבר מגראסרוטס/חובבים לעילית",
+        "to": "במעבר מכדורגל עממי או חובבני לכדורגל עילית"
+      }
+    ],
+    "data/session-formats.json": [
+      {
+        "from": "משחקון (משחקונים), ולעיתים תחנות",
+        "to": "משחקונים, ולפעמים תחנות"
+      },
+      {
+        "from": "משחקון (משחקונים), ולעיתים אימון תחנות",
+        "to": "משחקונים, ולפעמים אימון תחנות"
+      },
+      {
+        "from": "משחקון (משחקונים), לעיתים תחנות",
+        "to": "משחקונים, ולפעמים תחנות"
+      }
+    ]
+  }
+}

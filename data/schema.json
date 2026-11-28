@@ -1,0 +1,77 @@
+{
+  "_note": "Stable field ids for CoachRequest / Drill / Session. Rename here when UEFA expert framework arrives. /workspace/uefa-framework is still empty.",
+  "coachRequestFields": [
+    "birthYear",
+    "ageCategory",
+    "level",
+    "players",
+    "goalkeepers",
+    "coaches",
+    "durationMin",
+    "formatId",
+    "gameMoment",
+    "principle",
+    "subPrinciple",
+    "coachLicence",
+    "equipment",
+    "pitchType",
+    "field",
+    "language",
+    "seed",
+    "note"
+  ],
+  "equipmentKeys": [
+    "balls",
+    "cones",
+    "bibs",
+    "miniGoals",
+    "goals"
+  ],
+  "gameMoments": [
+    "inPossession",
+    "outOfPossession",
+    "transitionAttackToDefence",
+    "transitionDefenceToAttack",
+    "setPieces"
+  ],
+  "licences": [
+    "C",
+    "B",
+    "A",
+    "Pro",
+    "EliteYouth"
+  ],
+  "formats": [
+    "ptp",
+    "eleven-v-eleven"
+  ],
+  "ranges": {
+    "outfieldPlayers": {
+      "min": 6,
+      "max": 26,
+      "default": 14
+    },
+    "goalkeepers": {
+      "min": 0,
+      "max": 2,
+      "default": 1
+    },
+    "coaches": {
+      "min": 1,
+      "max": 4,
+      "default": 1
+    },
+    "durationMin": {
+      "options": [
+        45,
+        60,
+        75,
+        90,
+        105,
+        120
+      ],
+      "default": 75
+    }
+  },
+  "pitchChipsNote": "provisional — see rules-config.pitchChips._note"
+}

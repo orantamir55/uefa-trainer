@@ -1,0 +1,192 @@
+{
+  "id": "fixture-possession-minigoals",
+  "name": {
+    "he": "4 נגד 4 ושני נייטרלים לשערים קטנים"
+  },
+  "essence": {
+    "he": "שתי קבוצות של ארבעה ושני נייטרלים עם הקבוצה שבכדור. מבקיעים באחד משני השערים הקטנים של היריב. אחרי חטיפה תוקפים מיד."
+  },
+  "diagram": {
+    "version": 2,
+    "canvas": {
+      "lengthM": 40,
+      "widthM": 30
+    },
+    "direction": "both",
+    "elements": [
+      {
+        "kind": "zone",
+        "x": 15,
+        "y": 0,
+        "length": 10,
+        "width": 30,
+        "label": "אזור נייטרלים"
+      },
+      {
+        "kind": "miniGoal",
+        "x": 0,
+        "y": 7,
+        "facing": "right"
+      },
+      {
+        "kind": "miniGoal",
+        "x": 0,
+        "y": 23,
+        "facing": "right"
+      },
+      {
+        "kind": "miniGoal",
+        "x": 40,
+        "y": 7,
+        "facing": "left"
+      },
+      {
+        "kind": "miniGoal",
+        "x": 40,
+        "y": 23,
+        "facing": "left"
+      },
+      {
+        "kind": "player",
+        "team": "A",
+        "x": 8,
+        "y": 8
+      },
+      {
+        "kind": "player",
+        "team": "A",
+        "x": 10,
+        "y": 20
+      },
+      {
+        "kind": "player",
+        "team": "A",
+        "x": 22,
+        "y": 12
+      },
+      {
+        "kind": "player",
+        "team": "A",
+        "x": 28,
+        "y": 25
+      },
+      {
+        "kind": "player",
+        "team": "B",
+        "x": 14,
+        "y": 12
+      },
+      {
+        "kind": "player",
+        "team": "B",
+        "x": 16,
+        "y": 22
+      },
+      {
+        "kind": "player",
+        "team": "B",
+        "x": 30,
+        "y": 10
+      },
+      {
+        "kind": "player",
+        "team": "B",
+        "x": 33,
+        "y": 20
+      },
+      {
+        "kind": "player",
+        "team": "N",
+        "x": 20,
+        "y": 6
+      },
+      {
+        "kind": "player",
+        "team": "N",
+        "x": 20,
+        "y": 27
+      },
+      {
+        "kind": "ball",
+        "x": 11,
+        "y": 20.9
+      },
+      {
+        "kind": "arrow",
+        "style": "pass",
+        "x1": 11,
+        "y1": 20,
+        "x2": 19.5,
+        "y2": 26.5,
+        "order": 1
+      },
+      {
+        "kind": "arrow",
+        "style": "move",
+        "x1": 22,
+        "y1": 13,
+        "x2": 27,
+        "y2": 18,
+        "order": 1
+      },
+      {
+        "kind": "arrow",
+        "style": "pass",
+        "x1": 20.5,
+        "y1": 26,
+        "x2": 27,
+        "y2": 18.8,
+        "order": 2
+      },
+      {
+        "kind": "arrow",
+        "style": "shot",
+        "x1": 28,
+        "y1": 18.5,
+        "x2": 39.4,
+        "y2": 22.5,
+        "order": 3
+      },
+      {
+        "kind": "cone",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "kind": "cone",
+        "x": 40,
+        "y": 0
+      },
+      {
+        "kind": "cone",
+        "x": 0,
+        "y": 30
+      },
+      {
+        "kind": "cone",
+        "x": 40,
+        "y": 30
+      },
+      {
+        "kind": "cone",
+        "x": 15,
+        "y": 0
+      },
+      {
+        "kind": "cone",
+        "x": 25,
+        "y": 0
+      },
+      {
+        "kind": "cone",
+        "x": 15,
+        "y": 30
+      },
+      {
+        "kind": "cone",
+        "x": 25,
+        "y": 30
+      }
+    ]
+  }
+}

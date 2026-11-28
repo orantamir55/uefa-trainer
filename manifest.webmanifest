@@ -1,0 +1,10 @@
+{
+  "name": "אימון מותאם",
+  "short_name": "אימון",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFDF7",
+  "theme_color": "#0A5A2A",
+  "lang": "he",
+  "dir": "rtl"
+}

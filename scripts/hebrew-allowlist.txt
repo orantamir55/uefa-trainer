@@ -1,0 +1,41 @@
+# lint:hebrew allowlist — correct Hebrew words missing from hunspell he_IL (one per line; # comments).
+# Football terms as used in Israel, and inflections the dictionary lacks.
+נייטרל
+נייטרלים
+כנייטרל
+לנייטרל
+הנייטרל
+הנייטרלים
+והנייטרלים
+מגינים
+המגינים
+והמגינים
+למגינים
+אמיתי
+אמיתיים
+אמיתיות
+אמיתית
+רונדו
+ספרינטים
+קאטבק
+קונטרה
+# parser synonyms (input coaches type; matched, not displayed)
+קאונטר
+גגנפרס
+רסט
+דיפנס
+פרסינג
+# full spelling (כתיב מלא) per the Academy, missing from he_IL
+איתו
+איתה
+איתם
+איתן
+איתי
+איתנו
+איטי
+איטית
+איטיים
+לעיתים
+# football terms
+ספרינט
+נייטרלי

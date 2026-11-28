@@ -1,0 +1,468 @@
+:root {
+  --color-bg: #FFFDF7;
+  --color-surface: #FFFFFF;
+  --color-text: #141414;
+  --color-text-secondary: #3D3D3D;
+  --color-primary: #0A5A2A;
+  --color-primary-ink: #FFFFFF;
+  --color-primary-text: #084D24;
+  --color-accent: #8A3F0C;
+  --color-danger: #9B1C1C;
+  --color-danger-text: #7A1515;
+  --color-danger-bg: #FDECEC;
+  --color-warn-bg: #FFF4E5;
+  --color-chip: #EEF6F0;
+  --color-focus: #0B57D0;
+  --color-border: #3D3D3D;
+  --radius: 12px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --font: Heebo, Assistant, Rubik, "Noto Sans Hebrew", Arial, sans-serif;
+  --touch: 48px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
+body {
+  font-family: var(--font);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 18px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.app { max-width: min(480px, 100%); margin-inline: auto; padding: var(--space-4); padding-bottom: 96px; overflow-x: hidden; }
+h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin: 0 0 var(--space-2); }
+h2 { font-size: 1.5rem; font-weight: 700; margin: 0 0 var(--space-3); }
+h3 { font-size: 1.125rem; font-weight: 700; margin: 0 0 var(--space-2); }
+.sub { color: var(--color-text-secondary); margin: 0 0 var(--space-4); }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); margin-bottom: var(--space-4); flex-wrap: wrap; max-width: 100%; }
+.btn {
+  min-height: var(--touch); padding: 12px 16px; border-radius: var(--radius);
+  border: 2px solid var(--color-border); background: var(--color-surface); color: var(--color-text);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.btn-primary {
+  background: var(--color-primary); color: var(--color-primary-ink); border-color: var(--color-primary); width: 100%;
+  min-height: 56px;
+}
+.chip-row > .btn,
+.chip-row > .btn-primary,
+.field-timer-controls > .btn,
+.field-timer-controls > .btn-primary,
+.field-actions > .btn,
+.field-actions > .btn-primary {
+  width: auto;
+  min-width: 0;
+}
+.btn-primary:hover { background: var(--color-primary-text); }
+.btn-secondary { background: #fff; color: var(--color-primary-text); border-color: var(--color-primary-text); }
+.btn:disabled { background: #8AA892; color: #F3F3F3; border-color: #8AA892; }
+.chip-row { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 var(--space-4); }
+.chip {
+  min-height: var(--touch); padding: 8px 14px; border-radius: 999px;
+  border: 2px solid var(--color-border); background: var(--color-chip); font: inherit; cursor: pointer;
+}
+.chip[aria-checked="true"], .chip.selected {
+  background: var(--color-primary); color: var(--color-primary-ink); border-color: var(--color-primary);
+}
+.chip .tag { display: block; font-size: 11px; font-weight: 700; opacity: 0.9; }
+.chip.default-chip { border-color: var(--color-accent); }
+.chip.warn-chip { background: var(--color-warn-bg); border-color: var(--color-accent); }
+.request-box {
+  width: 100%; min-height: 132px; padding: var(--space-4); border: 3px solid var(--color-border);
+  border-radius: var(--radius); font: inherit; resize: vertical; background: var(--color-surface);
+}
+.card {
+  background: var(--color-surface); border: 2px solid var(--color-border); border-radius: var(--radius);
+  padding: 14px; margin-bottom: var(--space-4);
+}
+.banner { background: var(--color-chip); border: 2px solid var(--color-border); border-radius: var(--radius); padding: var(--space-3); margin-bottom: var(--space-4); }
+.banner.warn { background: var(--color-warn-bg); border-color: var(--color-accent); }
+.banner.error { background: var(--color-danger-bg); color: var(--color-danger-text); }
+.diagram { width: 100%; max-width: 100%; min-height: 200px; border: 2px solid var(--color-border); border-radius: 8px; overflow: hidden; background: #fff; padding: 6px; box-sizing: border-box; }
+.diagram > svg { width: 100%; height: auto; max-width: 100%; display: block; }
+/* diagram v2: «המהות» above the diagram; legend (HTML) right under it — design-spec §17 */
+.v2-essence { margin: 4px 0 8px; font-size: 15px; line-height: 1.45; }
+.v2-interpretation { margin: 0 0 var(--space-3); font-size: 13px; }
+.dg-legend { font-size: 13px; }
+.dg-legend-sheet { display: none !important; } /* print pitch sheet only */
+.muted { color: var(--color-text-secondary); font-size: 14px; }
+.hidden { display: none !important; }
+.field-mode { position: fixed; inset: 0; background: var(--color-bg); z-index: 50; padding: var(--space-4); overflow-x: hidden; overflow-y: auto; max-width: 100%; box-sizing: border-box; }
+.field-mode h2 { overflow-wrap: anywhere; max-width: 100%; }
+.field-timer-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 var(--space-4); max-width: 100%; align-items: stretch; }
+.field-timer-controls .btn-primary { flex: 1 1 140px; }
+.field-timer-controls .btn { flex: 0 1 auto; }
+.coach-notes summary { cursor: pointer; font-weight: 700; }
+.coach-notes ul { margin: 8px 0 0; padding-inline-start: 1.2em; }
+.timer { font-size: 3rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: center; margin: var(--space-3) 0; }
+.field-actions { position: sticky; bottom: 0; background: var(--color-bg); padding: var(--space-3) 0; display: flex; flex-wrap: wrap; gap: var(--space-2); max-width: 100%; }
+.field-actions .btn { flex: 1 1 auto; min-width: min(100%, 120px); white-space: normal; }
+.field-actions .btn-primary { flex: 1 1 140px; width: auto; }
+.sheet {
+  position: fixed; inset-inline: 0; bottom: 0; max-height: 85vh; overflow: auto;
+  background: var(--color-surface); border: 3px solid var(--color-border); border-radius: 16px 16px 0 0;
+  padding: var(--space-4); z-index: 70;
+}
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 65; }
+.field-end-confirm { position: sticky; top: 0; z-index: 3; }
+.stepper { display: flex; align-items: center; gap: var(--space-3); }
+.stepper button { width: 48px; height: 48px; font-size: 1.4rem; }
+.stepper .val { font-size: 1.75rem; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 3ch; text-align: center; }
+.points { margin: 0; padding-inline-start: 1.2em; }
+.points li { margin-bottom: 6px; font-weight: 700; }
+.dev-seed { font-size: 12px; color: var(--color-text-secondary); }
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  body { background: #fff; font-size: 11pt; }
+  .no-print, .topbar, .field-mode, .sheet, .overlay, .field-actions { display: none !important; }
+  .app { max-width: none; padding: 0; }
+  .card { break-inside: avoid; page-break-inside: avoid; border-color: #000; box-shadow: none; }
+  .diagram { min-height: 0; max-height: 45mm; }
+  body.print-field .card-full-only { display: none !important; }
+  body.print-full .field-sheet-only { display: none !important; }
+  body.print-field .phase-card .diagram { max-height: 42mm; }
+}
+
+body.time-up-flash { animation: timeUpFlash 0.8s ease; }
+@keyframes timeUpFlash {
+  0%, 100% { background-color: inherit; }
+  30% { background-color: #ffcccc; }
+  60% { background-color: #ffe0e0; }
+}
+@media print {
+  @page { size: A4 portrait; margin: 8mm; }
+  body.print-field {
+    font-size: 9pt;
+    line-height: 1.25;
+  }
+  body.print-field .phase-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0 0 2mm;
+    padding: 1.5mm 2mm;
+    border: 1px solid #000;
+  }
+  body.print-field .phase-card .diagram {
+    max-height: 12mm !important;
+    height: 12mm !important;
+    overflow: hidden;
+    float: inline-end;
+    max-width: 34%;
+    margin-inline-start: 4px;
+  }
+  body.print-field .phase-card h3 { font-size: 10pt; margin: 0; }
+  body.print-field .phase-card p, body.print-field .phase-card li { font-size: 8pt; margin: 0.3mm 0; }
+  body.print-field .phase-card ul.points li:nth-child(n+3) { display: none !important; }
+  body.print-field .card-full-only,
+  body.print-field .print-extra,
+  body.print-field .dev-seed,
+  body.print-field .no-print,
+  body.print-field .topbar,
+  body.print-field .chip-row.no-print { display: none !important; }
+  body.print-field .banner.warn { font-size: 8pt; margin: 1mm 0; padding: 1mm; }
+  body.print-field h1 { font-size: 12pt; margin: 0 0 2mm; }
+  body.print-field .print-notes { display: block !important; margin-top: 2mm; border-top: 1px solid #000; padding-top: 2mm; font-size: 9pt; }
+  body.print-full .phase-card { border: 2px solid #000; page-break-inside: avoid; }
+}
+
+/* Schema v2 plan (blocks / parts) */
+.v2-header h2 { margin-bottom: var(--space-2); }
+.v2-meta { font-weight: 700; margin: 0 0 var(--space-2); }
+.basis-label { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; margin-inline-start: 6px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-chip); white-space: nowrap; unicode-bidi: isolate; }
+.basis-label[data-basis="uefa-standard"], .basis-label[data-basis="national-association"] { border-color: var(--color-primary-text); }
+.basis-label[data-basis="oran-example"] { border-color: var(--color-accent); }
+ul.alloc { margin: 0 0 var(--space-2); padding-inline-start: 1.2em; font-size: 14px; }
+@media print {
+  body.print-sheet .v2-header, body.print-field .v2-header { padding: 0.5mm 1mm; margin: 0 0 1mm; }
+  body.print-sheet .v2-header h2, body.print-field .v2-header h2 { font-size: 10pt; margin: 0; }
+  body.print-sheet .v2-header p, body.print-field .v2-header p { font-size: 7.5pt; margin: 0.2mm 0; }
+  body.print-sheet [data-testid^="scoring-"], body.print-field [data-testid^="scoring-"] { font-size: 7pt; }
+  body.print-sheet .basis-label, body.print-field .basis-label { font-size: 6.5pt; padding: 0 3px; }
+  body.print-sheet [data-testid="v2-content-notes"], body.print-field [data-testid="v2-content-notes"],
+  body.print-sheet [data-testid="v2-fallback"], body.print-field [data-testid="v2-fallback"],
+  body.print-sheet [data-testid="v2-closing"], body.print-field [data-testid="v2-closing"] { font-size: 7pt; margin: 0.5mm 0; padding: 0.5mm 1mm; }
+}
+
+/* UX v1.2.2 — designer print-sheet hides full-plan-only rows on the field sheet */
+@media print {
+  body.print-sheet .print-full-only { display: none !important; }
+  body.print-sheet .print-extra { display: none !important; }
+  body.print-sheet .card-full-only { display: none !important; }
+  body.print-field .print-full-only { display: none !important; }
+  body.print-sheet {
+    font-size: 9pt;
+    line-height: 1.25;
+  }
+  body.print-sheet .phase-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0 0 2mm;
+    padding: 1.5mm 2mm;
+    border: 1px solid #000;
+  }
+  body.print-sheet .phase-card .diagram {
+    max-height: 12mm !important;
+    height: 12mm !important;
+    overflow: hidden;
+    float: inline-end;
+    max-width: 34%;
+  }
+  body.print-sheet .phase-card ul.points li:nth-child(n+3) { display: none !important; }
+  body.print-sheet .no-print,
+  body.print-sheet .topbar,
+  body.print-sheet .chip-row.no-print,
+  body.print-sheet .dev-seed { display: none !important; }
+  body.print-sheet .print-notes { display: block !important; margin-top: 2mm; border-top: 1px solid #000; padding-top: 2mm; font-size: 9pt; }
+  body.print-sheet h1 { font-size: 12pt; margin: 0 0 2mm; }
+}
+
+/* Field sheet: always aim for one A4 page (scale + hide long copy + allow breaks). */
+@media print {
+  @page { size: A4 portrait; margin: 6mm; }
+  body.print-sheet #app,
+  body.print-field #app {
+    zoom: var(--print-scale, 1);
+  }
+  body.print-sheet .phase-card,
+  body.print-field .phase-card {
+    break-inside: auto;
+    page-break-inside: auto;
+    margin: 0 0 1mm;
+    padding: 1mm 1.5mm;
+  }
+  body.print-sheet [data-testid^="drill-how-"],
+  body.print-field [data-testid^="drill-how-"],
+  body.print-sheet [data-testid="offline-local"],
+  body.print-field [data-testid="offline-local"],
+  body.print-sheet [data-testid="validation-hard"],
+  body.print-field [data-testid="validation-hard"],
+  body.print-sheet .stepper,
+  body.print-field .stepper,
+  body.print-sheet .phase-card > p.muted,
+  body.print-field .phase-card > p.muted {
+    display: none !important;
+  }
+  body.print-sheet .phase-card .diagram,
+  body.print-field .phase-card .diagram {
+    max-height: 10mm !important;
+    height: 10mm !important;
+  }
+  body.print-sheet .print-notes,
+  body.print-field .print-notes {
+    margin-top: 1mm;
+    font-size: 8pt;
+  }
+  body.print-sheet [data-testid^="drill-groups-"],
+  body.print-field [data-testid^="drill-groups-"] {
+    max-height: 9mm;
+    overflow: hidden;
+  }
+}
+
+/* Coach print path (plan page, 390px viewport, class-only, no JS scale): must already fit one A4. */
+@media print {
+  @page { size: A4 portrait; margin: 5mm; }
+  body.print-sheet #app,
+  body.print-field #app {
+    width: 200mm;
+    max-width: 200mm;
+    zoom: var(--print-scale, 1);
+  }
+  body.print-sheet [data-testid^="drill-groups-"],
+  body.print-field [data-testid^="drill-groups-"],
+  body.print-sheet [data-testid^="drill-how-"],
+  body.print-field [data-testid^="drill-how-"],
+  body.print-sheet [data-testid^="drill-switch-"],
+  body.print-field [data-testid^="drill-switch-"],
+  body.print-sheet [data-testid="validation-hard"],
+  body.print-field [data-testid="validation-hard"],
+  body.print-sheet [data-testid="coach-notes"],
+  body.print-field [data-testid="coach-notes"],
+  body.print-sheet [data-testid="offline-local"],
+  body.print-field [data-testid="offline-local"],
+  body.print-sheet [data-testid="plan-seed"],
+  body.print-field [data-testid="plan-seed"],
+  body.print-sheet .stepper,
+  body.print-field .stepper,
+  body.print-sheet .phase-card > p.muted,
+  body.print-field .phase-card > p.muted,
+  body.print-sheet .phase-card ul.points li:nth-child(n+2),
+  body.print-field .phase-card ul.points li:nth-child(n+2) {
+    display: none !important;
+  }
+  body.print-sheet .phase-card,
+  body.print-field .phase-card {
+    break-inside: auto;
+    page-break-inside: auto;
+    margin: 0 0 0.6mm;
+    padding: 0.5mm 1mm;
+  }
+  body.print-sheet .phase-card h3,
+  body.print-field .phase-card h3 { font-size: 8.5pt; margin: 0; }
+  body.print-sheet .phase-card p,
+  body.print-field .phase-card p,
+  body.print-sheet .phase-card li,
+  body.print-field .phase-card li { font-size: 7pt; margin: 0.15mm 0; line-height: 1.15; }
+  body.print-sheet .phase-card .diagram,
+  body.print-field .phase-card .diagram {
+    max-height: 8mm !important;
+    height: 8mm !important;
+    max-width: 28%;
+  }
+  body.print-sheet [data-testid="session-timeline"],
+  body.print-field [data-testid="session-timeline"],
+  body.print-sheet [data-testid="plan-summary"],
+  body.print-field [data-testid="plan-summary"] {
+    font-size: 7.5pt;
+    margin: 0 0 1mm;
+    padding: 0.5mm 1mm;
+  }
+  body.print-sheet .print-notes,
+  body.print-field .print-notes {
+    margin-top: 0.8mm;
+    font-size: 7.5pt;
+    padding-top: 0.6mm;
+  }
+  body.print-sheet h1,
+  body.print-field h1 { font-size: 11pt; margin: 0 0 1mm; }
+}
+
+/* RTL bidi (screen + print): Hebrew paragraphs are RTL, mixed numeric runs are isolated, SVG labels pick their own base. */
+html[dir="rtl"] body, html[dir="rtl"] .app, html[dir="rtl"] [data-testid="session-output"] { direction: rtl; }
+bdi { unicode-bidi: isolate; }
+.diagram svg text, svg.diagram text { direction: ltr; unicode-bidi: plaintext; }
+@media print {
+  html[dir="rtl"], html[dir="rtl"] body, html[dir="rtl"] .app, html[dir="rtl"] .card, html[dir="rtl"] .phase-card,
+  html[dir="rtl"] [data-testid="session-output"], html[dir="rtl"] .banner { direction: rtl; unicode-bidi: isolate; text-align: start; }
+  bdi { unicode-bidi: isolate; direction: ltr; }
+  .diagram svg text, svg.diagram text { direction: ltr; unicode-bidi: plaintext; }
+}
+
+/* round-4 fields: compact on mobile */
+.preview-label { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; margin: 0 0 4px; border-radius: 999px; border: 1px dashed var(--color-border); background: #fff8e1; }
+.v2-staff { font-size: 13px; margin: 2px 0; }
+.v2-layout, .v2-equip-why { font-size: 13px; margin: 4px 0; }
+.v2-layout summary, .v2-equip-why summary { cursor: pointer; font-weight: 700; }
+.v2-layout-areas { margin: 4px 0; padding-inline-start: 18px; }
+.v2-note { font-size: 13px; margin: 2px 0; }
+@media print {
+  body.print-field .v2-layout-areas, body.print-sheet .v2-layout-areas { display: none; }
+  body.print-field .v2-staff, body.print-sheet .v2-staff, body.print-field .v2-note { font-size: 7pt; margin: 0; }
+  .preview-label { font-size: 7pt; }
+}
+
+/* v2.3 home: four questions, big touch targets (mobile-first) */
+.q-card { background: var(--color-surface); border: 1px solid #DCE7DF; border-radius: 16px; padding: var(--space-4); margin: 0 0 var(--space-3); box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.q-title { display: flex; align-items: center; gap: var(--space-2); font-size: 1.2rem; font-weight: 800; margin: 0 0 var(--space-3); }
+.q-num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--color-primary); color: var(--color-primary-ink); font-size: 1rem; flex: none; }
+.q-card .request-box { min-height: 96px; font-size: 1.05rem; }
+.stepper-big { justify-content: center; }
+.stepper-big button { min-width: 64px; min-height: 64px; font-size: 2rem; border-radius: 50%; }
+.stepper-big .val { font-size: 2.25rem; font-weight: 800; min-width: 64px; text-align: center; }
+.gk-mini { margin-top: var(--space-3); align-items: center; }
+.chip-sm { min-width: var(--touch); }
+.inline-input { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); font-weight: 500; }
+.inline-input input { width: 88px; min-height: var(--touch); font-size: 1.1rem; border: 1px solid var(--color-border); border-radius: var(--radius); padding: 0 10px; text-align: center; }
+.btn-hero { width: 100%; min-height: 64px; font-size: 1.35rem; font-weight: 800; margin: var(--space-2) 0 var(--space-4); }
+.more-options { margin-top: var(--space-2); }
+.more-options summary { min-height: var(--touch); display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--color-primary-text); }
+.v2-squad { font-size: 1.15rem; margin: 0 0 var(--space-2); }
+@media print {
+  body.print-field ul.alloc { display: none !important; }
+  body.print-field .alloc-inline { display: inline !important; }
+  body.print-field .v2-squad { font-size: 9pt; margin: 0; }
+}
+
+.alloc-inline { display: none; }
+
+@media print {
+  .v2-essence { font-size: inherit; margin: 0.5mm 0; }
+  .diagram { padding: 0; max-height: none; }
+  .diagram > svg { width: auto; max-width: 100%; max-height: 40mm; margin: 0 auto; }
+  body.print-field .diagram > svg, body.print-sheet .diagram > svg { width: 100%; height: 100%; max-height: none; }
+  body.print-field .dg-legend, body.print-sheet .dg-legend { display: none !important; }
+  body.print-field .dg-legend-sheet, body.print-sheet .dg-legend-sheet { display: flex !important; flex-wrap: nowrap !important; gap: 0 6px !important; font-size: 6.5pt !important; margin: 0 0 1mm !important; overflow: hidden; white-space: nowrap; }
+  body.print-field .dg-legend-sheet svg, body.print-sheet .dg-legend-sheet svg { width: auto; height: 8px; }
+  body.print-full .dg-legend-sheet { display: none !important; }
+  body.print-full .dg-legend { font-size: 8pt; }
+}
+
+/* Field sheet: a 7-block PTP plan must already fit one A4 on the 390px coach path, without JS --print-scale. */
+@media print {
+  body.print-field .v2-essence,
+  body.print-sheet .v2-essence,
+  body.print-field [data-testid^="success-"],
+  body.print-sheet [data-testid^="success-"],
+  body.print-field [data-testid="v2-interpretation"],
+  body.print-sheet [data-testid="v2-interpretation"],
+  body.print-field .v2-layout,
+  body.print-sheet .v2-layout,
+  body.print-field .diagram-note,
+  body.print-sheet .diagram-note,
+  body.print-field [data-testid="v2-main-topic"],
+  body.print-sheet [data-testid="v2-main-topic"],
+  body.print-field .preview-label,
+  body.print-sheet .preview-label,
+  body.print-field .v2-staff,
+  body.print-sheet .v2-staff {
+    display: none !important;
+  }
+  /* Hide, don't clip: overflow:hidden leaves words in innerText that the PDF omits, which fails print-rtl. */
+  body.print-field [data-testid="v2-content-notes"],
+  body.print-sheet [data-testid="v2-content-notes"],
+  body.print-field [data-testid="v2-fallback"],
+  body.print-sheet [data-testid="v2-fallback"] {
+    display: none !important;
+  }
+  body.print-field [data-testid="v2-closing"],
+  body.print-sheet [data-testid="v2-closing"],
+  body.print-field [data-testid^="scoring-"],
+  body.print-sheet [data-testid^="scoring-"] {
+    font-size: 6.5pt;
+    margin: 0.15mm 0;
+    padding: 0;
+    line-height: 1.15;
+  }
+  body.print-field .v2-card h3,
+  body.print-sheet .v2-card h3,
+  body.print-field .phase-card h3,
+  body.print-sheet .phase-card h3 {
+    font-size: 7.5pt;
+    margin: 0;
+    line-height: 1.1;
+    max-height: 4.5mm;
+    overflow: hidden;
+  }
+  body.print-field .v2-header,
+  body.print-sheet .v2-header {
+    margin: 0 0 0.3mm;
+    padding: 0.25mm 0.5mm;
+  }
+  body.print-field .v2-card,
+  body.print-sheet .v2-card,
+  body.print-field .phase-card,
+  body.print-sheet .phase-card {
+    margin: 0 0 0.3mm;
+    padding: 0.25mm 0.5mm;
+  }
+  body.print-field .phase-card .diagram,
+  body.print-sheet .phase-card .diagram,
+  body.print-field .v2-card .diagram,
+  body.print-sheet .v2-card .diagram {
+    max-height: 6.5mm !important;
+    height: 6.5mm !important;
+    max-width: 22%;
+  }
+  body.print-field .diagram > svg,
+  body.print-sheet .diagram > svg {
+    max-height: 6.5mm !important;
+  }
+  body.print-field:has(.v2-card:nth-of-type(5)) #app,
+  body.print-sheet:has(.v2-card:nth-of-type(5)) #app,
+  body.print-field:has(.phase-card:nth-of-type(5)) #app,
+  body.print-sheet:has(.phase-card:nth-of-type(5)) #app {
+    zoom: 0.72;
+  }
+}

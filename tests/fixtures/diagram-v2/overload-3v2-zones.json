@@ -1,0 +1,26 @@
+{
+  "id": "fixture-overload-3v2",
+  "name": { "he": "יתרון 3 נגד 2 לשער" },
+  "essence": { "he": "שלושה תוקפים יוצאים מקו האמצע מול שני מגינים ושוער. מנצלים את השחקן העודף: מסירה לצד ופריצה לשער. כל התקפה עד 10 שניות." },
+  "diagram": {
+    "version": 2,
+    "canvas": { "lengthM": 30, "widthM": 20 },
+    "direction": "right",
+    "elements": [
+      { "kind": "zone", "x": 18, "y": 0, "length": 12, "width": 20, "label": "אזור סיום", "rule": "עד 2 נגיעות" },
+      { "kind": "goal", "style": "5x2", "x": 30, "y": 10, "facing": "left" },
+      { "kind": "player", "team": "gk", "x": 29, "y": 10 },
+      { "kind": "player", "team": "attack", "x": 4, "y": 4 },
+      { "kind": "player", "team": "attack", "x": 4, "y": 10 },
+      { "kind": "player", "team": "attack", "x": 4, "y": 16 },
+      { "kind": "player", "team": "defense", "x": 18, "y": 7 },
+      { "kind": "player", "team": "defense", "x": 18, "y": 13 },
+      { "kind": "ball", "x": 5.2, "y": 10.8 },
+      { "kind": "cone", "x": 0, "y": 0 }, { "kind": "cone", "x": 0, "y": 20 }, { "kind": "cone", "x": 18, "y": 0 }, { "kind": "cone", "x": 18, "y": 20 },
+      { "kind": "arrow", "style": "dribble", "x1": 5, "y1": 10, "x2": 12, "y2": 10, "order": 1 },
+      { "kind": "arrow", "style": "move", "x1": 5, "y1": 16, "x2": 20, "y2": 18, "order": 1 },
+      { "kind": "arrow", "style": "pass", "x1": 12.5, "y1": 10.8, "x2": 19.5, "y2": 17.4, "order": 2 },
+      { "kind": "arrow", "style": "shot", "x1": 21, "y1": 17, "x2": 29.4, "y2": 11.5, "order": 3 }
+    ]
+  }
+}

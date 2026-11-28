@@ -1,0 +1,27 @@
+# Dependencies and caches
+node_modules/
+.cache/
+.npm/
+.DS_Store
+
+# Build and backup artifacts
+dist/
+build/
+out/
+coverage/
+target/
+backups/
+holdout/
+*.zip
+*.tgz
+*.log
+
+# Test screenshots and print renders (not part of the published tree)
+docs/print-check/
+docs/screenshots/
+docs/screens/
+documentation/print-check/
+documentation/screenshots/
+documentation/screens/
+documentation/diagram-v2/
+qa/**/results/

@@ -1,0 +1,34 @@
+{
+  "_note": "source: /workspace/ux/v1/design-spec.md fields table — pending UEFA expert",
+  "ageGroup": "U13",
+  "ageCategory": "U13",
+  "birthYear": 2014,
+  "level": "mid",
+  "players": 14,
+  "goalkeepers": 1,
+  "coaches": 1,
+  "durationMin": 75,
+  "formatId": "ptp",
+  "gameMoment": "outOfPossession",
+  "principle": "oop-keep-compact",
+  "subPrinciple": null,
+  "detailDepth": "brief",
+  "equipment": {
+    "balls": 10,
+    "cones": 20,
+    "bibs": 12,
+    "miniGoals": 0,
+    "goals": 1,
+    "ballsMode": "one-per-two",
+    "flatMarkersBand": "10-25",
+    "tallConesBand": "1-6",
+    "bibColors": 2
+  },
+  "pitchType": "half11",
+  "field": {
+    "lengthM": 52,
+    "widthM": 68
+  },
+  "language": "he",
+  "link11v11Principle": "oop-keep-compact"
+}

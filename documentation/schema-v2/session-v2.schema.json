@@ -1,0 +1,4523 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://soccer-trainer.local/schema/session-v2.schema.json",
+  "title": "Soccer Trainer session, drill, and library schema v2",
+  "description": "Validates a single v2 session (examples) or the session_framework.json library. Aligned to schema_delta_v2.md and the batch-1 library (11.11.2026).",
+  "$defs": {
+    "localizedString": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "he"
+      ],
+      "properties": {
+        "he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "localizedStringList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "he"
+      ],
+      "properties": {
+        "he": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "en": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "metres": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "pointM": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      }
+    },
+    "neutralRole": {
+      "type": "string",
+      "enum": [
+        "always-with-attackers",
+        "always-with-defenders",
+        "sides",
+        "middle",
+        "with-in-possession",
+        "rotating"
+      ]
+    },
+    "neutrals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "role": {
+          "$ref": "#/$defs/neutralRole"
+        },
+        "touchLimit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Max touches for a neutral; null = no limit."
+        },
+        "positionNote": {
+          "$ref": "#/$defs/localizedString"
+        }
+      }
+    },
+    "jokers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rotationSec": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "touchLimit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "organisationNumbers": {
+      "type": "object",
+      "description": "v1 fields (attack, defense, gk, extras, shape, totalOnPitch) remain required-compatible. v2 adds neutrals, jokers, effective ratio and allActive.",
+      "required": [
+        "attack",
+        "defense",
+        "shape",
+        "totalOnPitch"
+      ],
+      "properties": {
+        "attack": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "defense": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gk": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "extras": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0,
+          "description": "v1 leftover/spare count; prefer neutrals/jokers in v2."
+        },
+        "neutrals": {
+          "description": "Alias: either the v2 neutral object or a count (delta numericalRatio.neutrals).",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/neutral"
+            },
+            {
+              "type": "integer",
+              "minimum": 0
+            }
+          ]
+        },
+        "jokers": {
+          "$ref": "#/$defs/jokers"
+        },
+        "shape": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Designed base shape, e.g. 4v4+2 or 5v4+GK."
+        },
+        "effectiveShape": {
+          "type": "string",
+          "description": "Computed in-possession ratio, e.g. 6v4 when 4v4+2 neutrals always join attackers."
+        },
+        "effectiveLabel": {
+          "type": "string",
+          "description": "Coach-facing label such as 4+2v4."
+        },
+        "effectiveAttack": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "effectiveDefense": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalOnPitch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "allActive": {
+          "type": "boolean"
+        },
+        "pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "waitingEachSide": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "neutral": {
+          "$ref": "#/$defs/neutral"
+        }
+      },
+      "additionalProperties": true
+    },
+    "computedRatio": {
+      "type": "object",
+      "description": "Generator output: packing the designed shape onto the actual player count.",
+      "required": [
+        "baseOnPitch",
+        "pitchCount",
+        "active",
+        "leftover",
+        "effectiveShape"
+      ],
+      "properties": {
+        "players": {
+          "type": "integer"
+        },
+        "goalkeepers": {
+          "type": "integer"
+        },
+        "baseOnPitch": {
+          "type": "integer"
+        },
+        "pitchCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "active": {
+          "type": "integer"
+        },
+        "leftover": {
+          "type": "integer",
+          "description": "players - active. Negative means the designed shape wants more players than arrived."
+        },
+        "shortfall": {
+          "type": "integer"
+        },
+        "effectiveShape": {
+          "type": "string"
+        },
+        "effectiveLabel": {
+          "type": "string"
+        },
+        "allActive": {
+          "type": "boolean"
+        },
+        "adjustment": {
+          "type": "string",
+          "description": "Rule applied or proposed when leftover != 0, pending expert sign-off."
+        },
+        "note": {
+          "$ref": "#/$defs/localizedString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "pitch": {
+      "type": "object",
+      "required": [
+        "id",
+        "lengthM",
+        "widthM"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "lengthM": {
+          "$ref": "#/$defs/metres"
+        },
+        "widthM": {
+          "$ref": "#/$defs/metres"
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "along-length",
+            "along-width",
+            "custom"
+          ]
+        },
+        "rotationDeg": {
+          "type": "number",
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "default": 0
+        },
+        "originM": {
+          "$ref": "#/$defs/pointM"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "main",
+            "waiting",
+            "wave-opposite",
+            "station"
+          ]
+        },
+        "gapAfterM": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Gap in metres after this pitch on the canvas; 0 on the last pitch."
+        }
+      },
+      "additionalProperties": true
+    },
+    "pitchLayout": {
+      "type": "object",
+      "required": [
+        "count",
+        "gapM",
+        "axis",
+        "canvas"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "gapM": {
+          "type": "number",
+          "minimum": 0
+        },
+        "axis": {
+          "type": "string",
+          "enum": [
+            "along-length",
+            "along-width",
+            "custom"
+          ]
+        },
+        "canvas": {
+          "type": "object",
+          "required": [
+            "lengthM",
+            "widthM"
+          ],
+          "properties": {
+            "lengthM": {
+              "$ref": "#/$defs/metres"
+            },
+            "widthM": {
+              "$ref": "#/$defs/metres"
+            }
+          },
+          "additionalProperties": false
+        },
+        "formula": {
+          "type": "string",
+          "description": "along-length: canvas (n×L+(n-1)×gap)×W, origin k = ((k-1)(L+gap), 0)."
+        }
+      },
+      "additionalProperties": true
+    },
+    "diagramElement": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "player",
+            "players",
+            "arrow",
+            "ball",
+            "miniGoal",
+            "goal",
+            "zone",
+            "cone",
+            "line",
+            "pass",
+            "run",
+            "full",
+            "area",
+            "movement",
+            "coach"
+          ]
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "team": {
+          "type": "string",
+          "description": "A, B, N (neutral), J (joker), GK."
+        },
+        "num": {
+          "type": "integer"
+        },
+        "station": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "copy": {
+          "type": "boolean"
+        },
+        "from": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "style": {
+          "type": "string"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "widthM": {
+          "type": "number"
+        },
+        "lengthM": {
+          "type": "number"
+        },
+        "heightM": {
+          "type": "number"
+        },
+        "dir": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "description": "Optional player channel: wall, joiner, line, target, or gk. A wall, line player or joiner is counted as a player, not as a neutral."
+        },
+        "label": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/localizedString"
+            }
+          ]
+        },
+        "dashed": {
+          "type": "boolean"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "player",
+            "players",
+            "arrow",
+            "ball",
+            "miniGoal",
+            "goal",
+            "zone",
+            "cone",
+            "line",
+            "pass",
+            "run",
+            "full",
+            "area",
+            "movement",
+            "coach"
+          ]
+        }
+      },
+      "additionalProperties": true,
+      "anyOf": [
+        {
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "required": [
+            "kind"
+          ]
+        }
+      ]
+    },
+    "diagram": {
+      "type": "object",
+      "required": [
+        "elements"
+      ],
+      "properties": {
+        "pitch": {
+          "type": "object",
+          "required": [
+            "lengthM",
+            "widthM"
+          ],
+          "properties": {
+            "lengthM": {
+              "$ref": "#/$defs/metres"
+            },
+            "widthM": {
+              "$ref": "#/$defs/metres"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "showMarkings": {
+              "type": "boolean"
+            },
+            "grassStripes": {
+              "type": "boolean"
+            },
+            "goalWidthM": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": true
+        },
+        "elements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/diagramElement"
+          }
+        },
+        "legend": {
+          "type": [
+            "boolean",
+            "object"
+          ]
+        },
+        "canvas": {
+          "type": "object",
+          "properties": {
+            "lengthM": {
+              "$ref": "#/$defs/metres"
+            },
+            "widthM": {
+              "$ref": "#/$defs/metres"
+            }
+          }
+        },
+        "stationSizeM": {
+          "type": "object",
+          "properties": {
+            "lengthM": {
+              "$ref": "#/$defs/metres"
+            },
+            "widthM": {
+              "$ref": "#/$defs/metres"
+            }
+          }
+        },
+        "stationCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "gapM": {
+          "type": "number",
+          "minimum": 0
+        },
+        "layout": {
+          "type": "string"
+        },
+        "stationOrigins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "station": {
+                "type": "integer"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "kind": {
+          "type": "string",
+          "not": {
+            "const": "empty"
+          }
+        }
+      },
+      "additionalProperties": true,
+      "description": "Non-empty diagram. v1.2 form is pitch + elements; batch-1 library drills typically use canvas + elements. Either pitch or canvas may be present. elements may use type and/or kind."
+    },
+    "scoringRule": {
+      "type": "object",
+      "required": [
+        "event",
+        "points"
+      ],
+      "properties": {
+        "event": {
+          "type": "string"
+        },
+        "points": {
+          "type": "number"
+        },
+        "threshold": {
+          "type": "number"
+        },
+        "condition": {
+          "$ref": "#/$defs/localizedString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "scoring": {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scoringRule"
+          }
+        },
+        "text": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "uefa-standard",
+            "national-association",
+            "expert-recommendation",
+            "oran-example"
+          ],
+          "description": "Where the scoring rule comes from (professor, 13.11.2026). OPTIONAL for now. TODO(schema_delta_v2): make required once schema_delta_v2.md defines scoring.basis."
+        },
+        "basisNote": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/localizedString"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ],
+          "description": "Short Hebrew note on the basis (he required when an object). OPTIONAL. TODO(schema_delta_v2): align with the delta once published."
+        }
+      },
+      "additionalProperties": true
+    },
+    "onLossOfPossession": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "immediate-transition",
+            "counter-to-mini-goal",
+            "counter-to-small-goal",
+            "counter-to-goal",
+            "counter-to-full-goal",
+            "turnover",
+            "role-switch",
+            "wave-attack-other-side",
+            "wave-rotation",
+            "press-then-play",
+            "five-second-press",
+            "recover-shape",
+            "turnover-and-attack-other-way",
+            "ball-to-other-team",
+            "other"
+          ]
+        },
+        "text": {
+          "$ref": "#/$defs/localizedString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "workRest": {
+      "type": "object",
+      "properties": {
+        "reps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "workSec": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "restSec": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "stationsCompat": {
+      "type": "object",
+      "description": "v1 compatibility: a station equals a pitch when sizes match.",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "playersPerStation": {
+          "description": "Players at one station, or a list when stations differ. Do not collapse a list to the first number.",
+          "oneOf": [
+            { "type": "integer", "minimum": 1 },
+            { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1 } }
+          ]
+        },
+        "gapM": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "drill": {
+      "type": "object",
+      "description": "A complete v2 drill. v1 fields are preserved. New required depth fields: flow, onLossOfPossession. organisation, coachingPoints and a non-empty diagram remain mandatory.",
+      "required": [
+        "id",
+        "name",
+        "organisation",
+        "coachingPoints",
+        "diagram",
+        "drillType",
+        "targetLicenceLevel",
+        "taxonomy",
+        "slotRole",
+        "poolScope",
+        "primaryAgeBand",
+        "ageAdaptations",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "description": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "objectives": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "organisation": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "flow": {
+          "$ref": "#/$defs/localizedString",
+          "description": "מהלך — sequence, rules, touch limits."
+        },
+        "howItWorks": {
+          "$ref": "#/$defs/localizedString",
+          "description": "v1 alias; prefer flow in v2. If omitted, copy flow."
+        },
+        "scoring": {
+          "$ref": "#/$defs/scoring"
+        },
+        "onLossOfPossession": {
+          "$ref": "#/$defs/onLossOfPossession"
+        },
+        "coachingPoints": {
+          "$ref": "#/$defs/coachingPoints35"
+        },
+        "progressions": {
+          "$ref": "#/$defs/progressions"
+        },
+        "regressions": {
+          "$ref": "#/$defs/progressions"
+        },
+        "whatToLookFor": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "diagram": {
+          "$ref": "#/$defs/diagram"
+        },
+        "organisationNumbers": {
+          "$ref": "#/$defs/organisationNumbers"
+        },
+        "pitches": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/pitch"
+          }
+        },
+        "pitchLayout": {
+          "$ref": "#/$defs/pitchLayout"
+        },
+        "stations": {
+          "$ref": "#/$defs/stationsCompat"
+        },
+        "areaM": {
+          "type": "object",
+          "properties": {
+            "length": {
+              "$ref": "#/$defs/metres"
+            },
+            "width": {
+              "$ref": "#/$defs/metres"
+            }
+          }
+        },
+        "ageBands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "minPlayers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxPlayers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "themes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "phaseTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blockTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "P",
+              "T",
+              "C"
+            ]
+          }
+        },
+        "principles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gameMoment": {
+          "type": "string"
+        },
+        "gameMoments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "equipment": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "equipmentCounts": {
+          "type": "object"
+        },
+        "equipmentPerStation": {
+          "type": "object"
+        },
+        "intensity": {
+          "type": "string"
+        },
+        "workRest": {
+          "$ref": "#/$defs/workRest"
+        },
+        "ballSize": {
+          "type": "integer",
+          "enum": [
+            3,
+            4,
+            5
+          ]
+        },
+        "fallbackDrillId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "smallerVariant": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "isFull11v11": {
+          "type": "boolean"
+        },
+        "isPhaseOfPlay": {
+          "type": "boolean"
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "drillType": {
+          "$ref": "#/$defs/drillType"
+        },
+        "numericalRatio": {
+          "$ref": "#/$defs/numericalRatio"
+        },
+        "neutral": {
+          "$ref": "#/$defs/neutral"
+        },
+        "neutrals": {
+          "$ref": "#/$defs/neutral"
+        },
+        "onLossRule": {
+          "$ref": "#/$defs/onLossRule"
+        },
+        "sequence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "order": {
+                "type": "integer"
+              },
+              "he": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "rules": {
+          "type": "object",
+          "properties": {
+            "he": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            },
+            "scoring": {
+              "$ref": "#/$defs/localizedString"
+            }
+          },
+          "additionalProperties": true
+        },
+        "dimensionsUnspecified": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "description": "Required on every drill, including phase-of-play fallbacks. No exemption. oran-example may carry Oran’s wording; all other drills use original writing."
+        },
+        "principle": {
+          "type": "string"
+        },
+        "subPrinciples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "primaryAgeBand": {
+          "$ref": "#/$defs/primaryAgeBand"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "targetLicenceLevel": {
+          "$ref": "#/$defs/targetLicenceLevel"
+        },
+        "references": {
+          "$ref": "#/$defs/references"
+        },
+        "modernPrinciples": {
+          "$ref": "#/$defs/modernPrinciples"
+        },
+        "taxonomy": {
+          "$ref": "#/$defs/taxonomy"
+        },
+        "slotRole": {
+          "$ref": "#/$defs/slotRole"
+        },
+        "poolScope": {
+          "$ref": "#/$defs/poolScope"
+        },
+        "ageAdaptations": {
+          "$ref": "#/$defs/ageAdaptations"
+        },
+        "scaling": {
+          "$ref": "#/$defs/scaling"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "flow"
+              ]
+            },
+            {
+              "required": [
+                "howItWorks"
+              ]
+            },
+            {
+              "required": [
+                "rules"
+              ]
+            },
+            {
+              "required": [
+                "sequence"
+              ]
+            }
+          ],
+          "description": "A v2 drill must have a flow (flow / howItWorks / rules / sequence)."
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "onLossOfPossession"
+              ]
+            },
+            {
+              "required": [
+                "onLossRule"
+              ]
+            }
+          ],
+          "description": "A v2 drill must say what happens on a loss."
+        }
+      ]
+    },
+    "blockType": {
+      "type": "string",
+      "enum": [
+        "P1",
+        "P2",
+        "T1",
+        "T2",
+        "T3",
+        "P3",
+        "P4"
+      ],
+      "description": "Canonical type/tag is the slot id (P1, P2, T1, T2, T3, P3, P4), the same value as slotRole. P/T is derived: ids starting with P are play blocks; ids starting with T are train blocks. Do not store P or T as type/tag on a v2 quality-bar block."
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "name",
+        "durationMin",
+        "transitionMin",
+        "playerAllocation",
+        "pressureLevel",
+        "gameScenario"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[PT][0-9]+$",
+          "description": "P1, T2, C1, …"
+        },
+        "type": {
+          "$ref": "#/$defs/blockType"
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "phaseRole": {
+          "type": "string",
+          "description": "v1 projection: play-1, train, play-2, cool-down, …"
+        },
+        "phaseId": {
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "durationMin": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "restMin": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "transitionMinAfter": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "drillId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "drill": {
+          "$ref": "#/$defs/drill"
+        },
+        "organisation": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "flow": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "scoring": {
+          "$ref": "#/$defs/scoring"
+        },
+        "onLossOfPossession": {
+          "$ref": "#/$defs/onLossOfPossession"
+        },
+        "coachingPoints": {
+          "$ref": "#/$defs/coachingPoints35"
+        },
+        "organisationNumbers": {
+          "$ref": "#/$defs/organisationNumbers"
+        },
+        "computedRatio": {
+          "$ref": "#/$defs/computedRatio"
+        },
+        "pitches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pitch"
+          }
+        },
+        "pitchLayout": {
+          "$ref": "#/$defs/pitchLayout"
+        },
+        "questionsForPlayers": {
+          "$ref": "#/$defs/blockQuestions"
+        },
+        "isGame": {
+          "type": "boolean"
+        },
+        "tag": {
+          "$ref": "#/$defs/blockType"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "transitionMin": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Usually 1–2 minutes, INCLUDED in durationMin."
+        },
+        "playerAllocation": {
+          "$ref": "#/$defs/playerAllocation"
+        },
+        "progressionOf": {
+          "$ref": "#/$defs/progressionOf"
+        },
+        "progressionFromPrevious": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/localizedString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dropPriority": {
+          "description": "REMOVED for PTP-blocks. Must not be present.",
+          "not": {}
+        },
+        "minDurationMin": {
+          "type": "integer",
+          "minimum": 5,
+          "description": "About 6 minutes for P1–P3 and T blocks; about 5 minutes for P4. No dropping blocks in a 60-min session."
+        },
+        "durationPresetsMin": {
+          "type": "object",
+          "properties": {
+            "60": {
+              "type": "integer",
+              "minimum": 5
+            },
+            "90": {
+              "type": "integer",
+              "minimum": 5
+            }
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 5
+          }
+        },
+        "parallelAreas": {
+          "$ref": "#/$defs/parallelAreas"
+        },
+        "numericalRatio": {
+          "$ref": "#/$defs/numericalRatio"
+        },
+        "neutral": {
+          "$ref": "#/$defs/neutral"
+        },
+        "onLossRule": {
+          "$ref": "#/$defs/onLossRule"
+        },
+        "questionsForPlayersAddedField": {
+          "type": "boolean"
+        },
+        "pressureLevel": {
+          "$ref": "#/$defs/allowedPressureLevel"
+        },
+        "gameScenario": {
+          "$ref": "#/$defs/gameScenario"
+        },
+        "successCriteria": {
+          "$ref": "#/$defs/localizedString",
+          "description": "Required on P4 in PTP-blocks (and on finalGame in four-part-11v11)."
+        },
+        "modernPrinciples": {
+          "$ref": "#/$defs/modernPrinciples"
+        },
+        "targetLicenceLevel": {
+          "$ref": "#/$defs/targetLicenceLevel"
+        },
+        "references": {
+          "$ref": "#/$defs/references"
+        },
+        "coachesRequired": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "schema_delta_v2 §12 (required): 1 + secondary pitches without a self-restart."
+        },
+        "staff": {
+          "$ref": "#/$defs/staff"
+        },
+        "equipmentJustification": {
+          "$ref": "#/$defs/equipmentJustification"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "drill"
+              ]
+            },
+            {
+              "required": [
+                "drillId"
+              ]
+            }
+          ],
+          "description": "A quality-bar block embeds a drill or points to a library drillId."
+        }
+      ]
+    },
+    "phaseV1": {
+      "type": "object",
+      "description": "Backward-compatible v1 phase projection. Always emitted alongside blocks[] in a v2 session.",
+      "required": [
+        "phaseId",
+        "phaseType",
+        "durationMin"
+      ],
+      "properties": {
+        "phaseId": {
+          "type": "string"
+        },
+        "phaseRole": {
+          "type": "string"
+        },
+        "phaseType": {
+          "type": "string"
+        },
+        "label": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "purpose": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "durationMin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "transitionMinAfter": {
+          "type": "number",
+          "minimum": 0
+        },
+        "isGame": {
+          "type": "boolean"
+        },
+        "drill": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "trainBlocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "drillId": {
+                "type": "string"
+              },
+              "durationMin": {
+                "type": "integer"
+              },
+              "order": {
+                "type": "integer"
+              },
+              "blockId": {
+                "type": "string"
+              },
+              "drill": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "alternatives": {
+          "type": "array"
+        },
+        "objective": {
+          "$ref": "#/$defs/localizedString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "sessionTime": {
+      "type": "object",
+      "required": [
+        "durationMin",
+        "accounting",
+        "totalCheck"
+      ],
+      "properties": {
+        "durationMin": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "accounting": {
+          "type": "string",
+          "enum": [
+            "blocks-include-transitions",
+            "transitions-extra",
+            "parts-include-transitions"
+          ]
+        },
+        "blockMinutes": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "transitionTotal": {
+          "type": "number",
+          "minimum": 0
+        },
+        "restTotal": {
+          "type": "number",
+          "minimum": 0
+        },
+        "waterTotal": {
+          "type": "number",
+          "minimum": 0
+        },
+        "totalCheck": {
+          "type": "integer"
+        },
+        "closingMin": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "validation": {
+          "type": "string",
+          "description": "Human-readable rule: PTP sum(blocks)+closing===duration; four-part sum(parts)===duration."
+        },
+        "partMinutes": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "additionalProperties": true,
+      "description": "PTP-blocks: sum(blocks[].durationMin)+closing.durationMin===duration, exactly. four-part-11v11: sum(parts[].durationMin)===duration, exactly (no closing; transitions inside parts)."
+    },
+    "session": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "structureModel",
+        "title",
+        "ages",
+        "numberOfPlayers",
+        "duration",
+        "mainTopic",
+        "sessionObjectives",
+        "source",
+        "targetLicenceLevel",
+        "taxonomy",
+        "sessionTopic"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "2.0"
+        },
+        "id": {
+          "type": "string"
+        },
+        "templateId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "formatId": {
+          "type": "string",
+          "enum": [
+            "pt-blocks",
+            "ptp",
+            "11v11",
+            "eleven-v-eleven",
+            "four-part-11v11",
+            "PTP-blocks",
+            "block-session"
+          ],
+          "description": "Game-format id, not the structure model. For four-part-11v11 sessions the canonical value is '11v11'. structureModel 'four-part-11v11' is the structure key. 'eleven-v-eleven' and 'four-part-11v11' as formatId are legacy only. PTP sessions use 'pt-blocks' (legacy 'ptp')."
+        },
+        "formatFamily": {
+          "type": "string",
+          "enum": [
+            "ptp",
+            "eleven-v-eleven",
+            "pt-blocks"
+          ]
+        },
+        "compatibleFormatId": {
+          "type": "string",
+          "description": "v1 format this session can project to, usually ptp."
+        },
+        "formatLabel": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "title": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "subObjectives": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/localizedStringList"
+            },
+            {
+              "properties": {
+                "he": {
+                  "minItems": 2,
+                  "maxItems": 3
+                }
+              }
+            }
+          ]
+        },
+        "ageCategory": {
+          "type": "string"
+        },
+        "ageYears": {
+          "type": "integer"
+        },
+        "players": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "goalkeepers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "durationMin": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "structure": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 7,
+          "items": {
+            "type": "string",
+            "pattern": "^[PT][0-9]+$"
+          },
+          "description": "For formatId=pt-blocks, 5–7 P/T (optional C) block ids in order. Legacy ptp/eleven-v-eleven sessions may omit or use a shorter derived list only when formatId is not pt-blocks; the required+minItems constraint applies to the official v2 depth session."
+        },
+        "centralFocus": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "request": {
+          "type": "object"
+        },
+        "blocks": {
+          "description": "PTP-blocks only (exactly 7)."
+        },
+        "phases": {
+          "type": "array",
+          "description": "v1 projection; always filled by the v2 generator.",
+          "items": {
+            "$ref": "#/$defs/phaseV1"
+          }
+        },
+        "professionalSummary": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "questionsForPlayers": {
+          "$ref": "#/$defs/sessionQuestions"
+        },
+        "time": {
+          "$ref": "#/$defs/sessionTime"
+        },
+        "ballSize": {
+          "type": "integer",
+          "enum": [
+            3,
+            4,
+            5
+          ]
+        },
+        "seed": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ]
+        },
+        "gameSize": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string"
+        },
+        "structureModel": {
+          "$ref": "#/$defs/structureModel"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "PTP",
+            "11v11",
+            "block-session",
+            "pt-blocks",
+            "ptp",
+            "eleven-v-eleven",
+            "four-part-11v11",
+            "PTP-blocks"
+          ]
+        },
+        "closing": {
+          "$ref": "#/$defs/closing"
+        },
+        "plannedPlayers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ageBand": {
+          "type": "string"
+        },
+        "emphasis": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "sessionSummary": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "structureCodes": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 7,
+          "items": {
+            "type": "string",
+            "pattern": "^[PT][0-9]+$"
+          },
+          "description": "For formatId=pt-blocks, 5–7 P/T (optional C) block ids in order. Legacy ptp/eleven-v-eleven sessions may omit or use a shorter derived list only when formatId is not pt-blocks; the required+minItems constraint applies to the official v2 depth session."
+        },
+        "blockProgression": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "parallelPlayPrinciple": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Required. Sessions with source 'oran-example' are exempt from references[] (original Oran wording must not be replaced by invented academy citations). All other sessions require at least one inspirational reference, never copied text."
+        },
+        "sourceAmbiguities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceAmbiguity"
+          }
+        },
+        "ssgDefault": {
+          "type": "string"
+        },
+        "recommendedSsg": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gameMoment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requirements": {
+          "type": "object"
+        },
+        "fallback": {
+          "type": "object",
+          "description": "Session-level 20+2 fallback. Lives on the session because it affects all 11v11 parts. Required on four-part-11v11. finalGame may point to it with fallbackRef (the fallback id).",
+          "properties": {
+            "format": {
+              "type": "string",
+              "enum": [
+                "largest-possible-game",
+                "phase-of-play"
+              ]
+            },
+            "drillId": {
+              "type": "string"
+            },
+            "shape": {
+              "type": "string"
+            },
+            "note": {
+              "$ref": "#/$defs/localizedString"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Optional id so finalGame.fallbackRef can point here."
+            }
+          },
+          "additionalProperties": true,
+          "required": [
+            "format"
+          ]
+        },
+        "ages": {
+          "type": "string",
+          "minLength": 1
+        },
+        "numberOfPlayers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Session length in minutes. Alias of durationMin; must match."
+        },
+        "mainTopic": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "sessionObjectives": {
+          "$ref": "#/$defs/sessionObjectives"
+        },
+        "parts": {
+          "$ref": "#/$defs/fourParts"
+        },
+        "keyPrinciples": {
+          "$ref": "#/$defs/bilingualItemList"
+        },
+        "commonMistakes": {
+          "$ref": "#/$defs/bilingualItemList"
+        },
+        "coachingCues": {
+          "$ref": "#/$defs/bilingualItemList"
+        },
+        "modernPrinciples": {
+          "$ref": "#/$defs/modernPrinciples"
+        },
+        "targetLicenceLevel": {
+          "$ref": "#/$defs/targetLicenceLevel"
+        },
+        "references": {
+          "$ref": "#/$defs/references"
+        },
+        "taxonomy": {
+          "$ref": "#/$defs/taxonomy"
+        },
+        "sessionTopic": {
+          "$ref": "#/$defs/sessionTopic"
+        },
+        "summary": {
+          "$ref": "#/$defs/localizedString",
+          "deprecated": true,
+          "description": "DEPRECATED alias of professionalSummary. Validators MUST emit a warning when `summary` is present and `professionalSummary` is absent. Prefer professionalSummary. sessionSummary remains a non-deprecated alias that must agree when both are present."
+        },
+        "sessionLayout": {
+          "$ref": "#/$defs/sessionLayout"
+        },
+        "coachesRequired": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "staff": {
+          "$ref": "#/$defs/staff"
+        },
+        "gkNote": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "windowNote": {
+          "$ref": "#/$defs/localizedString"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "structureModel": {
+                "const": "PTP-blocks"
+              }
+            },
+            "required": [
+              "structureModel"
+            ]
+          },
+          "then": {
+            "required": [
+              "blocks",
+              "closing",
+              "questionsForPlayers",
+              "time"
+            ],
+            "properties": {
+              "blocks": {
+                "$ref": "#/$defs/ptpBlocks"
+              },
+              "closing": {
+                "$ref": "#/$defs/closing"
+              }
+            },
+            "description": "sum(blocks[].durationMin)+closing.durationMin === duration, exactly.",
+            "allOf": [
+              {
+                "anyOf": [
+                  {
+                    "required": [
+                      "professionalSummary"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "sessionSummary"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "summary"
+                    ]
+                  }
+                ],
+                "description": "professionalSummary is canonical. sessionSummary is an alias. summary is a deprecated alias: accepted for now, but the validator must warn."
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "structureModel": {
+                "const": "four-part-11v11"
+              }
+            },
+            "required": [
+              "structureModel"
+            ]
+          },
+          "then": {
+            "required": [
+              "parts",
+              "keyPrinciples",
+              "commonMistakes",
+              "coachingCues",
+              "time",
+              "requirements",
+              "modernPrinciples",
+              "fallback"
+            ],
+            "properties": {
+              "parts": {
+                "$ref": "#/$defs/fourParts"
+              },
+              "requirements": {
+                "type": "object",
+                "required": [
+                  "minOutfieldPlayers",
+                  "minGoalkeepers"
+                ],
+                "properties": {
+                  "minOutfieldPlayers": {
+                    "type": "integer",
+                    "const": 20
+                  },
+                  "minGoalkeepers": {
+                    "type": "integer",
+                    "const": 2
+                  },
+                  "fallbackFormat": {
+                    "type": "string",
+                    "enum": [
+                      "largest-possible-game",
+                      "phase-of-play"
+                    ]
+                  }
+                }
+              },
+              "modernPrinciples": {
+                "$ref": "#/$defs/modernPrinciples"
+              },
+              "fallback": {
+                "type": "object",
+                "description": "Session-level 20+2 fallback. Lives on the session because it affects all 11v11 parts. Required on four-part-11v11. finalGame may point to it with fallbackRef (the fallback id).",
+                "properties": {
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "largest-possible-game",
+                      "phase-of-play"
+                    ]
+                  },
+                  "drillId": {
+                    "type": "string"
+                  },
+                  "shape": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "$ref": "#/$defs/localizedString"
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Optional id so finalGame.fallbackRef can point here."
+                  }
+                },
+                "additionalProperties": true,
+                "required": [
+                  "format"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "closing"
+              ]
+            },
+            "description": "No closing segment. sum(parts[].durationMin) === duration, exactly. If outfield+GK < 20+2, finalGame.fallback applies. fallback is required at session level (affects all 11v11 parts). finalGame may set fallbackRef to fallback.id."
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "source": {
+                  "const": "oran-example"
+                }
+              },
+              "required": [
+                "source"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "references"
+            ],
+            "properties": {
+              "references": {
+                "$ref": "#/$defs/references"
+              }
+            },
+            "description": "At least one inspirational reference is required when source is not oran-example."
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "structureModel": {
+                "const": "four-part-11v11"
+              }
+            },
+            "required": [
+              "structureModel"
+            ]
+          },
+          "then": {
+            "required": [
+              "formatId"
+            ],
+            "properties": {
+              "formatId": {
+                "const": "11v11"
+              }
+            },
+            "description": "structureModel four-part-11v11 is canonical; formatId is the game format and must be '11v11'."
+          }
+        }
+      ]
+    },
+    "drillIndexEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "n",
+        "a",
+        "p",
+        "s"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "n": {
+          "$ref": "#/$defs/localizedString",
+          "description": "name"
+        },
+        "a": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "Indices into index.ageBands"
+        },
+        "p": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer"
+          },
+          "description": "[minPlayers, maxPlayers]"
+        },
+        "m": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "Indices into index.moments"
+        },
+        "t": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "Indices into index.tags"
+        },
+        "pr": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "Indices into index.principles"
+        },
+        "k": {
+          "type": "string",
+          "description": "Block types this drill can fill, e.g. P, T, PT"
+        },
+        "sh": {
+          "type": "string",
+          "description": "Base shape, e.g. 4v4+2"
+        },
+        "s": {
+          "type": "string",
+          "description": "Shard id"
+        }
+      },
+      "additionalProperties": true
+    },
+    "drillsIndex": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "ageBands",
+        "moments",
+        "tags",
+        "principles",
+        "shards",
+        "drills"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "2.0"
+        },
+        "generatedAt": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "ageBands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "moments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "principles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "file",
+              "count"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "file": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer"
+              },
+              "moments": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "ages": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "bytesEst": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "drills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/drillIndexEntry"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "drillShard": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "shardId",
+        "drills"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "2.0"
+        },
+        "shardId": {
+          "type": "string"
+        },
+        "drills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/drill"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "drillType": {
+      "type": "string",
+      "enum": [
+        "warmUp",
+        "technique",
+        "rondo",
+        "smallSidedGame",
+        "phaseOfPlay",
+        "finishing",
+        "setPiece",
+        "goalkeeping",
+        "ballConditioning"
+      ],
+      "description": "Separate from gameMoment. Enum from schema_delta_v2.md."
+    },
+    "structureModel": {
+      "type": "string",
+      "enum": [
+        "PTP-blocks",
+        "four-part-11v11"
+      ],
+      "description": "PTP-blocks = U9–U12, exactly 7 P/T blocks in fixed order. four-part-11v11 = U13+, exactly 4 parts (activation, practice, mainTraining, finalGame). WPW is removed."
+    },
+    "surplusHandling": {
+      "type": "string",
+      "enum": [
+        "targetPlayer",
+        "extraNeutral",
+        "waves",
+        "rotation"
+      ]
+    },
+    "neutralPosition": {
+      "type": "string",
+      "enum": [
+        "inside",
+        "wall",
+        "endline"
+      ]
+    },
+    "neutral": {
+      "type": "object",
+      "description": "Neutral and joker are synonyms: always with the team in possession.",
+      "required": [
+        "count"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "position": {
+          "$ref": "#/$defs/neutralPosition"
+        },
+        "touchLimit": {
+          "description": "Default 2; a block may override. May also be a bilingual string when the source is ambiguous (e.g. 'one or two').",
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "$ref": "#/$defs/localizedString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canScore": {
+          "type": "boolean",
+          "default": false,
+          "const": false
+        },
+        "withTeamInPossession": {
+          "type": "boolean",
+          "default": true
+        },
+        "positionNote": {
+          "$ref": "#/$defs/localizedString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "allocationArea": {
+      "type": "object",
+      "required": [
+        "players"
+      ],
+      "properties": {
+        "areaId": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "main",
+            "waiting",
+            "wave",
+            "wave-opposite",
+            "rotation",
+            "station",
+            "waves"
+          ]
+        },
+        "players": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "shape": {
+          "type": "string"
+        },
+        "breakdown": {
+          "type": "object",
+          "properties": {
+            "attack": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "defense": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gk": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "neutrals": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wall": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "endline": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "targetPlayer": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "waiting": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": true
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "playerAllocation": {
+      "type": "object",
+      "description": "Packing of the session player count onto areas. Validator: sum(perArea[].players or perArea[].total) + (offArea or 0) === session.players (plannedPlayers / numberOfPlayers). Priority: (a) surplus 1–2 → targetPlayer (endline/wall); (b) waves; (c) side rotation with an active task and work:rest ≤ 1:1.",
+      "required": [
+        "perArea",
+        "surplusHandling"
+      ],
+      "properties": {
+        "perArea": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/allocationArea"
+          }
+        },
+        "surplusHandling": {
+          "$ref": "#/$defs/surplusHandling"
+        },
+        "active": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "waiting": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "workRestRatio": {
+          "type": "object",
+          "properties": {
+            "work": {
+              "type": "number",
+              "minimum": 0
+            },
+            "rest": {
+              "type": "number",
+              "minimum": 0
+            },
+            "restOverWork": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Must be ≤ 1 (work:rest ≤ 1:1)."
+            }
+          },
+          "additionalProperties": true
+        },
+        "note": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "discrepancyNote": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "offArea": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "progressionOf": {
+      "type": "object",
+      "required": [
+        "blockId"
+      ],
+      "properties": {
+        "blockId": {
+          "type": "string",
+          "pattern": "^[PT][0-9]+$"
+        },
+        "rulesDelta": {
+          "$ref": "#/$defs/localizedString",
+          "description": "How the rules change relative to blockId. At most 2 consecutive blocks may share the same organisation."
+        }
+      },
+      "additionalProperties": true,
+      "description": "At most 2 consecutive blocks may share the same organisation via progressionOf."
+    },
+    "closing": {
+      "type": "object",
+      "description": "Separate closing/talk segment, NOT counted among the 5–7 P/T blocks. Minutes ARE inside the session duration. Default 0–5 min; 0 in Oran's example.",
+      "required": [
+        "durationMin"
+      ],
+      "properties": {
+        "durationMin": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "label": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "talk": {
+          "$ref": "#/$defs/localizedString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "numericalRatio": {
+      "type": "object",
+      "required": [
+        "attack",
+        "defense"
+      ],
+      "properties": {
+        "attack": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "defense": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "neutrals": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gkAttack": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gkDefense": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inPossession": {
+          "type": "string"
+        },
+        "shape": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true,
+      "description": "Numerical shape. `label` (e.g. 4v4+2N) or `shape` may be used. inPossession holds the effective in-possession ratio when neutrals join the attackers."
+    },
+    "onLossRule": {
+      "type": "object",
+      "required": [
+        "he",
+        "en"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "$ref": "#/$defs/localizedString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "bilingualQuestion": {
+      "type": "object",
+      "required": [
+        "he",
+        "en"
+      ],
+      "properties": {
+        "he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "sessionQuestions": {
+      "description": "Session-level questions for players: 2–4 required. Accepts {he[],en[]} or [{he,en},].",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "he"
+          ],
+          "properties": {
+            "he": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 2,
+              "maxItems": 4
+            },
+            "en": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 4
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bilingualQuestion"
+          },
+          "minItems": 2,
+          "maxItems": 4
+        }
+      ]
+    },
+    "blockQuestions": {
+      "description": "Optional 1–2 questions per block; recommended on T blocks.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "he"
+          ],
+          "properties": {
+            "he": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "maxItems": 2
+            },
+            "en": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 2
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bilingualQuestion"
+          },
+          "minItems": 1,
+          "maxItems": 2
+        }
+      ]
+    },
+    "coachingPoints35": {
+      "type": "object",
+      "required": [
+        "he"
+      ],
+      "properties": {
+        "he": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 3,
+          "maxItems": 5
+        },
+        "en": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 3,
+          "maxItems": 5
+        }
+      },
+      "additionalProperties": false,
+      "description": "3–5 coaching points per block at all ages. Old 2–3 rule is cancelled. U9–U10 recommendation: 3, short."
+    },
+    "parallelAreas": {
+      "type": "object",
+      "required": [
+        "count",
+        "allPlayersActive",
+        "whoIsWhere"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "areaSizeM": {
+          "type": "object",
+          "properties": {
+            "length": {
+              "$ref": "#/$defs/metres"
+            },
+            "width": {
+              "$ref": "#/$defs/metres"
+            }
+          },
+          "additionalProperties": false
+        },
+        "dimensionsUnspecified": {
+          "type": "boolean"
+        },
+        "playersPerArea": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "As written in the source (may differ from playerAllocation)."
+        },
+        "allPlayersActive": {
+          "type": "boolean"
+        },
+        "whoIsWhere": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "rotation": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "gapM": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "sourceAmbiguity": {
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "$ref": "#/$defs/localizedString"
+        }
+      },
+      "additionalProperties": true
+    },
+    "pressureLevel": {
+      "type": "string",
+      "enum": [
+        "none",
+        "passive",
+        "semiActive",
+        "live"
+      ],
+      "description": "none is defined only to be rejected. Oran: real game scenario under the right pressure level; no opposition-free drills."
+    },
+    "allowedPressureLevel": {
+      "type": "string",
+      "enum": [
+        "passive",
+        "semiActive",
+        "live"
+      ],
+      "description": "Allowed values. 'none' (opposition-free) fails validation on both structure models."
+    },
+    "gameScenario": {
+      "$ref": "#/$defs/localizedString",
+      "description": "The real match situation the block or part reproduces."
+    },
+    "bilingualItemList": {
+      "description": "Bilingual list, min 3 items (keyPrinciples / commonMistakes / coachingCues).",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "he"
+          ],
+          "properties": {
+            "he": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 3
+            },
+            "en": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 3
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bilingualQuestion"
+          },
+          "minItems": 3
+        }
+      ]
+    },
+    "sessionObjectives": {
+      "description": "Session objectives (מטרות האימון). Prefer 2–3 items.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "he"
+          ],
+          "properties": {
+            "he": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "en": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bilingualQuestion"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "partRole": {
+      "type": "string",
+      "enum": [
+        "activation",
+        "practice",
+        "mainTraining",
+        "finalGame"
+      ]
+    },
+    "sessionPart": {
+      "type": "object",
+      "required": [
+        "id",
+        "partRole",
+        "name",
+        "durationMin",
+        "objective",
+        "organisation",
+        "equipment",
+        "procedure",
+        "coachingPoints",
+        "rulesConstraints",
+        "loadProgression",
+        "playerAllocation",
+        "pressureLevel",
+        "gameScenario"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "partRole": {
+          "$ref": "#/$defs/partRole"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "name": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "durationMin": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "transitionMin": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Included inside durationMin. No extra closing/transition budget."
+        },
+        "objective": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "organisation": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "equipment": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "procedure": {
+          "$ref": "#/$defs/localizedString",
+          "description": "מהלך התרגיל (flow/sequence)."
+        },
+        "coachingPoints": {
+          "$ref": "#/$defs/coachingPoints35"
+        },
+        "rulesConstraints": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "loadProgression": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "successCriteria": {
+          "$ref": "#/$defs/localizedString",
+          "description": "Required on finalGame (Oran: clear success criteria)."
+        },
+        "playerAllocation": {
+          "$ref": "#/$defs/playerAllocation"
+        },
+        "neutral": {
+          "$ref": "#/$defs/neutral"
+        },
+        "neutrals": {
+          "$ref": "#/$defs/neutral"
+        },
+        "numericalRatio": {
+          "$ref": "#/$defs/numericalRatio"
+        },
+        "organisationNumbers": {
+          "$ref": "#/$defs/organisationNumbers"
+        },
+        "pitches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pitch"
+          }
+        },
+        "pitchLayout": {
+          "$ref": "#/$defs/pitchLayout"
+        },
+        "parallelAreas": {
+          "$ref": "#/$defs/parallelAreas"
+        },
+        "diagram": {
+          "$ref": "#/$defs/diagram"
+        },
+        "drill": {
+          "$ref": "#/$defs/drill"
+        },
+        "drillId": {
+          "type": "string"
+        },
+        "pressureLevel": {
+          "$ref": "#/$defs/allowedPressureLevel"
+        },
+        "gameScenario": {
+          "$ref": "#/$defs/gameScenario"
+        },
+        "onLossOfPossession": {
+          "$ref": "#/$defs/onLossOfPossession"
+        },
+        "onLossRule": {
+          "$ref": "#/$defs/onLossRule"
+        },
+        "scoring": {
+          "$ref": "#/$defs/scoring"
+        },
+        "flow": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "fallback": {
+          "type": "object",
+          "description": "On finalGame, when players < 20 outfield + 2 GK: fall back to the largest possible game or a phase of play.",
+          "properties": {
+            "format": {
+              "type": "string",
+              "enum": [
+                "largest-possible-game",
+                "phase-of-play"
+              ]
+            },
+            "drillId": {
+              "type": "string"
+            },
+            "shape": {
+              "type": "string"
+            },
+            "note": {
+              "$ref": "#/$defs/localizedString"
+            }
+          },
+          "additionalProperties": true
+        },
+        "modernPrinciples": {
+          "$ref": "#/$defs/modernPrinciplesPerPart"
+        },
+        "targetLicenceLevel": {
+          "$ref": "#/$defs/targetLicenceLevel"
+        },
+        "references": {
+          "$ref": "#/$defs/references"
+        },
+        "partType": {
+          "$ref": "#/$defs/partRole"
+        },
+        "fallbackRef": {
+          "type": "string",
+          "minLength": 1,
+          "description": "On finalGame, optional reference to session.fallback.id. The fallback object itself lives at session level."
+        },
+        "minDurationMin": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional on four-part-11v11 parts. Required on PTP-blocks."
+        },
+        "coachesRequired": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "schema_delta_v2 §12 (required): 1 + secondary pitches without a self-restart."
+        },
+        "staff": {
+          "$ref": "#/$defs/staff"
+        },
+        "equipmentJustification": {
+          "$ref": "#/$defs/equipmentJustification"
+        }
+      },
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "partRole": {
+                "const": "finalGame"
+              }
+            },
+            "required": [
+              "partRole"
+            ]
+          },
+          "then": {
+            "required": [
+              "successCriteria"
+            ],
+            "properties": {
+              "fallback": {
+                "type": "object",
+                "required": [
+                  "format"
+                ],
+                "properties": {
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "largest-possible-game",
+                      "phase-of-play"
+                    ]
+                  },
+                  "drillId": {
+                    "type": "string"
+                  },
+                  "shape": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "$ref": "#/$defs/localizedString"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ptpBlocks": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ptpBlocks7"
+        },
+        {
+          "$ref": "#/$defs/ptpBlocks6"
+        }
+      ]
+    },
+    "fourParts": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sessionPart"
+            },
+            {
+              "type": "object",
+              "required": [
+                "partRole",
+                "id",
+                "modernPrinciples"
+              ],
+              "properties": {
+                "id": {
+                  "const": "activation"
+                },
+                "partRole": {
+                  "const": "activation"
+                },
+                "order": {
+                  "const": 1
+                },
+                "modernPrinciples": {
+                  "$ref": "#/$defs/modernPrinciplesPerPart"
+                },
+                "partType": {
+                  "const": "activation"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sessionPart"
+            },
+            {
+              "type": "object",
+              "required": [
+                "partRole",
+                "id",
+                "modernPrinciples"
+              ],
+              "properties": {
+                "id": {
+                  "const": "practice"
+                },
+                "partRole": {
+                  "const": "practice"
+                },
+                "order": {
+                  "const": 2
+                },
+                "modernPrinciples": {
+                  "$ref": "#/$defs/modernPrinciplesPerPart"
+                },
+                "partType": {
+                  "const": "practice"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sessionPart"
+            },
+            {
+              "type": "object",
+              "required": [
+                "partRole",
+                "id",
+                "modernPrinciples"
+              ],
+              "properties": {
+                "id": {
+                  "const": "mainTraining"
+                },
+                "partRole": {
+                  "const": "mainTraining"
+                },
+                "order": {
+                  "const": 3
+                },
+                "modernPrinciples": {
+                  "$ref": "#/$defs/modernPrinciplesPerPart"
+                },
+                "partType": {
+                  "const": "mainTraining"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/sessionPart"
+            },
+            {
+              "type": "object",
+              "required": [
+                "partRole",
+                "id",
+                "successCriteria",
+                "modernPrinciples"
+              ],
+              "properties": {
+                "id": {
+                  "const": "finalGame"
+                },
+                "partRole": {
+                  "const": "finalGame"
+                },
+                "order": {
+                  "const": 4
+                },
+                "modernPrinciples": {
+                  "$ref": "#/$defs/modernPrinciplesPerPart"
+                },
+                "partType": {
+                  "const": "finalGame"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "items": false
+    },
+    "modernPrinciple": {
+      "type": "string",
+      "enum": [
+        "scanning",
+        "decisionMaking",
+        "bodyShape",
+        "timing",
+        "communication",
+        "spaceExploitation",
+        "transitionReaction",
+        "unitCoordination"
+      ],
+      "description": "Modern 11v11 principles from Oran's U13+ standard. Same enum is available, optionally, on PTP-blocks."
+    },
+    "modernPrinciples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/modernPrinciple"
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "description": "Required on four-part-11v11 at session level (min 1) and on every part (min 2). Optional on PTP-blocks sessions and blocks."
+    },
+    "modernPrinciplesPerPart": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/modernPrinciples"
+        },
+        {
+          "minItems": 2
+        }
+      ],
+      "description": "At least 2 principles on every four-part-11v11 part."
+    },
+    "targetLicenceLevel": {
+      "type": "string",
+      "enum": [
+        "C",
+        "B",
+        "A",
+        "YouthB"
+      ],
+      "description": "Required on every session and every drill. PTP-blocks default 'C'. four-part-11v11: typically 'B' at U13–U16, 'A' at U17–senior. 'YouthB' is a valid licence level (e.g. some U13 / v1 fallback drills)."
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "name",
+        "country",
+        "note"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/localizedString"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ],
+          "description": "Inspiration only; no copied text. Library uses {he,en}; a plain string is also accepted."
+        }
+      },
+      "description": "Inspiration only — never copied text. Shape: {name, url?, country, note}. country is required. note may be {he,en} or a string. Known countries include England, Spain, Germany, the Netherlands, UEFA, Israel."
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      },
+      "minItems": 1,
+      "description": "At least 1 required per session, unless source is 'oran-example' (exempt). Optional per drill."
+    },
+    "taxonomy": {
+      "type": "object",
+      "required": [
+        "mainCategory",
+        "subCategory"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "mainCategory": {
+          "type": "string",
+          "enum": [
+            "in-possession",
+            "out-of-possession",
+            "transition-defence-to-attack",
+            "transition-attack-to-defence",
+            "set-pieces",
+            "technique",
+            "rondos",
+            "small-sided-games",
+            "finishing",
+            "goalkeeping",
+            "ball-conditioning",
+            "positional-unit",
+            "match-day-minus",
+            "perception-decision-making",
+            "fun-games"
+          ],
+          "description": "Must exist in session-taxonomy.json (15 mains). Do not invent ids."
+        },
+        "subCategory": {
+          "type": "string",
+          "enum": [
+            "build-up-from-the-back",
+            "play-between-the-lines",
+            "switching-play",
+            "wide-play-and-crossing",
+            "combination-and-creating-chances",
+            "overload-numerical-advantage",
+            "possession-and-tempo",
+            "high-press",
+            "mid-block",
+            "low-block-defending",
+            "defending-1v1",
+            "compactness-and-shape",
+            "pressure-cover-balance",
+            "defending-the-box",
+            "counter-attack",
+            "play-forward-on-regain",
+            "secure-possession-on-regain",
+            "counter-press",
+            "recover-or-delay",
+            "rest-defence",
+            "corners-attacking",
+            "corners-defending",
+            "free-kicks-attacking",
+            "free-kicks-defending",
+            "throw-ins",
+            "pass-in-dribble-in",
+            "penalties",
+            "goal-kicks",
+            "passing-and-receiving",
+            "dribbling-and-1v1",
+            "playing-with-back-to-goal",
+            "ball-mastery",
+            "shooting-technique",
+            "heading",
+            "possession-rondo",
+            "positional-rondo",
+            "transitional-rondo",
+            "directional-rondo",
+            "ssg-5v5",
+            "ssg-7v7",
+            "ssg-9v9",
+            "directional-conditioned-ssg",
+            "possession-ssg",
+            "box-finishing",
+            "crossing-and-finishing",
+            "combination-to-finish",
+            "finishing-under-pressure",
+            "shot-stopping",
+            "one-v-one-and-sweeper",
+            "distribution-and-build-up",
+            "crosses-and-area-command",
+            "goalkeeper-in-team-play",
+            "aerobic-with-ball",
+            "speed-repeated-sprint-with-ball",
+            "strength-cod-with-ball",
+            "defensive-line",
+            "midfield-unit",
+            "front-line",
+            "by-position-centre-back",
+            "by-position-full-back",
+            "by-position-central-midfield",
+            "by-position-winger",
+            "by-position-striker",
+            "md-minus-4",
+            "md-minus-3",
+            "md-minus-2",
+            "md-minus-1",
+            "md-plus-1",
+            "recovery",
+            "scanning",
+            "decision-making",
+            "recognising-cues-and-triggers",
+            "body-shape-and-orientation",
+            "fun-competitions",
+            "multi-goal-and-festival-games",
+            "free-play-inspired-games"
+          ],
+          "description": "Must exist in session-taxonomy.json (76 subs). Do not invent ids."
+        }
+      },
+      "description": "Required on every v2 session and every v2 drill. Values must exist in session-taxonomy.json."
+    },
+    "sessionTopic": {
+      "type": "string",
+      "enum": [
+        "inPossession",
+        "outOfPossession",
+        "transitionDefenceToAttack",
+        "transitionAttackToDefence",
+        "rondo",
+        "smallSidedGame",
+        "finishing",
+        "setPiece",
+        "goalkeeping",
+        "ballConditioning",
+        "technique",
+        "perceptionDecisionMaking",
+        "funGames",
+        "positionalUnit",
+        "matchDayMinus"
+      ],
+      "description": "CamelCase machine key for the 15 taxonomy mains (search/coverage source of truth is the kebab-case taxonomy ids)."
+    },
+    "slotRole": {
+      "type": "string",
+      "enum": [
+        "P1",
+        "P2",
+        "T1",
+        "T2",
+        "T3",
+        "P3",
+        "P4",
+        "activation",
+        "practice",
+        "mainTraining",
+        "finalGame"
+      ],
+      "description": "Which session slot this drill is written for. Required on every v2 drill."
+    },
+    "poolScope": {
+      "type": "string",
+      "enum": [
+        "subCategory",
+        "mainCategory"
+      ],
+      "description": "P1, P4 and activation = mainCategory; all other slots = subCategory."
+    },
+    "primaryAgeBand": {
+      "type": "string",
+      "enum": [
+        "U9-U10",
+        "U11-U12",
+        "U13",
+        "U14",
+        "U15-U16",
+        "U17-U19",
+        "senior"
+      ],
+      "description": "Must use the taxonomy / product primary band names: U9-U10, U11-U12, U13, U14, U15-U16, U17-U19, senior. Do not use finer labels such as U11 or U12."
+    },
+    "ageAdaptation": {
+      "type": "object",
+      "required": [
+        "ageBand",
+        "note"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "ageBand": {
+          "type": "string"
+        },
+        "note": {
+          "$ref": "#/$defs/localizedString"
+        }
+      }
+    },
+    "ageAdaptations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ageAdaptation"
+      },
+      "description": "May be empty. Batch 1 uses short notes on 1–2 neighbouring bands."
+    },
+    "sessionFramework": {
+      "type": "object",
+      "description": "The session_framework.json library document (schema 2.0): session templates + drills + metadata.",
+      "required": [
+        "sessionTemplates",
+        "drills"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "_schemaVersion": {
+          "type": "string",
+          "const": "2.0"
+        },
+        "schemaVersion": {
+          "type": "string",
+          "const": "2.0"
+        },
+        "sessionTemplates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/session"
+          }
+        },
+        "drills": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/drill"
+          }
+        },
+        "ageBands": {
+          "type": "array"
+        },
+        "levels": {
+          "type": "array"
+        },
+        "themes": {
+          "type": "array"
+        },
+        "sources": {
+          "type": "array"
+        },
+        "validationRules": {
+          "type": "object"
+        },
+        "matrix": {
+          "type": "array"
+        },
+        "_note": {
+          "type": "string"
+        },
+        "_batch1": {
+          "type": "object"
+        },
+        "_drillIdAliases": {
+          "type": "object"
+        }
+      }
+    },
+    "progressions": {
+      "description": "Progression notes. Accepts {he,en} lists, a list of bilingual items, or {easier, harder} (batch-1 library shape).",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/localizedStringList"
+        },
+        {
+          "$ref": "#/$defs/localizedString"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/localizedString"
+          }
+        },
+        {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "easier"
+              ]
+            },
+            {
+              "required": [
+                "harder"
+              ]
+            }
+          ],
+          "properties": {
+            "easier": {
+              "$ref": "#/$defs/localizedString"
+            },
+            "harder": {
+              "$ref": "#/$defs/localizedString"
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "staff": {
+      "type": "object",
+      "description": "schema_delta_v2 §12: coaches needed / ideal for a block or the session.",
+      "properties": {
+        "required": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ideal": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "note": {
+          "$ref": "#/$defs/localizedString"
+        }
+      },
+      "required": [
+        "required",
+        "ideal"
+      ],
+      "additionalProperties": true
+    },
+    "equipmentJustification": {
+      "type": "object",
+      "description": "schema_delta_v2 §12: required on a block/part with > 25 marker discs or > 4 mini-goals.",
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "pitches": {
+          "type": "integer"
+        },
+        "miniGoals": {
+          "type": "integer"
+        },
+        "cones": {
+          "type": "integer"
+        },
+        "alternative": {
+          "type": "string"
+        },
+        "he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "he",
+        "en"
+      ],
+      "additionalProperties": true
+    },
+    "layoutArea": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lengthM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "widthM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "originM": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ]
+        },
+        "colour": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "cones": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "usedBy": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "lengthM",
+        "widthM",
+        "originM"
+      ],
+      "additionalProperties": true
+    },
+    "sessionLayout": {
+      "type": "object",
+      "description": "schema_delta_v2 §12: one per session (required). Every area pre-marked in its own disc colour; same-size areas reused across blocks.",
+      "properties": {
+        "field": {
+          "type": "object",
+          "properties": {
+            "lengthM": {
+              "type": "number"
+            },
+            "widthM": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "lengthM",
+            "widthM"
+          ]
+        },
+        "premarked": {
+          "type": "boolean"
+        },
+        "areas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layoutArea"
+          }
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "block": {
+                "type": "string"
+              },
+              "areas": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cones": {
+                "type": "integer"
+              },
+              "miniGoals": {
+                "type": "integer"
+              },
+              "coachesRequired": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "block",
+              "areas"
+            ]
+          }
+        },
+        "totals": {
+          "type": "object"
+        },
+        "note": {
+          "$ref": "#/$defs/localizedString"
+        },
+        "basis": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "areas",
+        "blocks"
+      ],
+      "additionalProperties": true
+    },
+    "scaling": {
+      "description": "OPTIONAL now (required later): the drill's numeric scaling contract, read by scripts/allocate.mjs allocate(drill, N, gk). Station drills use `stations` instead of `unit`. No waves/rotation (that is waiting).",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "type": "object",
+          "properties": {
+            "attack": {
+              "type": "object",
+              "properties": {
+                "base": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "min": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false
+            },
+            "defense": {
+              "type": "object",
+              "properties": {
+                "base": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "min": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false
+            },
+            "neutrals": {
+              "type": "object",
+              "properties": {
+                "base": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "min": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false
+            },
+            "gk": {
+              "type": "object",
+              "properties": {
+                "base": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "min": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "stations": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false
+            },
+            "perStation": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "ratio": {
+          "type": "object",
+          "properties": {
+            "attackMinusDefense": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        "unitSize": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "units": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "surplus": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "addNeutral",
+              "addTargetPlayer",
+              "addToAttack",
+              "addToDefense",
+              "addUnit"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "shortage": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "removeNeutral",
+              "removeFromAttack",
+              "removeFromDefense",
+              "removeUnit",
+              "useSmallerVariant"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "areaPerPlayerM2": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "gkPolicy": {
+          "enum": [
+            "required",
+            "optional",
+            "none"
+          ]
+        },
+        "noGkReplacement": {
+          "enum": [
+            "smallGoals",
+            "fieldPlayer"
+          ]
+        },
+        "equipmentFormula": {
+          "type": "object",
+          "properties": {
+            "perUnit": {
+              "type": "object",
+              "properties": {
+                "cones": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "bibs": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "goals": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "unit"
+          ]
+        },
+        {
+          "required": [
+            "stations"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "ptpBlocks7": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/block"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "tag",
+                "minDurationMin"
+              ],
+              "properties": {
+                "id": {
+                  "const": "P1"
+                },
+                "type": {
+                  "const": "P1"
+                },
+                "tag": {
+                  "const": "P1"
+                },
+                "durationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                },
+                "minDurationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                }
+              },
+              "not": {
+                "required": [
+                  "dropPriority"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/block"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "tag",
+                "minDurationMin"
+              ],
+              "properties": {
+                "id": {
+                  "const": "P2"
+                },
+                "type": {
+                  "const": "P2"
+                },
+                "tag": {
+                  "const": "P2"
+                },
+                "durationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                },
+                "minDurationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                }
+              },
+              "not": {
+                "required": [
+                  "dropPriority"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/block"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "tag",
+                "minDurationMin"
+              ],
+              "properties": {
+                "id": {
+                  "const": "T1"
+                },
+                "type": {
+                  "const": "T1"
+                },
+                "tag": {
+                  "const": "T1"
+                },
+                "durationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                },
+                "minDurationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                }
+              },
+              "not": {
+                "required": [
+                  "dropPriority"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/block"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "tag",
+                "minDurationMin"
+              ],
+              "properties": {
+                "id": {
+                  "const": "T2"
+                },
+                "type": {
+                  "const": "T2"
+                },
+                "tag": {
+                  "const": "T2"
+                },
+                "durationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                },
+                "minDurationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                }
+              },
+              "not": {
+                "required": [
+                  "dropPriority"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/block"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "tag",
+                "minDurationMin"
+              ],
+              "properties": {
+                "id": {
+                  "const": "T3"
+                },
+                "type": {
+                  "const": "T3"
+                },
+                "tag": {
+                  "const": "T3"
+                },
+                "durationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                },
+                "minDurationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                }
+              },
+              "not": {
+                "required": [
+                  "dropPriority"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/block"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "tag",
+                "minDurationMin"
+              ],
+              "properties": {
+                "id": {
+                  "const": "P3"
+                },
+                "type": {
+                  "const": "P3"
+                },
+                "tag": {
+                  "const": "P3"
+                },
+                "durationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                },
+                "minDurationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                }
+              },
+              "not": {
+                "required": [
+                  "dropPriority"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/block"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "tag",
+                "minDurationMin",
+                "successCriteria"
+              ],
+              "properties": {
+                "id": {
+                  "const": "P4"
+                },
+                "type": {
+                  "const": "P4"
+                },
+                "tag": {
+                  "const": "P4"
+                },
+                "durationMin": {
+                  "type": "integer",
+                  "minimum": 5
+                },
+                "minDurationMin": {
+                  "type": "integer",
+                  "minimum": 5
+                },
+                "successCriteria": {
+                  "$ref": "#/$defs/localizedString"
+                }
+              },
+              "not": {
+                "required": [
+                  "dropPriority"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "items": false,
+      "description": "Exactly 7 blocks in fixed order P1,P2,T1,T2,T3,P3,P4. The 5–7 rule is cancelled."
+    },
+    "ptpBlocks6": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/block"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "tag",
+                "minDurationMin"
+              ],
+              "properties": {
+                "id": {
+                  "const": "P1"
+                },
+                "type": {
+                  "const": "P1"
+                },
+                "tag": {
+                  "const": "P1"
+                },
+                "durationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                },
+                "minDurationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                }
+              },
+              "not": {
+                "required": [
+                  "dropPriority"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/block"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "tag",
+                "minDurationMin"
+              ],
+              "properties": {
+                "id": {
+                  "const": "P2"
+                },
+                "type": {
+                  "const": "P2"
+                },
+                "tag": {
+                  "const": "P2"
+                },
+                "durationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                },
+                "minDurationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                }
+              },
+              "not": {
+                "required": [
+                  "dropPriority"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/block"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "tag",
+                "minDurationMin"
+              ],
+              "properties": {
+                "id": {
+                  "const": "T1"
+                },
+                "type": {
+                  "const": "T1"
+                },
+                "tag": {
+                  "const": "T1"
+                },
+                "durationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                },
+                "minDurationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                }
+              },
+              "not": {
+                "required": [
+                  "dropPriority"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/block"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "tag",
+                "minDurationMin"
+              ],
+              "properties": {
+                "id": {
+                  "const": "T2"
+                },
+                "type": {
+                  "const": "T2"
+                },
+                "tag": {
+                  "const": "T2"
+                },
+                "durationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                },
+                "minDurationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                }
+              },
+              "not": {
+                "required": [
+                  "dropPriority"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/block"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "tag",
+                "minDurationMin"
+              ],
+              "properties": {
+                "id": {
+                  "const": "T3"
+                },
+                "type": {
+                  "const": "T3"
+                },
+                "tag": {
+                  "const": "T3"
+                },
+                "durationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                },
+                "minDurationMin": {
+                  "type": "integer",
+                  "minimum": 6
+                }
+              },
+              "not": {
+                "required": [
+                  "dropPriority"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/block"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "tag",
+                "minDurationMin",
+                "successCriteria"
+              ],
+              "properties": {
+                "id": {
+                  "const": "P4"
+                },
+                "type": {
+                  "const": "P4"
+                },
+                "tag": {
+                  "const": "P4"
+                },
+                "durationMin": {
+                  "type": "integer",
+                  "minimum": 5
+                },
+                "minDurationMin": {
+                  "type": "integer",
+                  "minimum": 5
+                },
+                "successCriteria": {
+                  "$ref": "#/$defs/localizedString"
+                }
+              },
+              "not": {
+                "required": [
+                  "dropPriority"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "items": false,
+      "description": "v2.5: P3 dropped because its drill is hidden (data/hidden-drills.json) and no approved replacement fits; minutes shared proportionally."
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/session"
+    },
+    {
+      "$ref": "#/$defs/sessionFramework"
+    }
+  ]
+}

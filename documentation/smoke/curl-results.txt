@@ -1,0 +1,10 @@
+=== smoke 2026-11-06T19:00:38+02:00 Asia/Jerusalem ===
+200 /
+200 /js/app.js
+200 /css/styles.css
+200 /data/rules-config.json
+200 /i18n/he.json
+200 /docs/print-check/field-sheet-75-full.pdf
+tests: ℹ tests 172
+ℹ pass 172
+ℹ fail 0

@@ -1,0 +1,4665 @@
+{
+  "schemaVersion": "2.0",
+  "id": "example-session-u10-play-forward-60",
+  "source": "original",
+  "structureModel": "PTP-blocks",
+  "format": "PTP",
+  "formatId": "pt-blocks",
+  "title": {
+    "he": "לשחק קדימה ב-7v7 — מסירה, קבלה והחלטה תחת לחץ",
+    "en": "Play forward in 7v7 — passing, receiving and deciding under pressure"
+  },
+  "ages": "U10",
+  "ageCategory": "U10",
+  "ageBand": "U9-U10",
+  "ageYears": 10,
+  "numberOfPlayers": 14,
+  "players": 14,
+  "plannedPlayers": 14,
+  "goalkeepers": 0,
+  "duration": 60,
+  "durationMin": 60,
+  "mainTopic": {
+    "he": "לשחק קדימה במשחק 7v7",
+    "en": "Play forward in a 7v7 game"
+  },
+  "centralFocus": {
+    "he": "לשחק קדימה: גוף פתוח, סריקה, ומסירה או כדרור קדימה כשאפשר",
+    "en": "Play forward: an open body, a scan, and a forward pass or dribble when it is on"
+  },
+  "sessionObjectives": {
+    "he": [
+      "לשפר מסירה וקבלה עם גוף פתוח",
+      "לבחור במסירה או כדרור קדימה תחת לחץ",
+      "ליישם את זה במשחק 7v7"
+    ],
+    "en": [
+      "Improve passing and receiving with an open body",
+      "Choose a forward pass or dribble under pressure",
+      "Apply it in a 7v7 game"
+    ]
+  },
+  "subObjectives": {
+    "he": [
+      "לשפר מסירה וקבלה עם גוף פתוח",
+      "לבחור במסירה או כדרור קדימה תחת לחץ",
+      "ליישם את זה במשחק 7v7"
+    ],
+    "en": [
+      "Improve passing and receiving with an open body",
+      "Choose a forward pass or dribble under pressure",
+      "Apply it in a 7v7 game"
+    ]
+  },
+  "structure": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+  ],
+  "structureCodes": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+  ],
+  "blocks": [
+    {
+      "id": "P1",
+      "type": "P1",
+      "tag": "P1",
+      "index": 1,
+      "order": 1,
+      "phaseRole": "play-1",
+      "name": {
+        "he": "חימום בנושא: 3v3+1, לשחק קדימה",
+        "en": "Topic warm-up: 3v3+1, play forward"
+      },
+      "durationMin": 8,
+      "restMin": 0,
+      "transitionMin": 1,
+      "transitionMinAfter": 0,
+      "drillId": "drill-u10-p1",
+      "drill": {
+        "id": "drill-u10-p1",
+        "name": {
+          "he": "חימום בנושא: 3v3+1, לשחק קדימה",
+          "en": "Topic warm-up: 3v3+1, play forward"
+        },
+        "description": {
+          "he": "עם ההגעה: משחק שמירה על הכדור ב-3v3+1. אחרי 4 מסירות מותר לסיים לשער קטן. דגש: גוף פתוח ומסירה קדימה כשאפשר. אחרי איבוד — מעבר מיידי. בלי תורים ובלי חימום במקום.",
+          "en": "On arrival: keep-ball in 3v3+1. After 4 passes the team may finish on a mini-goal. Focus: an open body and a forward pass when it is on. After a loss — immediate transition. No queues and no standing warm-up."
+        },
+        "objectives": {
+          "he": "חימום בנושא: 3v3+1, לשחק קדימה",
+          "en": "Topic warm-up: 3v3+1, play forward"
+        },
+        "organisation": {
+          "he": "2 מגרשים 18×15 מ', מרווח 4 מ'. בכל מגרש 3v3+1 נייטרל בפנים (תמיד עם המחזיקים, בלי לכבוש, עד 2 נגיעות) — 7 בכל מגרש, 14 פעילים. כולם פעילים.",
+          "en": "2 pitches 18×15 m, 4 m gap. On each pitch 3v3+1 inside neutral (always with the possessors, cannot score, 2-touch max) — 7 per pitch, all 14 active."
+        },
+        "flow": {
+          "he": "עם ההגעה: משחק שמירה על הכדור ב-3v3+1. אחרי 4 מסירות מותר לסיים לשער קטן. דגש: גוף פתוח ומסירה קדימה כשאפשר. אחרי איבוד — מעבר מיידי. בלי תורים ובלי חימום במקום.",
+          "en": "On arrival: keep-ball in 3v3+1. After 4 passes the team may finish on a mini-goal. Focus: an open body and a forward pass when it is on. After a loss — immediate transition. No queues and no standing warm-up."
+        },
+        "howItWorks": {
+          "he": "עם ההגעה: משחק שמירה על הכדור ב-3v3+1. אחרי 4 מסירות מותר לסיים לשער קטן. דגש: גוף פתוח ומסירה קדימה כשאפשר. אחרי איבוד — מעבר מיידי. בלי תורים ובלי חימום במקום.",
+          "en": "On arrival: keep-ball in 3v3+1. After 4 passes the team may finish on a mini-goal. Focus: an open body and a forward pass when it is on. After a loss — immediate transition. No queues and no standing warm-up."
+        },
+        "scoring": {
+          "rules": [
+            {
+              "event": "passes-then-mini-goal",
+              "threshold": 4,
+              "points": 1
+            }
+          ],
+          "text": {
+            "he": "4 מסירות ואז שער קטן = נקודה.",
+            "en": "4 passes then a mini-goal = 1 point."
+          }
+        },
+        "onLossOfPossession": {
+          "action": "immediate-transition",
+          "text": {
+            "he": "אחרי איבוד: מעבר מיידי.",
+            "en": "After a loss: immediate transition."
+          }
+        },
+        "onLossRule": {
+          "type": "immediate-transition",
+          "he": "אחרי איבוד: מעבר מיידי.",
+          "en": "After a loss: immediate transition.",
+          "text": {
+            "he": "אחרי איבוד: מעבר מיידי.",
+            "en": "After a loss: immediate transition."
+          }
+        },
+        "coachingPoints": {
+          "he": [
+            "כולם בתנועה עם כדור או אחרי כדור",
+            "גוף פתוח לפני שהכדור מגיע",
+            "מסירה קדימה כשאפשר, לא רק הצידה"
+          ],
+          "en": [
+            "Everyone is moving with or after a ball",
+            "An open body before the ball arrives",
+            "Pass forward when you can, not only sideways"
+          ]
+        },
+        "diagram": {
+          "pitch": {
+            "lengthM": 40,
+            "widthM": 15,
+            "kind": "small-sided",
+            "showMarkings": false,
+            "grassStripes": true,
+            "goalWidthM": 2
+          },
+          "elements": [
+            {
+              "type": "zone",
+              "x": 0,
+              "y": 0,
+              "lengthM": 18,
+              "widthM": 15,
+              "station": 1
+            },
+            {
+              "type": "miniGoal",
+              "x": 0,
+              "y": 7.5,
+              "dir": "e",
+              "widthM": 2,
+              "station": 1
+            },
+            {
+              "type": "miniGoal",
+              "x": 18,
+              "y": 7.5,
+              "dir": "w",
+              "widthM": 2,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 4,
+              "y": 4,
+              "num": 1,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 4,
+              "y": 11,
+              "num": 2,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 8,
+              "y": 7.5,
+              "num": 3,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 14,
+              "y": 4,
+              "num": 4,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 14,
+              "y": 11,
+              "num": 5,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 11,
+              "y": 7.5,
+              "num": 6,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "N",
+              "role": "neutral",
+              "x": 9,
+              "y": 7.5,
+              "num": 7,
+              "station": 1
+            },
+            {
+              "type": "ball",
+              "x": 4,
+              "y": 4,
+              "station": 1
+            },
+            {
+              "type": "arrow",
+              "from": [
+                4,
+                4
+              ],
+              "to": [
+                9.9,
+                7.5
+              ],
+              "style": "pass",
+              "order": 1,
+              "station": 1
+            },
+            {
+              "type": "zone",
+              "x": 22,
+              "y": 0,
+              "lengthM": 18,
+              "widthM": 15,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "miniGoal",
+              "x": 22,
+              "y": 7.5,
+              "dir": "e",
+              "widthM": 2,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "miniGoal",
+              "x": 40,
+              "y": 7.5,
+              "dir": "w",
+              "widthM": 2,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 26,
+              "y": 4,
+              "num": 8,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 26,
+              "y": 11,
+              "num": 9,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 30,
+              "y": 7.5,
+              "num": 10,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 36,
+              "y": 4,
+              "num": 11,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 36,
+              "y": 11,
+              "num": 12,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 33,
+              "y": 7.5,
+              "num": 13,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "N",
+              "role": "neutral",
+              "x": 31,
+              "y": 7.5,
+              "num": 14,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "ball",
+              "x": 26,
+              "y": 4,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "arrow",
+              "from": [
+                26,
+                4
+              ],
+              "to": [
+                31.9,
+                7.5
+              ],
+              "style": "pass",
+              "order": 1,
+              "station": 2,
+              "copy": true
+            }
+          ],
+          "legend": true,
+          "canvas": {
+            "lengthM": 40,
+            "widthM": 15
+          },
+          "stationSizeM": {
+            "lengthM": 18,
+            "widthM": 15
+          },
+          "stationCount": 2,
+          "gapM": 4,
+          "layout": "along-length",
+          "stationOrigins": [
+            {
+              "station": 1,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "station": 2,
+              "x": 22,
+              "y": 0
+            }
+          ]
+        },
+        "organisationNumbers": {
+          "attack": 3,
+          "defense": 3,
+          "gk": 0,
+          "extras": 0,
+          "shape": "3v3+1",
+          "totalOnPitch": 7,
+          "allActive": true,
+          "neutrals": {
+            "count": 1,
+            "position": "inside",
+            "touchLimit": 2,
+            "canScore": false,
+            "withTeamInPossession": true
+          }
+        },
+        "numericalRatio": {
+          "attack": 3,
+          "defense": 3,
+          "neutrals": 1,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "label": "3v3+1N",
+          "inPossession": "4v3"
+        },
+        "pitches": [
+          {
+            "id": "pitch-1",
+            "lengthM": 18,
+            "widthM": 15,
+            "layout": "along-length",
+            "rotationDeg": 0,
+            "originM": {
+              "x": 0,
+              "y": 0
+            },
+            "role": "main",
+            "gapAfterM": 4
+          },
+          {
+            "id": "pitch-2",
+            "lengthM": 18,
+            "widthM": 15,
+            "layout": "along-length",
+            "rotationDeg": 0,
+            "originM": {
+              "x": 22,
+              "y": 0
+            },
+            "role": "main",
+            "gapAfterM": 0
+          }
+        ],
+        "pitchLayout": {
+          "count": 2,
+          "gapM": 4,
+          "axis": "along-length",
+          "canvas": {
+            "lengthM": 40,
+            "widthM": 15
+          },
+          "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+        },
+        "drillType": "rondo",
+        "gameMoment": "inPossession",
+        "principle": "ip-play-forward",
+        "subPrinciples": [
+          "ip-play-forward-pass",
+          "ip-support-angles"
+        ],
+        "primaryAgeBand": "U9-U10",
+        "ageBands": [
+          "U9-U10"
+        ],
+        "minPlayers": 10,
+        "maxPlayers": 16,
+        "ballSize": 4,
+        "isFull11v11": false,
+        "isPhaseOfPlay": false,
+        "equipment": [
+          "balls",
+          "bibs",
+          "cones",
+          "miniGoals"
+        ],
+        "equipmentCounts": {
+          "balls": 4,
+          "bibs": 14,
+          "cones": 12,
+          "miniGoals": 4
+        },
+        "source": "original",
+        "pressureLevel": "semiActive",
+        "gameScenario": {
+          "he": "סירקולציה קצרה ויציאה קדימה במשחק קטן, כמו במסירה ראשונה ב-7v7.",
+          "en": "A short circulation and a step forward in a small game, as on the first pass in 7v7."
+        },
+        "neutral": {
+          "count": 1,
+          "position": "inside",
+          "touchLimit": 2,
+          "canScore": false,
+          "withTeamInPossession": true
+        },
+        "neutrals": {
+          "count": 1,
+          "position": "inside",
+          "touchLimit": 2,
+          "canScore": false,
+          "withTeamInPossession": true
+        },
+        "targetLicenceLevel": "C",
+        "taxonomy": {
+          "mainCategory": "in-possession",
+          "subCategory": "combination-and-creating-chances"
+        },
+        "slotRole": "P1",
+        "poolScope": "mainCategory",
+        "ageAdaptations": [
+          {
+            "ageBand": "U11-U12",
+            "note": {
+              "he": "אותו ארגון בU11-U12, עם התאמת גודל המגרש וגודל הכדור לגיל.",
+              "en": "The same organisation at U11-U12, with pitch and ball size adapted to the age."
+            }
+          }
+        ]
+      },
+      "organisation": {
+        "he": "2 מגרשים 18×15 מ', מרווח 4 מ'. בכל מגרש 3v3+1 נייטרל בפנים (תמיד עם המחזיקים, בלי לכבוש, עד 2 נגיעות) — 7 בכל מגרש, 14 פעילים. כולם פעילים.",
+        "en": "2 pitches 18×15 m, 4 m gap. On each pitch 3v3+1 inside neutral (always with the possessors, cannot score, 2-touch max) — 7 per pitch, all 14 active."
+      },
+      "flow": {
+        "he": "עם ההגעה: משחק שמירה על הכדור ב-3v3+1. אחרי 4 מסירות מותר לסיים לשער קטן. דגש: גוף פתוח ומסירה קדימה כשאפשר. אחרי איבוד — מעבר מיידי. בלי תורים ובלי חימום במקום.",
+        "en": "On arrival: keep-ball in 3v3+1. After 4 passes the team may finish on a mini-goal. Focus: an open body and a forward pass when it is on. After a loss — immediate transition. No queues and no standing warm-up."
+      },
+      "scoring": {
+        "rules": [
+          {
+            "event": "passes-then-mini-goal",
+            "threshold": 4,
+            "points": 1
+          }
+        ],
+        "text": {
+          "he": "4 מסירות ואז שער קטן = נקודה.",
+          "en": "4 passes then a mini-goal = 1 point."
+        },
+        "basis": "expert-recommendation",
+        "basisNote": {
+          "he": "המלצה מקצועית, לא תקן אויפ״א",
+          "en": "Professional recommendation, not a UEFA standard"
+        }
+      },
+      "onLossOfPossession": {
+        "action": "immediate-transition",
+        "text": {
+          "he": "אחרי איבוד: מעבר מיידי.",
+          "en": "After a loss: immediate transition."
+        }
+      },
+      "onLossRule": {
+        "type": "immediate-transition",
+        "he": "אחרי איבוד: מעבר מיידי.",
+        "en": "After a loss: immediate transition.",
+        "text": {
+          "he": "אחרי איבוד: מעבר מיידי.",
+          "en": "After a loss: immediate transition."
+        }
+      },
+      "coachingPoints": {
+        "he": [
+          "כולם בתנועה עם כדור או אחרי כדור",
+          "גוף פתוח לפני שהכדור מגיע",
+          "מסירה קדימה כשאפשר, לא רק הצידה"
+        ],
+        "en": [
+          "Everyone is moving with or after a ball",
+          "An open body before the ball arrives",
+          "Pass forward when you can, not only sideways"
+        ]
+      },
+      "organisationNumbers": {
+        "attack": 3,
+        "defense": 3,
+        "gk": 0,
+        "extras": 0,
+        "shape": "3v3+1",
+        "totalOnPitch": 7,
+        "allActive": true,
+        "neutrals": {
+          "count": 1,
+          "position": "inside",
+          "touchLimit": 2,
+          "canScore": false,
+          "withTeamInPossession": true
+        }
+      },
+      "numericalRatio": {
+        "attack": 3,
+        "defense": 3,
+        "neutrals": 1,
+        "gkAttack": 0,
+        "gkDefense": 0,
+        "label": "3v3+1N",
+        "inPossession": "4v3"
+      },
+      "playerAllocation": {
+        "perArea": [
+          {
+            "areaId": "pitch-1",
+            "role": "main",
+            "players": 7,
+            "active": true,
+            "shape": "3v3+1N",
+            "breakdown": {
+              "attack": 3,
+              "defense": 3,
+              "neutrals": 1
+            },
+            "layoutAreaId": "area-1"
+          },
+          {
+            "areaId": "pitch-2",
+            "role": "main",
+            "players": 7,
+            "active": true,
+            "shape": "3v3+1N",
+            "breakdown": {
+              "attack": 3,
+              "defense": 3,
+              "neutrals": 1
+            },
+            "layoutAreaId": "area-2",
+            "restart": {
+              "mode": "self",
+              "he": "הקבוצה שספגה או שהכדור יצא לה פותחת מהקו שלה, בלי המאמן.",
+              "en": "The team that conceded, or whose ball went out, restarts from its own line, without the coach."
+            }
+          }
+        ],
+        "surplusHandling": "extraNeutral",
+        "active": 14,
+        "waiting": 0
+      },
+      "computedRatio": {
+        "players": 14,
+        "goalkeepers": 0,
+        "active": 14,
+        "waiting": 0,
+        "inActivity": 14,
+        "leftover": 0,
+        "effectiveShape": "4v3",
+        "allActive": true,
+        "baseOnPitch": 7,
+        "pitchCount": 2,
+        "effectiveLabel": "3v3+1N"
+      },
+      "pitches": [
+        {
+          "id": "pitch-1",
+          "lengthM": 18,
+          "widthM": 15,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 0,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 4
+        },
+        {
+          "id": "pitch-2",
+          "lengthM": 18,
+          "widthM": 15,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 22,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 0
+        }
+      ],
+      "pitchLayout": {
+        "count": 2,
+        "gapM": 4,
+        "axis": "along-length",
+        "canvas": {
+          "lengthM": 40,
+          "widthM": 15
+        },
+        "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+      },
+      "pressureLevel": "semiActive",
+      "gameScenario": {
+        "he": "סירקולציה קצרה ויציאה קדימה במשחק קטן, כמו במסירה ראשונה ב-7v7.",
+        "en": "A short circulation and a step forward in a small game, as on the first pass in 7v7."
+      },
+      "minDurationMin": 6,
+      "durationPresetsMin": {
+        "60": 8
+      },
+      "isGame": true,
+      "partPurpose": {
+        "he": "חימום ממוקד בנושא האימון (לשחק קדימה) — עם כדור, דינמי ותחרותי.",
+        "en": "A warm-up focused on the session topic (play forward) — with a ball, dynamic and competitive."
+      },
+      "neutral": {
+        "count": 1,
+        "position": "inside",
+        "touchLimit": 2,
+        "canScore": false,
+        "withTeamInPossession": true
+      },
+      "coachesRequired": 1,
+      "staff": {
+        "required": 1,
+        "ideal": 2,
+        "note": {
+          "he": "מאמן אחד במגרש הראשי; המגרשים האחרים פותחים לבד מהקו. מאמן שני הוא תוספת, לא חובה.",
+          "en": "One coach on the main pitch; the other pitches restart themselves from the line. A second coach helps but is not required."
+        }
+      }
+    },
+    {
+      "id": "P2",
+      "type": "P2",
+      "tag": "P2",
+      "index": 2,
+      "order": 2,
+      "phaseRole": "play-1",
+      "name": {
+        "he": "משחק כיווני: 4v3 לשערים קטנים",
+        "en": "Directional game: 4v3 to mini-goals"
+      },
+      "durationMin": 8,
+      "restMin": 0,
+      "transitionMin": 1,
+      "transitionMinAfter": 0,
+      "drillId": "drill-u10-p2",
+      "drill": {
+        "id": "drill-u10-p2",
+        "name": {
+          "he": "משחק כיווני: 4v3 לשערים קטנים",
+          "en": "Directional game: 4v3 to mini-goals"
+        },
+        "description": {
+          "he": "4 תוקפים מול 3 מגנים, לשערים קטנים. חובה לנסות לשחק קדימה תוך 3 מסירות. ה-4 מגינים אחרי איבוד. לחץ חי.",
+          "en": "4 attackers v 3 defenders, to mini-goals. They must try to play forward within 3 passes. The 4 defend after a loss. Live pressure."
+        },
+        "objectives": {
+          "he": "משחק כיווני: 4v3 לשערים קטנים",
+          "en": "Directional game: 4v3 to mini-goals"
+        },
+        "organisation": {
+          "he": "2 מגרשים 20×15 מ', מרווח 4 מ'. בכל מגרש 4v3 לשערים קטנים — 7 בכל מגרש, 14 פעילים.",
+          "en": "2 pitches 20×15 m, 4 m gap. On each pitch 4v3 to mini-goals — 7 per pitch, all 14 active."
+        },
+        "flow": {
+          "he": "4 תוקפים מול 3 מגנים, לשערים קטנים. חובה לנסות לשחק קדימה תוך 3 מסירות. ה-4 מגינים אחרי איבוד. לחץ חי.",
+          "en": "4 attackers v 3 defenders, to mini-goals. They must try to play forward within 3 passes. The 4 defend after a loss. Live pressure."
+        },
+        "howItWorks": {
+          "he": "4 תוקפים מול 3 מגנים, לשערים קטנים. חובה לנסות לשחק קדימה תוך 3 מסירות. ה-4 מגינים אחרי איבוד. לחץ חי.",
+          "en": "4 attackers v 3 defenders, to mini-goals. They must try to play forward within 3 passes. The 4 defend after a loss. Live pressure."
+        },
+        "scoring": {
+          "text": {
+            "he": "שער קטן אחרי משחק קדימה = נקודה.",
+            "en": "A mini-goal after a forward play = 1 point."
+          }
+        },
+        "onLossOfPossession": {
+          "action": "immediate-transition",
+          "text": {
+            "he": "באיבוד: הקבוצה השנייה יוצאת מיד לשער הנגדי.",
+            "en": "On a loss: the other team attacks the opposite goal at once."
+          }
+        },
+        "onLossRule": {
+          "type": "immediate-transition",
+          "he": "באיבוד: הקבוצה השנייה יוצאת מיד לשער הנגדי.",
+          "en": "On a loss: the other team attacks the opposite goal at once.",
+          "text": {
+            "he": "באיבוד: הקבוצה השנייה יוצאת מיד לשער הנגדי.",
+            "en": "On a loss: the other team attacks the opposite goal at once."
+          }
+        },
+        "coachingPoints": {
+          "he": [
+            "לחפש את השחקן הקדמי לפני המסירה הצידה",
+            "השחקן בלי כדור נפתח בזווית, לא על אותו קו",
+            "אחרי מסירה קדימה — תמיכה מהירה"
+          ],
+          "en": [
+            "Look for the forward player before a sideways pass",
+            "The player off the ball opens on an angle, not on the same line",
+            "After a forward pass — quick support"
+          ]
+        },
+        "diagram": {
+          "pitch": {
+            "lengthM": 44,
+            "widthM": 15,
+            "kind": "small-sided",
+            "showMarkings": false,
+            "grassStripes": true,
+            "goalWidthM": 2
+          },
+          "elements": [
+            {
+              "type": "zone",
+              "x": 0,
+              "y": 0,
+              "lengthM": 20,
+              "widthM": 15,
+              "station": 1
+            },
+            {
+              "type": "miniGoal",
+              "x": 0,
+              "y": 7.5,
+              "dir": "e",
+              "widthM": 2,
+              "station": 1
+            },
+            {
+              "type": "miniGoal",
+              "x": 20,
+              "y": 7.5,
+              "dir": "w",
+              "widthM": 2,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 5,
+              "y": 3,
+              "num": 1,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 5,
+              "y": 7.5,
+              "num": 2,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 5,
+              "y": 12,
+              "num": 3,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 9,
+              "y": 7.5,
+              "num": 4,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 15,
+              "y": 4,
+              "num": 5,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 15,
+              "y": 7.5,
+              "num": 6,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 15,
+              "y": 11,
+              "num": 7,
+              "station": 1
+            },
+            {
+              "type": "ball",
+              "x": 5,
+              "y": 3,
+              "station": 1
+            },
+            {
+              "type": "arrow",
+              "from": [
+                5,
+                3
+              ],
+              "to": [
+                11,
+                7.5
+              ],
+              "style": "pass",
+              "order": 1,
+              "station": 1
+            },
+            {
+              "type": "zone",
+              "x": 24,
+              "y": 0,
+              "lengthM": 20,
+              "widthM": 15,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "miniGoal",
+              "x": 24,
+              "y": 7.5,
+              "dir": "e",
+              "widthM": 2,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "miniGoal",
+              "x": 44,
+              "y": 7.5,
+              "dir": "w",
+              "widthM": 2,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 29,
+              "y": 3,
+              "num": 8,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 29,
+              "y": 7.5,
+              "num": 9,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 29,
+              "y": 12,
+              "num": 10,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 33,
+              "y": 7.5,
+              "num": 11,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 39,
+              "y": 4,
+              "num": 12,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 39,
+              "y": 7.5,
+              "num": 13,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 39,
+              "y": 11,
+              "num": 14,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "ball",
+              "x": 29,
+              "y": 3,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "arrow",
+              "from": [
+                29,
+                3
+              ],
+              "to": [
+                35,
+                7.5
+              ],
+              "style": "pass",
+              "order": 1,
+              "station": 2,
+              "copy": true
+            }
+          ],
+          "legend": true,
+          "canvas": {
+            "lengthM": 44,
+            "widthM": 15
+          },
+          "stationSizeM": {
+            "lengthM": 20,
+            "widthM": 15
+          },
+          "stationCount": 2,
+          "gapM": 4,
+          "layout": "along-length",
+          "stationOrigins": [
+            {
+              "station": 1,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "station": 2,
+              "x": 24,
+              "y": 0
+            }
+          ]
+        },
+        "organisationNumbers": {
+          "attack": 4,
+          "defense": 3,
+          "gk": 0,
+          "extras": 0,
+          "shape": "4v3",
+          "totalOnPitch": 7,
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 4,
+          "defense": 3,
+          "neutrals": 0,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "label": "4v3",
+          "inPossession": "4v3"
+        },
+        "pitches": [
+          {
+            "id": "pitch-1",
+            "lengthM": 20,
+            "widthM": 15,
+            "layout": "along-length",
+            "rotationDeg": 0,
+            "originM": {
+              "x": 0,
+              "y": 0
+            },
+            "role": "main",
+            "gapAfterM": 4
+          },
+          {
+            "id": "pitch-2",
+            "lengthM": 20,
+            "widthM": 15,
+            "layout": "along-length",
+            "rotationDeg": 0,
+            "originM": {
+              "x": 24,
+              "y": 0
+            },
+            "role": "main",
+            "gapAfterM": 0
+          }
+        ],
+        "pitchLayout": {
+          "count": 2,
+          "gapM": 4,
+          "axis": "along-length",
+          "canvas": {
+            "lengthM": 44,
+            "widthM": 15
+          },
+          "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+        },
+        "drillType": "smallSidedGame",
+        "gameMoment": "inPossession",
+        "principle": "ip-play-forward",
+        "subPrinciples": [
+          "ip-play-forward-pass",
+          "ip-support-angles"
+        ],
+        "primaryAgeBand": "U9-U10",
+        "ageBands": [
+          "U9-U10"
+        ],
+        "minPlayers": 10,
+        "maxPlayers": 16,
+        "ballSize": 4,
+        "isFull11v11": false,
+        "isPhaseOfPlay": false,
+        "equipment": [
+          "balls",
+          "bibs",
+          "cones",
+          "miniGoals"
+        ],
+        "equipmentCounts": {
+          "balls": 4,
+          "bibs": 14,
+          "cones": 12,
+          "miniGoals": 4
+        },
+        "source": "original",
+        "pressureLevel": "live",
+        "gameScenario": {
+          "he": "יתרון 4v3 לכיוון השער, כמו בהתקפה ב-7v7 כשיש שחקן עודף באזור הכדור.",
+          "en": "A 4v3 toward goal, as in a 7v7 attack when there is a spare player around the ball."
+        },
+        "targetLicenceLevel": "C",
+        "taxonomy": {
+          "mainCategory": "in-possession",
+          "subCategory": "combination-and-creating-chances"
+        },
+        "slotRole": "P2",
+        "poolScope": "subCategory",
+        "ageAdaptations": [
+          {
+            "ageBand": "U11-U12",
+            "note": {
+              "he": "אותו ארגון בU11-U12, עם התאמת גודל המגרש וגודל הכדור לגיל.",
+              "en": "The same organisation at U11-U12, with pitch and ball size adapted to the age."
+            }
+          }
+        ]
+      },
+      "organisation": {
+        "he": "2 מגרשים 20×15 מ', מרווח 4 מ'. בכל מגרש 4v3 לשערים קטנים — 7 בכל מגרש, 14 פעילים.",
+        "en": "2 pitches 20×15 m, 4 m gap. On each pitch 4v3 to mini-goals — 7 per pitch, all 14 active."
+      },
+      "flow": {
+        "he": "4 תוקפים מול 3 מגנים, לשערים קטנים. חובה לנסות לשחק קדימה תוך 3 מסירות. ה-4 מגינים אחרי איבוד. לחץ חי.",
+        "en": "4 attackers v 3 defenders, to mini-goals. They must try to play forward within 3 passes. The 4 defend after a loss. Live pressure."
+      },
+      "scoring": {
+        "text": {
+          "he": "שער קטן אחרי משחק קדימה = נקודה.",
+          "en": "A mini-goal after a forward play = 1 point."
+        },
+        "basis": "expert-recommendation",
+        "basisNote": {
+          "he": "המלצה מקצועית, לא תקן אויפ״א",
+          "en": "Professional recommendation, not a UEFA standard"
+        }
+      },
+      "onLossOfPossession": {
+        "action": "immediate-transition",
+        "text": {
+          "he": "באיבוד: הקבוצה השנייה יוצאת מיד לשער הנגדי.",
+          "en": "On a loss: the other team attacks the opposite goal at once."
+        }
+      },
+      "onLossRule": {
+        "type": "immediate-transition",
+        "he": "באיבוד: הקבוצה השנייה יוצאת מיד לשער הנגדי.",
+        "en": "On a loss: the other team attacks the opposite goal at once.",
+        "text": {
+          "he": "באיבוד: הקבוצה השנייה יוצאת מיד לשער הנגדי.",
+          "en": "On a loss: the other team attacks the opposite goal at once."
+        }
+      },
+      "coachingPoints": {
+        "he": [
+          "לחפש את השחקן הקדמי לפני המסירה הצידה",
+          "השחקן בלי כדור נפתח בזווית, לא על אותו קו",
+          "אחרי מסירה קדימה — תמיכה מהירה"
+        ],
+        "en": [
+          "Look for the forward player before a sideways pass",
+          "The player off the ball opens on an angle, not on the same line",
+          "After a forward pass — quick support"
+        ]
+      },
+      "organisationNumbers": {
+        "attack": 4,
+        "defense": 3,
+        "gk": 0,
+        "extras": 0,
+        "shape": "4v3",
+        "totalOnPitch": 7,
+        "allActive": true
+      },
+      "numericalRatio": {
+        "attack": 4,
+        "defense": 3,
+        "neutrals": 0,
+        "gkAttack": 0,
+        "gkDefense": 0,
+        "label": "4v3",
+        "inPossession": "4v3"
+      },
+      "playerAllocation": {
+        "perArea": [
+          {
+            "areaId": "pitch-1",
+            "role": "main",
+            "players": 7,
+            "active": true,
+            "shape": "4v3",
+            "breakdown": {
+              "attack": 4,
+              "defense": 3
+            },
+            "layoutAreaId": "area-1"
+          },
+          {
+            "areaId": "pitch-2",
+            "role": "main",
+            "players": 7,
+            "active": true,
+            "shape": "4v3",
+            "breakdown": {
+              "attack": 4,
+              "defense": 3
+            },
+            "layoutAreaId": "area-2",
+            "restart": {
+              "mode": "self",
+              "he": "הקבוצה שספגה או שהכדור יצא לה פותחת מהקו שלה, בלי המאמן.",
+              "en": "The team that conceded, or whose ball went out, restarts from its own line, without the coach."
+            }
+          }
+        ],
+        "surplusHandling": "targetPlayer",
+        "active": 14,
+        "waiting": 0
+      },
+      "computedRatio": {
+        "players": 14,
+        "goalkeepers": 0,
+        "active": 14,
+        "waiting": 0,
+        "inActivity": 14,
+        "leftover": 0,
+        "effectiveShape": "4v3",
+        "allActive": true,
+        "baseOnPitch": 7,
+        "pitchCount": 2,
+        "effectiveLabel": "4v3"
+      },
+      "pitches": [
+        {
+          "id": "pitch-1",
+          "lengthM": 20,
+          "widthM": 15,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 0,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 4
+        },
+        {
+          "id": "pitch-2",
+          "lengthM": 20,
+          "widthM": 15,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 24,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 0
+        }
+      ],
+      "pitchLayout": {
+        "count": 2,
+        "gapM": 4,
+        "axis": "along-length",
+        "canvas": {
+          "lengthM": 44,
+          "widthM": 15
+        },
+        "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+      },
+      "pressureLevel": "live",
+      "gameScenario": {
+        "he": "יתרון 4v3 לכיוון השער, כמו בהתקפה ב-7v7 כשיש שחקן עודף באזור הכדור.",
+        "en": "A 4v3 toward goal, as in a 7v7 attack when there is a spare player around the ball."
+      },
+      "minDurationMin": 6,
+      "durationPresetsMin": {
+        "60": 8
+      },
+      "isGame": true,
+      "coachesRequired": 1,
+      "staff": {
+        "required": 1,
+        "ideal": 2,
+        "note": {
+          "he": "מאמן אחד במגרש הראשי; המגרשים האחרים פותחים לבד מהקו. מאמן שני הוא תוספת, לא חובה.",
+          "en": "One coach on the main pitch; the other pitches restart themselves from the line. A second coach helps but is not required."
+        }
+      }
+    },
+    {
+      "id": "T1",
+      "type": "T1",
+      "tag": "T1",
+      "index": 3,
+      "order": 3,
+      "phaseRole": "train",
+      "name": {
+        "he": "יתרון מתפתח: 3v2 ל-4v3",
+        "en": "Developing overload: 3v2 into 4v3"
+      },
+      "durationMin": 9,
+      "restMin": 0,
+      "transitionMin": 1,
+      "transitionMinAfter": 0,
+      "drillId": "drill-u10-t1",
+      "drill": {
+        "id": "drill-u10-t1",
+        "name": {
+          "he": "יתרון מתפתח: 3v2 ל-4v3",
+          "en": "Developing overload: 3v2 into 4v3"
+        },
+        "description": {
+          "he": "מתחילים 3v2 לשער קטן. אחרי מסירה קדימה או כדרור מצטרף שחקן ל-4v3. אם ההגנה זוכה — יציאה מיידית לשער הקטן שמנגד.",
+          "en": "Start 3v2 to a mini-goal. After a forward pass or dribble a player joins to make 4v3. If the defence wins the ball — an immediate attack on the opposite mini-goal."
+        },
+        "objectives": {
+          "he": "יתרון מתפתח: 3v2 ל-4v3",
+          "en": "Developing overload: 3v2 into 4v3"
+        },
+        "organisation": {
+          "he": "2 אזורים 22×16 מ', מרווח 4 מ'. בכל אזור 3 תוקפים מול 2 מגנים, ו-2 שמצטרפים — 7 בכל אזור, 14 פעילים.",
+          "en": "2 areas 22×16 m, 4 m gap. In each area 3 attackers v 2 defenders, and 2 who join — 7 per area, all 14 active."
+        },
+        "flow": {
+          "he": "מתחילים 3v2 לשער קטן. אחרי מסירה קדימה או כדרור מצטרף שחקן ל-4v3. אם ההגנה זוכה — יציאה מיידית לשער הקטן שמנגד.",
+          "en": "Start 3v2 to a mini-goal. After a forward pass or dribble a player joins to make 4v3. If the defence wins the ball — an immediate attack on the opposite mini-goal."
+        },
+        "howItWorks": {
+          "he": "מתחילים 3v2 לשער קטן. אחרי מסירה קדימה או כדרור מצטרף שחקן ל-4v3. אם ההגנה זוכה — יציאה מיידית לשער הקטן שמנגד.",
+          "en": "Start 3v2 to a mini-goal. After a forward pass or dribble a player joins to make 4v3. If the defence wins the ball — an immediate attack on the opposite mini-goal."
+        },
+        "scoring": {
+          "text": {
+            "he": "שער מ-3v2 = 2; שער מ-4v3 = 1; שער נגדי = 1.",
+            "en": "A goal from 3v2 = 2; from 4v3 = 1; a counter-goal = 1."
+          }
+        },
+        "onLossOfPossession": {
+          "action": "counter-to-mini-goal",
+          "text": {
+            "he": "אם ההגנה זוכה: יציאה מיידית לשער קטן.",
+            "en": "If the defence wins the ball: an immediate attack on a mini-goal."
+          }
+        },
+        "onLossRule": {
+          "type": "counter-to-mini-goal",
+          "he": "אם ההגנה זוכה: יציאה מיידית לשער קטן.",
+          "en": "If the defence wins the ball: an immediate attack on a mini-goal.",
+          "text": {
+            "he": "אם ההגנה זוכה: יציאה מיידית לשער קטן.",
+            "en": "If the defence wins the ball: an immediate attack on a mini-goal."
+          }
+        },
+        "coachingPoints": {
+          "he": [
+            "לנצל את ה-3v2 מהר, בלי לחכות לרביעי תמיד",
+            "המצטרף מגיע בזמן, לא על אותו קו",
+            "מסירה קדימה או כדרור — לפי מה שהמצב פותח"
+          ],
+          "en": [
+            "Exploit the 3v2 quickly; do not always wait for the fourth",
+            "The joiner arrives on time, not on the same line",
+            "A forward pass or a dribble — depending on what the picture opens"
+          ]
+        },
+        "diagram": {
+          "pitch": {
+            "lengthM": 48,
+            "widthM": 16,
+            "kind": "small-sided",
+            "showMarkings": false,
+            "grassStripes": true,
+            "goalWidthM": 2
+          },
+          "elements": [
+            {
+              "type": "zone",
+              "x": 0,
+              "y": 0,
+              "lengthM": 22,
+              "widthM": 16,
+              "station": 1
+            },
+            {
+              "type": "miniGoal",
+              "x": 0,
+              "y": 8,
+              "dir": "e",
+              "widthM": 2,
+              "station": 1
+            },
+            {
+              "type": "miniGoal",
+              "x": 22,
+              "y": 8,
+              "dir": "w",
+              "widthM": 2,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 6,
+              "y": 4,
+              "num": 1,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 6,
+              "y": 12,
+              "num": 2,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 10,
+              "y": 8,
+              "num": 3,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 16,
+              "y": 6,
+              "num": 4,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 16,
+              "y": 10,
+              "num": 5,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "joiner",
+              "x": 2,
+              "y": 5,
+              "num": 6,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "joiner",
+              "x": 2,
+              "y": 11,
+              "num": 7,
+              "station": 1
+            },
+            {
+              "type": "ball",
+              "x": 6,
+              "y": 4,
+              "station": 1
+            },
+            {
+              "type": "arrow",
+              "from": [
+                6,
+                4
+              ],
+              "to": [
+                12.100000000000001,
+                8
+              ],
+              "style": "pass",
+              "order": 1,
+              "station": 1
+            },
+            {
+              "type": "zone",
+              "x": 26,
+              "y": 0,
+              "lengthM": 22,
+              "widthM": 16,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "miniGoal",
+              "x": 26,
+              "y": 8,
+              "dir": "e",
+              "widthM": 2,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "miniGoal",
+              "x": 48,
+              "y": 8,
+              "dir": "w",
+              "widthM": 2,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 32,
+              "y": 4,
+              "num": 8,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 32,
+              "y": 12,
+              "num": 9,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 36,
+              "y": 8,
+              "num": 10,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 42,
+              "y": 6,
+              "num": 11,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 42,
+              "y": 10,
+              "num": 12,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "joiner",
+              "x": 28,
+              "y": 5,
+              "num": 13,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "joiner",
+              "x": 28,
+              "y": 11,
+              "num": 14,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "ball",
+              "x": 32,
+              "y": 4,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "arrow",
+              "from": [
+                32,
+                4
+              ],
+              "to": [
+                38.1,
+                8
+              ],
+              "style": "pass",
+              "order": 1,
+              "station": 2,
+              "copy": true
+            }
+          ],
+          "legend": true,
+          "canvas": {
+            "lengthM": 48,
+            "widthM": 16
+          },
+          "stationSizeM": {
+            "lengthM": 22,
+            "widthM": 16
+          },
+          "stationCount": 2,
+          "gapM": 4,
+          "layout": "along-length",
+          "stationOrigins": [
+            {
+              "station": 1,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "station": 2,
+              "x": 26,
+              "y": 0
+            }
+          ]
+        },
+        "organisationNumbers": {
+          "attack": 3,
+          "defense": 2,
+          "gk": 0,
+          "extras": 2,
+          "shape": "3v2-to-4v3",
+          "totalOnPitch": 7,
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 3,
+          "defense": 2,
+          "neutrals": 0,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "label": "3v2→4v3",
+          "inPossession": "4v3"
+        },
+        "pitches": [
+          {
+            "id": "pitch-1",
+            "lengthM": 22,
+            "widthM": 16,
+            "layout": "along-length",
+            "rotationDeg": 0,
+            "originM": {
+              "x": 0,
+              "y": 0
+            },
+            "role": "main",
+            "gapAfterM": 4
+          },
+          {
+            "id": "pitch-2",
+            "lengthM": 22,
+            "widthM": 16,
+            "layout": "along-length",
+            "rotationDeg": 0,
+            "originM": {
+              "x": 26,
+              "y": 0
+            },
+            "role": "main",
+            "gapAfterM": 0
+          }
+        ],
+        "pitchLayout": {
+          "count": 2,
+          "gapM": 4,
+          "axis": "along-length",
+          "canvas": {
+            "lengthM": 48,
+            "widthM": 16
+          },
+          "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+        },
+        "drillType": "phaseOfPlay",
+        "gameMoment": "inPossession",
+        "principle": "ip-play-forward",
+        "subPrinciples": [
+          "ip-play-forward-pass",
+          "ip-support-angles"
+        ],
+        "primaryAgeBand": "U9-U10",
+        "ageBands": [
+          "U9-U10"
+        ],
+        "minPlayers": 10,
+        "maxPlayers": 16,
+        "ballSize": 4,
+        "isFull11v11": false,
+        "isPhaseOfPlay": false,
+        "equipment": [
+          "balls",
+          "bibs",
+          "cones",
+          "miniGoals"
+        ],
+        "equipmentCounts": {
+          "balls": 6,
+          "bibs": 14,
+          "cones": 12,
+          "miniGoals": 4
+        },
+        "source": "original",
+        "pressureLevel": "live",
+        "gameScenario": {
+          "he": "פריצה מתפתחת אל השער, כמו אחרי מסירה קדימה ב-7v7 כששחקן נוסף מצטרף.",
+          "en": "A developing break toward goal, as after a forward pass in 7v7 when an extra player joins."
+        },
+        "targetLicenceLevel": "C",
+        "taxonomy": {
+          "mainCategory": "in-possession",
+          "subCategory": "combination-and-creating-chances"
+        },
+        "slotRole": "T1",
+        "poolScope": "subCategory",
+        "ageAdaptations": [
+          {
+            "ageBand": "U11-U12",
+            "note": {
+              "he": "אותו ארגון בU11-U12, עם התאמת גודל המגרש וגודל הכדור לגיל.",
+              "en": "The same organisation at U11-U12, with pitch and ball size adapted to the age."
+            }
+          }
+        ]
+      },
+      "organisation": {
+        "he": "2 אזורים 22×16 מ', מרווח 4 מ'. בכל אזור 3 תוקפים מול 2 מגנים, ו-2 שמצטרפים — 7 בכל אזור, 14 פעילים.",
+        "en": "2 areas 22×16 m, 4 m gap. In each area 3 attackers v 2 defenders, and 2 who join — 7 per area, all 14 active."
+      },
+      "flow": {
+        "he": "מתחילים 3v2 לשער קטן. אחרי מסירה קדימה או כדרור מצטרף שחקן ל-4v3. אם ההגנה זוכה — יציאה מיידית לשער הקטן שמנגד.",
+        "en": "Start 3v2 to a mini-goal. After a forward pass or dribble a player joins to make 4v3. If the defence wins the ball — an immediate attack on the opposite mini-goal."
+      },
+      "scoring": {
+        "text": {
+          "he": "שער מ-3v2 = 2; שער מ-4v3 = 1; שער נגדי = 1.",
+          "en": "A goal from 3v2 = 2; from 4v3 = 1; a counter-goal = 1."
+        },
+        "basis": "expert-recommendation",
+        "basisNote": {
+          "he": "המלצה מקצועית, לא תקן אויפ״א",
+          "en": "Professional recommendation, not a UEFA standard"
+        }
+      },
+      "onLossOfPossession": {
+        "action": "counter-to-mini-goal",
+        "text": {
+          "he": "אם ההגנה זוכה: יציאה מיידית לשער קטן.",
+          "en": "If the defence wins the ball: an immediate attack on a mini-goal."
+        }
+      },
+      "onLossRule": {
+        "type": "counter-to-mini-goal",
+        "he": "אם ההגנה זוכה: יציאה מיידית לשער קטן.",
+        "en": "If the defence wins the ball: an immediate attack on a mini-goal.",
+        "text": {
+          "he": "אם ההגנה זוכה: יציאה מיידית לשער קטן.",
+          "en": "If the defence wins the ball: an immediate attack on a mini-goal."
+        }
+      },
+      "coachingPoints": {
+        "he": [
+          "לנצל את ה-3v2 מהר, בלי לחכות לרביעי תמיד",
+          "המצטרף מגיע בזמן, לא על אותו קו",
+          "מסירה קדימה או כדרור — לפי מה שהמצב פותח"
+        ],
+        "en": [
+          "Exploit the 3v2 quickly; do not always wait for the fourth",
+          "The joiner arrives on time, not on the same line",
+          "A forward pass or a dribble — depending on what the picture opens"
+        ]
+      },
+      "organisationNumbers": {
+        "attack": 3,
+        "defense": 2,
+        "gk": 0,
+        "extras": 2,
+        "shape": "3v2-to-4v3",
+        "totalOnPitch": 7,
+        "allActive": true
+      },
+      "numericalRatio": {
+        "attack": 3,
+        "defense": 2,
+        "neutrals": 0,
+        "gkAttack": 0,
+        "gkDefense": 0,
+        "label": "3v2→4v3",
+        "inPossession": "4v3"
+      },
+      "playerAllocation": {
+        "perArea": [
+          {
+            "areaId": "pitch-1",
+            "role": "main",
+            "players": 7,
+            "active": true,
+            "shape": "3v2-to-4v3",
+            "breakdown": {
+              "attack": 3,
+              "defense": 2,
+              "waiting": 2
+            },
+            "layoutAreaId": "area-1"
+          },
+          {
+            "areaId": "pitch-2",
+            "role": "main",
+            "players": 7,
+            "active": true,
+            "shape": "3v2-to-4v3",
+            "breakdown": {
+              "attack": 3,
+              "defense": 2,
+              "waiting": 2
+            },
+            "layoutAreaId": "area-2",
+            "restart": {
+              "mode": "self",
+              "he": "הקבוצה שספגה או שהכדור יצא לה פותחת מהקו שלה, בלי המאמן.",
+              "en": "The team that conceded, or whose ball went out, restarts from its own line, without the coach."
+            }
+          }
+        ],
+        "surplusHandling": "waves",
+        "active": 14,
+        "waiting": 0
+      },
+      "computedRatio": {
+        "players": 14,
+        "goalkeepers": 0,
+        "active": 14,
+        "waiting": 0,
+        "inActivity": 14,
+        "leftover": 0,
+        "effectiveShape": "4v3",
+        "allActive": true,
+        "baseOnPitch": 7,
+        "pitchCount": 2,
+        "effectiveLabel": "3v2→4v3"
+      },
+      "pitches": [
+        {
+          "id": "pitch-1",
+          "lengthM": 22,
+          "widthM": 16,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 0,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 4
+        },
+        {
+          "id": "pitch-2",
+          "lengthM": 22,
+          "widthM": 16,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 26,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 0
+        }
+      ],
+      "pitchLayout": {
+        "count": 2,
+        "gapM": 4,
+        "axis": "along-length",
+        "canvas": {
+          "lengthM": 48,
+          "widthM": 16
+        },
+        "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+      },
+      "pressureLevel": "live",
+      "gameScenario": {
+        "he": "פריצה מתפתחת אל השער, כמו אחרי מסירה קדימה ב-7v7 כששחקן נוסף מצטרף.",
+        "en": "A developing break toward goal, as after a forward pass in 7v7 when an extra player joins."
+      },
+      "minDurationMin": 6,
+      "durationPresetsMin": {
+        "60": 9
+      },
+      "isGame": false,
+      "questionsForPlayers": {
+        "he": [
+          "מתי מסיימים עוד ב-3v2?",
+          "מתי מחכים לרביעי?"
+        ],
+        "en": [
+          "When do we finish while it is still 3v2?",
+          "When do we wait for the fourth?"
+        ]
+      },
+      "questionsForPlayersAddedField": true,
+      "coachesRequired": 1,
+      "staff": {
+        "required": 1,
+        "ideal": 2,
+        "note": {
+          "he": "מאמן אחד במגרש הראשי; המגרשים האחרים פותחים לבד מהקו. מאמן שני הוא תוספת, לא חובה.",
+          "en": "One coach on the main pitch; the other pitches restart themselves from the line. A second coach helps but is not required."
+        }
+      }
+    },
+    {
+      "id": "T2",
+      "type": "T2",
+      "tag": "T2",
+      "index": 4,
+      "order": 4,
+      "phaseRole": "train",
+      "name": {
+        "he": "קבלת כדור ומשחק קדימה ב-4v3",
+        "en": "Receiving and playing forward in 4v3"
+      },
+      "durationMin": 10,
+      "restMin": 0,
+      "transitionMin": 1,
+      "transitionMinAfter": 0,
+      "drillId": "drill-u10-t2",
+      "drill": {
+        "id": "drill-u10-t2",
+        "name": {
+          "he": "קבלת כדור ומשחק קדימה ב-4v3",
+          "en": "Receiving and playing forward in 4v3"
+        },
+        "description": {
+          "he": "הכדור מגיע לשחקן עם גוף פתוח; הוא מחליט: מסירה קדימה, כדרור, או תמיכה. 4 מול 3, לחץ חי. אחרי איבוד — מעבר מיידי.",
+          "en": "The ball arrives to a player with an open body; he decides: a forward pass, a dribble, or a support pass. 4 v 3, live pressure. After a loss — immediate transition."
+        },
+        "objectives": {
+          "he": "קבלת כדור ומשחק קדימה ב-4v3",
+          "en": "Receiving and playing forward in 4v3"
+        },
+        "organisation": {
+          "he": "2 מגרשים 22×16 מ', מרווח 4 מ'. בכל מגרש 4v3 לשער קטן — 7 בכל מגרש, 14 פעילים.",
+          "en": "2 pitches 22×16 m, 4 m gap. On each pitch 4v3 to a mini-goal — 7 per pitch, all 14 active."
+        },
+        "flow": {
+          "he": "הכדור מגיע לשחקן עם גוף פתוח; הוא מחליט: מסירה קדימה, כדרור, או תמיכה. 4 מול 3, לחץ חי. אחרי איבוד — מעבר מיידי.",
+          "en": "The ball arrives to a player with an open body; he decides: a forward pass, a dribble, or a support pass. 4 v 3, live pressure. After a loss — immediate transition."
+        },
+        "howItWorks": {
+          "he": "הכדור מגיע לשחקן עם גוף פתוח; הוא מחליט: מסירה קדימה, כדרור, או תמיכה. 4 מול 3, לחץ חי. אחרי איבוד — מעבר מיידי.",
+          "en": "The ball arrives to a player with an open body; he decides: a forward pass, a dribble, or a support pass. 4 v 3, live pressure. After a loss — immediate transition."
+        },
+        "scoring": {
+          "text": {
+            "he": "שער אחרי מסירה או כדרור קדימה = נקודה.",
+            "en": "A goal after a forward pass or dribble = 1 point."
+          }
+        },
+        "onLossOfPossession": {
+          "action": "immediate-transition",
+          "text": {
+            "he": "באיבוד: מעבר מיידי לשער הנגדי.",
+            "en": "On a loss: an immediate attack on the opposite goal."
+          }
+        },
+        "onLossRule": {
+          "type": "immediate-transition",
+          "he": "באיבוד: מעבר מיידי לשער הנגדי.",
+          "en": "On a loss: an immediate attack on the opposite goal.",
+          "text": {
+            "he": "באיבוד: מעבר מיידי לשער הנגדי.",
+            "en": "On a loss: an immediate attack on the opposite goal."
+          }
+        },
+        "coachingPoints": {
+          "he": [
+            "גוף פתוח ולראות את המגרש לפני הקבלה",
+            "ההחלטה הראשונה: קדימה, ורק אז הצידה",
+            "תמיכה בזווית אחרי שהכדור יצא קדימה"
+          ],
+          "en": [
+            "An open body and a look at the pitch before you receive",
+            "The first decision: forward, and only then sideways",
+            "Support on an angle after the ball has gone forward"
+          ]
+        },
+        "diagram": {
+          "pitch": {
+            "lengthM": 48,
+            "widthM": 16,
+            "kind": "small-sided",
+            "showMarkings": false,
+            "grassStripes": true,
+            "goalWidthM": 2
+          },
+          "elements": [
+            {
+              "type": "zone",
+              "x": 0,
+              "y": 0,
+              "lengthM": 22,
+              "widthM": 16,
+              "station": 1
+            },
+            {
+              "type": "miniGoal",
+              "x": 0,
+              "y": 8,
+              "dir": "e",
+              "widthM": 2,
+              "station": 1
+            },
+            {
+              "type": "miniGoal",
+              "x": 22,
+              "y": 8,
+              "dir": "w",
+              "widthM": 2,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 5,
+              "y": 3,
+              "num": 1,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 5,
+              "y": 8,
+              "num": 2,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 5,
+              "y": 13,
+              "num": 3,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 10,
+              "y": 8,
+              "num": 4,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 16,
+              "y": 4,
+              "num": 5,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 16,
+              "y": 8,
+              "num": 6,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 16,
+              "y": 12,
+              "num": 7,
+              "station": 1
+            },
+            {
+              "type": "ball",
+              "x": 5,
+              "y": 3,
+              "station": 1
+            },
+            {
+              "type": "arrow",
+              "from": [
+                5,
+                3
+              ],
+              "to": [
+                12.100000000000001,
+                8
+              ],
+              "style": "pass",
+              "order": 1,
+              "station": 1
+            },
+            {
+              "type": "zone",
+              "x": 26,
+              "y": 0,
+              "lengthM": 22,
+              "widthM": 16,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "miniGoal",
+              "x": 26,
+              "y": 8,
+              "dir": "e",
+              "widthM": 2,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "miniGoal",
+              "x": 48,
+              "y": 8,
+              "dir": "w",
+              "widthM": 2,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 31,
+              "y": 3,
+              "num": 8,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 31,
+              "y": 8,
+              "num": 9,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 31,
+              "y": 13,
+              "num": 10,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 36,
+              "y": 8,
+              "num": 11,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 42,
+              "y": 4,
+              "num": 12,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 42,
+              "y": 8,
+              "num": 13,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 42,
+              "y": 12,
+              "num": 14,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "ball",
+              "x": 31,
+              "y": 3,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "arrow",
+              "from": [
+                31,
+                3
+              ],
+              "to": [
+                38.1,
+                8
+              ],
+              "style": "pass",
+              "order": 1,
+              "station": 2,
+              "copy": true
+            }
+          ],
+          "legend": true,
+          "canvas": {
+            "lengthM": 48,
+            "widthM": 16
+          },
+          "stationSizeM": {
+            "lengthM": 22,
+            "widthM": 16
+          },
+          "stationCount": 2,
+          "gapM": 4,
+          "layout": "along-length",
+          "stationOrigins": [
+            {
+              "station": 1,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "station": 2,
+              "x": 26,
+              "y": 0
+            }
+          ]
+        },
+        "organisationNumbers": {
+          "attack": 4,
+          "defense": 3,
+          "gk": 0,
+          "extras": 0,
+          "shape": "4v3",
+          "totalOnPitch": 7,
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 4,
+          "defense": 3,
+          "neutrals": 0,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "label": "4v3",
+          "inPossession": "4v3"
+        },
+        "pitches": [
+          {
+            "id": "pitch-1",
+            "lengthM": 22,
+            "widthM": 16,
+            "layout": "along-length",
+            "rotationDeg": 0,
+            "originM": {
+              "x": 0,
+              "y": 0
+            },
+            "role": "main",
+            "gapAfterM": 4
+          },
+          {
+            "id": "pitch-2",
+            "lengthM": 22,
+            "widthM": 16,
+            "layout": "along-length",
+            "rotationDeg": 0,
+            "originM": {
+              "x": 26,
+              "y": 0
+            },
+            "role": "main",
+            "gapAfterM": 0
+          }
+        ],
+        "pitchLayout": {
+          "count": 2,
+          "gapM": 4,
+          "axis": "along-length",
+          "canvas": {
+            "lengthM": 48,
+            "widthM": 16
+          },
+          "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+        },
+        "drillType": "phaseOfPlay",
+        "gameMoment": "inPossession",
+        "principle": "ip-play-forward",
+        "subPrinciples": [
+          "ip-play-forward-pass",
+          "ip-support-angles"
+        ],
+        "primaryAgeBand": "U9-U10",
+        "ageBands": [
+          "U9-U10"
+        ],
+        "minPlayers": 10,
+        "maxPlayers": 16,
+        "ballSize": 4,
+        "isFull11v11": false,
+        "isPhaseOfPlay": false,
+        "equipment": [
+          "balls",
+          "bibs",
+          "cones",
+          "miniGoals"
+        ],
+        "equipmentCounts": {
+          "balls": 6,
+          "bibs": 14,
+          "cones": 12,
+          "miniGoals": 4
+        },
+        "source": "original",
+        "pressureLevel": "live",
+        "gameScenario": {
+          "he": "קבלת כדור בין קווים ב-7v7 והחלטה לשחק קדימה תחת לחץ.",
+          "en": "Receiving between the lines in 7v7 and choosing to play forward under pressure."
+        },
+        "targetLicenceLevel": "C",
+        "taxonomy": {
+          "mainCategory": "in-possession",
+          "subCategory": "combination-and-creating-chances"
+        },
+        "slotRole": "T2",
+        "poolScope": "subCategory",
+        "ageAdaptations": [
+          {
+            "ageBand": "U11-U12",
+            "note": {
+              "he": "אותו ארגון בU11-U12, עם התאמת גודל המגרש וגודל הכדור לגיל.",
+              "en": "The same organisation at U11-U12, with pitch and ball size adapted to the age."
+            }
+          }
+        ]
+      },
+      "organisation": {
+        "he": "2 מגרשים 22×16 מ', מרווח 4 מ'. בכל מגרש 4v3 לשער קטן — 7 בכל מגרש, 14 פעילים.",
+        "en": "2 pitches 22×16 m, 4 m gap. On each pitch 4v3 to a mini-goal — 7 per pitch, all 14 active."
+      },
+      "flow": {
+        "he": "הכדור מגיע לשחקן עם גוף פתוח; הוא מחליט: מסירה קדימה, כדרור, או תמיכה. 4 מול 3, לחץ חי. אחרי איבוד — מעבר מיידי.",
+        "en": "The ball arrives to a player with an open body; he decides: a forward pass, a dribble, or a support pass. 4 v 3, live pressure. After a loss — immediate transition."
+      },
+      "scoring": {
+        "text": {
+          "he": "שער אחרי מסירה או כדרור קדימה = נקודה.",
+          "en": "A goal after a forward pass or dribble = 1 point."
+        },
+        "basis": "expert-recommendation",
+        "basisNote": {
+          "he": "המלצה מקצועית, לא תקן אויפ״א",
+          "en": "Professional recommendation, not a UEFA standard"
+        }
+      },
+      "onLossOfPossession": {
+        "action": "immediate-transition",
+        "text": {
+          "he": "באיבוד: מעבר מיידי לשער הנגדי.",
+          "en": "On a loss: an immediate attack on the opposite goal."
+        }
+      },
+      "onLossRule": {
+        "type": "immediate-transition",
+        "he": "באיבוד: מעבר מיידי לשער הנגדי.",
+        "en": "On a loss: an immediate attack on the opposite goal.",
+        "text": {
+          "he": "באיבוד: מעבר מיידי לשער הנגדי.",
+          "en": "On a loss: an immediate attack on the opposite goal."
+        }
+      },
+      "coachingPoints": {
+        "he": [
+          "גוף פתוח ולראות את המגרש לפני הקבלה",
+          "ההחלטה הראשונה: קדימה, ורק אז הצידה",
+          "תמיכה בזווית אחרי שהכדור יצא קדימה"
+        ],
+        "en": [
+          "An open body and a look at the pitch before you receive",
+          "The first decision: forward, and only then sideways",
+          "Support on an angle after the ball has gone forward"
+        ]
+      },
+      "organisationNumbers": {
+        "attack": 4,
+        "defense": 3,
+        "gk": 0,
+        "extras": 0,
+        "shape": "4v3",
+        "totalOnPitch": 7,
+        "allActive": true
+      },
+      "numericalRatio": {
+        "attack": 4,
+        "defense": 3,
+        "neutrals": 0,
+        "gkAttack": 0,
+        "gkDefense": 0,
+        "label": "4v3",
+        "inPossession": "4v3"
+      },
+      "playerAllocation": {
+        "perArea": [
+          {
+            "areaId": "pitch-1",
+            "role": "main",
+            "players": 7,
+            "active": true,
+            "shape": "4v3",
+            "breakdown": {
+              "attack": 4,
+              "defense": 3
+            },
+            "layoutAreaId": "area-1"
+          },
+          {
+            "areaId": "pitch-2",
+            "role": "main",
+            "players": 7,
+            "active": true,
+            "shape": "4v3",
+            "breakdown": {
+              "attack": 4,
+              "defense": 3
+            },
+            "layoutAreaId": "area-2",
+            "restart": {
+              "mode": "self",
+              "he": "הקבוצה שספגה או שהכדור יצא לה פותחת מהקו שלה, בלי המאמן.",
+              "en": "The team that conceded, or whose ball went out, restarts from its own line, without the coach."
+            }
+          }
+        ],
+        "surplusHandling": "targetPlayer",
+        "active": 14,
+        "waiting": 0
+      },
+      "computedRatio": {
+        "players": 14,
+        "goalkeepers": 0,
+        "active": 14,
+        "waiting": 0,
+        "inActivity": 14,
+        "leftover": 0,
+        "effectiveShape": "4v3",
+        "allActive": true,
+        "baseOnPitch": 7,
+        "pitchCount": 2,
+        "effectiveLabel": "4v3"
+      },
+      "pitches": [
+        {
+          "id": "pitch-1",
+          "lengthM": 22,
+          "widthM": 16,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 0,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 4
+        },
+        {
+          "id": "pitch-2",
+          "lengthM": 22,
+          "widthM": 16,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 26,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 0
+        }
+      ],
+      "pitchLayout": {
+        "count": 2,
+        "gapM": 4,
+        "axis": "along-length",
+        "canvas": {
+          "lengthM": 48,
+          "widthM": 16
+        },
+        "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+      },
+      "pressureLevel": "live",
+      "gameScenario": {
+        "he": "קבלת כדור בין קווים ב-7v7 והחלטה לשחק קדימה תחת לחץ.",
+        "en": "Receiving between the lines in 7v7 and choosing to play forward under pressure."
+      },
+      "minDurationMin": 6,
+      "durationPresetsMin": {
+        "60": 10
+      },
+      "isGame": false,
+      "questionsForPlayers": {
+        "he": [
+          "מה ראית לפני שקיבלת את הכדור?",
+          "למה בחרת מסירה ולא כדרור?"
+        ],
+        "en": [
+          "What did you see before you received the ball?",
+          "Why did you choose a pass and not a dribble?"
+        ]
+      },
+      "questionsForPlayersAddedField": true,
+      "coachesRequired": 1,
+      "staff": {
+        "required": 1,
+        "ideal": 2,
+        "note": {
+          "he": "מאמן אחד במגרש הראשי; המגרשים האחרים פותחים לבד מהקו. מאמן שני הוא תוספת, לא חובה.",
+          "en": "One coach on the main pitch; the other pitches restart themselves from the line. A second coach helps but is not required."
+        }
+      }
+    },
+    {
+      "id": "T3",
+      "type": "T3",
+      "tag": "T3",
+      "index": 5,
+      "order": 5,
+      "phaseRole": "train",
+      "name": {
+        "he": "מעבר קדימה אחרי זכייה, 4v3 בגלים",
+        "en": "Playing forward after a regain, 4v3 in waves"
+      },
+      "durationMin": 10,
+      "restMin": 0,
+      "transitionMin": 1,
+      "transitionMinAfter": 0,
+      "drillId": "drill-u10-t3",
+      "drill": {
+        "id": "drill-u10-t3",
+        "name": {
+          "he": "מעבר קדימה אחרי זכייה, 4v3 בגלים",
+          "en": "Playing forward after a regain, 4v3 in waves"
+        },
+        "description": {
+          "he": "ההתקפה מתחילה ב-4v3. אם ההגנה זוכה, היא יוצאת קדימה מיד לשער הנגדי (3 הופכים לתוקפים עם השחקן שזכה). בלי עצירות בין הגלים.",
+          "en": "The attack starts as 4v3. If the defence wins the ball, it goes forward at once to the opposite goal (the 3 become attackers with the player who won it). No stoppages between waves."
+        },
+        "objectives": {
+          "he": "מעבר קדימה אחרי זכייה, 4v3 בגלים",
+          "en": "Playing forward after a regain, 4v3 in waves"
+        },
+        "organisation": {
+          "he": "2 מגרשים 25×18 מ', מרווח 4 מ'. בכל מגרש 4v3, עם מעבר מיידי אחרי זכייה — 7 בכל מגרש, 14 פעילים.",
+          "en": "2 pitches 25×18 m, 4 m gap. On each pitch 4v3, with an immediate transition after a regain — 7 per pitch, all 14 active."
+        },
+        "flow": {
+          "he": "ההתקפה מתחילה ב-4v3. אם ההגנה זוכה, היא יוצאת קדימה מיד לשער הנגדי (3 הופכים לתוקפים עם השחקן שזכה). בלי עצירות בין הגלים.",
+          "en": "The attack starts as 4v3. If the defence wins the ball, it goes forward at once to the opposite goal (the 3 become attackers with the player who won it). No stoppages between waves."
+        },
+        "howItWorks": {
+          "he": "ההתקפה מתחילה ב-4v3. אם ההגנה זוכה, היא יוצאת קדימה מיד לשער הנגדי (3 הופכים לתוקפים עם השחקן שזכה). בלי עצירות בין הגלים.",
+          "en": "The attack starts as 4v3. If the defence wins the ball, it goes forward at once to the opposite goal (the 3 become attackers with the player who won it). No stoppages between waves."
+        },
+        "scoring": {
+          "text": {
+            "he": "שער תוך 3 שניות מזכייה = 2; שער אחר = 1.",
+            "en": "A goal within 3 seconds of a regain = 2; any other goal = 1."
+          }
+        },
+        "onLossOfPossession": {
+          "action": "wave-attack-other-side",
+          "text": {
+            "he": "בזכייה: יציאה מיידית לשער הנגדי, בלי לעצור.",
+            "en": "On a regain: an immediate attack on the opposite goal, without stopping."
+          }
+        },
+        "onLossRule": {
+          "type": "wave-attack-other-side",
+          "he": "בזכייה: יציאה מיידית לשער הנגדי, בלי לעצור.",
+          "en": "On a regain: an immediate attack on the opposite goal, without stopping.",
+          "text": {
+            "he": "בזכייה: יציאה מיידית לשער הנגדי, בלי לעצור.",
+            "en": "On a regain: an immediate attack on the opposite goal, without stopping."
+          }
+        },
+        "coachingPoints": {
+          "he": [
+            "אחרי זכייה — הכדור קדימה תוך 3 שניות",
+            "לא כולם רצים לכדור; אחד תומך בזווית",
+            "קריאת מצב: מתי להאיץ ומתי לשמור"
+          ],
+          "en": [
+            "After a regain — the ball goes forward within 3 seconds",
+            "Not everyone chases the ball; one player supports on an angle",
+            "Read the picture: when to accelerate and when to keep the ball"
+          ]
+        },
+        "diagram": {
+          "pitch": {
+            "lengthM": 54,
+            "widthM": 18,
+            "kind": "small-sided",
+            "showMarkings": false,
+            "grassStripes": true,
+            "goalWidthM": 2
+          },
+          "elements": [
+            {
+              "type": "zone",
+              "x": 0,
+              "y": 0,
+              "lengthM": 25,
+              "widthM": 18,
+              "station": 1
+            },
+            {
+              "type": "miniGoal",
+              "x": 0,
+              "y": 9,
+              "dir": "e",
+              "widthM": 2,
+              "station": 1
+            },
+            {
+              "type": "miniGoal",
+              "x": 25,
+              "y": 9,
+              "dir": "w",
+              "widthM": 2,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 6,
+              "y": 4,
+              "num": 1,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 6,
+              "y": 9,
+              "num": 2,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 6,
+              "y": 14,
+              "num": 3,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 12,
+              "y": 9,
+              "num": 4,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 19,
+              "y": 5,
+              "num": 5,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 19,
+              "y": 9,
+              "num": 6,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 19,
+              "y": 13,
+              "num": 7,
+              "station": 1
+            },
+            {
+              "type": "ball",
+              "x": 6,
+              "y": 4,
+              "station": 1
+            },
+            {
+              "type": "arrow",
+              "from": [
+                6,
+                4
+              ],
+              "to": [
+                13.750000000000002,
+                9
+              ],
+              "style": "pass",
+              "order": 1,
+              "station": 1
+            },
+            {
+              "type": "zone",
+              "x": 29,
+              "y": 0,
+              "lengthM": 25,
+              "widthM": 18,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "miniGoal",
+              "x": 29,
+              "y": 9,
+              "dir": "e",
+              "widthM": 2,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "miniGoal",
+              "x": 54,
+              "y": 9,
+              "dir": "w",
+              "widthM": 2,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 35,
+              "y": 4,
+              "num": 8,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 35,
+              "y": 9,
+              "num": 9,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 35,
+              "y": 14,
+              "num": 10,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 41,
+              "y": 9,
+              "num": 11,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 48,
+              "y": 5,
+              "num": 12,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 48,
+              "y": 9,
+              "num": 13,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 48,
+              "y": 13,
+              "num": 14,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "ball",
+              "x": 35,
+              "y": 4,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "arrow",
+              "from": [
+                35,
+                4
+              ],
+              "to": [
+                42.75,
+                9
+              ],
+              "style": "pass",
+              "order": 1,
+              "station": 2,
+              "copy": true
+            }
+          ],
+          "legend": true,
+          "canvas": {
+            "lengthM": 54,
+            "widthM": 18
+          },
+          "stationSizeM": {
+            "lengthM": 25,
+            "widthM": 18
+          },
+          "stationCount": 2,
+          "gapM": 4,
+          "layout": "along-length",
+          "stationOrigins": [
+            {
+              "station": 1,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "station": 2,
+              "x": 29,
+              "y": 0
+            }
+          ]
+        },
+        "organisationNumbers": {
+          "attack": 4,
+          "defense": 3,
+          "gk": 0,
+          "extras": 0,
+          "shape": "4v3",
+          "totalOnPitch": 7,
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 4,
+          "defense": 3,
+          "neutrals": 0,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "label": "4v3",
+          "inPossession": "4v3"
+        },
+        "pitches": [
+          {
+            "id": "pitch-1",
+            "lengthM": 25,
+            "widthM": 18,
+            "layout": "along-length",
+            "rotationDeg": 0,
+            "originM": {
+              "x": 0,
+              "y": 0
+            },
+            "role": "main",
+            "gapAfterM": 4
+          },
+          {
+            "id": "pitch-2",
+            "lengthM": 25,
+            "widthM": 18,
+            "layout": "along-length",
+            "rotationDeg": 0,
+            "originM": {
+              "x": 29,
+              "y": 0
+            },
+            "role": "main",
+            "gapAfterM": 0
+          }
+        ],
+        "pitchLayout": {
+          "count": 2,
+          "gapM": 4,
+          "axis": "along-length",
+          "canvas": {
+            "lengthM": 54,
+            "widthM": 18
+          },
+          "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+        },
+        "drillType": "phaseOfPlay",
+        "gameMoment": "inPossession",
+        "principle": "ip-play-forward",
+        "subPrinciples": [
+          "ip-play-forward-pass",
+          "ip-support-angles"
+        ],
+        "primaryAgeBand": "U9-U10",
+        "ageBands": [
+          "U9-U10"
+        ],
+        "minPlayers": 10,
+        "maxPlayers": 16,
+        "ballSize": 4,
+        "isFull11v11": false,
+        "isPhaseOfPlay": false,
+        "equipment": [
+          "balls",
+          "bibs",
+          "cones",
+          "miniGoals"
+        ],
+        "equipmentCounts": {
+          "balls": 6,
+          "bibs": 14,
+          "cones": 12,
+          "miniGoals": 4
+        },
+        "source": "original",
+        "pressureLevel": "live",
+        "gameScenario": {
+          "he": "מעבר להתקפה אחרי זכייה ב-7v7, לפני שההגנה מתארגנת.",
+          "en": "A transition into attack after a regain in 7v7, before the defence is set."
+        },
+        "targetLicenceLevel": "C",
+        "taxonomy": {
+          "mainCategory": "in-possession",
+          "subCategory": "combination-and-creating-chances"
+        },
+        "slotRole": "T3",
+        "poolScope": "subCategory",
+        "ageAdaptations": [
+          {
+            "ageBand": "U11-U12",
+            "note": {
+              "he": "אותו ארגון בU11-U12, עם התאמת גודל המגרש וגודל הכדור לגיל.",
+              "en": "The same organisation at U11-U12, with pitch and ball size adapted to the age."
+            }
+          }
+        ]
+      },
+      "organisation": {
+        "he": "2 מגרשים 25×18 מ', מרווח 4 מ'. בכל מגרש 4v3, עם מעבר מיידי אחרי זכייה — 7 בכל מגרש, 14 פעילים.",
+        "en": "2 pitches 25×18 m, 4 m gap. On each pitch 4v3, with an immediate transition after a regain — 7 per pitch, all 14 active."
+      },
+      "flow": {
+        "he": "ההתקפה מתחילה ב-4v3. אם ההגנה זוכה, היא יוצאת קדימה מיד לשער הנגדי (3 הופכים לתוקפים עם השחקן שזכה). בלי עצירות בין הגלים.",
+        "en": "The attack starts as 4v3. If the defence wins the ball, it goes forward at once to the opposite goal (the 3 become attackers with the player who won it). No stoppages between waves."
+      },
+      "scoring": {
+        "text": {
+          "he": "שער תוך 3 שניות מזכייה = 2; שער אחר = 1.",
+          "en": "A goal within 3 seconds of a regain = 2; any other goal = 1."
+        },
+        "basis": "expert-recommendation",
+        "basisNote": {
+          "he": "המלצה מקצועית, לא תקן אויפ״א",
+          "en": "Professional recommendation, not a UEFA standard"
+        }
+      },
+      "onLossOfPossession": {
+        "action": "wave-attack-other-side",
+        "text": {
+          "he": "בזכייה: יציאה מיידית לשער הנגדי, בלי לעצור.",
+          "en": "On a regain: an immediate attack on the opposite goal, without stopping."
+        }
+      },
+      "onLossRule": {
+        "type": "wave-attack-other-side",
+        "he": "בזכייה: יציאה מיידית לשער הנגדי, בלי לעצור.",
+        "en": "On a regain: an immediate attack on the opposite goal, without stopping.",
+        "text": {
+          "he": "בזכייה: יציאה מיידית לשער הנגדי, בלי לעצור.",
+          "en": "On a regain: an immediate attack on the opposite goal, without stopping."
+        }
+      },
+      "coachingPoints": {
+        "he": [
+          "אחרי זכייה — הכדור קדימה תוך 3 שניות",
+          "לא כולם רצים לכדור; אחד תומך בזווית",
+          "קריאת מצב: מתי להאיץ ומתי לשמור"
+        ],
+        "en": [
+          "After a regain — the ball goes forward within 3 seconds",
+          "Not everyone chases the ball; one player supports on an angle",
+          "Read the picture: when to accelerate and when to keep the ball"
+        ]
+      },
+      "organisationNumbers": {
+        "attack": 4,
+        "defense": 3,
+        "gk": 0,
+        "extras": 0,
+        "shape": "4v3",
+        "totalOnPitch": 7,
+        "allActive": true
+      },
+      "numericalRatio": {
+        "attack": 4,
+        "defense": 3,
+        "neutrals": 0,
+        "gkAttack": 0,
+        "gkDefense": 0,
+        "label": "4v3",
+        "inPossession": "4v3"
+      },
+      "playerAllocation": {
+        "perArea": [
+          {
+            "areaId": "pitch-1",
+            "role": "main",
+            "players": 7,
+            "active": true,
+            "shape": "4v3-waves",
+            "breakdown": {
+              "attack": 4,
+              "defense": 3
+            },
+            "layoutAreaId": "area-1"
+          },
+          {
+            "areaId": "pitch-2",
+            "role": "main",
+            "players": 7,
+            "active": true,
+            "shape": "4v3-waves",
+            "breakdown": {
+              "attack": 4,
+              "defense": 3
+            },
+            "layoutAreaId": "area-2",
+            "restart": {
+              "mode": "self",
+              "he": "הקבוצה שספגה או שהכדור יצא לה פותחת מהקו שלה, בלי המאמן.",
+              "en": "The team that conceded, or whose ball went out, restarts from its own line, without the coach."
+            }
+          }
+        ],
+        "surplusHandling": "waves",
+        "active": 14,
+        "waiting": 0
+      },
+      "computedRatio": {
+        "players": 14,
+        "goalkeepers": 0,
+        "active": 14,
+        "waiting": 0,
+        "inActivity": 14,
+        "leftover": 0,
+        "effectiveShape": "4v3",
+        "allActive": true,
+        "baseOnPitch": 7,
+        "pitchCount": 2,
+        "effectiveLabel": "4v3"
+      },
+      "pitches": [
+        {
+          "id": "pitch-1",
+          "lengthM": 25,
+          "widthM": 18,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 0,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 4
+        },
+        {
+          "id": "pitch-2",
+          "lengthM": 25,
+          "widthM": 18,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 29,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 0
+        }
+      ],
+      "pitchLayout": {
+        "count": 2,
+        "gapM": 4,
+        "axis": "along-length",
+        "canvas": {
+          "lengthM": 54,
+          "widthM": 18
+        },
+        "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+      },
+      "pressureLevel": "live",
+      "gameScenario": {
+        "he": "מעבר להתקפה אחרי זכייה ב-7v7, לפני שההגנה מתארגנת.",
+        "en": "A transition into attack after a regain in 7v7, before the defence is set."
+      },
+      "minDurationMin": 6,
+      "durationPresetsMin": {
+        "60": 10
+      },
+      "isGame": false,
+      "questionsForPlayers": {
+        "he": [
+          "תוך כמה זמן יצאנו קדימה אחרי הזכייה?",
+          "מי תמך אחרי הכדור?"
+        ],
+        "en": [
+          "How quickly did we go forward after the regain?",
+          "Who supported after the ball?"
+        ]
+      },
+      "questionsForPlayersAddedField": true,
+      "coachesRequired": 1,
+      "staff": {
+        "required": 1,
+        "ideal": 2,
+        "note": {
+          "he": "מאמן אחד במגרש הראשי; המגרשים האחרים פותחים לבד מהקו. מאמן שני הוא תוספת, לא חובה.",
+          "en": "One coach on the main pitch; the other pitches restart themselves from the line. A second coach helps but is not required."
+        }
+      }
+    },
+    {
+      "id": "P3",
+      "type": "P3",
+      "tag": "P3",
+      "index": 6,
+      "order": 6,
+      "phaseRole": "play-2",
+      "name": {
+        "he": "משחק יישום 7v7: לשחק קדימה",
+        "en": "Application game 7v7: play forward"
+      },
+      "durationMin": 10,
+      "restMin": 0,
+      "transitionMin": 1,
+      "transitionMinAfter": 0,
+      "drillId": "drill-u10-p3",
+      "drill": {
+        "id": "drill-u10-p3",
+        "name": {
+          "he": "משחק יישום 7v7: לשחק קדימה",
+          "en": "Application game 7v7: play forward"
+        },
+        "description": {
+          "he": "משחק 7v7 חופשי למדי, עם דגש על משחק קדימה. שער שווה 2 נקודות אם הגיע ממסירה או כדרור קדימה אחרי סריקה (גוף פתוח). עצירות מעטות.",
+          "en": "A fairly free 7v7, with the emphasis on playing forward. A goal is worth 2 points if it came from a forward pass or dribble after a scan (open body). Few stoppages."
+        },
+        "objectives": {
+          "he": "משחק יישום 7v7: לשחק קדימה",
+          "en": "Application game 7v7: play forward"
+        },
+        "organisation": {
+          "he": "מגרש אחד 45×32 מ' (מגרש 7v7). 7 מול 7, 14 פעילים. כולם על המגרש.",
+          "en": "One 45×32 m pitch (a 7v7 pitch). 7 v 7, all 14 active on the pitch."
+        },
+        "flow": {
+          "he": "משחק 7v7 חופשי למדי, עם דגש על משחק קדימה. שער שווה 2 נקודות אם הגיע ממסירה או כדרור קדימה אחרי סריקה (גוף פתוח). עצירות מעטות.",
+          "en": "A fairly free 7v7, with the emphasis on playing forward. A goal is worth 2 points if it came from a forward pass or dribble after a scan (open body). Few stoppages."
+        },
+        "howItWorks": {
+          "he": "משחק 7v7 חופשי למדי, עם דגש על משחק קדימה. שער שווה 2 נקודות אם הגיע ממסירה או כדרור קדימה אחרי סריקה (גוף פתוח). עצירות מעטות.",
+          "en": "A fairly free 7v7, with the emphasis on playing forward. A goal is worth 2 points if it came from a forward pass or dribble after a scan (open body). Few stoppages."
+        },
+        "scoring": {
+          "text": {
+            "he": "שער = 1; שער אחרי משחק קדימה = 2.",
+            "en": "A goal = 1; a goal after a forward play = 2."
+          }
+        },
+        "onLossOfPossession": {
+          "action": "immediate-transition",
+          "text": {
+            "he": "באיבוד: לחץ קצר ומעבר מיידי אם זוכים.",
+            "en": "On a loss: a short press and an immediate transition if the ball is won."
+          }
+        },
+        "onLossRule": {
+          "type": "immediate-transition",
+          "he": "באיבוד: לחץ קצר ומעבר מיידי אם זוכים.",
+          "en": "On a loss: a short press and an immediate transition if the ball is won.",
+          "text": {
+            "he": "באיבוד: לחץ קצר ומעבר מיידי אם זוכים.",
+            "en": "On a loss: a short press and an immediate transition if the ball is won."
+          }
+        },
+        "coachingPoints": {
+          "he": [
+            "לסרוק ולשחק קדימה כשאפשר",
+            "תמיכה בזווית אחרי המסירה הקדמית",
+            "באיבוד — לחץ קצר, ואז חזרה למבנה"
+          ],
+          "en": [
+            "Scan and play forward when you can",
+            "Support on an angle after the forward pass",
+            "On a loss — a short press, then recover the shape"
+          ]
+        },
+        "diagram": {
+          "pitch": {
+            "lengthM": 45,
+            "widthM": 32,
+            "kind": "small-sided",
+            "showMarkings": false,
+            "grassStripes": true,
+            "goalWidthM": 2
+          },
+          "elements": [
+            {
+              "type": "zone",
+              "x": 0,
+              "y": 0,
+              "lengthM": 45,
+              "widthM": 32,
+              "station": 1
+            },
+            {
+              "type": "goal",
+              "x": 0,
+              "y": 13.5,
+              "widthM": 5,
+              "heightM": 2,
+              "dir": "e",
+              "station": 1
+            },
+            {
+              "type": "goal",
+              "x": 45,
+              "y": 13.5,
+              "widthM": 5,
+              "heightM": 2,
+              "dir": "w",
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 6,
+              "y": 16,
+              "num": 1,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 12,
+              "y": 6,
+              "num": 2,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 12,
+              "y": 16,
+              "num": 3,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 12,
+              "y": 26,
+              "num": 4,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 22,
+              "y": 8,
+              "num": 5,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 22,
+              "y": 16,
+              "num": 6,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 22,
+              "y": 24,
+              "num": 7,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 39,
+              "y": 16,
+              "num": 8,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 33,
+              "y": 6,
+              "num": 9,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 33,
+              "y": 16,
+              "num": 10,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 33,
+              "y": 26,
+              "num": 11,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 27,
+              "y": 8,
+              "num": 12,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 27,
+              "y": 16,
+              "num": 13,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 27,
+              "y": 24,
+              "num": 14,
+              "station": 1
+            },
+            {
+              "type": "ball",
+              "x": 6,
+              "y": 16,
+              "station": 1
+            },
+            {
+              "type": "arrow",
+              "from": [
+                6,
+                16
+              ],
+              "to": [
+                12,
+                16
+              ],
+              "style": "pass",
+              "order": 1,
+              "station": 1
+            },
+            {
+              "type": "arrow",
+              "from": [
+                12,
+                16
+              ],
+              "to": [
+                22,
+                8
+              ],
+              "style": "pass",
+              "order": 2,
+              "station": 1
+            }
+          ],
+          "legend": true,
+          "canvas": {
+            "lengthM": 45,
+            "widthM": 32
+          },
+          "stationSizeM": {
+            "lengthM": 45,
+            "widthM": 32
+          },
+          "stationCount": 1,
+          "gapM": 0,
+          "layout": "along-length",
+          "stationOrigins": [
+            {
+              "station": 1,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "organisationNumbers": {
+          "attack": 7,
+          "defense": 7,
+          "gk": 0,
+          "extras": 0,
+          "shape": "7v7",
+          "totalOnPitch": 14,
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 7,
+          "defense": 7,
+          "neutrals": 0,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "label": "7v7",
+          "inPossession": "7v7"
+        },
+        "pitches": [
+          {
+            "id": "pitch-1",
+            "lengthM": 45,
+            "widthM": 32,
+            "layout": "along-length",
+            "rotationDeg": 0,
+            "originM": {
+              "x": 0,
+              "y": 0
+            },
+            "role": "main",
+            "gapAfterM": 0
+          }
+        ],
+        "pitchLayout": {
+          "count": 1,
+          "gapM": 0,
+          "axis": "along-length",
+          "canvas": {
+            "lengthM": 45,
+            "widthM": 32
+          },
+          "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+        },
+        "drillType": "smallSidedGame",
+        "gameMoment": "inPossession",
+        "principle": "ip-play-forward",
+        "subPrinciples": [
+          "ip-play-forward-pass",
+          "ip-support-angles"
+        ],
+        "primaryAgeBand": "U9-U10",
+        "ageBands": [
+          "U9-U10"
+        ],
+        "minPlayers": 10,
+        "maxPlayers": 16,
+        "ballSize": 4,
+        "isFull11v11": false,
+        "isPhaseOfPlay": false,
+        "equipment": [
+          "balls",
+          "bibs",
+          "cones",
+          "goals"
+        ],
+        "equipmentCounts": {
+          "balls": 4,
+          "bibs": 14,
+          "cones": 12,
+          "goals": 2
+        },
+        "source": "original",
+        "pressureLevel": "live",
+        "gameScenario": {
+          "he": "משחק 7v7 עם הדגש של היום: לשחק קדימה בלחץ אמיתי, כמו במשחק הליגה.",
+          "en": "A 7v7 game with today’s emphasis: playing forward under real pressure, as in the league match."
+        },
+        "targetLicenceLevel": "C",
+        "taxonomy": {
+          "mainCategory": "in-possession",
+          "subCategory": "combination-and-creating-chances"
+        },
+        "slotRole": "P3",
+        "poolScope": "subCategory",
+        "ageAdaptations": [
+          {
+            "ageBand": "U11-U12",
+            "note": {
+              "he": "אותו ארגון בU11-U12, עם התאמת גודל המגרש וגודל הכדור לגיל.",
+              "en": "The same organisation at U11-U12, with pitch and ball size adapted to the age."
+            }
+          }
+        ]
+      },
+      "organisation": {
+        "he": "מגרש אחד 45×32 מ' (מגרש 7v7). 7 מול 7, 14 פעילים. כולם על המגרש.",
+        "en": "One 45×32 m pitch (a 7v7 pitch). 7 v 7, all 14 active on the pitch."
+      },
+      "flow": {
+        "he": "משחק 7v7 חופשי למדי, עם דגש על משחק קדימה. שער שווה 2 נקודות אם הגיע ממסירה או כדרור קדימה אחרי סריקה (גוף פתוח). עצירות מעטות.",
+        "en": "A fairly free 7v7, with the emphasis on playing forward. A goal is worth 2 points if it came from a forward pass or dribble after a scan (open body). Few stoppages."
+      },
+      "scoring": {
+        "text": {
+          "he": "שער = 1; שער אחרי משחק קדימה = 2.",
+          "en": "A goal = 1; a goal after a forward play = 2."
+        },
+        "basis": "expert-recommendation",
+        "basisNote": {
+          "he": "המלצה מקצועית, לא תקן אויפ״א",
+          "en": "Professional recommendation, not a UEFA standard"
+        }
+      },
+      "onLossOfPossession": {
+        "action": "immediate-transition",
+        "text": {
+          "he": "באיבוד: לחץ קצר ומעבר מיידי אם זוכים.",
+          "en": "On a loss: a short press and an immediate transition if the ball is won."
+        }
+      },
+      "onLossRule": {
+        "type": "immediate-transition",
+        "he": "באיבוד: לחץ קצר ומעבר מיידי אם זוכים.",
+        "en": "On a loss: a short press and an immediate transition if the ball is won.",
+        "text": {
+          "he": "באיבוד: לחץ קצר ומעבר מיידי אם זוכים.",
+          "en": "On a loss: a short press and an immediate transition if the ball is won."
+        }
+      },
+      "coachingPoints": {
+        "he": [
+          "לסרוק ולשחק קדימה כשאפשר",
+          "תמיכה בזווית אחרי המסירה הקדמית",
+          "באיבוד — לחץ קצר, ואז חזרה למבנה"
+        ],
+        "en": [
+          "Scan and play forward when you can",
+          "Support on an angle after the forward pass",
+          "On a loss — a short press, then recover the shape"
+        ]
+      },
+      "organisationNumbers": {
+        "attack": 7,
+        "defense": 7,
+        "gk": 0,
+        "extras": 0,
+        "shape": "7v7",
+        "totalOnPitch": 14,
+        "allActive": true
+      },
+      "numericalRatio": {
+        "attack": 7,
+        "defense": 7,
+        "neutrals": 0,
+        "gkAttack": 0,
+        "gkDefense": 0,
+        "label": "7v7",
+        "inPossession": "7v7"
+      },
+      "playerAllocation": {
+        "perArea": [
+          {
+            "areaId": "pitch-1",
+            "role": "main",
+            "players": 14,
+            "active": true,
+            "shape": "7v7",
+            "breakdown": {
+              "attack": 7,
+              "defense": 7
+            },
+            "layoutAreaId": "area-1"
+          }
+        ],
+        "surplusHandling": "targetPlayer",
+        "active": 14,
+        "waiting": 0
+      },
+      "computedRatio": {
+        "players": 14,
+        "goalkeepers": 0,
+        "active": 14,
+        "waiting": 0,
+        "inActivity": 14,
+        "leftover": 0,
+        "effectiveShape": "7v7",
+        "allActive": true,
+        "baseOnPitch": 14,
+        "pitchCount": 1,
+        "effectiveLabel": "7v7"
+      },
+      "pitches": [
+        {
+          "id": "pitch-1",
+          "lengthM": 45,
+          "widthM": 32,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 0,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 0
+        }
+      ],
+      "pitchLayout": {
+        "count": 1,
+        "gapM": 0,
+        "axis": "along-length",
+        "canvas": {
+          "lengthM": 45,
+          "widthM": 32
+        },
+        "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+      },
+      "pressureLevel": "live",
+      "gameScenario": {
+        "he": "משחק 7v7 עם הדגש של היום: לשחק קדימה בלחץ אמיתי, כמו במשחק הליגה.",
+        "en": "A 7v7 game with today’s emphasis: playing forward under real pressure, as in the league match."
+      },
+      "minDurationMin": 6,
+      "durationPresetsMin": {
+        "60": 10
+      },
+      "isGame": true,
+      "coachesRequired": 1,
+      "staff": {
+        "required": 1,
+        "ideal": 1,
+        "note": {
+          "he": "מאמן אחד מספיק — מגרש אחד.",
+          "en": "One coach is enough — one pitch."
+        }
+      }
+    },
+    {
+      "id": "P4",
+      "type": "P4",
+      "tag": "P4",
+      "index": 7,
+      "order": 7,
+      "phaseRole": "play-2",
+      "name": {
+        "he": "תחרות סיום: ראשונים ל-3 שערים",
+        "en": "Finishing competition: first to 3 goals"
+      },
+      "durationMin": 5,
+      "restMin": 0,
+      "transitionMin": 1,
+      "transitionMinAfter": 0,
+      "drillId": "drill-u10-p4",
+      "drill": {
+        "id": "drill-u10-p4",
+        "name": {
+          "he": "תחרות סיום: ראשונים ל-3 שערים",
+          "en": "Finishing competition: first to 3 goals"
+        },
+        "description": {
+          "he": "משחק מהיר לשערים קטנים. ראשונים ל-3 שערים במגרש שלהם. נייטרל ב-2 נגיעות, תמיד עם המחזיקים. בלי הרצאות — רק משחק, שמחה, וסיום מהיר.",
+          "en": "A fast game to mini-goals. First to 3 goals on their pitch. The neutral is on 2 touches, always with the possessors. No lectures — just play, enjoyment, and a quick finish."
+        },
+        "objectives": {
+          "he": "תחרות סיום: ראשונים ל-3 שערים",
+          "en": "Finishing competition: first to 3 goals"
+        },
+        "organisation": {
+          "he": "2 מגרשים קטנים 16×12 מ', מרווח 4 מ'. בכל מגרש 3v3+1 נייטרל — 7 בכל מגרש, 14 פעילים. תחרות קצרה ומהנה.",
+          "en": "2 small pitches 16×12 m, 4 m gap. On each pitch 3v3+1 neutral — 7 per pitch, all 14 active. A short, fun competition."
+        },
+        "flow": {
+          "he": "משחק מהיר לשערים קטנים. ראשונים ל-3 שערים במגרש שלהם. נייטרל ב-2 נגיעות, תמיד עם המחזיקים. בלי הרצאות — רק משחק, שמחה, וסיום מהיר.",
+          "en": "A fast game to mini-goals. First to 3 goals on their pitch. The neutral is on 2 touches, always with the possessors. No lectures — just play, enjoyment, and a quick finish."
+        },
+        "howItWorks": {
+          "he": "משחק מהיר לשערים קטנים. ראשונים ל-3 שערים במגרש שלהם. נייטרל ב-2 נגיעות, תמיד עם המחזיקים. בלי הרצאות — רק משחק, שמחה, וסיום מהיר.",
+          "en": "A fast game to mini-goals. First to 3 goals on their pitch. The neutral is on 2 touches, always with the possessors. No lectures — just play, enjoyment, and a quick finish."
+        },
+        "scoring": {
+          "text": {
+            "he": "ראשונים ל-3 שערים במגרש. ניקוד קבוצתי.",
+            "en": "First to 3 goals on the pitch. Team scoring."
+          }
+        },
+        "onLossOfPossession": {
+          "action": "turnover",
+          "text": {
+            "he": "באיבוד או אחרי שער — הכדור עובר מיד, בלי לעצור.",
+            "en": "On a loss or after a goal — the ball turns over at once, without stopping."
+          }
+        },
+        "onLossRule": {
+          "type": "turnover",
+          "he": "באיבוד או אחרי שער — הכדור עובר מיד, בלי לעצור.",
+          "en": "On a loss or after a goal — the ball turns over at once, without stopping.",
+          "text": {
+            "he": "באיבוד או אחרי שער — הכדור עובר מיד, בלי לעצור.",
+            "en": "On a loss or after a goal — the ball turns over at once, without stopping."
+          }
+        },
+        "coachingPoints": {
+          "he": [
+            "החלטה מהירה: קדימה או שער",
+            "תנועה בלי כדור כדי לפתוח שער",
+            "הנאה ותחרותיות — לסיים בחיוך"
+          ],
+          "en": [
+            "A quick decision: forward or a shot",
+            "Movement off the ball to open a goal",
+            "Enjoyment and competitiveness — finish with a smile"
+          ]
+        },
+        "diagram": {
+          "pitch": {
+            "lengthM": 36,
+            "widthM": 12,
+            "kind": "small-sided",
+            "showMarkings": false,
+            "grassStripes": true,
+            "goalWidthM": 2
+          },
+          "elements": [
+            {
+              "type": "zone",
+              "x": 0,
+              "y": 0,
+              "lengthM": 16,
+              "widthM": 12,
+              "station": 1
+            },
+            {
+              "type": "miniGoal",
+              "x": 0,
+              "y": 6,
+              "dir": "e",
+              "widthM": 2,
+              "station": 1
+            },
+            {
+              "type": "miniGoal",
+              "x": 16,
+              "y": 6,
+              "dir": "w",
+              "widthM": 2,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 4,
+              "y": 3,
+              "num": 1,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 4,
+              "y": 9,
+              "num": 2,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 7,
+              "y": 6,
+              "num": 3,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 12,
+              "y": 3,
+              "num": 4,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 12,
+              "y": 9,
+              "num": 5,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 10,
+              "y": 6,
+              "num": 6,
+              "station": 1
+            },
+            {
+              "type": "player",
+              "team": "N",
+              "role": "neutral",
+              "x": 8,
+              "y": 6,
+              "num": 7,
+              "station": 1
+            },
+            {
+              "type": "ball",
+              "x": 4,
+              "y": 3,
+              "station": 1
+            },
+            {
+              "type": "arrow",
+              "from": [
+                4,
+                3
+              ],
+              "to": [
+                8.8,
+                6
+              ],
+              "style": "pass",
+              "order": 1,
+              "station": 1
+            },
+            {
+              "type": "zone",
+              "x": 20,
+              "y": 0,
+              "lengthM": 16,
+              "widthM": 12,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "miniGoal",
+              "x": 20,
+              "y": 6,
+              "dir": "e",
+              "widthM": 2,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "miniGoal",
+              "x": 36,
+              "y": 6,
+              "dir": "w",
+              "widthM": 2,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 24,
+              "y": 3,
+              "num": 8,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 24,
+              "y": 9,
+              "num": 9,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "A",
+              "role": "a",
+              "x": 27,
+              "y": 6,
+              "num": 10,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 32,
+              "y": 3,
+              "num": 11,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 32,
+              "y": 9,
+              "num": 12,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "B",
+              "role": "d",
+              "x": 30,
+              "y": 6,
+              "num": 13,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "player",
+              "team": "N",
+              "role": "neutral",
+              "x": 28,
+              "y": 6,
+              "num": 14,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "ball",
+              "x": 24,
+              "y": 3,
+              "station": 2,
+              "copy": true
+            },
+            {
+              "type": "arrow",
+              "from": [
+                24,
+                3
+              ],
+              "to": [
+                28.8,
+                6
+              ],
+              "style": "pass",
+              "order": 1,
+              "station": 2,
+              "copy": true
+            }
+          ],
+          "legend": true,
+          "canvas": {
+            "lengthM": 36,
+            "widthM": 12
+          },
+          "stationSizeM": {
+            "lengthM": 16,
+            "widthM": 12
+          },
+          "stationCount": 2,
+          "gapM": 4,
+          "layout": "along-length",
+          "stationOrigins": [
+            {
+              "station": 1,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "station": 2,
+              "x": 20,
+              "y": 0
+            }
+          ]
+        },
+        "organisationNumbers": {
+          "attack": 3,
+          "defense": 3,
+          "gk": 0,
+          "extras": 0,
+          "shape": "3v3+1",
+          "totalOnPitch": 7,
+          "allActive": true,
+          "neutrals": {
+            "count": 1,
+            "position": "inside",
+            "touchLimit": 2,
+            "canScore": false,
+            "withTeamInPossession": true
+          }
+        },
+        "numericalRatio": {
+          "attack": 3,
+          "defense": 3,
+          "neutrals": 1,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "label": "3v3+1N",
+          "inPossession": "4v3"
+        },
+        "pitches": [
+          {
+            "id": "pitch-1",
+            "lengthM": 16,
+            "widthM": 12,
+            "layout": "along-length",
+            "rotationDeg": 0,
+            "originM": {
+              "x": 0,
+              "y": 0
+            },
+            "role": "main",
+            "gapAfterM": 4
+          },
+          {
+            "id": "pitch-2",
+            "lengthM": 16,
+            "widthM": 12,
+            "layout": "along-length",
+            "rotationDeg": 0,
+            "originM": {
+              "x": 20,
+              "y": 0
+            },
+            "role": "main",
+            "gapAfterM": 0
+          }
+        ],
+        "pitchLayout": {
+          "count": 2,
+          "gapM": 4,
+          "axis": "along-length",
+          "canvas": {
+            "lengthM": 36,
+            "widthM": 12
+          },
+          "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+        },
+        "drillType": "finishing",
+        "gameMoment": "inPossession",
+        "principle": "ip-play-forward",
+        "subPrinciples": [
+          "ip-play-forward-pass",
+          "ip-support-angles"
+        ],
+        "primaryAgeBand": "U9-U10",
+        "ageBands": [
+          "U9-U10"
+        ],
+        "minPlayers": 10,
+        "maxPlayers": 16,
+        "ballSize": 4,
+        "isFull11v11": false,
+        "isPhaseOfPlay": false,
+        "equipment": [
+          "balls",
+          "bibs",
+          "cones",
+          "miniGoals"
+        ],
+        "equipmentCounts": {
+          "balls": 6,
+          "bibs": 14,
+          "cones": 12,
+          "miniGoals": 4
+        },
+        "source": "original",
+        "pressureLevel": "live",
+        "gameScenario": {
+          "he": "סיום משחקי קצר, כמו התקפה מהירה ל-7v7 עם שמחה ותחרות.",
+          "en": "A short game-like finish, as in a quick 7v7 attack, with enjoyment and a contest."
+        },
+        "neutral": {
+          "count": 1,
+          "position": "inside",
+          "touchLimit": 2,
+          "canScore": false,
+          "withTeamInPossession": true
+        },
+        "neutrals": {
+          "count": 1,
+          "position": "inside",
+          "touchLimit": 2,
+          "canScore": false,
+          "withTeamInPossession": true
+        },
+        "targetLicenceLevel": "C",
+        "taxonomy": {
+          "mainCategory": "in-possession",
+          "subCategory": "combination-and-creating-chances"
+        },
+        "slotRole": "P4",
+        "poolScope": "mainCategory",
+        "ageAdaptations": [
+          {
+            "ageBand": "U11-U12",
+            "note": {
+              "he": "אותו ארגון בU11-U12, עם התאמת גודל המגרש וגודל הכדור לגיל.",
+              "en": "The same organisation at U11-U12, with pitch and ball size adapted to the age."
+            }
+          }
+        ]
+      },
+      "organisation": {
+        "he": "2 מגרשים קטנים 16×12 מ', מרווח 4 מ'. בכל מגרש 3v3+1 נייטרל — 7 בכל מגרש, 14 פעילים. תחרות קצרה ומהנה.",
+        "en": "2 small pitches 16×12 m, 4 m gap. On each pitch 3v3+1 neutral — 7 per pitch, all 14 active. A short, fun competition."
+      },
+      "flow": {
+        "he": "משחק מהיר לשערים קטנים. ראשונים ל-3 שערים במגרש שלהם. נייטרל ב-2 נגיעות, תמיד עם המחזיקים. בלי הרצאות — רק משחק, שמחה, וסיום מהיר.",
+        "en": "A fast game to mini-goals. First to 3 goals on their pitch. The neutral is on 2 touches, always with the possessors. No lectures — just play, enjoyment, and a quick finish."
+      },
+      "scoring": {
+        "text": {
+          "he": "ראשונים ל-3 שערים במגרש. ניקוד קבוצתי.",
+          "en": "First to 3 goals on the pitch. Team scoring."
+        },
+        "basis": "expert-recommendation",
+        "basisNote": {
+          "he": "המלצה מקצועית, לא תקן אויפ״א",
+          "en": "Professional recommendation, not a UEFA standard"
+        }
+      },
+      "onLossOfPossession": {
+        "action": "turnover",
+        "text": {
+          "he": "באיבוד או אחרי שער — הכדור עובר מיד, בלי לעצור.",
+          "en": "On a loss or after a goal — the ball turns over at once, without stopping."
+        }
+      },
+      "onLossRule": {
+        "type": "turnover",
+        "he": "באיבוד או אחרי שער — הכדור עובר מיד, בלי לעצור.",
+        "en": "On a loss or after a goal — the ball turns over at once, without stopping.",
+        "text": {
+          "he": "באיבוד או אחרי שער — הכדור עובר מיד, בלי לעצור.",
+          "en": "On a loss or after a goal — the ball turns over at once, without stopping."
+        }
+      },
+      "coachingPoints": {
+        "he": [
+          "החלטה מהירה: קדימה או שער",
+          "תנועה בלי כדור כדי לפתוח שער",
+          "הנאה ותחרותיות — לסיים בחיוך"
+        ],
+        "en": [
+          "A quick decision: forward or a shot",
+          "Movement off the ball to open a goal",
+          "Enjoyment and competitiveness — finish with a smile"
+        ]
+      },
+      "organisationNumbers": {
+        "attack": 3,
+        "defense": 3,
+        "gk": 0,
+        "extras": 0,
+        "shape": "3v3+1",
+        "totalOnPitch": 7,
+        "allActive": true,
+        "neutrals": {
+          "count": 1,
+          "position": "inside",
+          "touchLimit": 2,
+          "canScore": false,
+          "withTeamInPossession": true
+        }
+      },
+      "numericalRatio": {
+        "attack": 3,
+        "defense": 3,
+        "neutrals": 1,
+        "gkAttack": 0,
+        "gkDefense": 0,
+        "label": "3v3+1N",
+        "inPossession": "4v3"
+      },
+      "playerAllocation": {
+        "perArea": [
+          {
+            "areaId": "pitch-1",
+            "role": "main",
+            "players": 7,
+            "active": true,
+            "shape": "3v3+1N",
+            "breakdown": {
+              "attack": 3,
+              "defense": 3,
+              "neutrals": 1
+            },
+            "layoutAreaId": "area-1"
+          },
+          {
+            "areaId": "pitch-2",
+            "role": "main",
+            "players": 7,
+            "active": true,
+            "shape": "3v3+1N",
+            "breakdown": {
+              "attack": 3,
+              "defense": 3,
+              "neutrals": 1
+            },
+            "layoutAreaId": "area-2",
+            "restart": {
+              "mode": "self",
+              "he": "הקבוצה שספגה או שהכדור יצא לה פותחת מהקו שלה, בלי המאמן.",
+              "en": "The team that conceded, or whose ball went out, restarts from its own line, without the coach."
+            }
+          }
+        ],
+        "surplusHandling": "extraNeutral",
+        "active": 14,
+        "waiting": 0
+      },
+      "computedRatio": {
+        "players": 14,
+        "goalkeepers": 0,
+        "active": 14,
+        "waiting": 0,
+        "inActivity": 14,
+        "leftover": 0,
+        "effectiveShape": "4v3",
+        "allActive": true,
+        "baseOnPitch": 7,
+        "pitchCount": 2,
+        "effectiveLabel": "3v3+1N"
+      },
+      "pitches": [
+        {
+          "id": "pitch-1",
+          "lengthM": 16,
+          "widthM": 12,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 0,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 4
+        },
+        {
+          "id": "pitch-2",
+          "lengthM": 16,
+          "widthM": 12,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 20,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 0
+        }
+      ],
+      "pitchLayout": {
+        "count": 2,
+        "gapM": 4,
+        "axis": "along-length",
+        "canvas": {
+          "lengthM": 36,
+          "widthM": 12
+        },
+        "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+      },
+      "pressureLevel": "live",
+      "gameScenario": {
+        "he": "סיום משחקי קצר, כמו התקפה מהירה ל-7v7 עם שמחה ותחרות.",
+        "en": "A short game-like finish, as in a quick 7v7 attack, with enjoyment and a contest."
+      },
+      "minDurationMin": 5,
+      "durationPresetsMin": {
+        "60": 5
+      },
+      "isGame": true,
+      "partPurpose": {
+        "he": "משחק/תחרות קצרים ומהנים לסיום, כדי שהשחקנים יוצאים בהרגשה טובה.",
+        "en": "A short, fun game or competition to finish, so the players leave happy."
+      },
+      "neutral": {
+        "count": 1,
+        "position": "inside",
+        "touchLimit": 2,
+        "canScore": false,
+        "withTeamInPossession": true
+      },
+      "successCriteria": {
+        "he": "הצלחה: הראשונים ל-3 שערים במגרש.",
+        "en": "Success: first to 3 goals on the pitch."
+      },
+      "coachesRequired": 1,
+      "staff": {
+        "required": 1,
+        "ideal": 2,
+        "note": {
+          "he": "מאמן אחד במגרש הראשי; המגרשים האחרים פותחים לבד מהקו. מאמן שני הוא תוספת, לא חובה.",
+          "en": "One coach on the main pitch; the other pitches restart themselves from the line. A second coach helps but is not required."
+        }
+      }
+    }
+  ],
+  "closing": {
+    "durationMin": 0,
+    "label": {
+      "he": "שחרור ושיחה",
+      "en": "Cool-down & talk"
+    }
+  },
+  "professionalSummary": {
+    "he": "ההתקדמות: חימום בנושא (3v3+1), משחק כיווני 4v3, יתרון מתפתח, קבלה והחלטה, מעבר אחרי זכייה, יישום ב-7v7, וסיום בתחרות קצרה. העיקר: לראות קדימה ולבחור לשחק קדימה בלחץ מתאים לגיל.",
+    "en": "The progression: a topic warm-up (3v3+1), a directional 4v3, a developing overload, receiving and deciding, a transition after a regain, application in 7v7, and a short competition to finish. The main thing: look forward and choose to play forward under age-appropriate pressure."
+  },
+  "sessionSummary": {
+    "he": "ההתקדמות: חימום בנושא (3v3+1), משחק כיווני 4v3, יתרון מתפתח, קבלה והחלטה, מעבר אחרי זכייה, יישום ב-7v7, וסיום בתחרות קצרה. העיקר: לראות קדימה ולבחור לשחק קדימה בלחץ מתאים לגיל.",
+    "en": "The progression: a topic warm-up (3v3+1), a directional 4v3, a developing overload, receiving and deciding, a transition after a regain, application in 7v7, and a short competition to finish. The main thing: look forward and choose to play forward under age-appropriate pressure."
+  },
+  "questionsForPlayers": {
+    "he": [
+      "מתי שיחקנו קדימה?",
+      "מה ראינו לפני שקיבלנו את הכדור?",
+      "למה לפעמים שמרנו על הכדור?"
+    ],
+    "en": [
+      "When did we play forward?",
+      "What did we see before we received the ball?",
+      "Why did we sometimes keep the ball?"
+    ]
+  },
+  "ssgDefault": "7v7",
+  "recommendedSsg": [
+    "7v7",
+    "5v5"
+  ],
+  "ballSize": 4,
+  "gameSize": "7v7",
+  "time": {
+    "durationMin": 60,
+    "accounting": "blocks-include-transitions",
+    "blockMinutes": [
+      8,
+      8,
+      9,
+      10,
+      10,
+      10,
+      5
+    ],
+    "transitionTotal": 0,
+    "closingMin": 0,
+    "totalCheck": 60,
+    "validation": "sum(blocks.durationMin)+closing.durationMin===duration"
+  },
+  "gameMoment": "inPossession",
+  "generatedAt": "2026-11-11T20:52:00+02:00",
+  "_source": {
+    "bar": "/workspace/standards/oran-session-depth-example.md",
+    "ptpStandard": "/workspace/standards/oran-chatgpt-system-prompt-ptp.md",
+    "note": "60-min PTP-blocks example for U10: all 7 blocks kept (8+8+9+10+10+10+5), P1 topic warm-up, P4 short fun competition (~5 min), minDurationMin 6 (P4: 5), no dropPriority, pressureLevel and gameScenario on every block, closing 0."
+  },
+  "targetLicenceLevel": "C",
+  "references": [
+    {
+      "name": "English youth-academy 7v7 ‘play forward’ game patterns (generic, not a named published drill)",
+      "country": "England",
+      "note": {
+        "he": "להשראה בלבד. הארגון, הנוסח, הזמנים והתרשימים באימון זה מקוריים ולא הועתקו מטקסט מקור.",
+        "en": "Inspiration only. Organisation, wording, times and diagrams in this session are original and were not copied from a source text."
+      }
+    }
+  ],
+  "modernPrinciples": [
+    "scanning",
+    "decisionMaking",
+    "timing",
+    "spaceExploitation",
+    "communication"
+  ],
+  "taxonomy": {
+    "mainCategory": "in-possession",
+    "subCategory": "combination-and-creating-chances"
+  },
+  "sessionTopic": "inPossession",
+  "sessionLayout": {
+    "field": {
+      "lengthM": 105,
+      "widthM": 68
+    },
+    "premarked": true,
+    "areas": [
+      {
+        "id": "area-1",
+        "lengthM": 30,
+        "widthM": 20,
+        "originM": {
+          "x": 0,
+          "y": 0
+        },
+        "colour": {
+          "he": "לבן",
+          "en": "white"
+        },
+        "cones": 6,
+        "usedBy": [
+          "P1:pitch-1",
+          "P2:pitch-1",
+          "T1:pitch-1",
+          "T2:pitch-1",
+          "T3:pitch-1",
+          "P3:pitch-1",
+          "P4:pitch-1"
+        ]
+      },
+      {
+        "id": "area-2",
+        "lengthM": 30,
+        "widthM": 20,
+        "originM": {
+          "x": 33,
+          "y": 0
+        },
+        "colour": {
+          "he": "צהוב",
+          "en": "yellow"
+        },
+        "cones": 6,
+        "usedBy": [
+          "P1:pitch-2",
+          "P2:pitch-2",
+          "T1:pitch-2",
+          "T2:pitch-2",
+          "T3:pitch-2",
+          "P4:pitch-2"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "block": "P1",
+        "areas": [
+          "area-1",
+          "area-2"
+        ],
+        "cones": 12,
+        "miniGoals": 0,
+        "coachesRequired": 1
+      },
+      {
+        "block": "P2",
+        "areas": [
+          "area-1",
+          "area-2"
+        ],
+        "cones": 12,
+        "miniGoals": 0,
+        "coachesRequired": 1
+      },
+      {
+        "block": "T1",
+        "areas": [
+          "area-1",
+          "area-2"
+        ],
+        "cones": 12,
+        "miniGoals": 0,
+        "coachesRequired": 1
+      },
+      {
+        "block": "T2",
+        "areas": [
+          "area-1",
+          "area-2"
+        ],
+        "cones": 12,
+        "miniGoals": 0,
+        "coachesRequired": 1
+      },
+      {
+        "block": "T3",
+        "areas": [
+          "area-1",
+          "area-2"
+        ],
+        "cones": 12,
+        "miniGoals": 0,
+        "coachesRequired": 1
+      },
+      {
+        "block": "P3",
+        "areas": [
+          "area-1"
+        ],
+        "cones": 6,
+        "miniGoals": 0,
+        "coachesRequired": 1
+      },
+      {
+        "block": "P4",
+        "areas": [
+          "area-1",
+          "area-2"
+        ],
+        "cones": 12,
+        "miniGoals": 0,
+        "coachesRequired": 1
+      }
+    ],
+    "totals": {
+      "cones": 12,
+      "miniGoals": 0,
+      "coachesRequired": 1
+    },
+    "note": {
+      "he": "כל האזורים מסומנים לפני האימון, כל אזור בצבע צלחות משלו. בין חלקים לא מזיזים צלחות, רק שערים קטנים; זמן המעבר כלול בזמן החלק.",
+      "en": "Every area is marked before the session, each in its own disc colour. Between parts no discs move, only mini-goals; the transition is counted inside the part."
+    },
+    "basis": "expert-recommendation"
+  },
+  "coachesRequired": 1,
+  "staff": {
+    "required": 1,
+    "ideal": 2,
+    "note": {
+      "he": "מאמן אחד מספיק לכל האימון; מאמן שני עוזר במגרשים המקבילים.",
+      "en": "One coach is enough for the whole session; a second coach helps on the parallel pitches."
+    }
+  }
+}

@@ -1,0 +1,2415 @@
+{
+  "schemaVersion": "2.0",
+  "id": "example-session-u14-build-up-11v11-90",
+  "source": "original",
+  "structureModel": "four-part-11v11",
+  "format": "11v11",
+  "formatId": "11v11",
+  "title": {
+    "he": "בנייה מאחור מול בלוק אמצע — שבירת קו והתקדמות לשליש ההתקפה",
+    "en": "Build-up from the back against a mid-block — breaking a line and progressing into the final third"
+  },
+  "ages": "U14",
+  "ageCategory": "U14",
+  "ageBand": "U14",
+  "ageYears": 14,
+  "numberOfPlayers": 22,
+  "players": 22,
+  "plannedPlayers": 22,
+  "goalkeepers": 2,
+  "duration": 90,
+  "durationMin": 90,
+  "mainTopic": {
+    "he": "בנייה מאחור מול בלוק אמצע",
+    "en": "Build-up from the back against a mid-block"
+  },
+  "centralFocus": {
+    "he": "יציאה מאחור מול בלוק אמצע: סריקה, שבירת קו בזמן, ותגובה למעבר אחרי איבוד",
+    "en": "Playing out against a mid-block: scanning, breaking a line on time, and reacting in transition after a loss"
+  },
+  "sessionObjectives": {
+    "he": [
+      "לשפר יציאה מאחור מול בלוק אמצע, עם תפקידים ברורים",
+      "לזהות מתי לשבור קו דרך, סביב או מעל",
+      "להגיב בלחץ 5 שניות אחרי איבוד בשני השלישים הראשונים"
+    ],
+    "en": [
+      "Improve playing out from the back against a mid-block, with clear roles",
+      "Recognise when to break a line through, around or over",
+      "React with a 5-second press after a loss in the first two-thirds"
+    ]
+  },
+  "subObjectives": {
+    "he": [
+      "לשפר יציאה מאחור מול בלוק אמצע, עם תפקידים ברורים",
+      "לזהות מתי לשבור קו דרך, סביב או מעל",
+      "להגיב בלחץ 5 שניות אחרי איבוד בשני השלישים הראשונים"
+    ],
+    "en": [
+      "Improve playing out from the back against a mid-block, with clear roles",
+      "Recognise when to break a line through, around or over",
+      "React with a 5-second press after a loss in the first two-thirds"
+    ]
+  },
+  "parts": [
+    {
+      "id": "activation",
+      "partRole": "activation",
+      "order": 1,
+      "name": {
+        "he": "פתיחה משחקית: 5v5+1, לשחק קדימה",
+        "en": "Game-like activation: 5v5+1, play forward"
+      },
+      "durationMin": 15,
+      "transitionMin": 2,
+      "objective": {
+        "he": "להעלות דופק וקשב עם כדור, בתחרות קשורה לנושא: סריקה, גוף פתוח, ומסירה קדימה כשהנתיב נפתח.",
+        "en": "Raise heart rate and attention with a ball, in a competitive task tied to the topic: scanning, an open body, and a forward pass when the lane opens."
+      },
+      "organisation": {
+        "he": "2 מגרשים 25×20 מ', מרווח 4 מ'. בכל מגרש 5v5+1 נייטרל בפנים (תמיד עם מחזיק הכדור, בלי לכבוש, עד 2 נגיעות) — 11 שחקנים למגרש, 22 פעילים כולל שני השוערים כשחקני שדה. כולם פעילים.",
+        "en": "2 pitches 25×20 m, 4 m gap. On each pitch 5v5+1 inside neutral (always with the team in possession, cannot score, 2-touch maximum) — 11 players per pitch, all 22 active including both goalkeepers as outfield players."
+      },
+      "equipment": {
+        "list": [
+          "balls",
+          "bibs",
+          "cones",
+          "miniGoals"
+        ],
+        "counts": {
+          "balls": 6,
+          "bibs": 22,
+          "cones": 16,
+          "miniGoals": 8,
+          "goals": 0
+        }
+      },
+      "procedure": {
+        "he": "שמירה על הכדור ב-5v5+1. אחרי 5 מסירות מותר לסיים לשער קטן. הנייטרל ב-2 נגיעות, תמיד עם המחזיקים. אחרי איבוד — מעבר מיידי ולחץ 3 שניות. בלי תור ובלעדי חימום סטטי.",
+        "en": "Keep the ball in 5v5+1. After 5 passes the team may finish on a mini-goal. The neutral is on 2 touches, always with the possessors. On a loss — immediate transition and a 3-second press. No queues and no static warm-up."
+      },
+      "coachingPoints": {
+        "he": [
+          "לסרוק לפני הקבלה ולפתוח את הגוף",
+          "לשחק קדימה כשהנתיב נפתח, לא רק לרוחב",
+          "הנייטרל כזווית תמיכה, לא כמסתור",
+          "לחץ 3 שניות מיד אחרי איבוד"
+        ],
+        "en": [
+          "Scan before you receive and open the body",
+          "Play forward when the lane is on, not only sideways",
+          "The neutral is a support angle, not a hiding place",
+          "A 3-second press immediately after a loss"
+        ]
+      },
+      "rulesConstraints": {
+        "he": "נייטרל ב-2 נגיעות ולא כובש. סיום רק אחרי 5 מסירות. שער קטן = נקודה. בלי עצירות לתיקון ארוך — תיקון תוך כדי משחק.",
+        "en": "The neutral is on 2 touches and cannot score. A finish is allowed only after 5 passes. A mini-goal = 1 point. No long stoppages to correct — coach in the flow."
+      },
+      "loadProgression": {
+        "he": "קל יותר: נייטרל חופשי בנגיעות. קשה יותר: מקסימום 2 נגיעות לכל השחקנים, או שער רק ממשחק קדימה אחרי פנייה.",
+        "en": "Easier: the neutral has a free touch count. Harder: a 2-touch maximum for everyone, or a goal counts only from a forward play after a switch."
+      },
+      "playerAllocation": {
+        "perArea": [
+          {
+            "areaId": "pitch-1",
+            "role": "main",
+            "players": 11,
+            "active": true,
+            "shape": "5v5+1N",
+            "breakdown": {
+              "attack": 5,
+              "defense": 5,
+              "neutrals": 1
+            },
+            "layoutAreaId": "area-1"
+          },
+          {
+            "areaId": "pitch-2",
+            "role": "main",
+            "players": 11,
+            "active": true,
+            "shape": "5v5+1N",
+            "breakdown": {
+              "attack": 5,
+              "defense": 5,
+              "neutrals": 1
+            },
+            "layoutAreaId": "area-2",
+            "restart": {
+              "mode": "self",
+              "he": "הקבוצה שספגה או שהכדור יצא לה פותחת מהקו שלה, בלי המאמן.",
+              "en": "The team that conceded, or whose ball went out, restarts from its own line, without the coach."
+            }
+          }
+        ],
+        "surplusHandling": "extraNeutral",
+        "active": 22,
+        "waiting": 0
+      },
+      "neutral": {
+        "count": 1,
+        "position": "inside",
+        "touchLimit": 2,
+        "canScore": false,
+        "withTeamInPossession": true
+      },
+      "numericalRatio": {
+        "attack": 5,
+        "defense": 5,
+        "neutrals": 1,
+        "gkAttack": 0,
+        "gkDefense": 0,
+        "label": "5v5+1N",
+        "inPossession": "6v5"
+      },
+      "pitches": [
+        {
+          "id": "pitch-1",
+          "lengthM": 25,
+          "widthM": 20,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 0,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 4
+        },
+        {
+          "id": "pitch-2",
+          "lengthM": 25,
+          "widthM": 20,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 29,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 0
+        }
+      ],
+      "pitchLayout": {
+        "count": 2,
+        "gapM": 4,
+        "axis": "along-length",
+        "canvas": {
+          "lengthM": 54,
+          "widthM": 20
+        },
+        "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+      },
+      "diagram": {
+        "pitch": {
+          "lengthM": 54,
+          "widthM": 20,
+          "kind": "small-sided",
+          "showMarkings": false,
+          "grassStripes": true,
+          "goalWidthM": 2
+        },
+        "elements": [
+          {
+            "type": "zone",
+            "x": 0,
+            "y": 0,
+            "lengthM": 25,
+            "widthM": 20,
+            "station": 1
+          },
+          {
+            "type": "miniGoal",
+            "x": 25,
+            "y": 6,
+            "dir": "w",
+            "widthM": 2,
+            "station": 1
+          },
+          {
+            "type": "miniGoal",
+            "x": 0,
+            "y": 6,
+            "dir": "e",
+            "widthM": 2,
+            "station": 1
+          },
+          {
+            "type": "miniGoal",
+            "x": 25,
+            "y": 14,
+            "dir": "w",
+            "widthM": 2,
+            "station": 1
+          },
+          {
+            "type": "miniGoal",
+            "x": 0,
+            "y": 14,
+            "dir": "e",
+            "widthM": 2,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 6,
+            "y": 4,
+            "num": 1,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 6,
+            "y": 10,
+            "num": 2,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 6,
+            "y": 16,
+            "num": 3,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 11,
+            "y": 7,
+            "num": 4,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 11,
+            "y": 13,
+            "num": 5,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 19,
+            "y": 4,
+            "num": 6,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 19,
+            "y": 10,
+            "num": 7,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 19,
+            "y": 16,
+            "num": 8,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 15,
+            "y": 7,
+            "num": 9,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 15,
+            "y": 13,
+            "num": 10,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "N",
+            "role": "neutral",
+            "x": 12.5,
+            "y": 10,
+            "num": 11,
+            "station": 1
+          },
+          {
+            "type": "ball",
+            "x": 6,
+            "y": 10,
+            "station": 1
+          },
+          {
+            "type": "arrow",
+            "from": [
+              6,
+              10
+            ],
+            "to": [
+              12.5,
+              10
+            ],
+            "style": "pass",
+            "order": 1,
+            "station": 1
+          },
+          {
+            "type": "arrow",
+            "from": [
+              12.5,
+              10
+            ],
+            "to": [
+              11,
+              13
+            ],
+            "style": "pass",
+            "order": 2,
+            "station": 1
+          },
+          {
+            "type": "zone",
+            "x": 29,
+            "y": 0,
+            "lengthM": 25,
+            "widthM": 20,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "miniGoal",
+            "x": 54,
+            "y": 6,
+            "dir": "w",
+            "widthM": 2,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "miniGoal",
+            "x": 29,
+            "y": 6,
+            "dir": "e",
+            "widthM": 2,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "miniGoal",
+            "x": 54,
+            "y": 14,
+            "dir": "w",
+            "widthM": 2,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "miniGoal",
+            "x": 29,
+            "y": 14,
+            "dir": "e",
+            "widthM": 2,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 35,
+            "y": 4,
+            "num": 12,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 35,
+            "y": 10,
+            "num": 13,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 35,
+            "y": 16,
+            "num": 14,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 40,
+            "y": 7,
+            "num": 15,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 40,
+            "y": 13,
+            "num": 16,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 48,
+            "y": 4,
+            "num": 17,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 48,
+            "y": 10,
+            "num": 18,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 48,
+            "y": 16,
+            "num": 19,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 44,
+            "y": 7,
+            "num": 20,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 44,
+            "y": 13,
+            "num": 21,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "N",
+            "role": "neutral",
+            "x": 41.5,
+            "y": 10,
+            "num": 22,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "ball",
+            "x": 35,
+            "y": 10,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "arrow",
+            "from": [
+              35,
+              10
+            ],
+            "to": [
+              41.5,
+              10
+            ],
+            "style": "pass",
+            "order": 1,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "arrow",
+            "from": [
+              41.5,
+              10
+            ],
+            "to": [
+              40,
+              13
+            ],
+            "style": "pass",
+            "order": 2,
+            "station": 2,
+            "copy": true
+          }
+        ],
+        "legend": true,
+        "canvas": {
+          "lengthM": 54,
+          "widthM": 20
+        },
+        "stationSizeM": {
+          "lengthM": 25,
+          "widthM": 20
+        },
+        "stationCount": 2,
+        "gapM": 4,
+        "layout": "along-length",
+        "stationOrigins": [
+          {
+            "station": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "station": 2,
+            "x": 29,
+            "y": 0
+          }
+        ]
+      },
+      "pressureLevel": "live",
+      "gameScenario": {
+        "he": "שלב ראשון של בנייה: סירקולציה, סריקה, ומסירה קדימה כשנפתח נתיב, כמו ביציאה מהשליש ההגנתי מול לחץ ראשוני.",
+        "en": "The first phase of build-up: circulation, scanning, and a forward pass when a lane opens, as when playing out of the defensive third against an initial press."
+      },
+      "onLossOfPossession": {
+        "action": "immediate-transition",
+        "text": {
+          "he": "אחרי איבוד: מעבר מיידי ולחץ 3 שניות.",
+          "en": "After a loss: immediate transition and a 3-second press."
+        }
+      },
+      "scoring": {
+        "rules": [
+          {
+            "event": "completed-passes-then-mini-goal",
+            "threshold": 5,
+            "points": 1
+          }
+        ],
+        "text": {
+          "he": "אחרי 5 מסירות, שער קטן = נקודה.",
+          "en": "After 5 passes, a mini-goal = 1 point."
+        },
+        "basis": "expert-recommendation",
+        "basisNote": {
+          "he": "המלצה מקצועית, לא תקן אויפ״א",
+          "en": "Professional recommendation, not a UEFA standard"
+        }
+      },
+      "modernPrinciples": [
+        "scanning",
+        "bodyShape",
+        "decisionMaking"
+      ],
+      "partType": "activation",
+      "coachesRequired": 1,
+      "staff": {
+        "required": 1,
+        "ideal": 2,
+        "note": {
+          "he": "מאמן אחד במגרש הראשי; המגרשים האחרים פותחים לבד מהקו. מאמן שני הוא תוספת, לא חובה.",
+          "en": "One coach on the main pitch; the other pitches restart themselves from the line. A second coach helps but is not required."
+        }
+      },
+      "equipmentJustification": {
+        "reason": "parallel-pitches",
+        "pitches": 2,
+        "miniGoals": 8,
+        "cones": 16,
+        "alternative": "tall-cone-gates-2m",
+        "he": "2 מגרשים פועלים במקביל כדי שאף שחקן לא ימתין, ולכן 8 שערים קטנים ו־16 צלחות סימון. חלופה למי שיש לו פחות שערים קטנים: שער מקונוסים גבוהים ברוחב 2 מ' במקום כל שער קטן נוסף.",
+        "en": "2 pitches run in parallel so that no player waits, hence 8 mini-goals and 16 marker discs. Alternative with fewer mini-goals: a 2 m gate of tall cones in place of every extra mini-goal.",
+        "basis": "expert-recommendation"
+      }
+    },
+    {
+      "id": "practice",
+      "partRole": "practice",
+      "order": 2,
+      "name": {
+        "he": "תרגול פונקציונלי: יציאה מאחור מול בלוק אמצע 6v4+שוער",
+        "en": "Functional practice: playing out against a mid-block, 6v4+GK"
+      },
+      "durationMin": 20,
+      "transitionMin": 2,
+      "objective": {
+        "he": "חזרות איכותיות על תפקידים ביציאה מאחור (שוער, בלמים, מגנים, קשר 6) — תזמון, מיקום, תקשורת, והחלטה מתי לשבור קו.",
+        "en": "Quality repetitions of the build-up roles (goalkeeper, centre-backs, full-backs, the 6) — timing, positioning, communication, and the decision of when to break a line."
+      },
+      "organisation": {
+        "he": "2 אזורים מקבילים 40×30 מ' (חצי רוחב בקירוב), מרווח 4 מ'. בכל אזור 6 בונים (שוער+4+קשר) מול 4 לוחצים בבלוק אמצע — 11 שחקנים לאזור, 22 פעילים (כל שוער באזור אחד). כולם פעילים.",
+        "en": "2 parallel areas 40×30 m (about half-width), 4 m gap. In each area 6 builders (GK+4+a 6) against 4 mid-block pressers — 11 players per area, all 22 active (one goalkeeper in each area)."
+      },
+      "equipment": {
+        "list": [
+          "balls",
+          "bibs",
+          "cones",
+          "goals"
+        ],
+        "counts": {
+          "balls": 8,
+          "bibs": 22,
+          "cones": 16,
+          "goals": 2,
+          "miniGoals": 0
+        }
+      },
+      "procedure": {
+        "he": "הכדור מתחיל אצל השוער. ה-6 והבלמים יוצרים זוויות; המגנים נפתחים. המטרה: לשבור את קו הלחץ במסירה או בכדרור, ולהגיע אל קו הסיום של האזור. אם ארבעת הלוחצים זוכים — יציאה מיידית לשער קטן מאחורי הקו. 6 חזרות לכל צד, אז החלפת תפקידים בתוך אותו אזור.",
+        "en": "The ball starts with the goalkeeper. The 6 and the centre-backs create angles; the full-backs open. The aim: break the press line with a pass or a dribble and reach the end line of the area. If the four pressers win the ball — an immediate attack on a mini-goal behind the line. Six repetitions each way, then roles swap inside the same area."
+      },
+      "coachingPoints": {
+        "he": [
+          "זווית וגוף פתוח אצל הבלם וה-6, לא בקו אחד",
+          "המגן יוצא בזמן — לא מוקדם מדי ולא מאוחר",
+          "לשבור קו כשיש רווח, לא לכדרר ללחץ סגור",
+          "תקשורת קצרה: «פתוח», «זמן», «חזור»"
+        ],
+        "en": [
+          "An angle and an open body from the centre-back and the 6, not in a straight line",
+          "The full-back leaves on time — not too early and not too late",
+          "Break the line when there is space; do not dribble into a closed press",
+          "Short talk: “open”, “time”, “drop”"
+        ]
+      },
+      "rulesConstraints": {
+        "he": "הבונים: עד 3 נגיעות באזור הלחץ. הלוחצים מתחילים מאחורי קו 16 מ' (בלוק אמצע, לא לחץ גבוה). שער לבונים = הגעה מבוקרת לקו הסיום; שער ללוחצים = סיום בשער קטן תוך 5 שניות מהזכייה.",
+        "en": "The builders: a 3-touch maximum in the press zone. The pressers start behind a 16 m line (a mid-block, not a high press). A score for the builders = a controlled arrival at the end line; for the pressers = a finish on the mini-goal within 5 seconds of the regain."
+      },
+      "loadProgression": {
+        "he": "קל יותר: לחץ פסיבי בשתי החזרות הראשונות (semiActive), ואז live. קשה יותר: לוחץ חמישי שנכנס אחרי המסירה הראשונה, או איסור על מסירה חזרה לשוער אחרי הלחץ.",
+        "en": "Easier: a passive press on the first two repetitions (semiActive), then live. Harder: a fifth presser joins after the first pass, or no pass back to the goalkeeper once the press has jumped."
+      },
+      "playerAllocation": {
+        "perArea": [
+          {
+            "areaId": "area-1",
+            "role": "main",
+            "players": 11,
+            "active": true,
+            "shape": "6v4+GK",
+            "breakdown": {
+              "attack": 6,
+              "defense": 4,
+              "gk": 1
+            },
+            "layoutAreaId": "area-1"
+          },
+          {
+            "areaId": "area-2",
+            "role": "main",
+            "players": 11,
+            "active": true,
+            "shape": "6v4+GK",
+            "breakdown": {
+              "attack": 6,
+              "defense": 4,
+              "gk": 1
+            },
+            "layoutAreaId": "area-2",
+            "restart": {
+              "mode": "self",
+              "he": "הקבוצה שספגה או שהכדור יצא לה פותחת מהקו שלה, בלי המאמן.",
+              "en": "The team that conceded, or whose ball went out, restarts from its own line, without the coach."
+            }
+          }
+        ],
+        "surplusHandling": "targetPlayer",
+        "active": 22,
+        "waiting": 0
+      },
+      "numericalRatio": {
+        "attack": 6,
+        "defense": 4,
+        "neutrals": 0,
+        "gkAttack": 1,
+        "gkDefense": 0,
+        "label": "6v4+GK",
+        "inPossession": "7v4"
+      },
+      "pitches": [
+        {
+          "id": "pitch-1",
+          "lengthM": 40,
+          "widthM": 30,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 0,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 4
+        },
+        {
+          "id": "pitch-2",
+          "lengthM": 40,
+          "widthM": 30,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 44,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 0
+        }
+      ],
+      "pitchLayout": {
+        "count": 2,
+        "gapM": 4,
+        "axis": "along-length",
+        "canvas": {
+          "lengthM": 84,
+          "widthM": 30
+        },
+        "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+      },
+      "diagram": {
+        "pitch": {
+          "lengthM": 84,
+          "widthM": 30,
+          "kind": "small-sided",
+          "showMarkings": true,
+          "grassStripes": true,
+          "goalWidthM": 7.32
+        },
+        "elements": [
+          {
+            "type": "zone",
+            "x": 0,
+            "y": 0,
+            "lengthM": 40,
+            "widthM": 30,
+            "station": 1
+          },
+          {
+            "type": "goal",
+            "x": 0,
+            "y": 11,
+            "widthM": 7.32,
+            "heightM": 2.44,
+            "dir": "e",
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "gk",
+            "x": 2,
+            "y": 15,
+            "num": 1,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "cb",
+            "x": 8,
+            "y": 10,
+            "num": 2,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "cb",
+            "x": 8,
+            "y": 20,
+            "num": 3,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "fb",
+            "x": 14,
+            "y": 4,
+            "num": 4,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "fb",
+            "x": 14,
+            "y": 26,
+            "num": 5,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "six",
+            "x": 16,
+            "y": 15,
+            "num": 6,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "eight",
+            "x": 22,
+            "y": 12,
+            "num": 7,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "press",
+            "x": 12,
+            "y": 12,
+            "num": 8,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "press",
+            "x": 12,
+            "y": 18,
+            "num": 9,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "press",
+            "x": 20,
+            "y": 8,
+            "num": 10,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "press",
+            "x": 20,
+            "y": 22,
+            "num": 11,
+            "station": 1
+          },
+          {
+            "type": "ball",
+            "x": 2,
+            "y": 15,
+            "station": 1
+          },
+          {
+            "type": "arrow",
+            "from": [
+              2,
+              15
+            ],
+            "to": [
+              8,
+              10
+            ],
+            "style": "pass",
+            "order": 1,
+            "station": 1
+          },
+          {
+            "type": "arrow",
+            "from": [
+              8,
+              10
+            ],
+            "to": [
+              14,
+              4
+            ],
+            "style": "pass",
+            "order": 2,
+            "station": 1
+          },
+          {
+            "type": "arrow",
+            "from": [
+              14,
+              4
+            ],
+            "to": [
+              22,
+              12
+            ],
+            "style": "pass",
+            "order": 3,
+            "station": 1
+          },
+          {
+            "type": "zone",
+            "x": 44,
+            "y": 0,
+            "lengthM": 40,
+            "widthM": 30,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "goal",
+            "x": 44,
+            "y": 11,
+            "widthM": 7.32,
+            "heightM": 2.44,
+            "dir": "e",
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "gk",
+            "x": 46,
+            "y": 15,
+            "num": 12,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "cb",
+            "x": 52,
+            "y": 10,
+            "num": 13,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "cb",
+            "x": 52,
+            "y": 20,
+            "num": 14,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "fb",
+            "x": 58,
+            "y": 4,
+            "num": 15,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "fb",
+            "x": 58,
+            "y": 26,
+            "num": 16,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "six",
+            "x": 60,
+            "y": 15,
+            "num": 17,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "eight",
+            "x": 66,
+            "y": 12,
+            "num": 18,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "press",
+            "x": 56,
+            "y": 12,
+            "num": 19,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "press",
+            "x": 56,
+            "y": 18,
+            "num": 20,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "press",
+            "x": 64,
+            "y": 8,
+            "num": 21,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "press",
+            "x": 64,
+            "y": 22,
+            "num": 22,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "ball",
+            "x": 46,
+            "y": 15,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "arrow",
+            "from": [
+              46,
+              15
+            ],
+            "to": [
+              52,
+              10
+            ],
+            "style": "pass",
+            "order": 1,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "arrow",
+            "from": [
+              52,
+              10
+            ],
+            "to": [
+              58,
+              4
+            ],
+            "style": "pass",
+            "order": 2,
+            "station": 2,
+            "copy": true
+          },
+          {
+            "type": "arrow",
+            "from": [
+              58,
+              4
+            ],
+            "to": [
+              66,
+              12
+            ],
+            "style": "pass",
+            "order": 3,
+            "station": 2,
+            "copy": true
+          }
+        ],
+        "legend": true,
+        "canvas": {
+          "lengthM": 84,
+          "widthM": 30
+        },
+        "stationSizeM": {
+          "lengthM": 40,
+          "widthM": 30
+        },
+        "stationCount": 2,
+        "gapM": 4,
+        "layout": "along-length",
+        "stationOrigins": [
+          {
+            "station": 1,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "station": 2,
+            "x": 44,
+            "y": 0
+          }
+        ]
+      },
+      "pressureLevel": "live",
+      "gameScenario": {
+        "he": "יציאה מאחור מול בלוק אמצע של ארבעה, עם שוער, שני בלמים, שני מגנים וקשר 6 — תבנית תפקידים של 11v11, לא תרגיל טכני מבודד.",
+        "en": "Playing out from the back against a mid-block of four, with a goalkeeper, two centre-backs, two full-backs and a 6 — an 11v11 role pattern, not an isolated technique drill."
+      },
+      "onLossOfPossession": {
+        "action": "counter-to-mini-goal",
+        "text": {
+          "he": "אם הלוחצים זוכים: יציאה מיידית לשער קטן תוך 5 שניות.",
+          "en": "If the pressers win the ball: an immediate attack on the mini-goal within 5 seconds."
+        }
+      },
+      "scoring": {
+        "text": {
+          "he": "הגעה לקו הסיום = 1; שער נגדי תוך 5 שניות = 1.",
+          "en": "An arrival at the end line = 1; a counter-goal within 5 seconds = 1."
+        },
+        "basis": "expert-recommendation",
+        "basisNote": {
+          "he": "המלצה מקצועית, לא תקן אויפ״א",
+          "en": "Professional recommendation, not a UEFA standard"
+        }
+      },
+      "modernPrinciples": [
+        "timing",
+        "communication",
+        "decisionMaking",
+        "bodyShape"
+      ],
+      "partType": "practice",
+      "coachesRequired": 1,
+      "staff": {
+        "required": 1,
+        "ideal": 2,
+        "note": {
+          "he": "מאמן אחד במגרש הראשי; המגרשים האחרים פותחים לבד מהקו. מאמן שני הוא תוספת, לא חובה.",
+          "en": "One coach on the main pitch; the other pitches restart themselves from the line. A second coach helps but is not required."
+        }
+      }
+    },
+    {
+      "id": "mainTraining",
+      "partRole": "mainTraining",
+      "order": 3,
+      "name": {
+        "he": "אימון משחק: 9v9+2 נייטרלים, בלוק אמצע ומעברים",
+        "en": "Game training: 9v9+2 neutrals, mid-block and transitions"
+      },
+      "durationMin": 30,
+      "transitionMin": 2,
+      "objective": {
+        "he": "ליישם בנייה והתקדמות לשליש ההתקפה במצב קרוב ל-11v11: אזורים, כיוונים, יעדי משחק, ומעבר מיידי אחרי איבוד.",
+        "en": "Apply build-up and progression into the final third in a situation close to 11v11: zones, directions, game targets, and an immediate reaction after a loss."
+      },
+      "organisation": {
+        "he": "מגרש אחד 70×50 מ' (כשני שלישים). 9v9, 2 שוערים, ו-2 נייטרלים בין הקווים (תמיד עם המחזיקים, בלי לכבוש, עד 2 נגיעות) — 22 על המגרש, כולם פעילים. קו בלוק אמצע מסומן ב-23 מ' משער הבונים.",
+        "en": "One pitch 70×50 m (about two-thirds). 9v9, 2 goalkeepers, and 2 neutrals between the lines (always with the possessors, cannot score, 2-touch maximum) — 22 on the pitch, all active. A mid-block line is marked 23 m from the building team’s goal."
+      },
+      "equipment": {
+        "list": [
+          "balls",
+          "bibs",
+          "cones",
+          "goals"
+        ],
+        "counts": {
+          "balls": 6,
+          "bibs": 22,
+          "cones": 20,
+          "goals": 2
+        }
+      },
+      "procedure": {
+        "he": "הקבוצה הבונה יוצאת מאחור מול בלוק אמצע. הנייטרלים בין הקווים מציעים אפשרות לשבור קו. שער רגיל = 1; שער שהגיע אחרי שבירת קו הבלוק (מסירה בין הקווים או מעבר באגף) = 2. באיבוד בשני השלישים הראשונים — לחץ 5 שניות, ואם זוכים, התקפה נגדית חופשית. עצירות מעטות: רק למים בתוך המעבר בין מקצים (2×12 דק' בקירוב).",
+        "en": "The building team plays out against a mid-block. Neutrals between the lines offer a way to break a line. A normal goal = 1; a goal after breaking the block (a between-lines pass or a wide progression) = 2. On a loss in the first two-thirds — a 5-second press, and if the ball is won, a free counter. Few stoppages: only a drink inside the transition between two periods (about 2×12 min)."
+      },
+      "coachingPoints": {
+        "he": [
+          "לזהות אם לשבור דרך, סביב או מעל הבלוק",
+          "הנייטרל בין הקווים — לקבל בין השחקנים, לא על אותו קו",
+          "באיבוד: לחץ ראשון תוך 3 שניות, השאר סוגרים גב",
+          "סבלנות בבעיטה לאחור, האצה כשנשבר הקו"
+        ],
+        "en": [
+          "Recognise whether to break through, around or over the block",
+          "The between-lines neutral — receive between players, not on the same line",
+          "On a loss: first press within 3 seconds, the rest close the space behind",
+          "Patience when circulating back; accelerate once the line is broken"
+        ]
+      },
+      "rulesConstraints": {
+        "he": "הקבוצה בלי כדור מתחילה בבלוק אמצע (לא לחץ גבוה קבוע). נייטרלים לא כובשים, 2 נגיעות. שער אחרי שבירת קו = 2 נקודות. בלי עצירת המשחק לכל איבוד.",
+        "en": "The team out of possession starts in a mid-block (not a constant high press). Neutrals cannot score and are on 2 touches. A goal after breaking the line = 2 points. Do not stop the game for every turnover."
+      },
+      "loadProgression": {
+        "he": "קל יותר: נייטרל שלישי לדקה אחת אם הבנייה נתקעת. קשה יותר: הורדת נייטרל, או חובה לשבור קו באגף לפני סיום.",
+        "en": "Easier: a third neutral for one minute if the build-up stalls. Harder: remove a neutral, or require a wide line-break before a finish."
+      },
+      "playerAllocation": {
+        "perArea": [
+          {
+            "areaId": "pitch-1",
+            "role": "main",
+            "players": 22,
+            "active": true,
+            "shape": "9v9+2GK+2N",
+            "breakdown": {
+              "attack": 9,
+              "defense": 9,
+              "gk": 2,
+              "neutrals": 2
+            },
+            "layoutAreaId": "area-1"
+          }
+        ],
+        "surplusHandling": "extraNeutral",
+        "active": 22,
+        "waiting": 0
+      },
+      "neutral": {
+        "count": 2,
+        "position": "inside",
+        "touchLimit": 2,
+        "canScore": false,
+        "withTeamInPossession": true
+      },
+      "numericalRatio": {
+        "attack": 9,
+        "defense": 9,
+        "neutrals": 2,
+        "gkAttack": 1,
+        "gkDefense": 1,
+        "label": "9v9+2N+GK",
+        "inPossession": "11v9"
+      },
+      "pitches": [
+        {
+          "id": "pitch-1",
+          "lengthM": 70,
+          "widthM": 50,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 0,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 0
+        }
+      ],
+      "pitchLayout": {
+        "count": 1,
+        "gapM": 0,
+        "axis": "along-length",
+        "canvas": {
+          "lengthM": 70,
+          "widthM": 50
+        },
+        "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+      },
+      "diagram": {
+        "pitch": {
+          "lengthM": 70,
+          "widthM": 50,
+          "kind": "phase-of-play-11v11",
+          "showMarkings": true,
+          "grassStripes": true,
+          "goalWidthM": 7.32
+        },
+        "elements": [
+          {
+            "type": "zone",
+            "x": 0,
+            "y": 0,
+            "lengthM": 70,
+            "widthM": 50,
+            "station": 1
+          },
+          {
+            "type": "goal",
+            "x": 0,
+            "y": 21.34,
+            "widthM": 7.32,
+            "heightM": 2.44,
+            "dir": "e",
+            "station": 1
+          },
+          {
+            "type": "goal",
+            "x": 70,
+            "y": 21.34,
+            "widthM": 7.32,
+            "heightM": 2.44,
+            "dir": "w",
+            "station": 1
+          },
+          {
+            "type": "line",
+            "from": [
+              23,
+              0
+            ],
+            "to": [
+              23,
+              50
+            ],
+            "dashed": true,
+            "label": "mid-block line",
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "gk",
+            "x": 5,
+            "y": 25,
+            "num": 1,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 16,
+            "y": 10,
+            "num": 2,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 16,
+            "y": 25,
+            "num": 3,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 16,
+            "y": 40,
+            "num": 4,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 26,
+            "y": 8,
+            "num": 5,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 26,
+            "y": 25,
+            "num": 6,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 26,
+            "y": 42,
+            "num": 7,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 36,
+            "y": 15,
+            "num": 8,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 36,
+            "y": 35,
+            "num": 9,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 42,
+            "y": 25,
+            "num": 10,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "gk",
+            "x": 65,
+            "y": 25,
+            "num": 11,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 54,
+            "y": 10,
+            "num": 12,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 54,
+            "y": 25,
+            "num": 13,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 54,
+            "y": 40,
+            "num": 14,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 44,
+            "y": 8,
+            "num": 15,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 44,
+            "y": 25,
+            "num": 16,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 44,
+            "y": 42,
+            "num": 17,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 38,
+            "y": 15,
+            "num": 18,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 38,
+            "y": 35,
+            "num": 19,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 48,
+            "y": 25,
+            "num": 20,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "N",
+            "role": "neutral",
+            "x": 35,
+            "y": 12,
+            "num": 21,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "N",
+            "role": "neutral",
+            "x": 35,
+            "y": 38,
+            "num": 22,
+            "station": 1
+          },
+          {
+            "type": "ball",
+            "x": 5,
+            "y": 25,
+            "station": 1
+          },
+          {
+            "type": "arrow",
+            "from": [
+              5,
+              25
+            ],
+            "to": [
+              16,
+              25
+            ],
+            "style": "pass",
+            "order": 1,
+            "station": 1
+          },
+          {
+            "type": "arrow",
+            "from": [
+              16,
+              25
+            ],
+            "to": [
+              26,
+              8
+            ],
+            "style": "pass",
+            "order": 2,
+            "station": 1
+          },
+          {
+            "type": "arrow",
+            "from": [
+              26,
+              8
+            ],
+            "to": [
+              35,
+              12
+            ],
+            "style": "pass",
+            "order": 3,
+            "station": 1
+          },
+          {
+            "type": "arrow",
+            "from": [
+              35,
+              12
+            ],
+            "to": [
+              42,
+              25
+            ],
+            "style": "pass",
+            "order": 4,
+            "station": 1
+          }
+        ],
+        "legend": true,
+        "canvas": {
+          "lengthM": 70,
+          "widthM": 50
+        },
+        "stationSizeM": {
+          "lengthM": 70,
+          "widthM": 50
+        },
+        "stationCount": 1,
+        "gapM": 0,
+        "layout": "along-length",
+        "stationOrigins": [
+          {
+            "station": 1,
+            "x": 0,
+            "y": 0
+          }
+        ]
+      },
+      "pressureLevel": "live",
+      "gameScenario": {
+        "he": "בנייה והתקדמות מול בלוק אמצע במשחק יחידות על רוחב מלא כמעט, כולל מעבר מיידי אחרי איבוד — אותו עיקרון של 11v11, במספרים 9v9+2.",
+        "en": "Build-up and progression against a mid-block in a unit game on almost full width, including an immediate reaction after a loss — the same 11v11 principle, in 9v9+2 numbers."
+      },
+      "onLossOfPossession": {
+        "action": "five-second-press",
+        "text": {
+          "he": "באיבוד בשני השלישים הראשונים: לחץ 5 שניות ואז התקפה נגדית אם זוכים.",
+          "en": "On a loss in the first two-thirds: a 5-second press and a counter if the ball is won."
+        }
+      },
+      "scoring": {
+        "text": {
+          "he": "שער = 1; שער אחרי שבירת קו הבלוק = 2.",
+          "en": "A goal = 1; a goal after breaking the block = 2."
+        },
+        "basis": "expert-recommendation",
+        "basisNote": {
+          "he": "המלצה מקצועית, לא תקן אויפ״א",
+          "en": "Professional recommendation, not a UEFA standard"
+        }
+      },
+      "modernPrinciples": [
+        "spaceExploitation",
+        "transitionReaction",
+        "unitCoordination",
+        "decisionMaking"
+      ],
+      "partType": "mainTraining",
+      "coachesRequired": 1,
+      "staff": {
+        "required": 1,
+        "ideal": 1,
+        "note": {
+          "he": "מאמן אחד מספיק — מגרש אחד.",
+          "en": "One coach is enough — one pitch."
+        }
+      }
+    },
+    {
+      "id": "finalGame",
+      "partRole": "finalGame",
+      "order": 4,
+      "name": {
+        "he": "משחק סיום 11v11: בנייה מול בלוק אמצע",
+        "en": "Final game 11v11: build-up against a mid-block"
+      },
+      "durationMin": 25,
+      "transitionMin": 2,
+      "objective": {
+        "he": "ליישם את הנושא במשחק 11v11 תחרותי, הקרוב ביותר למשחק, עם תנאים שמחזקים בנייה נכונה ומעבר אחרי איבוד, ומינימום עצירות.",
+        "en": "Apply the topic in a competitive 11v11, as close as possible to the match, with conditions that reward a proper build-up and the reaction after a loss, and with minimal stoppages."
+      },
+      "organisation": {
+        "he": "מגרש 11v11, 105×68 מ'. 11 מול 11 (20 שחקני שדה + 2 שוערים = 22). מערכים מוצעים: 4-3-3 מול 4-4-2 בבלוק אמצע. כולם פעילים.",
+        "en": "An 11v11 pitch, 105×68 m. 11 v 11 (20 outfield players + 2 goalkeepers = 22). Suggested shapes: 4-3-3 against a 4-4-2 mid-block. Everyone is active."
+      },
+      "equipment": {
+        "list": [
+          "balls",
+          "bibs",
+          "cones",
+          "goals"
+        ],
+        "counts": {
+          "balls": 6,
+          "bibs": 22,
+          "cones": 10,
+          "goals": 2
+        }
+      },
+      "procedure": {
+        "he": "שני מקצים של כ-11 דקות, עצירות מינימליות. הקבוצה בלי כדור מתחילה בבלוק אמצע. אחרי איבוד בשני השלישים הראשונים — חובת לחץ 5 שניות. השיפוט רגיל, עם ניקוד התנאים למטה. המאמן מתקן במסרי אימון קצרים, בלי לעצור את המשחק בכל טעות.",
+        "en": "Two periods of about 11 minutes, with minimal stoppages. The team out of possession starts in a mid-block. After a loss in the first two-thirds — a compulsory 5-second press. Normal refereeing, plus the scoring conditions below. The coach corrects with short cues, without stopping the game for every mistake."
+      },
+      "coachingPoints": {
+        "he": [
+          "סריקה אצל השוער והבלמים לפני המסירה הראשונה",
+          "לשבור קו בזמן — לא כשהלחץ כבר סגר",
+          "אחרי מסירה קדימה: תמיכה ופתיחת זווית, לא לעמוד",
+          "באיבוד: הראשון לוחץ, היחידה מתקצרת מאחוריו"
+        ],
+        "en": [
+          "Scanning from the goalkeeper and centre-backs before the first pass",
+          "Break the line on time — not once the press has already closed",
+          "After a forward pass: support and an angle, do not stand still",
+          "On a loss: the first player presses, the unit shortens behind him"
+        ]
+      },
+      "rulesConstraints": {
+        "he": "התחלות מהשוער או מבעיטת חוץ קרובה. בלי מגבלת נגיעות במשחק הסיום. ניקוד התנאים חל בנוסף לשער הרגיל. אין עצירת שעון לתיקון טקטי ארוך.",
+        "en": "Restarts from the goalkeeper or a nearby throw-in. No touch limit in the final game. The conditioned scoring sits on top of a normal goal. Do not stop the clock for a long tactical correction."
+      },
+      "loadProgression": {
+        "he": "אם הבנייה נתקעת: דקה אחת של «חובה לשחק על ה-6 לפני האגף». אם קל מדי: הקבוצה בלי כדור רשאית לעלות ללחץ גבוה אחרי הדקה ה-8 של כל מקצה.",
+        "en": "If the build-up stalls: one minute of “must play through the 6 before going wide”. If it is too easy: the defending team may jump to a high press after the 8th minute of each period."
+      },
+      "successCriteria": {
+        "he": "הצלחה: לפחות שתי התקדמויות נקיות אל השליש ההתקפי בכל מקצה, שער אחד לפחות שהגיע אחרי שבירת בלוק האמצע, ולחץ 5 שניות נראה בעין אחרי איבוד בשני השלישים הראשונים — בלי תור ובלי עצירות מיותרות.",
+        "en": "Success: at least two clean progressions into the final third in each period, at least one goal that arrived after breaking the mid-block, and a visible 5-second press after losses in the first two-thirds — with no queues and no unnecessary stoppages."
+      },
+      "playerAllocation": {
+        "perArea": [
+          {
+            "areaId": "pitch-1",
+            "role": "main",
+            "players": 22,
+            "active": true,
+            "shape": "11v11",
+            "breakdown": {
+              "attack": 10,
+              "defense": 10,
+              "gk": 2
+            },
+            "layoutAreaId": "area-1"
+          }
+        ],
+        "surplusHandling": "targetPlayer",
+        "active": 22,
+        "waiting": 0
+      },
+      "numericalRatio": {
+        "attack": 10,
+        "defense": 10,
+        "neutrals": 0,
+        "gkAttack": 1,
+        "gkDefense": 1,
+        "label": "11v11",
+        "inPossession": "11v11"
+      },
+      "pitches": [
+        {
+          "id": "pitch-1",
+          "lengthM": 105,
+          "widthM": 68,
+          "layout": "along-length",
+          "rotationDeg": 0,
+          "originM": {
+            "x": 0,
+            "y": 0
+          },
+          "role": "main",
+          "gapAfterM": 0
+        }
+      ],
+      "pitchLayout": {
+        "count": 1,
+        "gapM": 0,
+        "axis": "along-length",
+        "canvas": {
+          "lengthM": 105,
+          "widthM": 68
+        },
+        "formula": "along-length: canvas (n×L+(n−1)×gap)×W, origin k = ((k−1)(L+gap), 0)."
+      },
+      "diagram": {
+        "pitch": {
+          "lengthM": 105,
+          "widthM": 68,
+          "kind": "full",
+          "showMarkings": true,
+          "grassStripes": true,
+          "goalWidthM": 7.32
+        },
+        "elements": [
+          {
+            "type": "zone",
+            "x": 0,
+            "y": 0,
+            "lengthM": 105,
+            "widthM": 68,
+            "station": 1
+          },
+          {
+            "type": "goal",
+            "x": 0,
+            "y": 30.34,
+            "widthM": 7.32,
+            "heightM": 2.44,
+            "dir": "e",
+            "station": 1
+          },
+          {
+            "type": "goal",
+            "x": 105,
+            "y": 30.34,
+            "widthM": 7.32,
+            "heightM": 2.44,
+            "dir": "w",
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "gk",
+            "x": 6,
+            "y": 34,
+            "num": 1,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 18,
+            "y": 14,
+            "num": 2,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 18,
+            "y": 28,
+            "num": 3,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 18,
+            "y": 40,
+            "num": 4,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 18,
+            "y": 54,
+            "num": 5,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 34,
+            "y": 20,
+            "num": 6,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 34,
+            "y": 34,
+            "num": 7,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 34,
+            "y": 48,
+            "num": 8,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 52,
+            "y": 16,
+            "num": 9,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 52,
+            "y": 34,
+            "num": 10,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "A",
+            "role": "attacker",
+            "x": 52,
+            "y": 52,
+            "num": 11,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "gk",
+            "x": 99,
+            "y": 34,
+            "num": 12,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 84,
+            "y": 14,
+            "num": 13,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 84,
+            "y": 28,
+            "num": 14,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 84,
+            "y": 40,
+            "num": 15,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 84,
+            "y": 54,
+            "num": 16,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 68,
+            "y": 18,
+            "num": 17,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 68,
+            "y": 30,
+            "num": 18,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 68,
+            "y": 38,
+            "num": 19,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 68,
+            "y": 54,
+            "num": 20,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 58,
+            "y": 26,
+            "num": 21,
+            "station": 1
+          },
+          {
+            "type": "player",
+            "team": "B",
+            "role": "defender",
+            "x": 58,
+            "y": 42,
+            "num": 22,
+            "station": 1
+          },
+          {
+            "type": "ball",
+            "x": 6,
+            "y": 34,
+            "station": 1
+          },
+          {
+            "type": "arrow",
+            "from": [
+              6,
+              34
+            ],
+            "to": [
+              18,
+              28
+            ],
+            "style": "pass",
+            "order": 1,
+            "station": 1
+          },
+          {
+            "type": "arrow",
+            "from": [
+              18,
+              28
+            ],
+            "to": [
+              18,
+              14
+            ],
+            "style": "pass",
+            "order": 2,
+            "station": 1
+          },
+          {
+            "type": "arrow",
+            "from": [
+              18,
+              14
+            ],
+            "to": [
+              34,
+              20
+            ],
+            "style": "pass",
+            "order": 3,
+            "station": 1
+          },
+          {
+            "type": "arrow",
+            "from": [
+              34,
+              20
+            ],
+            "to": [
+              52,
+              16
+            ],
+            "style": "pass",
+            "order": 4,
+            "station": 1
+          }
+        ],
+        "legend": true,
+        "canvas": {
+          "lengthM": 105,
+          "widthM": 68
+        },
+        "stationSizeM": {
+          "lengthM": 105,
+          "widthM": 68
+        },
+        "stationCount": 1,
+        "gapM": 0,
+        "layout": "along-length",
+        "stationOrigins": [
+          {
+            "station": 1,
+            "x": 0,
+            "y": 0
+          }
+        ]
+      },
+      "pressureLevel": "live",
+      "gameScenario": {
+        "he": "משחק 11v11 מול בלוק אמצע, עם תנאי ניקוד לבנייה ששוברת קו ולמעבר אחרי איבוד — המצב המלא של הנושא.",
+        "en": "An 11v11 game against a mid-block, with scoring conditions for a build-up that breaks a line and for the reaction after a loss — the full-match version of the topic."
+      },
+      "onLossOfPossession": {
+        "action": "five-second-press",
+        "text": {
+          "he": "אחרי איבוד בשני השלישים הראשונים: חובת לחץ 5 שניות.",
+          "en": "After a loss in the first two-thirds: a compulsory 5-second press."
+        }
+      },
+      "scoring": {
+        "text": {
+          "he": "שער = 1; שער אחרי שבירת בלוק האמצע = 2; שער נגדי תוך 5 שניות מזכייה בשני השלישים הראשונים = 2.",
+          "en": "A goal = 1; a goal after breaking the mid-block = 2; a counter-goal within 5 seconds of a regain in the first two-thirds = 2."
+        },
+        "basis": "expert-recommendation",
+        "basisNote": {
+          "he": "המלצה מקצועית, לא תקן אויפ״א",
+          "en": "Professional recommendation, not a UEFA standard"
+        }
+      },
+      "modernPrinciples": [
+        "unitCoordination",
+        "transitionReaction",
+        "scanning",
+        "decisionMaking"
+      ],
+      "partType": "finalGame",
+      "fallbackRef": "fallback-largest-possible-game",
+      "coachesRequired": 1,
+      "staff": {
+        "required": 1,
+        "ideal": 1,
+        "note": {
+          "he": "מאמן אחד מספיק — מגרש אחד.",
+          "en": "One coach is enough — one pitch."
+        }
+      }
+    }
+  ],
+  "keyPrinciples": {
+    "he": [
+      "סריקה וגוף פתוח לפני הקבלה, במיוחד אצל השוער והבלמים",
+      "שבירת קו בזמן הנכון — דרך, סביב או מעל הבלוק",
+      "תגובה למעבר: לחץ ראשון מהיר ושמירה על קומפקטיות מאחוריו",
+      "תקשורת קצרה בין היחידות (שוער–הגנה–קשר 6)"
+    ],
+    "en": [
+      "Scanning and an open body before receiving, especially from the goalkeeper and centre-backs",
+      "Breaking a line at the right moment — through, around or over the block",
+      "Reaction in transition: a fast first press and compactness behind it",
+      "Short communication between the units (goalkeeper–defence–the 6)"
+    ]
+  },
+  "commonMistakes": {
+    "he": [
+      "מסירה ראשונה בלי סריקה, אל לחץ סגור",
+      "מגנים שעולים מוקדם מדי ומשאירים גב חשוף",
+      "אחרי איבוד — כולם רצים לכדור, בלי מישהו שסוגר מאחור",
+      "סירקולציה בלי כוונה, בלי ניסיון לשבור קו"
+    ],
+    "en": [
+      "A first pass without a scan, into a closed press",
+      "Full-backs who jump too early and leave space behind",
+      "After a loss — everyone chases the ball, with no one closing behind",
+      "Circulation with no intent, and no attempt to break a line"
+    ]
+  },
+  "coachingCues": {
+    "he": [
+      "סרוק, אז קבל",
+      "שבור קו עכשיו",
+      "ראשון לוחץ, השאר מתקצרים",
+      "זווית, לא בקו אחד"
+    ],
+    "en": [
+      "Scan, then receive",
+      "Break the line now",
+      "First man presses, the rest shorten",
+      "An angle, not a straight line"
+    ]
+  },
+  "requirements": {
+    "minOutfieldPlayers": 20,
+    "minGoalkeepers": 2,
+    "fallbackFormat": "largest-possible-game"
+  },
+  "ballSize": 5,
+  "time": {
+    "durationMin": 90,
+    "accounting": "parts-include-transitions",
+    "partMinutes": [
+      15,
+      20,
+      30,
+      25
+    ],
+    "transitionTotal": 0,
+    "closingMin": 0,
+    "totalCheck": 90,
+    "validation": "sum(parts.durationMin)===duration"
+  },
+  "gameMoment": "inPossession",
+  "generatedAt": "2026-11-11T20:52:00+02:00",
+  "_source": {
+    "bar": "/workspace/standards/oran-chatgpt-system-prompt-11v11.md",
+    "note": "Original four-part U14 11v11 example, consistent with Oran's U13+ standard. No closing segment. Transitions inside the four parts. 20+2 with fallback on finalGame. Not Oran's wording."
+  },
+  "targetLicenceLevel": "B",
+  "modernPrinciples": [
+    "scanning",
+    "decisionMaking",
+    "bodyShape",
+    "timing",
+    "communication",
+    "spaceExploitation",
+    "transitionReaction",
+    "unitCoordination"
+  ],
+  "references": [
+    {
+      "name": "German youth-academy build-up against a mid-block (generic pattern, not a named published drill)",
+      "country": "Germany",
+      "note": {
+        "he": "להשראה בלבד. הארגון, הנוסח, הזמנים והתרשימים באימון זה מקוריים ולא הועתקו מטקסט מקור.",
+        "en": "Inspiration only. Organisation, wording, times and diagrams in this session are original and were not copied from a source text."
+      }
+    },
+    {
+      "name": "Positional build-up principles used in Spanish youth academies (generic, not a copied session)",
+      "country": "Spain",
+      "note": {
+        "he": "להשראה בלבד. הארגון, הנוסח, הזמנים והתרשימים באימון זה מקוריים ולא הועתקו מטקסט מקור.",
+        "en": "Inspiration only. Organisation, wording, times and diagrams in this session are original and were not copied from a source text."
+      }
+    }
+  ],
+  "taxonomy": {
+    "mainCategory": "in-possession",
+    "subCategory": "build-up-from-the-back"
+  },
+  "sessionTopic": "inPossession",
+  "fallback": {
+    "format": "largest-possible-game",
+    "shape": "11v11",
+    "note": {
+      "he": "עם 20 שחקני שדה + 2 שוערים המשחק הוא 11v11. אם מגיעים פחות: יורדים למשחק הגדול ביותר שמכיל את כל השחקנים (למשל 9v9 או 8v8), או ל-phase of play על רוחב מלא ואורך מצומצם, בלי לבטל את תנאי הנושא.",
+      "en": "With 20 outfield players + 2 goalkeepers the game is 11v11. If fewer arrive: fall back to the largest game that includes everyone (e.g. 9v9 or 8v8), or to a phase of play on full width and reduced length, without dropping the topic conditions."
+    },
+    "id": "fallback-largest-possible-game"
+  },
+  "sessionLayout": {
+    "field": {
+      "lengthM": 105,
+      "widthM": 68
+    },
+    "premarked": true,
+    "areas": [
+      {
+        "id": "area-1",
+        "lengthM": 30,
+        "widthM": 20,
+        "originM": {
+          "x": 0,
+          "y": 0
+        },
+        "colour": {
+          "he": "לבן",
+          "en": "white"
+        },
+        "cones": 6,
+        "usedBy": [
+          "activation:pitch-1",
+          "practice:area-1",
+          "mainTraining:pitch-1",
+          "finalGame:pitch-1"
+        ]
+      },
+      {
+        "id": "area-2",
+        "lengthM": 30,
+        "widthM": 20,
+        "originM": {
+          "x": 33,
+          "y": 0
+        },
+        "colour": {
+          "he": "צהוב",
+          "en": "yellow"
+        },
+        "cones": 6,
+        "usedBy": [
+          "activation:pitch-2",
+          "practice:area-2"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "block": "activation",
+        "areas": [
+          "area-1",
+          "area-2"
+        ],
+        "cones": 16,
+        "miniGoals": 8,
+        "coachesRequired": 1
+      },
+      {
+        "block": "practice",
+        "areas": [
+          "area-1",
+          "area-2"
+        ],
+        "cones": 16,
+        "miniGoals": 0,
+        "coachesRequired": 1
+      },
+      {
+        "block": "mainTraining",
+        "areas": [
+          "area-1"
+        ],
+        "cones": 20,
+        "miniGoals": 0,
+        "coachesRequired": 1
+      },
+      {
+        "block": "finalGame",
+        "areas": [
+          "area-1"
+        ],
+        "cones": 10,
+        "miniGoals": 0,
+        "coachesRequired": 1
+      }
+    ],
+    "totals": {
+      "cones": 12,
+      "miniGoals": 8,
+      "coachesRequired": 1
+    },
+    "note": {
+      "he": "כל האזורים מסומנים לפני האימון, כל אזור בצבע צלחות משלו. בין חלקים לא מזיזים צלחות, רק שערים קטנים; זמן המעבר כלול בזמן החלק.",
+      "en": "Every area is marked before the session, each in its own disc colour. Between parts no discs move, only mini-goals; the transition is counted inside the part."
+    },
+    "basis": "expert-recommendation"
+  },
+  "coachesRequired": 1,
+  "staff": {
+    "required": 1,
+    "ideal": 2,
+    "note": {
+      "he": "מאמן אחד מספיק לכל האימון; מאמן שני עוזר במגרשים המקבילים.",
+      "en": "One coach is enough for the whole session; a second coach helps on the parallel pitches."
+    }
+  },
+  "gkNote": {
+    "he": "השוערים משחקים כשחקני שדה ב: הפעלה (15 דק׳ בסך הכול).",
+    "en": "The goalkeepers play outfield in: Activation (15 min in total)."
+  }
+}

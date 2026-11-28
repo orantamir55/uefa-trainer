@@ -1,0 +1,197 @@
+{
+  "_schemaVersion": 1,
+  "status": "confirmed",
+  "season": "2026/27",
+  "seasonStartYear": 2026,
+  "uRule": "U-N means born on or after 1 January (seasonStartYear − N + 1). For 2026/27, U13 → born on or after 1.1.2014.",
+  "reviewBy": "2027-09-01",
+  "reviewNote": "update by 1 Sept 2027 per the next IFA publication",
+  "sources": [
+    "/workspace/uefa-framework/ifa_formats_review.md",
+    "/workspace/uefa-framework/age-categories.json",
+    "/workspace/soccer-trainer/data/age-categories.json"
+  ],
+  "sourceCitations": [
+    "פרסום רשמי 630 (23.9.2026) פרק ז'",
+    "תקנון האליפות אוגוסט 2026 נספח ו'"
+  ],
+  "logicNote": "Parse aliases only. Birth years, league formats and product rules live in the sourced age-categories files (ifaLeagueNamesSourced, singleYearLookup2026_27, categories[].ifaLayers). Do not fork that logic here.",
+  "noNoarAlefBetSplit": true,
+  "noarNote": "There is no נוער א'/ב' split in the IFA source. «נוער א'/ב'» parses as נוער (U18–U19). If a single year is needed, use U18 (2009) and U19 (2008).",
+  "tromGimelNote": "The published טרום ג' band also includes 2019 (U8), which is outside the product range (product starts at U9). Mapping used: טרום ג' → U9 / born 2018.",
+  "groups": [
+    {
+      "id": "trom-gimel",
+      "ifaName": "ילדים טרום ג'",
+      "aliases": [
+        "טרום ג",
+        "ילדים טרום ג",
+        "yeladim trom gimel",
+        "trom gimel"
+      ],
+      "u": "U9",
+      "productCategory": "U9-U10",
+      "birthYear": 2018,
+      "publishedBirthYearsAlsoInclude": [
+        2019
+      ],
+      "outOfProductRange": [
+        {
+          "year": 2019,
+          "u": "U8",
+          "note": "in the published טרום ג' band but outside the product U9+ range"
+        }
+      ]
+    },
+    {
+      "id": "trom-bet",
+      "ifaName": "ילדים טרום ב'",
+      "aliases": [
+        "טרום ב",
+        "ילדים טרום ב",
+        "yeladim trom bet",
+        "trom bet"
+      ],
+      "u": "U10",
+      "productCategory": "U9-U10",
+      "birthYear": 2017
+    },
+    {
+      "id": "trom-alef",
+      "ifaName": "ילדים טרום א'",
+      "aliases": [
+        "טרום א",
+        "ילדים טרום א",
+        "yeladim trom alef",
+        "trom alef"
+      ],
+      "u": "U11",
+      "productCategory": "U11",
+      "birthYear": 2016
+    },
+    {
+      "id": "yeladim-gimel",
+      "ifaName": "ילדים ג'",
+      "aliases": [
+        "ילדים ג",
+        "yeladim gimel"
+      ],
+      "u": "U12",
+      "productCategory": "U12",
+      "birthYear": 2015,
+      "note": "IFA table (פרסום 630 פרק ז'): ילדים ג' = born 2015 = U12 (ages 11–12), 9v9 — confirmed by Oran 20.11.2026. Session band U11–U12 (PTP)."
+    },
+    {
+      "id": "yeladim-bet",
+      "ifaName": "ילדים ב'",
+      "aliases": [
+        "ילדים ב",
+        "yeladim bet"
+      ],
+      "u": "U13",
+      "productCategory": "U13",
+      "birthYear": 2014
+    },
+    {
+      "id": "yeladim-alef",
+      "ifaName": "ילדים א'",
+      "aliases": [
+        "ילדים א",
+        "yeladim alef"
+      ],
+      "u": "U14",
+      "productCategory": "U14",
+      "birthYear": 2013
+    },
+    {
+      "id": "nearim-gimel",
+      "ifaName": "נערים ג'",
+      "aliases": [
+        "נערים ג",
+        "nearim gimel"
+      ],
+      "u": "U15",
+      "productCategory": "U15-U16",
+      "birthYear": 2012
+    },
+    {
+      "id": "nearim-bet",
+      "ifaName": "נערים ב'",
+      "aliases": [
+        "נערים ב",
+        "nearim bet"
+      ],
+      "u": "U16",
+      "productCategory": "U15-U16",
+      "birthYear": 2011
+    },
+    {
+      "id": "nearim-alef",
+      "ifaName": "נערים א'",
+      "aliases": [
+        "נערים א",
+        "nearim alef"
+      ],
+      "u": "U17",
+      "productCategory": "U17-U19",
+      "birthYear": 2010
+    },
+    {
+      "id": "noar",
+      "ifaName": "נוער",
+      "aliases": [
+        "נוער",
+        "נוער א",
+        "נוער ב",
+        "noar"
+      ],
+      "u": "U18-U19",
+      "productCategory": "U17-U19",
+      "birthYears": [
+        2009,
+        2008
+      ],
+      "note": "No א'/ב' split in the source. Both letters map here. U18 = 2009, U19 = 2008 if a single year is required."
+    },
+    {
+      "id": "trom-any",
+      "ifaName": "טרום",
+      "aliases": [
+        "טרום",
+        "טרומים",
+        "טרום ילדים",
+        "trom"
+      ],
+      "u": "U9-U10",
+      "productCategory": "U9-U10",
+      "note": "«טרום» / «טרומים» without a letter: IFA טרום = טרום ג'+ב'+א' (born 2016–2019, U8–U11). Product default = youngest product band U9–U10; with a letter: טרום ג'/ב'/א' above."
+    },
+    {
+      "id": "nearim-any",
+      "ifaName": "נערים",
+      "aliases": [
+        "נערים",
+        "nearim"
+      ],
+      "u": "U15-U16",
+      "productCategory": "U15-U16",
+      "note": "«נערים» without a letter = U15–U16 (נערים ג'/ב' band). With a letter: נערים ג'/ב'/א' above."
+    },
+    {
+      "id": "senior",
+      "ifaName": "בוגרים",
+      "aliases": [
+        "בוגרים",
+        "בוגר",
+        "seniors",
+        "senior",
+        "adults",
+        "adult"
+      ],
+      "u": "senior",
+      "productCategory": "senior",
+      "birthYearsNote": "2007 and earlier (see age-categories.json singleYearLookup2026_27)"
+    }
+  ],
+  "mappingNote": "Name→U mapping follows the IFA table (פרסום רשמי 630 פרק ז', season 2026/27) exactly. This file is the single place to change it (productCategory per group)."
+}

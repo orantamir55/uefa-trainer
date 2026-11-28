@@ -1,0 +1,17 @@
+{
+  "dataDir": "data",
+  "primarySource": "uefa-framework",
+  "files": {
+    "gamePrinciples": "data/game-principles.json",
+    "sessionFormats": "data/session-formats.json",
+    "ageCategories": "data/age-categories.json",
+    "rulesConfig": "data/rules-config.json",
+    "vocabulary": "data/vocabulary.json",
+    "drills": "data/drills.json",
+    "defaults": "data/defaults.json",
+    "schema": "data/schema.json"
+  },
+  "parserLexicon": "data/parser-lexicon.json",
+  "vocabularyPrecedence": true,
+  "zeroCost": true
+}

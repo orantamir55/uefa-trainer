@@ -1,0 +1,363 @@
+{
+  "_schemaVersion": "1.0",
+  "_note": "Drop-in replacement for soccer-trainer/data/session-formats.json. Format id 'ptp' is Play-Train-Play (משחק–אימון–משחק) as used in IFA coach-education courses. Phase structure for Play–Train–Play follows an IFA children’s-coaches seminar slide hosted on football.org.il (משחק – אימון – משחק: p / T / P). Official IFA UEFA C and A+B syllabi name the Play–Train–Play model but do not publish minute splits; timeShare values remain expert recommendations so the generator math still works. Play-Practice-Play (the U.S. youth association / FIFA) is treated as a synonym, not the on-site display name. Full 11v11 sessions are allowed from U13 (suitableAgeMin=13), a product decision aligned with IFA ילדים ב' (born 2014). U9–U12 have no full 11v11 sessions and use small-sided games with linkTo11v11. FA Future Fit 2026/27 keeps U13 on 9v9 and starts 11v11 at U14 — documented difference, not the product threshold. IFA corrections merged 2026-11-06] Play–Train–Play phases confirmed from IFA 7v7 handbook + Ra'anana seminar slide; IFA does NOT publish minute splits — timeShare remains expert. ssgByAge aligned to IFA match formats where they differ from prior FA-only table. full11v11MinAge is 13 (product decision, Oran).",
+  "defaultByAge": {
+    "maxAgeForPtp": 16,
+    "defaultYouth": "ptp",
+    "defaultSenior": "eleven-v-eleven",
+    "noFull11v11MaxAge": 12,
+    "full11v11MinAge": 13,
+    "ssgByAge": {
+      "13": [
+        "9v9",
+        "11v11",
+        "phase of play"
+      ],
+      "9-10": [
+        "7v7",
+        "5v5"
+      ],
+      "11-12": [
+        "9v9",
+        "7v7"
+      ],
+      "13+": [
+        "11v11",
+        "9v9",
+        "phase of play"
+      ],
+      "14+": [
+        "11v11",
+        "9v9",
+        "phase of play"
+      ]
+    },
+    "_note": "PRODUCT (Oran final 2026-11-06): full 11v11 SESSION from U13 (ילדים ב'). U9–U12 small-sided games only. IFA MATCH also starts 11v11 at U13/ילדים ב'. FA Future Fit keeps U13 on 9v9 — documented conflict; product follows IFA match age + Oran.",
+    "ssgDefaultByAge": {
+      "13": "11v11",
+      "9-10": "7v7",
+      "11-12": "9v9",
+      "13+": "11v11"
+    },
+    "forbidFull11v11MaxAge": 12,
+    "_ssgNote": "U9–U10 training: both 7v7 and 5v5 allowed; default 7v7 (Chief of Staff 2026-11-06, FA league logic, same pattern as U11–12 default 9v9). U11–U12 training: both 7v7 and 9v9 allowed; default 9v9 (product / design-spec)."
+  },
+  "formats": [
+    {
+      "id": "ptp",
+      "label": {
+        "he": "משחק–אימון–משחק",
+        "en": "Play–Train–Play (Play–Train–Play)"
+      },
+      "description": {
+        "he": "מודל אימון שמופיע בקורסי המאמנים של ההתאחדות לכדורגל בישראל בשם משחק–אימון–משחק. שלב פתיחה של משחקוני חימום וטכניקה, ליבת אימון (לימוד, תרגול הנושא, משחקון, לעיתים תחנות), ומשחק מסיים בהיבט טכני וטקטי. זהו אותו רעיון כללי כמו משחק–תרגול–משחק ושלם–חלק–שלם.",
+        "en": "The session model taught on Israel FA coaching courses as Play–Train–Play: Play–Train–Play (משחק–אימון–משחק). An opening block of warm-up games and technique, a training core (teaching, practising the topic, small-sided games, sometimes stations), and a final game with a technical and tactical focus. Same family as Play-Practice-Play (the U.S. youth association / FIFA) and whole–part–whole, but the on-site name is Play-Train-Play."
+      },
+      "suitableAgeMin": 9,
+      "suitableAgeMax": 16,
+      "sourceIds": [
+        "src-ifa-ptp-seminar-2020",
+        "src-ifa-ab-syllabus-2026",
+        "src-wingate-uefa-c",
+        "src-ussoccer-ppp",
+        "src-fifa-ptp"
+      ],
+      "phases": [
+        {
+          "id": "play-1",
+          "label": {
+            "he": "משחק פתיחה",
+            "en": "Opening play"
+          },
+          "timeShare": 0.22,
+          "phaseType": "play",
+          "phaseRole": "play-1",
+          "purpose": {
+            "he": "לפי מבנה האימון של השתלמות מאמני הילדים בהתאחדות: משחקוני חימום וטכניקה, תופסות, תנועה וטכניקה במרחב פתוח וקואורדינציה. מכינים לחלק העיקרי ולמשחק המסיים. מתאים גם לשחקנים שמאחרים.",
+            "en": "Per the IFA children’s-coaches seminar ‘standard session for younger ages’: warm-up games and technique, tag games, movement and technique in open space, and coordination — preparation that links to the main and final parts. Also works when some players arrive late."
+          },
+          "purposeSource": "IFA hosted seminar slide, 28/8/2020 (Ra’anana): מערך אימון סטנדרטי גילאים צעירים – חוט השדרה, 'p – משחקוני חימום וטכניקה...'. https://www.football.org.il/files/SiteCollectionDocuments/FTP/eitan/IFA/hadraca/2020/philo28.08.20.pdf",
+          "isGame": true,
+          "transitionMin": 3,
+          "transitionMinSourceStatus": "expert-practice-only"
+        },
+        {
+          "id": "train",
+          "label": {
+            "he": "אימון",
+            "en": "Train"
+          },
+          "timeShare": 0.36,
+          "phaseType": "train",
+          "phaseRole": "train",
+          "purpose": {
+            "he": "ליבת האימון: לימוד ותרגול של נושא מרכזי או משני, משחקונים, ולפעמים אימון תחנות. כאן מתרחשות החזרות על מטרת האימון, עם גרסה קלה או קשה לפי הרמה.",
+            "en": "The core of the session: teaching and practising a main or secondary topic, a small-sided game (small-sided games), and sometimes station work. This is where meaningful repetition of today’s goal happens, with an easier or harder version as needed."
+          },
+          "purposeSource": "Same IFA slide: 'T – ליבת האימון – לימוד, תרגול נושא מרכזי/משני, משחקון (small-sided games), אימון תחנות'.",
+          "isGame": false,
+          "transitionMin": 3,
+          "transitionMinSourceStatus": "expert-practice-only"
+        },
+        {
+          "id": "play-2",
+          "label": {
+            "he": "משחק יישום",
+            "en": "Application play"
+          },
+          "timeShare": 0.3,
+          "phaseType": "play",
+          "phaseRole": "play-2",
+          "purpose": {
+            "he": "משחק מסיים בהיבט טכני וטקטי: יישום הנושא במשחק חופשי יותר, במספרים המתאימים לגיל (לא 11 נגד 11 לפני גיל 13).",
+            "en": "A final game with a technical and tactical focus: players apply the topic in freer play, in the age-appropriate numbers (not 11v11 before U13)."
+          },
+          "purposeSource": "Same IFA slide: 'P – משחק – בהיבט טכני, טקטי'.",
+          "isGame": true,
+          "transitionMin": 3,
+          "transitionMinSourceStatus": "expert-practice-only"
+        },
+        {
+          "id": "cool-down",
+          "label": {
+            "he": "שחרור ושיחה",
+            "en": "Cool-down & talk"
+          },
+          "timeShare": 0.12,
+          "phaseType": "cool-down",
+          "phaseRole": "cool-down",
+          "purpose": {
+            "he": "הורדת עצימות, איסוף ציוד ושיחה קצרה. מודל משחק–תרגול–משחק לא מגדיר שלב רביעי בשם זה; הוא מציע מתיחות אחרי תנועה, ולרוב אחרי ההפסקה הראשונה במשחק (מגיל 11–12). השלב נשמר כאן כדי להתאים למבנה האימון ולסיום מעשי.",
+            "en": "Lower intensity, collect equipment, short talk. The Play–Practice–Play model does not name a fourth cool-down phase; it suggests stretching after some movement, and often after the first break in the game (from ages 11–12). The phase is kept here so the session can end in a practical way."
+          },
+          "purposeSource": "Warm-up/stretch FAQ (not a prescribed cool-down block). Cool-down phase kept for a practical session close.",
+          "isGame": false,
+          "transitionMin": 0
+        }
+      ],
+      "linkTo11v11": {
+        "he": "עד גיל 12 מתאמנים בפורמט מוקטן: בגילאי 9–10 7 נגד 7 (פורמט הליגה וברירת המחדל באימון), או 5 נגד 5 כשחסרים שחקנים או כשרוצים יותר נגיעות. בגילאי 11–12 9 נגד 9 (טרום א' / ילדים ג'). את העקרונות של 11 נגד 11 לומדים בתוך המשחק המוקטן. אימון 11 נגד 11 מלא מתחיל בגיל 13 (ילדים ב', ילידי 2014), לפי פורמט המשחק של ההתאחדות.",
+        "en": "Through U12 the session is small-sided: at U9–U10 7v7 (the IFA league format and the training default) or 5v5 when players are few or for more touches; at U11–U12 about 9v9 (טרום א' / ילדים ג'). 11v11 principles are taught inside the small-sided games. Full 11v11 training starts at U13 (ילדים ב', born 2014) — a product decision aligned with the IFA match format."
+      }
+    },
+    {
+      "id": "eleven-v-eleven",
+      "label": {
+        "he": "11 נגד 11 (שלם–חלק–שלם)",
+        "en": "11v11 (Whole–Part–Whole)"
+      },
+      "description": {
+        "he": "מבנה לקבוצות שמשחקות 11 נגד 11, מגיל 13 ומעלה (לפי פורמט המשחק של ההתאחדות בילדים ב'). משחק גדול שמציף בעיה, חלק ממוקד, וחזרה למשחק מלא. בגיל 13 משחקים עם כדור מספר 4 והעקרונות פשוטים יותר. אימון 11 נגד 11 מלא דורש 20 שחקני שדה ו-2 שוערים. אם אין, עוברים למשחק על חצי מגרש.",
+        "en": "Structure for teams that play 11v11, from U13 upward (product decision aligned with IFA ילדים ב' matches; FA Future Fit starts 11v11 only at U14). A large game that surfaces a problem, a focused part, then back to a whole game. At U13 the ball is size 4 and the principles stay simpler. Aligns with UEFA A/Pro game-oriented session design. A full 11v11 session needs 20 outfield players + 2 goalkeepers; otherwise it falls back to a phase of play."
+      },
+      "suitableAgeMin": 13,
+      "suitableAgeMax": 99,
+      "sourceIds": [
+        "src-uefa-a-2020",
+        "src-uefa-pro-2020",
+        "src-fa-uefa-b-practice-defs",
+        "src-fa-futurefit"
+      ],
+      "phases": [
+        {
+          "id": "warm-up",
+          "label": {
+            "he": "חימום",
+            "en": "Warm-up"
+          },
+          "timeShare": 0.12,
+          "phaseType": "warm-up",
+          "phaseRole": "warm-up",
+          "purpose": {
+            "he": "מתחממים בהדרגה עם כדור לפני ספרינטים ובעיטות חזקות. זה עיקרון בטיחות, לא משך זמן מחייב.",
+            "en": "Gradual preparation with the ball before sprints and powerful shots (safety principle from the practicality checklist; no official UEFA minute prescription)."
+          },
+          "isGame": false,
+          "transitionMin": 2,
+          "transitionMinSourceStatus": "expert-practice-only"
+        },
+        {
+          "id": "whole-1",
+          "label": {
+            "he": "משחק שלם (1)",
+            "en": "Whole game (1)"
+          },
+          "timeShare": 0.22,
+          "phaseType": "whole",
+          "phaseRole": "whole-1",
+          "purpose": {
+            "he": "משחק גדול (או קווים על מגרש רחב) שמציף בעיות טקטיות אמיתיות מול מבנה של יריב, עם לחץ ועצימות של משחק.",
+            "en": "A large-sided game (or units across the full width) that surfaces real tactical problems against an opponent structure — matching UEFA A competence: game-oriented sessions regarding opponents, pressure and intensity."
+          },
+          "isGame": true,
+          "transitionMin": 4,
+          "transitionMinSourceStatus": "expert-practice-only"
+        },
+        {
+          "id": "part",
+          "label": {
+            "he": "חלק ממוקד",
+            "en": "Focused part"
+          },
+          "timeShare": 0.28,
+          "phaseType": "part",
+          "phaseRole": "part",
+          "purpose": {
+            "he": "מפרקים את הבעיה לתרגול ממוקד: משחק על כל רוחב המגרש ובאורך מקוצר, עם קווים שתוקפים או מגינים.",
+            "en": "Break the problem into focused practice. In The FA’s UEFA B practice definitions, a Phase of Play uses the full width but reduced length, with team units attacking or defending."
+          },
+          "isGame": false,
+          "transitionMin": 4,
+          "transitionMinSourceStatus": "expert-practice-only"
+        },
+        {
+          "id": "whole-2",
+          "label": {
+            "he": "משחק שלם (2)",
+            "en": "Whole game (2)"
+          },
+          "timeShare": 0.26,
+          "phaseType": "whole",
+          "phaseRole": "whole-2",
+          "purpose": {
+            "he": "יישום מחדש במשחק 11 נגד 11 (או קרוב לכך) עם דגש על נושא האימון ותוכנית המשחק.",
+            "en": "Re-apply the learning in an 11v11 (or near-11v11) game with the session theme and match plan in mind."
+          },
+          "isGame": true,
+          "transitionMin": 3,
+          "transitionMinSourceStatus": "expert-practice-only"
+        },
+        {
+          "id": "cool-down",
+          "label": {
+            "he": "שחרור ושיחה",
+            "en": "Cool-down & talk"
+          },
+          "timeShare": 0.12,
+          "phaseType": "cool-down",
+          "phaseRole": "cool-down",
+          "purpose": {
+            "he": "הורדת דופק, איסוף ציוד וסיכום נקודות האימון.",
+            "en": "Cool down, collect equipment and summarise the coaching points."
+          },
+          "isGame": false,
+          "transitionMin": 0
+        }
+      ],
+      "requirementsRef": "full11v11Requirements",
+      "requirements": {
+        "minOutfieldPlayers": 20,
+        "minGoalkeepers": 2
+      },
+      "fallbackFormat": "phase of play"
+    }
+  ],
+  "ifaPitchAndEquipment": {
+    "7v7": {
+      "pitchM": "40–50 × 30–35",
+      "goalM": "5 × 2",
+      "ballSize": 4,
+      "sources": [
+        "https://www.football.org.il/files/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F%20%D7%94%D7%90%D7%9C%D7%99%D7%A4%D7%95%D7%AA%20-%20%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98%202026.pdf (נספח ו')",
+        "https://www.football.org.il/files/SiteCollectionDocuments/FTP/eitan/IFA/hadraca/2020/IFA-7v7-HEB-22_09_2020-SIMPLE-HD.pdf (שערים 5×2; כדור 4 או 5 קל)"
+      ]
+    },
+    "9v9": {
+      "pitchM": "60–75 × 45–55",
+      "goalM": "5 × 2",
+      "ballSize": 4,
+      "sources": [
+        "https://www.football.org.il/files/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F%20%D7%94%D7%90%D7%9C%D7%99%D7%A4%D7%95%D7%AA%20-%20%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98%202026.pdf (נספח ו')"
+      ]
+    },
+    "11v11": {
+      "pitchM": "facility min for נוער מחוזית/נערים ומטה: 90–105 × 55–68; נוער על min 100×64; senior top 105–110 × 68–75",
+      "goalM": "7.32 × 2.44",
+      "ballSizeByLayer": {
+        "ילדים ב'": 4,
+        "ילדים א' and older": 5
+      },
+      "sources": [
+        "same championship PDF נספח א' + נספח ו'"
+      ]
+    },
+    "5v5": {
+      "status": "no-ifa-league-figure-2026-27",
+      "fallbackFA_FutureFit_U9": {
+        "pitchM": "37 × 27 recommended",
+        "goalFt": "12 × 6",
+        "ballSize": 3,
+        "url": "https://futurefit.englandfootball.com/futurefit/faqs/what-are-pitch-and-goal-sizes-for-the-different-age-groups/index.html"
+      },
+      "ifaMentionOnly": "IFA 7v7 handbook intro mentions 5v5 as entry experience; 2018 tromim festival page had 4v4 formats (not current league law)."
+    }
+  },
+  "ptpIfaSourceDetail": {
+    "name": {
+      "he": "משחק–אימון–משחק (משחק–אימון–משחק)",
+      "en": "Play–Train–Play (Play–Train–Play)"
+    },
+    "phasesNamedByIFA": [
+      {
+        "id": "play-1",
+        "ifaLabel": "p / משחקוני חימום וטכניקה",
+        "purpose": "warm-up games, tag, open-space technique, coordination — prepare and link to main/final"
+      },
+      {
+        "id": "train",
+        "ifaLabel": "T / ליבת האימון",
+        "purpose": "teach, practise main/secondary topic, small-sided games, sometimes stations"
+      },
+      {
+        "id": "play-2",
+        "ifaLabel": "P / משחק",
+        "purpose": "final game with technical and tactical focus"
+      },
+      {
+        "id": "cool-down",
+        "ifaLabel": "שחרור והרפיה (חוברת 7v7)",
+        "purpose": "cool-down / relaxation — named in IFA 7v7 handbook methodology; not timed"
+      }
+    ],
+    "minuteSplitsPublishedByIFA": false,
+    "timeShareStatus": "expert-recommendation-only",
+    "sources": [
+      "https://www.football.org.il/files/SiteCollectionDocuments/FTP/eitan/IFA/hadraca/2020/IFA-7v7-HEB-22_09_2020-SIMPLE-HD.pdf",
+      "https://www.football.org.il/files/SiteCollectionDocuments/FTP/eitan/IFA/hadraca/2020/philo28.08.20.pdf"
+    ],
+    "sessionLengthFrequency": {
+      "ifaPublished": false,
+      "note": "IFA materials say train 'מספר פעמים בשבוע' qualitatively (parent letter in 7v7 handbook) but do not prescribe session minutes or weekly frequency for clubs."
+    }
+  },
+  "_phaseIdNote": "BREAKING CHANGE (2026-11-06): internal Play–Train–Play phase id and phaseType renamed from 'practice' to 'train' so the UI never shows Practice. phaseRole was already 'train'. Generator and soccer-trainer code that looked up phases by id 'practice' must use 'train'.",
+  "ssgByAge": {
+    "13": [
+      "9v9",
+      "11v11",
+      "phase of play"
+    ],
+    "9-10": [
+      "7v7",
+      "5v5"
+    ],
+    "11-12": [
+      "9v9",
+      "7v7"
+    ],
+    "14+": [
+      "11v11"
+    ]
+  },
+  "ssgDefaultByAge": {
+    "13": "11v11",
+    "9-10": "7v7",
+    "11-12": "9v9",
+    "14+": "11v11"
+  },
+  "_source": {
+    "ingestedFrom": "uefa-framework",
+    "path": "session-formats.json",
+    "note": "practice→train applied"
+  }
+}

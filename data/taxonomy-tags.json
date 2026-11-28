@@ -1,0 +1,1740 @@
+{
+  "_note": "Professor-authored taxonomy from session_framework.json is preferred over auto-tags. Product-only drills keep prior tags.",
+  "schemaVersion": "2.0",
+  "drills": {
+    "drill-oran-p1-4v4-plus-2n": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "overload-numerical-advantage"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "P1",
+      "source": "professor"
+    },
+    "drill-oran-p2-5v5-plus-1n-directional": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "overload-numerical-advantage"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P2",
+      "source": "professor"
+    },
+    "drill-oran-t1-3v2-to-4v3": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "overload-numerical-advantage"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T1",
+      "source": "professor"
+    },
+    "drill-oran-t3-5v4-gk-waves": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "overload-numerical-advantage"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T3",
+      "source": "professor"
+    },
+    "drill-oran-p3-9v9-plus-4n": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "overload-numerical-advantage"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P3",
+      "source": "professor"
+    },
+    "drill-u9-oop-p3-7v7-compact-game": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "compactness-and-shape"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P3",
+      "source": "professor"
+    },
+    "drill-u9-tda-p1-3v3-regain": {
+      "categoryIds": [
+        "transition-defence-to-attack"
+      ],
+      "subCategoryIds": [
+        "play-forward-on-regain"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "P1",
+      "source": "professor"
+    },
+    "drill-u11-tad-p2-5v4-counterpress": {
+      "categoryIds": [
+        "transition-attack-to-defence"
+      ],
+      "subCategoryIds": [
+        "counter-press"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P2",
+      "source": "professor"
+    },
+    "drill-u11-tad-t2-6v5-rest-defence": {
+      "categoryIds": [
+        "transition-attack-to-defence"
+      ],
+      "subCategoryIds": [
+        "counter-press"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T2",
+      "source": "professor"
+    },
+    "drill-u9-tec-p1-3v3-open-receive": {
+      "categoryIds": [
+        "technique"
+      ],
+      "subCategoryIds": [
+        "passing-and-receiving"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "P1",
+      "source": "professor"
+    },
+    "drill-u9-tec-p2-4v3-far-surface": {
+      "categoryIds": [
+        "technique"
+      ],
+      "subCategoryIds": [
+        "passing-and-receiving"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P2",
+      "source": "professor"
+    },
+    "drill-u9-tec-t3-5v5-pass-live": {
+      "categoryIds": [
+        "technique"
+      ],
+      "subCategoryIds": [
+        "passing-and-receiving"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T3",
+      "source": "professor"
+    },
+    "drill-u9-tec-p3-7v7-pass-game": {
+      "categoryIds": [
+        "technique"
+      ],
+      "subCategoryIds": [
+        "passing-and-receiving"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P3",
+      "source": "professor"
+    },
+    "drill-u9-rondo-p1-4v2-break": {
+      "categoryIds": [
+        "rondos"
+      ],
+      "subCategoryIds": [
+        "transitional-rondo"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "P1",
+      "source": "professor"
+    },
+    "drill-u9-rondo-p2-5v2-directional": {
+      "categoryIds": [
+        "rondos"
+      ],
+      "subCategoryIds": [
+        "transitional-rondo"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P2",
+      "source": "professor"
+    },
+    "drill-u9-rondo-t1-4v2-plus-n": {
+      "categoryIds": [
+        "rondos"
+      ],
+      "subCategoryIds": [
+        "transitional-rondo"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T1",
+      "source": "professor"
+    },
+    "drill-u11-ssg-p2-5v4-law": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "directional-conditioned-ssg"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P2",
+      "source": "professor"
+    },
+    "drill-u11-ssg-t2-6v5-toward-9v9": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "directional-conditioned-ssg"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T2",
+      "source": "professor"
+    },
+    "drill-u11-ssg-t3-6v6-live-conditioned": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "directional-conditioned-ssg"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T3",
+      "source": "professor"
+    },
+    "drill-u11-ssg-p4-4v3-finish": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "directional-conditioned-ssg"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "P4",
+      "source": "professor"
+    },
+    "drill-u9-fin-t1-4v3-choose-finish": {
+      "categoryIds": [
+        "finishing"
+      ],
+      "subCategoryIds": [
+        "finishing-under-pressure"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T1",
+      "source": "professor"
+    },
+    "drill-u9-fin-t3-5v5-live": {
+      "categoryIds": [
+        "finishing"
+      ],
+      "subCategoryIds": [
+        "finishing-under-pressure"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T3",
+      "source": "professor"
+    },
+    "drill-u9-fin-p4-3v2-close": {
+      "categoryIds": [
+        "finishing"
+      ],
+      "subCategoryIds": [
+        "finishing-under-pressure"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "P4",
+      "source": "professor"
+    },
+    "drill-u11-gk-p1-4v4-open": {
+      "categoryIds": [
+        "goalkeeping"
+      ],
+      "subCategoryIds": [
+        "distribution-and-build-up"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "P1",
+      "source": "professor"
+    },
+    "drill-u11-gk-t3-6v5-plus-2gk": {
+      "categoryIds": [
+        "goalkeeping"
+      ],
+      "subCategoryIds": [
+        "distribution-and-build-up"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T3",
+      "source": "professor"
+    },
+    "drill-u11-gk-p3-8v8-plus-2gk-build": {
+      "categoryIds": [
+        "goalkeeping"
+      ],
+      "subCategoryIds": [
+        "distribution-and-build-up"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P3",
+      "source": "professor"
+    },
+    "drill-u9-fun-t3-5v5-contest": {
+      "categoryIds": [
+        "fun-games"
+      ],
+      "subCategoryIds": [
+        "fun-competitions"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T3",
+      "source": "professor"
+    },
+    "drill-u11-fun-p2-5v4-four-goals": {
+      "categoryIds": [
+        "fun-games"
+      ],
+      "subCategoryIds": [
+        "multi-goal-and-festival-games"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P2",
+      "source": "professor"
+    },
+    "drill-u11-fun-t2-6v5-wide-festival": {
+      "categoryIds": [
+        "fun-games"
+      ],
+      "subCategoryIds": [
+        "multi-goal-and-festival-games"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T2",
+      "source": "professor"
+    },
+    "drill-u9-1v1d-p2-3v2-isolated": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "defending-1v1"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P2",
+      "source": "professor"
+    },
+    "drill-u13-ip-act-4v4-gk-out": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "build-up-from-the-back"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "activation",
+      "source": "professor"
+    },
+    "drill-u13-ip-prac-6v5-build": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "build-up-from-the-back"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u13-ip-main-8v7-through": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "build-up-from-the-back"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "mainTraining",
+      "source": "professor"
+    },
+    "drill-u14-oop-prac-6v6-gk": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "high-press"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u14-oop-11v11-high-press": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "high-press"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "finalGame",
+      "source": "professor"
+    },
+    "drill-u17-tda-act-4v4-regain": {
+      "categoryIds": [
+        "transition-defence-to-attack"
+      ],
+      "subCategoryIds": [
+        "counter-attack"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "activation",
+      "source": "professor"
+    },
+    "drill-u17-tda-prac-6v5-break": {
+      "categoryIds": [
+        "transition-defence-to-attack"
+      ],
+      "subCategoryIds": [
+        "counter-attack"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u17-tda-main-8v7-counter": {
+      "categoryIds": [
+        "transition-defence-to-attack"
+      ],
+      "subCategoryIds": [
+        "counter-attack"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "mainTraining",
+      "source": "professor"
+    },
+    "drill-u15-tad-act-4v4-react": {
+      "categoryIds": [
+        "transition-attack-to-defence"
+      ],
+      "subCategoryIds": [
+        "counter-press"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "activation",
+      "source": "professor"
+    },
+    "drill-u15-tad-main-8v7-rest-defence": {
+      "categoryIds": [
+        "transition-attack-to-defence"
+      ],
+      "subCategoryIds": [
+        "counter-press"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "mainTraining",
+      "source": "professor"
+    },
+    "drill-u17-sp-act-5v4-corner-short": {
+      "categoryIds": [
+        "set-pieces"
+      ],
+      "subCategoryIds": [
+        "corners-attacking"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "activation",
+      "source": "professor"
+    },
+    "drill-u17-sp-prac-7v6-att-corner": {
+      "categoryIds": [
+        "set-pieces"
+      ],
+      "subCategoryIds": [
+        "corners-attacking"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u13-tec-act-4v4-turn": {
+      "categoryIds": [
+        "technique"
+      ],
+      "subCategoryIds": [
+        "playing-with-back-to-goal"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "activation",
+      "source": "professor"
+    },
+    "drill-u13-tec-prac-6v5-target": {
+      "categoryIds": [
+        "technique"
+      ],
+      "subCategoryIds": [
+        "playing-with-back-to-goal"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u13-rondo-act-5v3-plus-2": {
+      "categoryIds": [
+        "rondos"
+      ],
+      "subCategoryIds": [
+        "positional-rondo"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "activation",
+      "source": "professor"
+    },
+    "drill-u13-rondo-prac-6v4-plus-2": {
+      "categoryIds": [
+        "rondos"
+      ],
+      "subCategoryIds": [
+        "positional-rondo"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u13-rondo-main-8v6-break": {
+      "categoryIds": [
+        "rondos"
+      ],
+      "subCategoryIds": [
+        "positional-rondo"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "mainTraining",
+      "source": "professor"
+    },
+    "drill-u13-rondo-11v11-shape-then-break": {
+      "categoryIds": [
+        "rondos"
+      ],
+      "subCategoryIds": [
+        "positional-rondo"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "finalGame",
+      "source": "professor"
+    },
+    "drill-u15-ssg-act-6v6-switch": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "directional-conditioned-ssg"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "activation",
+      "source": "professor"
+    },
+    "drill-u15-ssg-prac-8v8": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "directional-conditioned-ssg"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u15-ssg-11v11-conditioned": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "directional-conditioned-ssg"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "finalGame",
+      "source": "professor"
+    },
+    "drill-u14-fin-act-4v3-cross": {
+      "categoryIds": [
+        "finishing"
+      ],
+      "subCategoryIds": [
+        "crossing-and-finishing"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "activation",
+      "source": "professor"
+    },
+    "drill-u14-fin-prac-6v5-wide": {
+      "categoryIds": [
+        "finishing"
+      ],
+      "subCategoryIds": [
+        "crossing-and-finishing"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u15-gk-act-4v4-plus-2gk": {
+      "categoryIds": [
+        "goalkeeping"
+      ],
+      "subCategoryIds": [
+        "distribution-and-build-up"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "activation",
+      "source": "professor"
+    },
+    "drill-u15-gk-prac-6v5-build": {
+      "categoryIds": [
+        "goalkeeping"
+      ],
+      "subCategoryIds": [
+        "distribution-and-build-up"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u13-pdm-act-4v4-plus-2-scan": {
+      "categoryIds": [
+        "perception-decision-making"
+      ],
+      "subCategoryIds": [
+        "recognising-cues-and-triggers"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "activation",
+      "source": "professor"
+    },
+    "drill-u13-pdm-prac-6v5-triggers": {
+      "categoryIds": [
+        "perception-decision-making"
+      ],
+      "subCategoryIds": [
+        "recognising-cues-and-triggers"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u13-unitdef-prac-6v4-back-four": {
+      "categoryIds": [
+        "positional-unit"
+      ],
+      "subCategoryIds": [
+        "defensive-line"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-senior-mdp1-prac-6v6-circulate": {
+      "categoryIds": [
+        "match-day-minus"
+      ],
+      "subCategoryIds": [
+        "md-plus-1"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u13-low-prac-6v6-block": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "low-block-defending"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u13-low-main-8v7-block": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "low-block-defending"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "mainTraining",
+      "source": "professor"
+    },
+    "drill-u14-wide-act-4v4-width": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "wide-play-and-crossing"
+      ],
+      "poolScope": "mainCategory",
+      "slotRole": "activation",
+      "source": "professor"
+    },
+    "drill-u14-wide-prac-6v5-flank": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "wide-play-and-crossing"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u15-fk-prac-7v6-edge": {
+      "categoryIds": [
+        "set-pieces"
+      ],
+      "subCategoryIds": [
+        "free-kicks-attacking"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u9-body-t3-4v4-trap-wing": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "defending-1v1"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T3",
+      "source": "professor"
+    },
+    "drill-u9-cover-p3-7v7-cover-all-time": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "pressure-cover-balance"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P3",
+      "source": "professor"
+    },
+    "drill-u11-cover-p3-8v8-plus-2gk-cover-all-time": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "pressure-cover-balance"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P3",
+      "source": "professor"
+    },
+    "drill-u9-recover-p2-2v2-plus-1n-transition-after-loss": {
+      "categoryIds": [
+        "transition-attack-to-defence"
+      ],
+      "subCategoryIds": [
+        "recover-or-delay"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P2",
+      "source": "professor"
+    },
+    "drill-u11-protect-t3-4v4-plus-1gk-protect-goal-goalkeeper": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "defending-the-box"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T3",
+      "source": "professor"
+    },
+    "drill-u17-tad-main-9v9-recover-shape": {
+      "categoryIds": [
+        "transition-attack-to-defence"
+      ],
+      "subCategoryIds": [
+        "recover-or-delay"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "mainTraining",
+      "source": "professor"
+    },
+    "drill-u17-tad-prac-6v6-rest-defence": {
+      "categoryIds": [
+        "transition-attack-to-defence"
+      ],
+      "subCategoryIds": [
+        "rest-defence"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u15-ip-prac-third-man-rondo": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "combination-and-creating-chances"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u15-ip-main-8v8-third-man-goals": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "combination-and-creating-chances"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "mainTraining",
+      "source": "professor"
+    },
+    "drill-u17-oop-main-9v9-mid-block": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "mid-block"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "mainTraining",
+      "source": "professor"
+    },
+    "drill-u17-oop-prac-6v6-mid-block-shift": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "mid-block"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u9-ip-t1-1v1-channels": {
+      "categoryIds": [
+        "technique"
+      ],
+      "subCategoryIds": [
+        "dribbling-and-1v1"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T1",
+      "source": "professor"
+    },
+    "drill-u9-ip-t2-2v2-plus-n-2v1": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "overload-numerical-advantage"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T2",
+      "source": "professor"
+    },
+    "drill-u13-ip-prac-10v4-between-lines": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "play-between-the-lines"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u11-ip-t2-6v6-plus-2-switch": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "switching-play"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T2",
+      "source": "professor"
+    },
+    "drill-u11-ip-p1-3v3-plus-1-tempo": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "possession-and-tempo"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P1",
+      "source": "professor"
+    },
+    "drill-u14-tda-prac-7v7-plus-2-secure-regain": {
+      "categoryIds": [
+        "transition-defence-to-attack"
+      ],
+      "subCategoryIds": [
+        "secure-possession-on-regain"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u15-sp-prac-corners-defending": {
+      "categoryIds": [
+        "set-pieces"
+      ],
+      "subCategoryIds": [
+        "corners-defending"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u17-sp-prac-free-kicks-defending": {
+      "categoryIds": [
+        "set-pieces"
+      ],
+      "subCategoryIds": [
+        "free-kicks-defending"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u9-sp-t3-3v3-pass-in-dribble-in": {
+      "categoryIds": [
+        "set-pieces"
+      ],
+      "subCategoryIds": [
+        "pass-in-dribble-in"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T3",
+      "source": "professor"
+    },
+    "drill-u13-sp-prac-penalty-routine-circuit": {
+      "categoryIds": [
+        "set-pieces"
+      ],
+      "subCategoryIds": [
+        "penalties"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u11-sp-t2-7v6-goal-kick-build-out": {
+      "categoryIds": [
+        "set-pieces"
+      ],
+      "subCategoryIds": [
+        "goal-kicks"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T2",
+      "source": "professor"
+    },
+    "drill-u9-tec-p1-ball-mastery-gates-taggers": {
+      "categoryIds": [
+        "technique"
+      ],
+      "subCategoryIds": [
+        "ball-mastery"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P1",
+      "source": "professor"
+    },
+    "drill-u13-tec-prac-lay-off-and-shoot-both-goals": {
+      "categoryIds": [
+        "technique"
+      ],
+      "subCategoryIds": [
+        "shooting-technique"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u17-tec-prac-4v2-heading-from-crosses": {
+      "categoryIds": [
+        "technique"
+      ],
+      "subCategoryIds": [
+        "heading"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u13-rondo-prac-5v2-two-grids": {
+      "categoryIds": [
+        "rondos"
+      ],
+      "subCategoryIds": [
+        "possession-rondo"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u14-rondo-prac-4v4-plus-3-directional": {
+      "categoryIds": [
+        "rondos"
+      ],
+      "subCategoryIds": [
+        "directional-rondo"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u9-ssg-p3-5v5-beat-a-player": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "ssg-5v5"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P3",
+      "source": "professor"
+    },
+    "drill-u9-ssg-p4-7v7-keep-and-score": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "ssg-7v7"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P4",
+      "source": "professor"
+    },
+    "drill-u13-ssg-final-9v9-play-through-thirds": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "ssg-9v9"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "finalGame",
+      "source": "professor"
+    },
+    "drill-u13-ssg-final-6v6-plus-2-possession": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "possession-ssg"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "finalGame",
+      "source": "professor"
+    },
+    "drill-u15-fin-prac-6v3-box-finishing-plus-3v3": {
+      "categoryIds": [
+        "finishing"
+      ],
+      "subCategoryIds": [
+        "box-finishing"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u14-fin-prac-one-two-and-shoot-both-ends": {
+      "categoryIds": [
+        "finishing"
+      ],
+      "subCategoryIds": [
+        "combination-to-finish"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u13-gk-prac-shot-stopping-two-goals": {
+      "categoryIds": [
+        "goalkeeping"
+      ],
+      "subCategoryIds": [
+        "shot-stopping"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u15-gk-prac-1v1-sweeper-through-balls": {
+      "categoryIds": [
+        "goalkeeping"
+      ],
+      "subCategoryIds": [
+        "one-v-one-and-sweeper"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u17-gk-prac-crosses-and-area-command": {
+      "categoryIds": [
+        "goalkeeping"
+      ],
+      "subCategoryIds": [
+        "crosses-and-area-command"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u14-gk-main-6v6-goalkeeper-in-build-up": {
+      "categoryIds": [
+        "goalkeeping"
+      ],
+      "subCategoryIds": [
+        "goalkeeper-in-team-play"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "mainTraining",
+      "source": "professor"
+    },
+    "drill-u15-cond-prac-1v1-shield-and-turn": {
+      "categoryIds": [
+        "ball-conditioning"
+      ],
+      "subCategoryIds": [
+        "strength-cod-with-ball"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u15-pos-prac-5v5-midfield-unit-end-zones": {
+      "categoryIds": [
+        "positional-unit"
+      ],
+      "subCategoryIds": [
+        "midfield-unit"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u17-pos-prac-centre-backs-v-two-strikers": {
+      "categoryIds": [
+        "positional-unit"
+      ],
+      "subCategoryIds": [
+        "by-position-centre-back"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u14-pos-prac-full-back-overlap-and-cross": {
+      "categoryIds": [
+        "positional-unit"
+      ],
+      "subCategoryIds": [
+        "by-position-full-back"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u17-pos-prac-central-midfielder-receive-and-switch": {
+      "categoryIds": [
+        "positional-unit"
+      ],
+      "subCategoryIds": [
+        "by-position-central-midfield"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u15-pos-prac-4v3-winger-duel-and-final-ball": {
+      "categoryIds": [
+        "positional-unit"
+      ],
+      "subCategoryIds": [
+        "by-position-winger"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u17-pos-prac-striker-double-movement-and-finish": {
+      "categoryIds": [
+        "positional-unit"
+      ],
+      "subCategoryIds": [
+        "by-position-striker"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-senior-md-prac-md4-6v6-intensive": {
+      "categoryIds": [
+        "match-day-minus"
+      ],
+      "subCategoryIds": [
+        "md-minus-4"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "mainTraining",
+      "source": "professor"
+    },
+    "drill-senior-md-main-md3-9v9-extensive": {
+      "categoryIds": [
+        "match-day-minus"
+      ],
+      "subCategoryIds": [
+        "md-minus-3"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "mainTraining",
+      "source": "professor"
+    },
+    "drill-senior-md-prac-md2-3v2-speed-waves": {
+      "categoryIds": [
+        "match-day-minus"
+      ],
+      "subCategoryIds": [
+        "md-minus-2"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-senior-md-act-recovery-rondos": {
+      "categoryIds": [
+        "match-day-minus"
+      ],
+      "subCategoryIds": [
+        "recovery"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "activation",
+      "source": "professor"
+    },
+    "drill-u11-pdm-t2-3v2-three-gates": {
+      "categoryIds": [
+        "perception-decision-making"
+      ],
+      "subCategoryIds": [
+        "decision-making"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T2",
+      "source": "professor"
+    },
+    "drill-u9-pdm-t1-open-body-receive-and-go": {
+      "categoryIds": [
+        "perception-decision-making"
+      ],
+      "subCategoryIds": [
+        "body-shape-and-orientation"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T1",
+      "source": "professor"
+    },
+    "drill-u9-fun-p4-3v3-street-four-goals": {
+      "categoryIds": [
+        "fun-games"
+      ],
+      "subCategoryIds": [
+        "free-play-inspired-games"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "P4",
+      "source": "professor"
+    },
+    "drill-senior-oop-main-7v7-mid-block-trigger": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "mid-block"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "mainTraining",
+      "source": "professor"
+    },
+    "drill-u15-tad-prac-5v5-plus-2gk-rest-defence": {
+      "categoryIds": [
+        "transition-attack-to-defence"
+      ],
+      "subCategoryIds": [
+        "rest-defence"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u13-ip-prac-4v4-plus-2-wall-pass-goals": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "combination-and-creating-chances"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "practice",
+      "source": "professor"
+    },
+    "drill-u11-tec-t1-duels-to-two-gates": {
+      "categoryIds": [
+        "technique"
+      ],
+      "subCategoryIds": [
+        "dribbling-and-1v1"
+      ],
+      "poolScope": "subCategory",
+      "slotRole": "T1",
+      "source": "professor"
+    }
+  },
+  "templates": {
+    "session-001-oran-example": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "overload-numerical-advantage"
+      ],
+      "source": "professor"
+    },
+    "u13-intermediate-four-part-ip-buildup": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "build-up-from-the-back"
+      ],
+      "source": "professor"
+    },
+    "u9-u10-intermediate-ptp-blocks-oop": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "compactness-and-shape"
+      ],
+      "source": "professor"
+    },
+    "u14-intermediate-four-part-oop-high-press": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "high-press"
+      ],
+      "source": "professor"
+    },
+    "u9-u10-intermediate-ptp-blocks-tda": {
+      "categoryIds": [
+        "transition-defence-to-attack"
+      ],
+      "subCategoryIds": [
+        "play-forward-on-regain"
+      ],
+      "source": "professor"
+    },
+    "u17-u19-intermediate-four-part-tda": {
+      "categoryIds": [
+        "transition-defence-to-attack"
+      ],
+      "subCategoryIds": [
+        "counter-attack"
+      ],
+      "source": "professor"
+    },
+    "u11-u12-intermediate-ptp-blocks-tad": {
+      "categoryIds": [
+        "transition-attack-to-defence"
+      ],
+      "subCategoryIds": [
+        "counter-press"
+      ],
+      "source": "professor"
+    },
+    "u15-u16-intermediate-four-part-tad": {
+      "categoryIds": [
+        "transition-attack-to-defence"
+      ],
+      "subCategoryIds": [
+        "counter-press"
+      ],
+      "source": "professor"
+    },
+    "u11-u12-intermediate-ptp-blocks-setpiece": {
+      "categoryIds": [
+        "set-pieces"
+      ],
+      "subCategoryIds": [
+        "throw-ins"
+      ],
+      "source": "professor"
+    },
+    "u17-u19-intermediate-four-part-setpiece": {
+      "categoryIds": [
+        "set-pieces"
+      ],
+      "subCategoryIds": [
+        "corners-attacking"
+      ],
+      "source": "professor"
+    },
+    "u9-u10-intermediate-ptp-blocks-technique": {
+      "categoryIds": [
+        "technique"
+      ],
+      "subCategoryIds": [
+        "passing-and-receiving"
+      ],
+      "source": "professor"
+    },
+    "u13-intermediate-four-part-technique": {
+      "categoryIds": [
+        "technique"
+      ],
+      "subCategoryIds": [
+        "playing-with-back-to-goal"
+      ],
+      "source": "professor"
+    },
+    "u9-u10-intermediate-ptp-blocks-rondo": {
+      "categoryIds": [
+        "rondos"
+      ],
+      "subCategoryIds": [
+        "transitional-rondo"
+      ],
+      "source": "professor"
+    },
+    "u13-intermediate-four-part-rondo": {
+      "categoryIds": [
+        "rondos"
+      ],
+      "subCategoryIds": [
+        "positional-rondo"
+      ],
+      "source": "professor"
+    },
+    "u11-u12-intermediate-ptp-blocks-ssg": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "directional-conditioned-ssg"
+      ],
+      "source": "professor"
+    },
+    "u15-u16-intermediate-four-part-ssg": {
+      "categoryIds": [
+        "small-sided-games"
+      ],
+      "subCategoryIds": [
+        "directional-conditioned-ssg"
+      ],
+      "source": "professor"
+    },
+    "u9-u10-intermediate-ptp-blocks-finishing": {
+      "categoryIds": [
+        "finishing"
+      ],
+      "subCategoryIds": [
+        "finishing-under-pressure"
+      ],
+      "source": "professor"
+    },
+    "u14-intermediate-four-part-finishing": {
+      "categoryIds": [
+        "finishing"
+      ],
+      "subCategoryIds": [
+        "crossing-and-finishing"
+      ],
+      "source": "professor"
+    },
+    "u11-u12-intermediate-ptp-blocks-goalkeeping": {
+      "categoryIds": [
+        "goalkeeping"
+      ],
+      "subCategoryIds": [
+        "distribution-and-build-up"
+      ],
+      "source": "professor"
+    },
+    "u15-u16-intermediate-four-part-goalkeeping": {
+      "categoryIds": [
+        "goalkeeping"
+      ],
+      "subCategoryIds": [
+        "distribution-and-build-up"
+      ],
+      "source": "professor"
+    },
+    "u9-u10-intermediate-ptp-blocks-ballConditioning": {
+      "categoryIds": [
+        "ball-conditioning"
+      ],
+      "subCategoryIds": [
+        "aerobic-with-ball"
+      ],
+      "source": "professor"
+    },
+    "senior-intermediate-four-part-ballConditioning": {
+      "categoryIds": [
+        "ball-conditioning"
+      ],
+      "subCategoryIds": [
+        "speed-repeated-sprint-with-ball"
+      ],
+      "source": "professor"
+    },
+    "u9-u10-intermediate-ptp-blocks-pdm": {
+      "categoryIds": [
+        "perception-decision-making"
+      ],
+      "subCategoryIds": [
+        "scanning"
+      ],
+      "source": "professor"
+    },
+    "u13-intermediate-four-part-pdm": {
+      "categoryIds": [
+        "perception-decision-making"
+      ],
+      "subCategoryIds": [
+        "recognising-cues-and-triggers"
+      ],
+      "source": "professor"
+    },
+    "u13-intermediate-four-part-unit-defensive-line": {
+      "categoryIds": [
+        "positional-unit"
+      ],
+      "subCategoryIds": [
+        "defensive-line"
+      ],
+      "source": "professor"
+    },
+    "u14-intermediate-four-part-unit-front-line": {
+      "categoryIds": [
+        "positional-unit"
+      ],
+      "subCategoryIds": [
+        "front-line"
+      ],
+      "source": "professor"
+    },
+    "u15-u16-intermediate-four-part-md-minus-1": {
+      "categoryIds": [
+        "match-day-minus"
+      ],
+      "subCategoryIds": [
+        "md-minus-1"
+      ],
+      "source": "professor"
+    },
+    "senior-intermediate-four-part-md-plus-1": {
+      "categoryIds": [
+        "match-day-minus"
+      ],
+      "subCategoryIds": [
+        "md-plus-1"
+      ],
+      "source": "professor"
+    },
+    "u9-u10-intermediate-ptp-blocks-fun": {
+      "categoryIds": [
+        "fun-games"
+      ],
+      "subCategoryIds": [
+        "fun-competitions"
+      ],
+      "source": "professor"
+    },
+    "u11-u12-intermediate-ptp-blocks-fun": {
+      "categoryIds": [
+        "fun-games"
+      ],
+      "subCategoryIds": [
+        "multi-goal-and-festival-games"
+      ],
+      "source": "professor"
+    },
+    "u13-intermediate-four-part-oop-low-block": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "low-block-defending"
+      ],
+      "source": "professor"
+    },
+    "u14-intermediate-four-part-ip-wide": {
+      "categoryIds": [
+        "in-possession"
+      ],
+      "subCategoryIds": [
+        "wide-play-and-crossing"
+      ],
+      "source": "professor"
+    },
+    "u9-u10-intermediate-ptp-blocks-1v1-def": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "defending-1v1"
+      ],
+      "source": "professor"
+    },
+    "u15-u16-intermediate-four-part-setpiece-fk": {
+      "categoryIds": [
+        "set-pieces"
+      ],
+      "subCategoryIds": [
+        "free-kicks-attacking"
+      ],
+      "source": "professor"
+    },
+    "u9-u10-intermediate-ptp-blocks-def-body-shape": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "defending-1v1"
+      ],
+      "source": "professor"
+    },
+    "u11-u12-intermediate-ptp-blocks-def-body-shape": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "defending-1v1"
+      ],
+      "source": "professor"
+    },
+    "u11-u12-intermediate-ptp-blocks-1v1-def": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "defending-1v1"
+      ],
+      "source": "professor"
+    },
+    "u9-u10-intermediate-ptp-blocks-def-cover": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "pressure-cover-balance"
+      ],
+      "source": "professor"
+    },
+    "u11-u12-intermediate-ptp-blocks-def-cover": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "pressure-cover-balance"
+      ],
+      "source": "professor"
+    },
+    "u9-u10-intermediate-ptp-blocks-def-first-pressure": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "pressure-cover-balance"
+      ],
+      "source": "professor"
+    },
+    "u11-u12-intermediate-ptp-blocks-def-first-pressure": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "pressure-cover-balance"
+      ],
+      "source": "professor"
+    },
+    "u11-u12-intermediate-ptp-blocks-def-compactness": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "compactness-and-shape"
+      ],
+      "source": "professor"
+    },
+    "u9-u10-intermediate-ptp-blocks-def-delay-recovery": {
+      "categoryIds": [
+        "transition-attack-to-defence"
+      ],
+      "subCategoryIds": [
+        "recover-or-delay"
+      ],
+      "source": "professor"
+    },
+    "u11-u12-intermediate-ptp-blocks-def-delay-recovery": {
+      "categoryIds": [
+        "transition-attack-to-defence"
+      ],
+      "subCategoryIds": [
+        "recover-or-delay"
+      ],
+      "source": "professor"
+    },
+    "u9-u10-intermediate-ptp-blocks-def-protect-goal": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "defending-the-box"
+      ],
+      "source": "professor"
+    },
+    "u11-u12-intermediate-ptp-blocks-def-protect-goal": {
+      "categoryIds": [
+        "out-of-possession"
+      ],
+      "subCategoryIds": [
+        "defending-the-box"
+      ],
+      "source": "professor"
+    }
+  },
+  "untaggedDrills": [],
+  "coverageGaps": [
+    "throw-ins",
+    "aerobic-with-ball",
+    "speed-repeated-sprint-with-ball",
+    "front-line",
+    "md-minus-1",
+    "scanning"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "soccer-trainer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "start": "python3 -m http.server 8180 --bind 127.0.0.1",
+    "print-check": "node scripts/print-check-matrix.mjs",
+    "print-check:fast": "node scripts/print-check-matrix.mjs --fast",
+    "seed-sweep": "node scripts/seed-sweep.mjs",
+    "unseen-sweep": "node scripts/unseen-sweep.mjs",
+    "validate:v2": "node scripts/validate-schema-v2.mjs && node scripts/validate-scaling.mjs",
+    "sweep:v2": "node scripts/sweep-v2.mjs",
+    "smoke:v2": "node scripts/v2-smoke.mjs",
+    "release": "node scripts/release.mjs",
+    "print-rtl": "node scripts/print-rtl-check.mjs",
+    "pin:framework": "node scripts/pin-framework.mjs",
+    "validate:scaling": "node scripts/validate-scaling.mjs",
+    "library:load": "node scripts/pin-framework.mjs --from \"$LIB\" && node scripts/import-framework.mjs && node scripts/validate-schema-v2.mjs && node scripts/validate-scaling.mjs && node scripts/build-standalone.mjs && node scripts/lint-counts.mjs --quiet --report-only",
+    "lint:hebrew": "node scripts/lint-hebrew.mjs",
+    "lint:counts": "node scripts/lint-counts.mjs",
+    "gates": "npm test && npm run validate:v2 && npm run build:standalone && npm run print-rtl && npm run lint:hebrew && npm run lint:counts && npm run lint:diagram-fit && npm run lint:glossary",
+    "merge:batch": "node scripts/merge-batch-he-en.mjs",
+    "lint:diagram-fit": "node scripts/lint-diagram-fit.mjs",
+    "lint:glossary": "node scripts/lint-glossary.mjs",
+    "apply:glossary": "node scripts/apply-glossary.mjs",
+    "lint:batch-parity": "node scripts/lint-batch-parity.mjs",
+    "overlay:batch": "node scripts/overlay-merged-batch.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.19.0"
+  }
+}

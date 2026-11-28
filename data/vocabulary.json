@@ -1,0 +1,3522 @@
+{
+  "_schemaVersion": "1.1",
+  "_note": "Bilingual free-text mapping for coach requests. Keyed by the same ids as game-principles.json, plus age, level and format ids. PTP on this site means Play-Train-Play (משחק–אימון–משחק); Play-Practice-Play is kept as a synonym. Each lookup term has exactly one primary entry in terms{}. Further meanings live in ambiguousTerms with weights. Hebrew attached prefixes are documented in parserRules. contextTerms map session constraints (אולם → environment:indoor, מאמן לבד → staffing:soloCoach) to rules-config sessionConstraints. Validate with validate_vocabulary.py.",
+  "inPossession": {
+    "id": "inPossession",
+    "type": "moment",
+    "parentId": null,
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "בהחזקת הכדור",
+      "en": "In possession"
+    },
+    "terms": {
+      "he": [
+        "התקפה",
+        "בהתקפה",
+        "התקפי",
+        "בהחזקה",
+        "בהחזקת הכדור",
+        "עם הכדור",
+        "כשיש לנו כדור",
+        "כשאנחנו על הכדור",
+        "בזמן החזקה",
+        "possession",
+        "פוזשן",
+        "און דה בול"
+      ],
+      "en": [
+        "In possession",
+        "attacking",
+        "attack",
+        "in-possession",
+        "on the ball",
+        "when we have the ball",
+        "possession",
+        "with the ball"
+      ]
+    }
+  },
+  "ip-play-forward": {
+    "id": "ip-play-forward",
+    "type": "principle",
+    "parentId": "inPossession",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "להתקדם קדימה (מסירה או כדרור)",
+      "en": "Pass or dribble forward"
+    },
+    "terms": {
+      "he": [
+        "להתקדם קדימה (מסירה או כדרור)",
+        "קדימה",
+        "לשחק קדימה",
+        "להתקדם",
+        "לעלות קדימה",
+        "פליי פורוורד"
+      ],
+      "en": [
+        "Pass or dribble forward",
+        "play forward",
+        "go forward",
+        "progress the ball",
+        "penetrate"
+      ]
+    }
+  },
+  "ip-play-forward-pass": {
+    "id": "ip-play-forward-pass",
+    "type": "subPrinciple",
+    "parentId": "ip-play-forward",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "מסירה קדימה",
+      "en": "Pass forward"
+    },
+    "terms": {
+      "he": [
+        "מסירה קדימה",
+        "למסור קדימה",
+        "פאס קדימה",
+        "מסירה לפנים"
+      ],
+      "en": [
+        "Pass forward",
+        "forward pass",
+        "pass in behind",
+        "vertical pass"
+      ]
+    }
+  },
+  "ip-play-forward-dribble": {
+    "id": "ip-play-forward-dribble",
+    "type": "subPrinciple",
+    "parentId": "ip-play-forward",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "כדרור קדימה",
+      "en": "Dribble forward"
+    },
+    "terms": {
+      "he": [
+        "כדרור קדימה",
+        "לקחת קדימה",
+        "לכדרר קדימה",
+        "דריבל קדימה",
+        "לנהוג קדימה"
+      ],
+      "en": [
+        "Dribble forward",
+        "drive forward",
+        "carry the ball",
+        "take players on going forward"
+      ]
+    }
+  },
+  "ip-build-up-own-half": {
+    "id": "ip-build-up-own-half",
+    "type": "subPrinciple",
+    "parentId": "ip-play-forward",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "בנייה מהחצי שלנו",
+      "en": "Building up from own half"
+    },
+    "terms": {
+      "he": [
+        "בנייה",
+        "בניה",
+        "בנייה מהחצי שלנו",
+        "בנייה מאחור",
+        "בילד אפ",
+        "בילד-אפ",
+        "בילדאפ",
+        "build up",
+        "לבנות מהחצי שלנו"
+      ],
+      "en": [
+        "Building up from own half",
+        "build-up",
+        "build up",
+        "build up play",
+        "buildup"
+      ]
+    }
+  },
+  "ip-play-out-from-back": {
+    "id": "ip-play-out-from-back",
+    "type": "subPrinciple",
+    "parentId": "ip-play-forward",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "יציאה מאחור / משחק משוער",
+      "en": "Playing out from the back"
+    },
+    "terms": {
+      "he": [
+        "יציאה מאחור / משחק משוער",
+        "יציאה מאחור",
+        "לצאת מאחור",
+        "לשחק משוער",
+        "משחק משוער",
+        "יציאה מהשוער",
+        "פליינג אאוט",
+        "playing out",
+        "בנייה מהשוער"
+      ],
+      "en": [
+        "Playing out from the back",
+        "play out from the back",
+        "play from the back",
+        "build from the goalkeeper",
+        "gk build-up"
+      ]
+    }
+  },
+  "ip-spread-out": {
+    "id": "ip-spread-out",
+    "type": "principle",
+    "parentId": "inPossession",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "להתפרס",
+      "en": "Spread out"
+    },
+    "terms": {
+      "he": [
+        "להתפרס",
+        "התפרסות",
+        "לפרוס",
+        "לפתוח את המגרש",
+        "לפתוח רוחב",
+        "ספרד אאוט"
+      ],
+      "en": [
+        "Spread out",
+        "spread the field",
+        "stretch the field",
+        "make the field big"
+      ]
+    }
+  },
+  "ip-width": {
+    "id": "ip-width",
+    "type": "subPrinciple",
+    "parentId": "ip-spread-out",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "רוחב",
+      "en": "Width"
+    },
+    "terms": {
+      "he": [
+        "רוחב",
+        "לפתוח לרוחב",
+        "שחקני צד",
+        "כנפיים",
+        "ווידט"
+      ],
+      "en": [
+        "Width",
+        "use the width",
+        "wide players",
+        "stretch wide"
+      ]
+    }
+  },
+  "ip-depth": {
+    "id": "ip-depth",
+    "type": "subPrinciple",
+    "parentId": "ip-spread-out",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "עומק",
+      "en": "Depth"
+    },
+    "terms": {
+      "he": [
+        "עומק",
+        "לפתוח לעומק",
+        "שחקן בעומק",
+        "דפט"
+      ],
+      "en": [
+        "Depth",
+        "provide depth",
+        "stretch in behind"
+      ]
+    }
+  },
+  "ip-create-passing-options": {
+    "id": "ip-create-passing-options",
+    "type": "principle",
+    "parentId": "inPossession",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "ליצור אפשרויות מסירה",
+      "en": "Create passing options"
+    },
+    "terms": {
+      "he": [
+        "ליצור אפשרויות מסירה",
+        "אפשרויות מסירה",
+        "ליצור קווי מסירה",
+        "קווי מסירה",
+        "אופציות למסירה",
+        "לתת זווית"
+      ],
+      "en": [
+        "Create passing options",
+        "passing options",
+        "passing lanes",
+        "show for the ball"
+      ]
+    }
+  },
+  "ip-support-angles": {
+    "id": "ip-support-angles",
+    "type": "subPrinciple",
+    "parentId": "ip-create-passing-options",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "זוויות תמיכה",
+      "en": "Support angles"
+    },
+    "terms": {
+      "he": [
+        "זוויות תמיכה",
+        "זווית",
+        "זוויות",
+        "זווית מסירה",
+        "לתמוך בזווית",
+        "זווית טובה"
+      ],
+      "en": [
+        "Support angles",
+        "angle of support",
+        "good angle"
+      ]
+    }
+  },
+  "ip-third-man": {
+    "id": "ip-third-man",
+    "type": "subPrinciple",
+    "parentId": "ip-create-passing-options",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "שחקן שלישי",
+      "en": "Third-man support"
+    },
+    "terms": {
+      "he": [
+        "שחקן שלישי",
+        "השלישי",
+        "תרד מן",
+        "third man",
+        "ריצת שלישי"
+      ],
+      "en": [
+        "Third-man support",
+        "third man",
+        "third-man run",
+        "third man combination"
+      ]
+    }
+  },
+  "ip-support-attack": {
+    "id": "ip-support-attack",
+    "type": "principle",
+    "parentId": "inPossession",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "לתמוך בהתקפה",
+      "en": "Support the attack"
+    },
+    "terms": {
+      "he": [
+        "תמיכה",
+        "לתמוך",
+        "לתמוך בהתקפה",
+        "סאפורט",
+        "להצטרף להתקפה"
+      ],
+      "en": [
+        "Support the attack",
+        "support",
+        "join the attack"
+      ]
+    }
+  },
+  "ip-forward-runs": {
+    "id": "ip-forward-runs",
+    "type": "subPrinciple",
+    "parentId": "ip-support-attack",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "ריצות קדימה",
+      "en": "Forward runs"
+    },
+    "terms": {
+      "he": [
+        "ריצות קדימה",
+        "ריצה קדימה",
+        "ריצת עומק",
+        "פורוורד ראן"
+      ],
+      "en": [
+        "Forward runs",
+        "runs in behind",
+        "overlapping run",
+        "underlap"
+      ]
+    }
+  },
+  "ip-create-overload": {
+    "id": "ip-create-overload",
+    "type": "principle",
+    "parentId": "inPossession",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "ליצור עדיפות מספרית או 1 נגד 1",
+      "en": "Create a 2v1 or 1v1"
+    },
+    "terms": {
+      "he": [
+        "ליצור עדיפות מספרית או 1 נגד 1",
+        "עדיפות מספרית",
+        "עודף מספרי",
+        "אוברלוד",
+        "overload",
+        "ליצור עודף"
+      ],
+      "en": [
+        "Create a 2v1 or 1v1",
+        "overload",
+        "create a 2v1",
+        "numerical advantage",
+        "create a 1v1"
+      ]
+    }
+  },
+  "ip-1v1-attack": {
+    "id": "ip-1v1-attack",
+    "type": "subPrinciple",
+    "parentId": "ip-create-overload",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "1 נגד 1 בהתקפה",
+      "en": "Attacking 1v1"
+    },
+    "terms": {
+      "he": [
+        "1 נגד 1 בהתקפה",
+        "1 נגד 1",
+        "אחד על אחד",
+        "אחד נגד אחד",
+        "1v1",
+        "1 על 1",
+        "לקחת שחקן",
+        "לעבור שחקן"
+      ],
+      "en": [
+        "Attacking 1v1",
+        "1v1",
+        "1 v 1",
+        "one v one",
+        "take a player on",
+        "beat your player"
+      ]
+    }
+  },
+  "ip-2v1": {
+    "id": "ip-2v1",
+    "type": "subPrinciple",
+    "parentId": "ip-create-overload",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "2 נגד 1",
+      "en": "2v1 overload"
+    },
+    "terms": {
+      "he": [
+        "2 נגד 1",
+        "שניים נגד אחד",
+        "2v1",
+        "שניים על אחד"
+      ],
+      "en": [
+        "2v1 overload",
+        "2v1",
+        "2 v 1",
+        "two versus one",
+        "overload 2v1"
+      ]
+    }
+  },
+  "ip-change-point-of-attack": {
+    "id": "ip-change-point-of-attack",
+    "type": "principle",
+    "parentId": "inPossession",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "שינוי נקודת ההתקפה",
+      "en": "Change the point of attack"
+    },
+    "terms": {
+      "he": [
+        "שינוי נקודת ההתקפה",
+        "שינוי נקודת התקפה",
+        "לשנות צד",
+        "להחליף צד",
+        "צ'יינג' דה פוינט"
+      ],
+      "en": [
+        "Change the point of attack",
+        "switch the point of attack",
+        "change point of attack"
+      ]
+    }
+  },
+  "ip-switch-play": {
+    "id": "ip-switch-play",
+    "type": "subPrinciple",
+    "parentId": "ip-change-point-of-attack",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "העברת צד",
+      "en": "Switch play"
+    },
+    "terms": {
+      "he": [
+        "העברת צד",
+        "להעביר צד",
+        "סוויץ'",
+        "סוויץ",
+        "switch",
+        "כדור ארוך לצד השני"
+      ],
+      "en": [
+        "Switch play",
+        "switch",
+        "switch the play",
+        "switch the point"
+      ]
+    }
+  },
+  "ip-change-pace": {
+    "id": "ip-change-pace",
+    "type": "principle",
+    "parentId": "inPossession",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "שינוי קצב / מקצב",
+      "en": "Change the pace/rhythm"
+    },
+    "terms": {
+      "he": [
+        "שינוי קצב / מקצב",
+        "שינוי קצב",
+        "לשנות קצב",
+        "מקצב",
+        "להאיץ",
+        "להאט"
+      ],
+      "en": [
+        "Change the pace/rhythm",
+        "change of pace",
+        "change the rhythm",
+        "speed up",
+        "slow down"
+      ]
+    }
+  },
+  "ip-tempo": {
+    "id": "ip-tempo",
+    "type": "subPrinciple",
+    "parentId": "ip-change-pace",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "שליטה בקצב",
+      "en": "Tempo control"
+    },
+    "terms": {
+      "he": [
+        "קצב",
+        "טמפו",
+        "שליטה בקצב"
+      ],
+      "en": [
+        "Tempo control",
+        "tempo",
+        "control the rhythm"
+      ]
+    }
+  },
+  "ip-switch-positions": {
+    "id": "ip-switch-positions",
+    "type": "principle",
+    "parentId": "inPossession",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "החלפת עמדות",
+      "en": "Switch positions"
+    },
+    "terms": {
+      "he": [
+        "החלפת עמדות",
+        "להחליף מקומות",
+        "רוטציה",
+        "להתחלף בעמדות"
+      ],
+      "en": [
+        "Switch positions",
+        "rotate positions",
+        "positional rotation"
+      ]
+    }
+  },
+  "ip-create-chances": {
+    "id": "ip-create-chances",
+    "type": "principle",
+    "parentId": "inPossession",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "יצירת מצבים בחצי היריב",
+      "en": "Create chances in the opponent’s half"
+    },
+    "terms": {
+      "he": [
+        "יצירת מצבים בחצי היריב",
+        "יצירת מצבים",
+        "ליצור מצבים",
+        "לייצר הזדמנויות",
+        "בשליש האחרון",
+        "יצירת הזדמנויות"
+      ],
+      "en": [
+        "Create chances in the opponent’s half",
+        "create chances",
+        "chance creation",
+        "create opportunities",
+        "final third"
+      ]
+    }
+  },
+  "ip-combination-play": {
+    "id": "ip-combination-play",
+    "type": "subPrinciple",
+    "parentId": "ip-create-chances",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "משחק משולב",
+      "en": "Combination play"
+    },
+    "terms": {
+      "he": [
+        "משחק משולב",
+        "קומבינציה",
+        "וואן-טו",
+        "אחד-שניים",
+        "1-2",
+        "קיר",
+        "משחק קיר",
+        "give and go"
+      ],
+      "en": [
+        "Combination play",
+        "one-two",
+        "1-2",
+        "give and go",
+        "wall pass",
+        "combinations"
+      ]
+    }
+  },
+  "ip-crossing": {
+    "id": "ip-crossing",
+    "type": "subPrinciple",
+    "parentId": "ip-create-chances",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "הגבהה",
+      "en": "Crossing"
+    },
+    "terms": {
+      "he": [
+        "הרמה / הגבהה",
+        "הרמה",
+        "הגבהה",
+        "קרוס",
+        "קרוסס",
+        "כדור רוחב",
+        "להרים כדור",
+        "כדור מהאגף"
+      ],
+      "en": [
+        "Crossing",
+        "cross",
+        "wide delivery",
+        "put it in the box"
+      ]
+    }
+  },
+  "ip-score-goals": {
+    "id": "ip-score-goals",
+    "type": "principle",
+    "parentId": "inPossession",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "כיבוש שערים",
+      "en": "Score goals"
+    },
+    "terms": {
+      "he": [
+        "כיבוש שערים",
+        "לכבוש",
+        "כיבוש",
+        "שערים",
+        "לכבוש שערים",
+        " לגמור"
+      ],
+      "en": [
+        "Score goals",
+        "scoring",
+        "score",
+        "put the ball in the net"
+      ]
+    }
+  },
+  "ip-shoot": {
+    "id": "ip-shoot",
+    "type": "subPrinciple",
+    "parentId": "ip-score-goals",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "בעיטה לשער",
+      "en": "Shoot"
+    },
+    "terms": {
+      "he": [
+        "בעיטה",
+        "לבעוט",
+        "בעיטה לשער",
+        "שוט",
+        "shoot"
+      ],
+      "en": [
+        "Shoot",
+        "shooting",
+        "have a shot",
+        "strike"
+      ]
+    }
+  },
+  "ip-finish": {
+    "id": "ip-finish",
+    "type": "subPrinciple",
+    "parentId": "ip-score-goals",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "סיום מול שער",
+      "en": "Finishing"
+    },
+    "terms": {
+      "he": [
+        "סיום",
+        "סיומת",
+        "גימור",
+        "פיניש",
+        "מול השוער",
+        "סיום מול שער"
+      ],
+      "en": [
+        "Finishing",
+        "finish",
+        "clinical finish",
+        "finish on goal"
+      ]
+    }
+  },
+  "outOfPossession": {
+    "id": "outOfPossession",
+    "type": "moment",
+    "parentId": null,
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "מחוץ להחזקה / בהגנה",
+      "en": "Out of possession"
+    },
+    "terms": {
+      "he": [
+        "מחוץ להחזקה / בהגנה",
+        "הגנה",
+        "בהגנה",
+        "הגנתי",
+        "בלי כדור",
+        "מחוץ להחזקה",
+        "כשאין לנו כדור",
+        "כשהיריב על הכדור",
+        "יסודות הגנה",
+        "יסודות ההגנה"
+      ],
+      "en": [
+        "Out of possession",
+        "defending",
+        "defence",
+        "defense",
+        "out-of-possession",
+        "when we don't have the ball",
+        "without the ball",
+        "defensive basics"
+      ]
+    }
+  },
+  "oop-protect-goal": {
+    "id": "oop-protect-goal",
+    "type": "principle",
+    "parentId": "outOfPossession",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "להגן על השער",
+      "en": "Protect the goal"
+    },
+    "terms": {
+      "he": [
+        "להגן על השער",
+        "הגנה על השער",
+        "לשמור על השער",
+        "לא לתת בעיטה"
+      ],
+      "en": [
+        "Protect the goal",
+        "protect your goal",
+        "deny the shot"
+      ]
+    }
+  },
+  "oop-steal-ball": {
+    "id": "oop-steal-ball",
+    "type": "principle",
+    "parentId": "outOfPossession",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "לחטוף את הכדור",
+      "en": "Steal the ball"
+    },
+    "terms": {
+      "he": [
+        "לחטוף את הכדור",
+        "לחטוף",
+        "חטיפה",
+        "לקחת את הכדור",
+        "לגנוב כדור",
+        "סטיל",
+        "tackle",
+        "תיקול"
+      ],
+      "en": [
+        "Steal the ball",
+        "win the ball",
+        "tackle",
+        "intercept"
+      ]
+    }
+  },
+  "oop-make-compact": {
+    "id": "oop-make-compact",
+    "type": "principle",
+    "parentId": "outOfPossession",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "להתכווץ / ליצור קומפקטיות",
+      "en": "Make it compact"
+    },
+    "terms": {
+      "he": [
+        "להתכווץ / ליצור קומפקטיות",
+        "להתכווץ",
+        "קומפקטי",
+        "לסגור מרווחים",
+        "להתקרב",
+        "מייק איט קומפקט"
+      ],
+      "en": [
+        "Make it compact",
+        "get compact",
+        "squeeze",
+        "close the gaps"
+      ]
+    }
+  },
+  "oop-keep-compact": {
+    "id": "oop-keep-compact",
+    "type": "principle",
+    "parentId": "outOfPossession",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "לשמור על קומפקטיות",
+      "en": "Keep it compact"
+    },
+    "terms": {
+      "he": [
+        "לשמור על קומפקטיות",
+        "לשמור קומפקטיות",
+        "להישאר קומפקטיים",
+        "לא להיפתח",
+        "לשמור מרווחים קטנים"
+      ],
+      "en": [
+        "Keep it compact",
+        "stay compact",
+        "remain compact"
+      ]
+    }
+  },
+  "oop-pressure-cover-balance": {
+    "id": "oop-pressure-cover-balance",
+    "type": "principle",
+    "parentId": "outOfPossession",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "לחץ, כיסוי ואיזון",
+      "en": "Pressure, cover, balance"
+    },
+    "terms": {
+      "he": [
+        "לחץ, כיסוי ואיזון",
+        "לחץ כיסוי איזון",
+        "פרשר קאבר בלנס",
+        "לחץ וכיסוי"
+      ],
+      "en": [
+        "Pressure, cover, balance",
+        "pressure cover balance",
+        "PCB"
+      ]
+    }
+  },
+  "oop-pressure": {
+    "id": "oop-pressure",
+    "type": "subPrinciple",
+    "parentId": "oop-pressure-cover-balance",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "לחץ",
+      "en": "Pressure / press"
+    },
+    "terms": {
+      "he": [
+        "לחץ / לחיצה",
+        "לחץ",
+        "לחיצה",
+        "לחיץ",
+        "ללחוץ",
+        "פרסינג",
+        "פרס",
+        "pressing",
+        "פרס גבוה",
+        "לחיצה גבוהה",
+        "פרס גבוהה"
+      ],
+      "en": [
+        "Pressure / press",
+        "press",
+        "pressing",
+        "pressure",
+        "high press",
+        "apply pressure",
+        "press the ball"
+      ]
+    }
+  },
+  "oop-cover": {
+    "id": "oop-cover",
+    "type": "subPrinciple",
+    "parentId": "oop-pressure-cover-balance",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "כיסוי",
+      "en": "Cover"
+    },
+    "terms": {
+      "he": [
+        "כיסוי",
+        "לכסות",
+        "קאבר",
+        "cover",
+        "שחקן מכסה"
+      ],
+      "en": [
+        "Cover",
+        "covering player",
+        "cover the presser"
+      ]
+    }
+  },
+  "oop-balance": {
+    "id": "oop-balance",
+    "type": "subPrinciple",
+    "parentId": "oop-pressure-cover-balance",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "איזון הגנתי",
+      "en": "Balance"
+    },
+    "terms": {
+      "he": [
+        "איזון",
+        "בלנס",
+        "איזון הגנתי",
+        "לא לאבד את הצד החלש"
+      ],
+      "en": [
+        "Balance",
+        "defensive balance",
+        "weak side balance"
+      ]
+    }
+  },
+  "oop-outnumber": {
+    "id": "oop-outnumber",
+    "type": "principle",
+    "parentId": "outOfPossession",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "עדיפות מספרית בהגנה",
+      "en": "Outnumber the opponent"
+    },
+    "terms": {
+      "he": [
+        "עדיפות מספרית בהגנה",
+        "עדיפות בהגנה",
+        "יותר שחקנים סביב הכדור",
+        "דאבל טים",
+        "שניים על אחד בהגנה"
+      ],
+      "en": [
+        "Outnumber the opponent",
+        "outnumber",
+        "double team",
+        "numbers around the ball"
+      ]
+    }
+  },
+  "oop-stay-involved": {
+    "id": "oop-stay-involved",
+    "type": "principle",
+    "parentId": "outOfPossession",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "להישאר מעורב",
+      "en": "Stay involved"
+    },
+    "terms": {
+      "he": [
+        "להישאר מעורב",
+        "לא לצאת מהמשחק",
+        "להמשיך לעבוד"
+      ],
+      "en": [
+        "Stay involved",
+        "don't switch off",
+        "stay in the game"
+      ]
+    }
+  },
+  "oop-mark": {
+    "id": "oop-mark",
+    "type": "principle",
+    "parentId": "outOfPossession",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "שמירה על שחקן או על אזור",
+      "en": "Mark the player / mark the area"
+    },
+    "terms": {
+      "he": [
+        "שמירה על שחקן או על אזור",
+        "שמירה",
+        "לשמור",
+        "מרקינג",
+        "מארקינג",
+        "marking"
+      ],
+      "en": [
+        "Mark the player / mark the area",
+        "mark",
+        "marking",
+        "pick up your player"
+      ]
+    }
+  },
+  "oop-mark-player": {
+    "id": "oop-mark-player",
+    "type": "subPrinciple",
+    "parentId": "oop-mark",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "שמירה אישית",
+      "en": "Mark the player"
+    },
+    "terms": {
+      "he": [
+        "שמירה אישית",
+        "אישית",
+        "לשמור אישית",
+        "מן טו מן",
+        "man to man"
+      ],
+      "en": [
+        "Mark the player",
+        "man marking",
+        "man-to-man",
+        "pick up a player"
+      ]
+    }
+  },
+  "oop-mark-area": {
+    "id": "oop-mark-area",
+    "type": "subPrinciple",
+    "parentId": "oop-mark",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "הגנה אזורית",
+      "en": "Mark the area / zonal defending"
+    },
+    "terms": {
+      "he": [
+        "הגנה אזורית",
+        "אזורית",
+        "שמירה אזורית",
+        "זונל",
+        "zonal",
+        "לשמור אזור"
+      ],
+      "en": [
+        "Mark the area / zonal defending",
+        "zonal defending",
+        "zonal",
+        "mark the area",
+        "zone marking"
+      ]
+    }
+  },
+  "oop-prevent-build-up": {
+    "id": "oop-prevent-build-up",
+    "type": "principle",
+    "parentId": "outOfPossession",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "למנוע מהיריב לבנות מהחצי שלו",
+      "en": "Prevent the opponent from building up in their own half"
+    },
+    "terms": {
+      "he": [
+        "למנוע מהיריב לבנות מהחצי שלו",
+        "למנוע בנייה",
+        "לא לתת להם לבנות",
+        "לחץ על הבנייה",
+        "לשבש בנייה"
+      ],
+      "en": [
+        "Prevent the opponent from building up in their own half",
+        "prevent the build-up",
+        "stop them playing out",
+        "disrupt the build-up"
+      ]
+    }
+  },
+  "oop-prevent-chances": {
+    "id": "oop-prevent-chances",
+    "type": "principle",
+    "parentId": "outOfPossession",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "למנוע יצירת מצבים בחצי שלנו",
+      "en": "Prevent the opponent from creating chances in our half"
+    },
+    "terms": {
+      "he": [
+        "למנוע יצירת מצבים בחצי שלנו",
+        "למנוע מצבים",
+        "לא לתת להם לייצר",
+        "לסגור את הרחבה"
+      ],
+      "en": [
+        "Prevent the opponent from creating chances in our half",
+        "prevent chances",
+        "deny chances",
+        "stop them creating"
+      ]
+    }
+  },
+  "oop-prevent-scoring": {
+    "id": "oop-prevent-scoring",
+    "type": "principle",
+    "parentId": "outOfPossession",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "למנוע מהיריב לכבוש",
+      "en": "Prevent the opponent from scoring"
+    },
+    "terms": {
+      "he": [
+        "למנוע מהיריב לכבוש",
+        "למנוע שער",
+        "לא לספוג",
+        "לחסום בעיטה",
+        "בלוק"
+      ],
+      "en": [
+        "Prevent the opponent from scoring",
+        "prevent scoring",
+        "don't concede",
+        "block the shot",
+        "last-ditch defending"
+      ]
+    }
+  },
+  "transitionAttackToDefence": {
+    "id": "transitionAttackToDefence",
+    "type": "moment",
+    "parentId": null,
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "מעבר מהתקפה להגנה",
+      "en": "Transition: attack to defence"
+    },
+    "terms": {
+      "he": [
+        "מעבר להגנה",
+        "מעבר שלילי",
+        "איבוד כדור",
+        "אחרי איבוד",
+        "כשמאבדים",
+        "טרנזישן להגנה",
+        "מעבר מהתקפה להגנה"
+      ],
+      "en": [
+        "Transition: attack to defence",
+        "transition to defence",
+        "transition to defense",
+        "attack to defence",
+        "attack to defense",
+        "negative transition",
+        "when we lose the ball",
+        "after turnover"
+      ]
+    }
+  },
+  "tad-defend-immediately": {
+    "id": "tad-defend-immediately",
+    "type": "principle",
+    "parentId": "transitionAttackToDefence",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "להגן מהר ככל האפשר",
+      "en": "Defend as quickly as possible"
+    },
+    "terms": {
+      "he": [
+        "להגן מהר ככל האפשר",
+        "להגן מיד",
+        "להגן מהר",
+        "ברגע האיבוד",
+        "לא לישון אחרי איבוד"
+      ],
+      "en": [
+        "Defend as quickly as possible",
+        "defend immediately",
+        "react on the loss"
+      ]
+    }
+  },
+  "tad-press-after-loss": {
+    "id": "tad-press-after-loss",
+    "type": "subPrinciple",
+    "parentId": "tad-defend-immediately",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "לחץ מיידי אחרי איבוד",
+      "en": "Press immediately after losing the ball"
+    },
+    "terms": {
+      "he": [
+        "לחיצה מיד אחרי איבוד",
+        "לחיצה אחרי איבוד",
+        "פרס אחרי איבוד",
+        "ללחוץ מיד"
+      ],
+      "en": [
+        "Press immediately after losing the ball",
+        "press after loss",
+        "immediate press"
+      ]
+    }
+  },
+  "tad-recover-shape": {
+    "id": "tad-recover-shape",
+    "type": "subPrinciple",
+    "parentId": "tad-defend-immediately",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "חזרה למבנה",
+      "en": "Recover shape"
+    },
+    "terms": {
+      "he": [
+        "חזרה למבנה",
+        "לחזור למבנה",
+        "לחזור לקווים",
+        "רכורי",
+        "לשחזר מבנה"
+      ],
+      "en": [
+        "Recover shape",
+        "get back in shape",
+        "recovery run",
+        "drop into shape"
+      ]
+    }
+  },
+  "tad-delay": {
+    "id": "tad-delay",
+    "type": "subPrinciple",
+    "parentId": "tad-defend-immediately",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "האטה / השהיה של ההתקפה",
+      "en": "Delay the counter"
+    },
+    "terms": {
+      "he": [
+        "האטה / השהיה של ההתקפה",
+        "להשהות",
+        "לעכב",
+        "דיליי",
+        "לא לתת להם לרוץ קדימה"
+      ],
+      "en": [
+        "Delay the counter",
+        "delay",
+        "delay the attack",
+        "slow them down"
+      ]
+    }
+  },
+  "transitionDefenceToAttack": {
+    "id": "transitionDefenceToAttack",
+    "type": "moment",
+    "parentId": null,
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "מעבר מהגנה להתקפה",
+      "en": "Transition: defence to attack"
+    },
+    "terms": {
+      "he": [
+        "מעבר להתקפה",
+        "מעבר חיובי",
+        "אחרי חטיפה",
+        "כשחוטפים",
+        "ריגעין",
+        "טרנזישן להתקפה",
+        "מעבר מהגנה להתקפה"
+      ],
+      "en": [
+        "Transition: defence to attack",
+        "transition to attack",
+        "defence to attack",
+        "defense to attack",
+        "positive transition",
+        "when we win the ball",
+        "on the regain"
+      ]
+    }
+  },
+  "tda-attack-quickly": {
+    "id": "tda-attack-quickly",
+    "type": "principle",
+    "parentId": "transitionDefenceToAttack",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "לעלות מהר קדימה אחרי החזרת הכדור",
+      "en": "Attack quickly after regaining the ball"
+    },
+    "terms": {
+      "he": [
+        "לעלות מהר קדימה אחרי החזרת הכדור",
+        "לעלות מהר",
+        "להתקפה מהירה",
+        "לנצל את הרגע"
+      ],
+      "en": [
+        "Attack quickly after regaining the ball",
+        "attack quickly",
+        "break forward",
+        "go early after the regain"
+      ]
+    }
+  },
+  "tda-counter-attack": {
+    "id": "tda-counter-attack",
+    "type": "subPrinciple",
+    "parentId": "tda-attack-quickly",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "התקפת נגד",
+      "en": "Counter-attack"
+    },
+    "terms": {
+      "he": [
+        "התקפת נגד",
+        "התקפתנגד",
+        "קאונטר",
+        "counter",
+        "קונטרה",
+        "קאונטר אטאק",
+        "לצאת להתקפת נגד"
+      ],
+      "en": [
+        "Counter-attack",
+        "counter attack",
+        "counterattack",
+        "counter",
+        "break"
+      ]
+    }
+  },
+  "tda-secure-ball": {
+    "id": "tda-secure-ball",
+    "type": "subPrinciple",
+    "parentId": "tda-attack-quickly",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "אבטחת הכדור אחרי החטיפה",
+      "en": "Secure the ball on the regain"
+    },
+    "terms": {
+      "he": [
+        "אבטחת הכדור אחרי החטיפה",
+        "לאבטח את הכדור",
+        "לשמור על הכדור אחרי חטיפה",
+        "מסירה ראשונה בטוחה"
+      ],
+      "en": [
+        "Secure the ball on the regain",
+        "secure the ball",
+        "keep the ball after winning it",
+        "first pass after regain"
+      ]
+    }
+  },
+  "tda-play-forward-on-regain": {
+    "id": "tda-play-forward-on-regain",
+    "type": "subPrinciple",
+    "parentId": "tda-attack-quickly",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "לשחק קדימה אחרי החטיפה",
+      "en": "Play forward on the regain"
+    },
+    "terms": {
+      "he": [
+        "לשחק קדימה אחרי החטיפה",
+        "לשחק קדימה אחרי חטיפה",
+        "מסירה קדימה בריגעין",
+        "לאחר החטיפה קדימה"
+      ],
+      "en": [
+        "Play forward on the regain",
+        "forward pass after winning it",
+        "break the lines on regain"
+      ]
+    }
+  },
+  "setPieces": {
+    "id": "setPieces",
+    "type": "moment",
+    "parentId": null,
+    "mapsToMoment": "setPieces",
+    "label": {
+      "he": "מצבים נייחים",
+      "en": "Set pieces"
+    },
+    "terms": {
+      "he": [
+        "מצבים נייחים",
+        "מצב נייח",
+        "כדורים נייחים",
+        "סט פיס",
+        "סט פיסס",
+        "set piece",
+        "כדור מת",
+        "מהמצבים"
+      ],
+      "en": [
+        "Set pieces",
+        "set-pieces",
+        "set plays",
+        "dead balls",
+        "restarts"
+      ]
+    }
+  },
+  "sp-corners": {
+    "id": "sp-corners",
+    "type": "principle",
+    "parentId": "setPieces",
+    "mapsToMoment": "setPieces",
+    "label": {
+      "he": "קרנות",
+      "en": "Corners"
+    },
+    "terms": {
+      "he": [
+        "קרן",
+        "קרנות",
+        "קורנר",
+        "corner",
+        "בעיטת קרן"
+      ],
+      "en": [
+        "Corners",
+        "corner",
+        "corner kick"
+      ]
+    }
+  },
+  "sp-corner-attack": {
+    "id": "sp-corner-attack",
+    "type": "subPrinciple",
+    "parentId": "sp-corners",
+    "mapsToMoment": "setPieces",
+    "label": {
+      "he": "קרן בהתקפה",
+      "en": "Attacking corner"
+    },
+    "terms": {
+      "he": [
+        "קרן בהתקפה",
+        "קרן התקפית",
+        "לכבוש מקרן"
+      ],
+      "en": [
+        "Attacking corner",
+        "offensive corner",
+        "corner routine"
+      ]
+    }
+  },
+  "sp-corner-defend": {
+    "id": "sp-corner-defend",
+    "type": "subPrinciple",
+    "parentId": "sp-corners",
+    "mapsToMoment": "setPieces",
+    "label": {
+      "he": "קרן בהגנה",
+      "en": "Defending corner"
+    },
+    "terms": {
+      "he": [
+        "קרן בהגנה",
+        "להגן על קרן",
+        "קרן הגנתית"
+      ],
+      "en": [
+        "Defending corner",
+        "defending corners",
+        "defensive corner"
+      ]
+    }
+  },
+  "sp-free-kicks": {
+    "id": "sp-free-kicks",
+    "type": "principle",
+    "parentId": "setPieces",
+    "mapsToMoment": "setPieces",
+    "label": {
+      "he": "בעיטות חופשיות",
+      "en": "Free kicks"
+    },
+    "terms": {
+      "he": [
+        "חופשית",
+        "בעיטה חופשית",
+        "בעיטות חופשיות",
+        "פרי קיק",
+        "free kick"
+      ],
+      "en": [
+        "Free kicks",
+        "free kick",
+        "free-kick"
+      ]
+    }
+  },
+  "sp-fk-direct": {
+    "id": "sp-fk-direct",
+    "type": "subPrinciple",
+    "parentId": "sp-free-kicks",
+    "mapsToMoment": "setPieces",
+    "label": {
+      "he": "חופשית ישירה",
+      "en": "Direct free kick"
+    },
+    "terms": {
+      "he": [
+        "חופשית ישירה",
+        "ישירה לשער"
+      ],
+      "en": [
+        "Direct free kick",
+        "direct FK",
+        "shot from a free kick"
+      ]
+    }
+  },
+  "sp-fk-indirect": {
+    "id": "sp-fk-indirect",
+    "type": "subPrinciple",
+    "parentId": "sp-free-kicks",
+    "mapsToMoment": "setPieces",
+    "label": {
+      "he": "חופשית עקיפה",
+      "en": "Indirect free kick"
+    },
+    "terms": {
+      "he": [
+        "חופשית עקיפה",
+        "עקיפה"
+      ],
+      "en": [
+        "Indirect free kick",
+        "indirect FK"
+      ]
+    }
+  },
+  "sp-throw-ins": {
+    "id": "sp-throw-ins",
+    "type": "principle",
+    "parentId": "setPieces",
+    "mapsToMoment": "setPieces",
+    "label": {
+      "he": "הוצאות חוץ (זריקות חוץ)",
+      "en": "Throw-ins"
+    },
+    "terms": {
+      "he": [
+        "הוצאות חוץ (זרקות)",
+        "הוצאת חוץ",
+        "הוצאות חוץ",
+        "זרקה",
+        "ת'רו אין",
+        "דרואין",
+        "throw in"
+      ],
+      "en": [
+        "Throw-ins",
+        "throw-in",
+        "throw in"
+      ]
+    }
+  },
+  "sp-pass-dribble-in": {
+    "id": "sp-pass-dribble-in",
+    "type": "subPrinciple",
+    "parentId": "sp-throw-ins",
+    "mapsToMoment": "setPieces",
+    "label": {
+      "he": "מסירה פנימה או כדרור פנימה במקום זריקת חוץ",
+      "en": "Pass-in / dribble-in (younger formats)"
+    },
+    "terms": {
+      "he": [
+        "מסירה פנימה או כדרור פנימה במקום זרקה",
+        "מסירה פנימה",
+        "כדרור פנימה",
+        "פאס אין",
+        "דריבל אין",
+        "בלי זרקה"
+      ],
+      "en": [
+        "Pass-in / dribble-in (younger formats)",
+        "pass-in",
+        "dribble-in",
+        "pass or dribble in",
+        "uncontested restart"
+      ]
+    }
+  },
+  "sp-goal-kicks": {
+    "id": "sp-goal-kicks",
+    "type": "principle",
+    "parentId": "setPieces",
+    "mapsToMoment": "setPieces",
+    "label": {
+      "he": "בעיטות שער / מסירת שוער",
+      "en": "Goal kicks / goalkeeper distribution"
+    },
+    "terms": {
+      "he": [
+        "בעיטות שער / מסירת שוער",
+        "בעיטת שער",
+        "הוצאת שוער",
+        "גוול קיק",
+        "מסירת שוער",
+        "השוער מוציא"
+      ],
+      "en": [
+        "Goal kicks / goalkeeper distribution",
+        "goal kick",
+        "goal-kick",
+        "goalkeeper distribution",
+        "from the keeper"
+      ]
+    }
+  },
+  "age-U9-U10": {
+    "id": "age-U9-U10",
+    "type": "ageBand",
+    "terms": {
+      "he": [
+        "U9",
+        "U10",
+        "עד גיל 9",
+        "עד גיל 10",
+        "בני 9",
+        "בני 10",
+        "ילדים צעירים"
+      ],
+      "en": [
+        "U9",
+        "U10",
+        "under 9",
+        "under 10",
+        "under-9",
+        "under-10",
+        "nines",
+        "tens"
+      ]
+    },
+    "mapsToAgeBand": "U9-U10"
+  },
+  "age-U11-U12": {
+    "id": "age-U11-U12",
+    "type": "ageBand",
+    "terms": {
+      "he": [
+        "U11",
+        "U12",
+        "עד גיל 11",
+        "עד גיל 12",
+        "בני 11",
+        "בני 12"
+      ],
+      "en": [
+        "U11",
+        "U12",
+        "under 11",
+        "under 12",
+        "under-11",
+        "under-12"
+      ]
+    },
+    "mapsToAgeBand": "U11-U12"
+  },
+  "age-U13": {
+    "id": "age-U13",
+    "type": "ageBand",
+    "terms": {
+      "he": [
+        "U13",
+        "עד גיל 13",
+        "בני 13",
+        "גיל 13"
+      ],
+      "en": [
+        "U13",
+        "under 13",
+        "under-13",
+        "thirteens"
+      ]
+    },
+    "mapsToAgeBand": "U13",
+    "note": "Full 11v11 training allowed from this age (product decision, Oran; IFA ילדים ב', born 2014). Size 4 ball. 9v9 and phase-of-play remain available in training."
+  },
+  "age-U14": {
+    "id": "age-U14",
+    "type": "ageBand",
+    "terms": {
+      "he": [
+        "U14",
+        "עד גיל 14",
+        "בני 14",
+        "גיל 14"
+      ],
+      "en": [
+        "U14",
+        "under 14",
+        "under-14",
+        "fourteens"
+      ]
+    },
+    "mapsToAgeBand": "U14",
+    "note": "11v11 training already allowed from U13; at U14 the ball becomes size 5 (IFAB/FA fallback)."
+  },
+  "age-U13-U14": {
+    "id": "age-U13-U14",
+    "type": "ageBand",
+    "terms": {
+      "he": [
+        "U13-U14",
+        "עד גיל 13–14"
+      ],
+      "en": [
+        "U13-U14",
+        "under 13 to 14"
+      ]
+    },
+    "mapsToAgeBand": "U13-U14",
+    "note": "Grouping only; both ages allow 11v11 training. Split by ball size: U13 = 4 (IFA), U14 = 5 (fallback)."
+  },
+  "age-U15-U16": {
+    "id": "age-U15-U16",
+    "type": "ageBand",
+    "terms": {
+      "he": [
+        "U15",
+        "U16",
+        "עד גיל 15",
+        "עד גיל 16",
+        "בני 15",
+        "בני 16"
+      ],
+      "en": [
+        "U15",
+        "U16",
+        "under 15",
+        "under 16"
+      ]
+    },
+    "mapsToAgeBand": "U15-U16"
+  },
+  "age-U17-U19": {
+    "id": "age-U17-U19",
+    "type": "ageBand",
+    "terms": {
+      "he": [
+        "U17",
+        "U18",
+        "U19",
+        "עד גיל 19",
+        "ג'וניורים",
+        "ג'וניור"
+      ],
+      "en": [
+        "U17",
+        "U18",
+        "U19",
+        "under 17",
+        "under 19",
+        "youth",
+        "juniors",
+        "junior"
+      ]
+    },
+    "mapsToAgeBand": "U17-U19"
+  },
+  "age-senior": {
+    "id": "age-senior",
+    "type": "ageBand",
+    "terms": {
+      "he": [
+        "בוגרים",
+        "בוגר",
+        "הבוגרים",
+        "קבוצת בוגרים",
+        "סניור",
+        "סניורים",
+        "מבוגרים",
+        "ליגת בוגרים"
+      ],
+      "en": [
+        "senior",
+        "seniors",
+        "adults",
+        "adult",
+        "open age",
+        "first team"
+      ]
+    },
+    "mapsToAgeBand": "senior"
+  },
+  "age-word-yeladim": {
+    "id": "age-word-yeladim",
+    "type": "ageWord",
+    "terms": {
+      "he": [
+        "ילדים",
+        "הילדים",
+        "קבוצת ילדים",
+        "ליגת ילדים"
+      ],
+      "en": [
+        "kids",
+        "children"
+      ]
+    },
+    "mapsToAgeBand": null,
+    "mapsToAgeBandNote": "IFA ילדים covers several younger layers (א/ב/ג and טרום)."
+  },
+  "age-word-nearim": {
+    "id": "age-word-nearim",
+    "type": "ageWord",
+    "terms": {
+      "he": [
+        "נערים",
+        "הנערים",
+        "נער",
+        "קבוצת נערים"
+      ],
+      "en": [
+        "nearim"
+      ]
+    },
+    "mapsToAgeBand": null
+  },
+  "ifa-yeladim-alef": {
+    "id": "ifa-yeladim-alef",
+    "type": "age-ifa",
+    "terms": {
+      "he": [
+        "ילדים א",
+        "ילדים א'",
+        "ילדים אלף"
+      ],
+      "en": [
+        "ילדים א'"
+      ]
+    },
+    "ifaName": "ילדים א'",
+    "mapsToAgeBand": null
+  },
+  "ifa-yeladim-bet": {
+    "id": "ifa-yeladim-bet",
+    "type": "age-ifa",
+    "terms": {
+      "he": [
+        "ילדים ב",
+        "ילדים ב'"
+      ],
+      "en": [
+        "ילדים ב'"
+      ]
+    },
+    "ifaName": "ילדים ב'",
+    "mapsToAgeBand": null
+  },
+  "ifa-yeladim-gimel": {
+    "id": "ifa-yeladim-gimel",
+    "type": "age-ifa",
+    "terms": {
+      "he": [
+        "ילדים ג",
+        "ילדים ג'"
+      ],
+      "en": [
+        "ילדים ג'"
+      ]
+    },
+    "ifaName": "ילדים ג'",
+    "mapsToAgeBand": null
+  },
+  "ifa-trom-alef": {
+    "id": "ifa-trom-alef",
+    "type": "age-ifa",
+    "terms": {
+      "he": [
+        "טרום א",
+        "טרום א'",
+        "ילדים טרום א",
+        "טרום ליגה א"
+      ],
+      "en": [
+        "ילדים טרום א'"
+      ]
+    },
+    "ifaName": "ילדים טרום א'",
+    "mapsToAgeBand": null
+  },
+  "ifa-trom-bet": {
+    "id": "ifa-trom-bet",
+    "type": "age-ifa",
+    "terms": {
+      "he": [
+        "טרום ב",
+        "טרום ב'",
+        "ילדים טרום ב"
+      ],
+      "en": [
+        "ילדים טרום ב'"
+      ]
+    },
+    "ifaName": "ילדים טרום ב'",
+    "mapsToAgeBand": null
+  },
+  "ifa-trom-gimel": {
+    "id": "ifa-trom-gimel",
+    "type": "age-ifa",
+    "terms": {
+      "he": [
+        "טרום ג",
+        "טרום ג'",
+        "ילדים טרום ג"
+      ],
+      "en": [
+        "ילדים טרום ג'"
+      ]
+    },
+    "ifaName": "ילדים טרום ג'",
+    "mapsToAgeBand": null
+  },
+  "ifa-nearim-alef": {
+    "id": "ifa-nearim-alef",
+    "type": "age-ifa",
+    "terms": {
+      "he": [
+        "נערים א",
+        "נערים א'"
+      ],
+      "en": [
+        "נערים א'"
+      ]
+    },
+    "ifaName": "נערים א'",
+    "mapsToAgeBand": null
+  },
+  "ifa-nearim-bet": {
+    "id": "ifa-nearim-bet",
+    "type": "age-ifa",
+    "terms": {
+      "he": [
+        "נערים ב",
+        "נערים ב'"
+      ],
+      "en": [
+        "נערים ב'"
+      ]
+    },
+    "ifaName": "נערים ב'",
+    "mapsToAgeBand": null
+  },
+  "ifa-nearim-gimel": {
+    "id": "ifa-nearim-gimel",
+    "type": "age-ifa",
+    "terms": {
+      "he": [
+        "נערים ג",
+        "נערים ג'"
+      ],
+      "en": [
+        "נערים ג'"
+      ]
+    },
+    "ifaName": "נערים ג'",
+    "mapsToAgeBand": null
+  },
+  "ifa-noar": {
+    "id": "ifa-noar",
+    "type": "age-ifa",
+    "terms": {
+      "he": [
+        "נוער",
+        "הנוער",
+        "ליגת נוער",
+        "קבוצת נוער",
+        "נוער על"
+      ],
+      "en": [
+        "noar",
+        "youth league (Israel)"
+      ]
+    },
+    "ifaName": "נוער",
+    "mapsToAgeBand": "U17-U19"
+  },
+  "level-beginner": {
+    "id": "level-beginner",
+    "type": "level",
+    "terms": {
+      "he": [
+        "מתחילים",
+        "מתחיל",
+        "בסיס",
+        "יסודות",
+        "חובבנים",
+        "גראסרוטס",
+        "רמה נמוכה"
+      ],
+      "en": [
+        "beginner",
+        "beginners",
+        "grassroots",
+        "novice",
+        "basic",
+        "fundamentals"
+      ]
+    },
+    "mapsToLevel": "beginner"
+  },
+  "level-intermediate": {
+    "id": "level-intermediate",
+    "type": "level",
+    "terms": {
+      "he": [
+        "בינוני",
+        "בינונית",
+        "רמה בינונית",
+        "ממשיכים"
+      ],
+      "en": [
+        "intermediate",
+        "medium",
+        "club level"
+      ]
+    },
+    "mapsToLevel": "intermediate"
+  },
+  "level-advanced": {
+    "id": "level-advanced",
+    "type": "level",
+    "terms": {
+      "he": [
+        "מתקדמים",
+        "מתקדם",
+        "אקדמיה",
+        "מחלקת נוער",
+        "עילית",
+        "רמה גבוהה"
+      ],
+      "en": [
+        "advanced",
+        "academy",
+        "elite youth",
+        "high level"
+      ]
+    },
+    "mapsToLevel": "advanced"
+  },
+  "format-ptp": {
+    "id": "format-ptp",
+    "type": "format",
+    "terms": {
+      "he": [
+        "PTP",
+        "פי טי פי",
+        "משחק אימון משחק",
+        "משחק–אימון–משחק",
+        "משחק-אימון-משחק",
+        "פליי טריין פליי",
+        "פליי-טריין-פליי",
+        "משחק תרגול משחק",
+        "משחק–תרגול–משחק",
+        "משחק-תרגול-משחק",
+        "פליי פרקטיס פליי",
+        "PPP",
+        "שלם חלק שלם",
+        "שלם–חלק–שלם",
+        "חוט השדרה"
+      ],
+      "en": [
+        "PTP",
+        "play train play",
+        "play-train-play",
+        "Play–Train–Play",
+        "play practice play",
+        "play-practice-play",
+        "Play–Practice–Play",
+        "PPP",
+        "whole-part-whole",
+        "whole part whole",
+        "WPW"
+      ]
+    },
+    "mapsToFormat": "ptp"
+  },
+  "format-11v11": {
+    "id": "format-11v11",
+    "type": "format",
+    "terms": {
+      "he": [
+        "11 נגד 11",
+        "11 על 11",
+        "11v11",
+        "11x11",
+        "11vs11",
+        "מגרש מלא",
+        "משחק מלא"
+      ],
+      "en": [
+        "11v11",
+        "11 v 11",
+        "11 vs 11",
+        "eleven a side",
+        "11-a-side",
+        "full-sided"
+      ]
+    },
+    "mapsToFormat": "eleven-v-eleven",
+    "note": "Rejected by validation for players aged 12 or under (full11v11MinAge = 13)."
+  },
+  "format-ssg": {
+    "id": "format-ssg",
+    "type": "format",
+    "terms": {
+      "he": [
+        "משחק מוקטן",
+        "משחקים מוקטנים",
+        "משחק קטן",
+        "SSG"
+      ],
+      "en": [
+        "small sided",
+        "small-sided",
+        "SSG"
+      ]
+    },
+    "mapsToFormat": "ssg"
+  },
+  "format-5v5": {
+    "id": "format-5v5",
+    "type": "format",
+    "terms": {
+      "he": [
+        "5 נגד 5",
+        "5 על 5",
+        "5v5",
+        "5x5",
+        "חמש נגד חמש"
+      ],
+      "en": [
+        "5v5",
+        "5 v 5",
+        "five a side",
+        "5-a-side"
+      ]
+    },
+    "mapsToFormat": "5v5"
+  },
+  "format-7v7": {
+    "id": "format-7v7",
+    "type": "format",
+    "terms": {
+      "he": [
+        "7 נגד 7",
+        "7 על 7",
+        "7v7",
+        "7x7",
+        "שבע נגד שבע"
+      ],
+      "en": [
+        "7v7",
+        "7 v 7",
+        "seven a side",
+        "7-a-side"
+      ]
+    },
+    "mapsToFormat": "7v7"
+  },
+  "format-9v9": {
+    "id": "format-9v9",
+    "type": "format",
+    "terms": {
+      "he": [
+        "9 נגד 9",
+        "9 על 9",
+        "9v9",
+        "9x9",
+        "תשע נגד תשע"
+      ],
+      "en": [
+        "9v9",
+        "9 v 9",
+        "nine a side",
+        "9-a-side"
+      ]
+    },
+    "mapsToFormat": "9v9"
+  },
+  "tad-immediate-counterpress": {
+    "id": "tad-immediate-counterpress",
+    "type": "principle",
+    "parentId": "transitionAttackToDefence",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "לחץ מיידי אחרי איבוד",
+      "en": "Immediate counter-press"
+    },
+    "terms": {
+      "he": [
+        "לחיצה מיידית אחרי איבוד (קאונטר-פרס)",
+        "קאונטר פרס",
+        "קאונטר-פרס",
+        "counterpress",
+        "גגנפרס",
+        "gegenpress",
+        "לחיצה מיידית",
+        "פרס מיידי אחרי איבוד"
+      ],
+      "en": [
+        "Immediate counter-press",
+        "counter-press",
+        "counterpress",
+        "gegenpress",
+        "gegenpressing",
+        "press immediately"
+      ]
+    }
+  },
+  "tad-nearest-player-presses": {
+    "id": "tad-nearest-player-presses",
+    "type": "subPrinciple",
+    "parentId": "tad-immediate-counterpress",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "השחקן הקרוב ביותר לוחץ מיד על נושא הכדור",
+      "en": "Nearest player presses the ball carrier immediately"
+    },
+    "terms": {
+      "he": [
+        "השחקן הקרוב ביותר לוחץ מיד על נושא הכדור",
+        "הקרוב לוחץ",
+        "השחקן הקרוב לוחץ מיד",
+        "לחיצה של הקרוב ביותר"
+      ],
+      "en": [
+        "Nearest player presses the ball carrier immediately",
+        "nearest player presses",
+        "closest player presses",
+        "press the ball carrier immediately"
+      ]
+    }
+  },
+  "tad-close-space-options": {
+    "id": "tad-close-space-options",
+    "type": "subPrinciple",
+    "parentId": "tad-immediate-counterpress",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "לסגור מרחב ואפשרויות מסירה",
+      "en": "Close space and passing options"
+    },
+    "terms": {
+      "he": [
+        "לסגור מרחב ואפשרויות מסירה",
+        "לסגור מרחב",
+        "לסגור אפשרויות",
+        "להקטין את המגרש אחרי איבוד"
+      ],
+      "en": [
+        "Close space and passing options",
+        "close space",
+        "close passing options",
+        "make the pitch small after the loss"
+      ]
+    }
+  },
+  "tad-overnumber-on-loss": {
+    "id": "tad-overnumber-on-loss",
+    "type": "subPrinciple",
+    "parentId": "tad-immediate-counterpress",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "עדיפות מספרית סביב הכדור אחרי האיבוד",
+      "en": "Create a numerical advantage around the ball after the loss"
+    },
+    "terms": {
+      "he": [
+        "עדיפות מספרית סביב הכדור אחרי האיבוד",
+        "עודף מספרי אחרי איבוד",
+        "להכפיל סביב הכדור",
+        "דאבל אחרי איבוד"
+      ],
+      "en": [
+        "Create a numerical advantage around the ball after the loss",
+        "overload on the loss",
+        "numbers around the ball after turnover"
+      ]
+    }
+  },
+  "tad-force-poor-clearance": {
+    "id": "tad-force-poor-clearance",
+    "type": "subPrinciple",
+    "parentId": "tad-immediate-counterpress",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "לאלץ מסירה גרועה או בעיטה לביטחון",
+      "en": "Force a poor pass or a safety-first clearance"
+    },
+    "terms": {
+      "he": [
+        "לאלץ מסירה גרועה או בעיטה לביטחון",
+        "לאלץ בעיטה ארוכה",
+        "לאלץ מסירה גרועה",
+        "לכפות כדור החוצה"
+      ],
+      "en": [
+        "Force a poor pass or a safety-first clearance",
+        "force a clearance",
+        "force a poor pass",
+        "safety-first clearance"
+      ]
+    }
+  },
+  "tad-recover-or-delay": {
+    "id": "tad-recover-or-delay",
+    "type": "principle",
+    "parentId": "transitionAttackToDefence",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "חזרה למבנה או השהיה",
+      "en": "Recover into shape or delay"
+    },
+    "terms": {
+      "he": [
+        "חזרה למבנה או השהיה",
+        "לחזור או להשהות",
+        "דיליי במקום לחיצה"
+      ],
+      "en": [
+        "Recover into shape or delay",
+        "recover or delay",
+        "recover into shape",
+        "delay instead of pressing"
+      ]
+    }
+  },
+  "tad-recovery-runs": {
+    "id": "tad-recovery-runs",
+    "type": "subPrinciple",
+    "parentId": "tad-recover-or-delay",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "ריצות חזרה מהירות",
+      "en": "Immediate recovery runs"
+    },
+    "terms": {
+      "he": [
+        "ריצות חזרה מהירות",
+        "ריצת חזרה",
+        "ריצות חזרה",
+        "לספרינט אחורה"
+      ],
+      "en": [
+        "Immediate recovery runs",
+        "recovery runs",
+        "recovery sprint",
+        "sprint back"
+      ]
+    }
+  },
+  "tad-form-compact-block": {
+    "id": "tad-form-compact-block",
+    "type": "subPrinciple",
+    "parentId": "tad-recover-or-delay",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "לחזור לבלוק קומפקטי",
+      "en": "Recover into a compact defensive block"
+    },
+    "terms": {
+      "he": [
+        "לחזור לבלוק קומפקטי",
+        "בלוק קומפקטי",
+        "לחזור לבלוק",
+        "להתכנס לבלוק"
+      ],
+      "en": [
+        "Recover into a compact defensive block",
+        "compact block",
+        "recover into a block",
+        "defensive block"
+      ]
+    }
+  },
+  "tad-deny-space-behind": {
+    "id": "tad-deny-space-behind",
+    "type": "subPrinciple",
+    "parentId": "tad-recover-or-delay",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "לשלול מרחב מאחורי הקו",
+      "en": "Deny the space in behind"
+    },
+    "terms": {
+      "he": [
+        "לשלול מרחב מאחורי הקו",
+        "לשלול עומק",
+        "לא לתת מאחור",
+        "לסגור את הגב"
+      ],
+      "en": [
+        "Deny the space in behind",
+        "deny space in behind",
+        "protect the space behind"
+      ]
+    }
+  },
+  "tad-force-play-wide": {
+    "id": "tad-force-play-wide",
+    "type": "subPrinciple",
+    "parentId": "tad-recover-or-delay",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "לדחוק את היריב החוצה לצדדים",
+      "en": "Force the opponent to play wide"
+    },
+    "terms": {
+      "he": [
+        "לדחוק את היריב החוצה לצדדים",
+        "לדחוק החוצה",
+        "להוציא לצדדים",
+        "לא לתת דרך המרכז"
+      ],
+      "en": [
+        "Force the opponent to play wide",
+        "force play wide",
+        "show them outside",
+        "keep them wide"
+      ]
+    }
+  },
+  "tad-protect-centre": {
+    "id": "tad-protect-centre",
+    "type": "subPrinciple",
+    "parentId": "tad-recover-or-delay",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "להגן על המרכז",
+      "en": "Protect central areas"
+    },
+    "terms": {
+      "he": [
+        "להגן על המרכז",
+        "לסגור את הציר",
+        "לא לתת פנים"
+      ],
+      "en": [
+        "Protect central areas",
+        "protect the centre"
+      ]
+    }
+  },
+  "tad-rest-defence": {
+    "id": "tad-rest-defence",
+    "type": "principle",
+    "parentId": "transitionAttackToDefence",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "rest defence (מבנה מאחורי הכדור תוך כדי החזקה)",
+      "en": "Rest defence"
+    },
+    "terms": {
+      "he": [
+        "הגנת מנוחה (מבנה מאחורי הכדור תוך כדי החזקה)",
+        "הגנת מנוחה",
+        "רסט דיפנס",
+        "rest defence",
+        "הגנה בזמן החזקה"
+      ],
+      "en": [
+        "Rest defence",
+        "rest defense",
+        "rest-defence",
+        "defensive structure behind the ball"
+      ]
+    }
+  },
+  "tad-structure-behind-ball": {
+    "id": "tad-structure-behind-ball",
+    "type": "subPrinciple",
+    "parentId": "tad-rest-defence",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "לשמור מבנה מאחורי הכדור בזמן החזקה",
+      "en": "Keep a defensive structure behind the ball while attacking"
+    },
+    "terms": {
+      "he": [
+        "לשמור מבנה מאחורי הכדור בזמן החזקה",
+        "מבנה מאחורי הכדור",
+        "לא להתרוקן מאחור",
+        "מי נשאר מאחור"
+      ],
+      "en": [
+        "Keep a defensive structure behind the ball while attacking",
+        "structure behind the ball",
+        "don't empty the back"
+      ]
+    }
+  },
+  "tad-occupy-rest-spaces": {
+    "id": "tad-occupy-rest-spaces",
+    "type": "subPrinciple",
+    "parentId": "tad-rest-defence",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "לתפוס את האזורים שמאחורי ההתקפה",
+      "en": "Occupy the spaces behind the attack"
+    },
+    "terms": {
+      "he": [
+        "לתפוס את האזורים שמאחורי ההתקפה",
+        "לתפוס אזורים מאחורי ההתקפה",
+        "מילוי המרווחים מאחור"
+      ],
+      "en": [
+        "Occupy the spaces behind the attack",
+        "occupy spaces behind the attack"
+      ]
+    }
+  },
+  "tad-platform-to-counterpress": {
+    "id": "tad-platform-to-counterpress",
+    "type": "subPrinciple",
+    "parentId": "tad-rest-defence",
+    "mapsToMoment": "transitionAttackToDefence",
+    "label": {
+      "he": "לבנות בסיס שמאפשר לחץ מיידי אחרי איבוד",
+      "en": "Build a platform for an effective counter-press"
+    },
+    "terms": {
+      "he": [
+        "לבנות בסיס שמאפשר לחיצה מיידית אחרי איבוד",
+        "בסיס ללחיצה",
+        "פלטפורמה לקאונטר פרס"
+      ],
+      "en": [
+        "Build a platform for an effective counter-press",
+        "platform to counter-press"
+      ]
+    }
+  },
+  "tda-play-forward-fast": {
+    "id": "tda-play-forward-fast",
+    "type": "principle",
+    "parentId": "transitionDefenceToAttack",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "לשחק קדימה מהר אחרי החזרת הכדור",
+      "en": "Play forward quickly after the regain"
+    },
+    "terms": {
+      "he": [
+        "לשחק קדימה מהר אחרי החזרת הכדור",
+        "לשחק קדימה מהר",
+        "קדימה מהר אחרי חטיפה"
+      ],
+      "en": [
+        "Play forward quickly after the regain",
+        "play forward quickly",
+        "play forward fast",
+        "go forward immediately"
+      ]
+    }
+  },
+  "tda-look-play-run-forward": {
+    "id": "tda-look-play-run-forward",
+    "type": "subPrinciple",
+    "parentId": "tda-play-forward-fast",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "להסתכל קדימה, למסור קדימה ולרוץ קדימה",
+      "en": "Look forward, play forward and run forward"
+    },
+    "terms": {
+      "he": [
+        "להסתכל קדימה, למסור קדימה ולרוץ קדימה",
+        "להסתכל קדימה",
+        "למסור קדימה ולרוץ קדימה"
+      ],
+      "en": [
+        "Look forward, play forward and run forward",
+        "look forward play forward run forward"
+      ]
+    }
+  },
+  "tda-few-touches-forward": {
+    "id": "tda-few-touches-forward",
+    "type": "subPrinciple",
+    "parentId": "tda-play-forward-fast",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "מעט מגעים כדי להתקדם קדימה",
+      "en": "Take as few touches as possible to play forward"
+    },
+    "terms": {
+      "he": [
+        "מעט מגעים כדי להתקדם קדימה",
+        "מעט מגעים קדימה",
+        "מגעים מינימליים"
+      ],
+      "en": [
+        "Take as few touches as possible to play forward",
+        "few touches",
+        "minimal touches"
+      ]
+    }
+  },
+  "tda-positive-first-touch": {
+    "id": "tda-positive-first-touch",
+    "type": "subPrinciple",
+    "parentId": "tda-play-forward-fast",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "מגע ראשון חיובי לכיוון השער",
+      "en": "Positive first touch towards the opponents’ goal"
+    },
+    "terms": {
+      "he": [
+        "מגע ראשון חיובי לכיוון השער",
+        "מגע ראשון קדימה",
+        "טאץ' חיובי"
+      ],
+      "en": [
+        "Positive first touch towards the opponents’ goal",
+        "positive first touch",
+        "first touch towards goal"
+      ]
+    }
+  },
+  "tda-pass-into-space": {
+    "id": "tda-pass-into-space",
+    "type": "subPrinciple",
+    "parentId": "tda-play-forward-fast",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "מסירה למרחב ולא רק לרגל",
+      "en": "Pass into space rather than only into feet"
+    },
+    "terms": {
+      "he": [
+        "מסירה למרחב ולא רק לרגל",
+        "מסירה למרחב",
+        "למסור לרווח"
+      ],
+      "en": [
+        "Pass into space rather than only into feet",
+        "pass into space",
+        "play into space not just to feet"
+      ]
+    }
+  },
+  "tda-exploit-disorganisation": {
+    "id": "tda-exploit-disorganisation",
+    "type": "principle",
+    "parentId": "transitionDefenceToAttack",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "לנצל את חוסר הארגון של היריב",
+      "en": "Exploit the opponent’s disorganisation"
+    },
+    "terms": {
+      "he": [
+        "לנצל את חוסר הארגון של היריב",
+        "לנצל חוסר ארגון",
+        "לנצל בלגן",
+        "לתקוף כשהם לא מסודרים"
+      ],
+      "en": [
+        "Exploit the opponent’s disorganisation",
+        "exploit disorganisation",
+        "exploit disorganization",
+        "catch them unorganised"
+      ]
+    }
+  },
+  "tda-attack-before-they-recover": {
+    "id": "tda-attack-before-they-recover",
+    "type": "subPrinciple",
+    "parentId": "tda-exploit-disorganisation",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "לתקוף לפני שהיריב חוזר למבנה",
+      "en": "Attack before the opponents recover their organisation"
+    },
+    "terms": {
+      "he": [
+        "לתקוף לפני שהיריב חוזר למבנה",
+        "לפני שהם חוזרים",
+        "לתקוף לפני הסידור מחדש"
+      ],
+      "en": [
+        "Attack before the opponents recover their organisation",
+        "attack before they recover"
+      ]
+    }
+  },
+  "tda-use-numerical-superiority": {
+    "id": "tda-use-numerical-superiority",
+    "type": "subPrinciple",
+    "parentId": "tda-exploit-disorganisation",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "לנצל עדיפות מספרית בהתקפת נגד",
+      "en": "Use numerical superiority on the counter"
+    },
+    "terms": {
+      "he": [
+        "לנצל עדיפות מספרית בהתקפת נגד",
+        "עדיפות מספרית בהתקפת נגד",
+        "למצוא את הפנוי"
+      ],
+      "en": [
+        "Use numerical superiority on the counter",
+        "numerical superiority",
+        "use the spare player"
+      ]
+    }
+  },
+  "tda-attack-space-in-behind": {
+    "id": "tda-attack-space-in-behind",
+    "type": "subPrinciple",
+    "parentId": "tda-exploit-disorganisation",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "לתקוף את המרחב מאחורי הקו",
+      "en": "Attack the space in behind a disorganised back line"
+    },
+    "terms": {
+      "he": [
+        "לתקוף את המרחב מאחורי הקו",
+        "לתקוף מאחורי הקו",
+        "ריצה לעומק אחרי חטיפה"
+      ],
+      "en": [
+        "Attack the space in behind a disorganised back line",
+        "attack the space in behind"
+      ]
+    }
+  },
+  "tda-stretch-on-the-break": {
+    "id": "tda-stretch-on-the-break",
+    "type": "subPrinciple",
+    "parentId": "tda-exploit-disorganisation",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "לפרוס את המגרש בשבירת הלחץ",
+      "en": "Stretch the pitch so gaps appear on the break"
+    },
+    "terms": {
+      "he": [
+        "לפרוס את המגרש בשבירת הלחץ",
+        "לפרוס בשבירת הלחץ",
+        "לפתוח את המגרש בהתקפת נגד"
+      ],
+      "en": [
+        "Stretch the pitch so gaps appear on the break",
+        "stretch on the break"
+      ]
+    }
+  },
+  "tda-secure-possession": {
+    "id": "tda-secure-possession",
+    "type": "principle",
+    "parentId": "transitionDefenceToAttack",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "לאבטח החזקה כשההתקפה המהירה סגורה",
+      "en": "Secure possession when the fast break is not on"
+    },
+    "terms": {
+      "he": [
+        "לאבטח החזקה כשההתקפה המהירה סגורה",
+        "לאבטח החזקה",
+        "לשמור על הכדור אם אין קאונטר"
+      ],
+      "en": [
+        "Secure possession when the fast break is not on",
+        "secure possession",
+        "keep the ball if the break is not on"
+      ]
+    }
+  },
+  "tda-play-away-from-pressure": {
+    "id": "tda-play-away-from-pressure",
+    "type": "subPrinciple",
+    "parentId": "tda-secure-possession",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "לשחק את הכדור הרחק מהלחץ",
+      "en": "Play the ball away from pressure"
+    },
+    "terms": {
+      "he": [
+        "לשחק את הכדור הרחק מהלחץ",
+        "הרחק מהלחץ",
+        "לשחק הצידה מהלחץ"
+      ],
+      "en": [
+        "Play the ball away from pressure",
+        "play away from pressure"
+      ]
+    }
+  },
+  "tda-recycle-if-blocked": {
+    "id": "tda-recycle-if-blocked",
+    "type": "subPrinciple",
+    "parentId": "tda-secure-possession",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "למחזר את הכדור אם המסלול קדימה סגור",
+      "en": "Recycle the ball if the forward route is closed"
+    },
+    "terms": {
+      "he": [
+        "למחזר את הכדור אם המסלול קדימה סגור",
+        "למחזר",
+        "לחזור אחורה אם סגור"
+      ],
+      "en": [
+        "Recycle the ball if the forward route is closed",
+        "recycle if blocked",
+        "keep it if the counter is off"
+      ]
+    }
+  },
+  "tda-open-body-to-keep": {
+    "id": "tda-open-body-to-keep",
+    "type": "subPrinciple",
+    "parentId": "tda-secure-possession",
+    "mapsToMoment": "transitionDefenceToAttack",
+    "label": {
+      "he": "גוף פתוח כדי לשמור על הכדור תחת לחץ",
+      "en": "Open body shape to keep the ball under pressure"
+    },
+    "terms": {
+      "he": [
+        "גוף פתוח כדי לשמור על הכדור תחת לחץ",
+        "גוף פתוח אחרי חטיפה",
+        "לקבל פתוח"
+      ],
+      "en": [
+        "Open body shape to keep the ball under pressure",
+        "open body to keep the ball"
+      ]
+    }
+  },
+  "ip-cutback": {
+    "id": "ip-cutback",
+    "type": "subPrinciple",
+    "parentId": "ip-create-chances",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "cut-back (קאטבק)",
+      "en": "Cut-back from the byline"
+    },
+    "terms": {
+      "he": [
+        "החזרה לאחור",
+        "קאטבק",
+        "קטבק",
+        "מסירה לאחור מהקו"
+      ],
+      "en": [
+        "cutback",
+        "cut-back",
+        "cut back",
+        "byline cut-back"
+      ]
+    }
+  },
+  "ip-zone-14": {
+    "id": "ip-zone-14",
+    "type": "subPrinciple",
+    "parentId": "ip-create-chances",
+    "mapsToMoment": "inPossession",
+    "label": {
+      "he": "אזור 14 (הכיס המרכזי מול הרחבה)",
+      "en": "Zone 14 (central pocket outside the box)"
+    },
+    "terms": {
+      "he": [
+        "אזור 14",
+        "זון 14",
+        "הכיס מול הרחבה"
+      ],
+      "en": [
+        "zone 14",
+        "zone14",
+        "central pocket outside the box"
+      ]
+    }
+  },
+  "oop-pressing-triggers": {
+    "id": "oop-pressing-triggers",
+    "type": "subPrinciple",
+    "parentId": "oop-pressure-cover-balance",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "טריגרים ללחץ",
+      "en": "Pressing triggers"
+    },
+    "terms": {
+      "he": [
+        "טריגרים ללחיצה",
+        "סימני לחיצה",
+        "טריגר ללחיצה",
+        "טריגרים ללחיץ",
+        "סימני לחיץ"
+      ],
+      "en": [
+        "pressing triggers",
+        "pressing trigger",
+        "triggers to press",
+        "trigger to press"
+      ]
+    }
+  },
+  "oop-progressive-defending": {
+    "id": "oop-progressive-defending",
+    "type": "principle",
+    "parentId": "outOfPossession",
+    "mapsToMoment": "outOfPossession",
+    "label": {
+      "he": "הגנה הדרגתית",
+      "en": "Progressive defending"
+    },
+    "terms": {
+      "he": [
+        "הגנה הדרגתית",
+        "הגנה בשלבים"
+      ],
+      "en": [
+        "progressive defending",
+        "defending progressively"
+      ]
+    }
+  },
+  "parserRules": {
+    "language": "he",
+    "description": {
+      "he": "אותיות השימוש העבריות עשויות להידבק לתחילת מונח חיפוש. מורידים אותן מהארוך לקצר לפני ההתאמה לאוצר המילים, בלי להשאיר גזע קצר מ־minStemLength ובלי לגעת באות שהיא חלק מהמילה (רשימת החריגים).",
+      "en": "Hebrew bound prefixes (אותיות השימוש) may be attached to the start of a search term. Strip them longest-first before matching vocabulary, but never leave a stem shorter than minStemLength and never strip a letter that is part of a listed exception."
+    },
+    "prefixLetters": [
+      "ו",
+      "ה",
+      "ב",
+      "ל",
+      "ש",
+      "מ",
+      "כ"
+    ],
+    "prefixClusters": [
+      {
+        "form": "וה",
+        "action": "strip"
+      },
+      {
+        "form": "שב",
+        "action": "strip"
+      },
+      {
+        "form": "ול",
+        "action": "strip"
+      },
+      {
+        "form": "בה",
+        "action": "rewrite-to",
+        "rewritesTo": "ב",
+        "note": "ב + definite ה. Keep ב as the remaining prefix unless the leftover is an ה-exception (הגנה, התקפה, החזקה, החזרה). Example: בהתקפה → strip ב only → התקפה."
+      },
+      {
+        "form": "לה",
+        "action": "rewrite-to",
+        "rewritesTo": "ל",
+        "note": "ל + definite ה. Same exception rule. Example: להגנה → strip ל only → הגנה."
+      }
+    ],
+    "stripOrder": [
+      "וה",
+      "שב",
+      "ול",
+      "בה",
+      "לה",
+      "ו",
+      "ה",
+      "ב",
+      "ל",
+      "ש",
+      "מ",
+      "כ"
+    ],
+    "minStemLength": 3,
+    "exceptionsDoNotStrip": [
+      {
+        "stem": "הגנה",
+        "reason": "ה is part of the word (defence), not the article"
+      },
+      {
+        "stem": "התקפה",
+        "reason": "ה is part of the word (attack)"
+      },
+      {
+        "stem": "החזקה",
+        "reason": "ה is part of the word (possession)"
+      },
+      {
+        "stem": "החזרה",
+        "reason": "ה is part of the word (return / cut-back)"
+      },
+      {
+        "stem": "בנייה",
+        "reason": "ב is part of the word (build-up), not the preposition"
+      },
+      {
+        "stem": "בניה",
+        "reason": "spelling variant of בנייה"
+      },
+      {
+        "stem": "לחיצה",
+        "reason": "ל is part of the word (pressing), not the preposition"
+      },
+      {
+        "stem": "לחיץ",
+        "reason": "slang/variant of לחיצה"
+      },
+      {
+        "stem": "שער",
+        "reason": "ש is part of the word (goal), not the relative prefix"
+      },
+      {
+        "stem": "שערים",
+        "reason": "plural of שער"
+      },
+      {
+        "stem": "שוער",
+        "reason": "ש is part of the word (goalkeeper)"
+      },
+      {
+        "stem": "שחקן",
+        "reason": "ש is part of the word (player)"
+      },
+      {
+        "stem": "מסירה",
+        "reason": "מ is part of the word (pass)"
+      },
+      {
+        "stem": "מסירות",
+        "reason": "plural of מסירה"
+      },
+      {
+        "stem": "מעבר",
+        "reason": "מ is part of the word (transition)"
+      },
+      {
+        "stem": "מעברים",
+        "reason": "plural of מעבר"
+      },
+      {
+        "stem": "כדרור",
+        "reason": "כ is part of the word (dribble)"
+      }
+    ],
+    "algorithm": [
+      "Latin tokens skip Hebrew prefix stripping.",
+      "If the full token is in exceptionsDoNotStrip, stop.",
+      "Try clusters in stripOrder (longest first).",
+      "For בה/לה: treat as prefix ב/ל (the ה is the article) unless stripping both would destroy an exception that starts with lexical ה.",
+      "Then try single letters ו, ה, ב, ל, ש, מ, כ.",
+      "Reject a strip if the remaining stem is shorter than minStemLength (3 Hebrew letters).",
+      "An ambiguous term ALWAYS triggers a clarifying question to the coach, with the primary as the suggested default, and is never resolved silently."
+    ],
+    "ambiguousTermPolicy": {
+      "alwaysAsk": true,
+      "neverResolveSilently": true,
+      "suggestedDefault": "primary",
+      "rule": {
+        "he": "מונח דו-משמעי תמיד מפעיל שאלת הבהרה למאמן. המיפוי הראשי מוצע כברירת מחדל. אסור לבחור בשקט מיפוי משני או ראשי.",
+        "en": "An ambiguous term ALWAYS triggers a clarifying question to the coach. The primary mapping is offered as the suggested default. It is never resolved silently to either the primary or a secondary."
+      },
+      "clarificationPrompt": {
+        "he": "המונח «{term}» יכול להתאים לכמה דברים. למה התכוונת?\n1) {primaryLabel} (מוצע כברירת מחדל, מזהה: {primary})\n{secondaryLines}\nענה במספר או בשם.",
+        "en": "The term “{term}” can match more than one thing. Which did you mean?\n1) {primaryLabel} (suggested default, id: {primary})\n{secondaryLines}\nReply with the number or the name."
+      },
+      "secondaryLine": {
+        "he": "{n}) {label} (מזהה: {id}, משקל {weight})",
+        "en": "{n}) {label} (id: {id}, weight {weight})"
+      }
+    }
+  },
+  "ambiguousTerms": [
+    {
+      "term": "2v1",
+      "lang": "en",
+      "normalized": "2v1",
+      "primary": "ip-2v1",
+      "secondary": [
+        {
+          "id": "ip-create-overload",
+          "weight": 0.55
+        }
+      ],
+      "reason": "More specific sub-principle; the parent names creating a 2v1 or 1v1 in general.",
+      "requiresClarification": true
+    },
+    {
+      "term": "counter-press",
+      "lang": "en",
+      "normalized": "counter-press",
+      "primary": "tad-immediate-counterpress",
+      "secondary": [
+        {
+          "id": "tad-press-after-loss",
+          "weight": 0.65
+        }
+      ],
+      "reason": "Dedicated counter-press principle; the older sub-principle under defend-immediately is a fallback.",
+      "requiresClarification": true
+    },
+    {
+      "term": "counterpress",
+      "lang": "en",
+      "normalized": "counterpress",
+      "primary": "tad-immediate-counterpress",
+      "secondary": [
+        {
+          "id": "tad-press-after-loss",
+          "weight": 0.65
+        }
+      ],
+      "reason": "Dedicated counter-press principle; the older sub-principle under defend-immediately is a fallback.",
+      "requiresClarification": true
+    },
+    {
+      "term": "gegenpress",
+      "lang": "en",
+      "normalized": "gegenpress",
+      "primary": "tad-immediate-counterpress",
+      "secondary": [
+        {
+          "id": "tad-press-after-loss",
+          "weight": 0.65
+        }
+      ],
+      "reason": "Dedicated counter-press principle; the older sub-principle under defend-immediately is a fallback.",
+      "requiresClarification": true
+    },
+    {
+      "term": "gegenpressing",
+      "lang": "en",
+      "normalized": "gegenpressing",
+      "primary": "tad-immediate-counterpress",
+      "secondary": [
+        {
+          "id": "tad-press-after-loss",
+          "weight": 0.65
+        }
+      ],
+      "reason": "Dedicated counter-press principle; the older sub-principle under defend-immediately is a fallback.",
+      "requiresClarification": true
+    },
+    {
+      "term": "tempo",
+      "lang": "en",
+      "normalized": "tempo",
+      "primary": "ip-tempo",
+      "secondary": [
+        {
+          "id": "ip-change-pace",
+          "weight": 0.55
+        }
+      ],
+      "reason": "More specific sub-principle (tempo control); parent is change of pace/rhythm.",
+      "requiresClarification": true
+    },
+    {
+      "term": "2 נגד 1",
+      "lang": "he",
+      "normalized": "2 נגד 1",
+      "primary": "ip-2v1",
+      "secondary": [
+        {
+          "id": "ip-create-overload",
+          "weight": 0.55
+        }
+      ],
+      "reason": "More specific sub-principle; the parent is the general overload idea.",
+      "requiresClarification": true
+    },
+    {
+      "term": "counterpress",
+      "lang": "he",
+      "normalized": "counterpress",
+      "primary": "tad-immediate-counterpress",
+      "secondary": [
+        {
+          "id": "tad-press-after-loss",
+          "weight": 0.65
+        }
+      ],
+      "reason": "Dedicated counter-press principle; the older sub-principle under defend-immediately is a fallback.",
+      "requiresClarification": true
+    },
+    {
+      "term": "gegenpress",
+      "lang": "he",
+      "normalized": "gegenpress",
+      "primary": "tad-immediate-counterpress",
+      "secondary": [
+        {
+          "id": "tad-press-after-loss",
+          "weight": 0.65
+        }
+      ],
+      "reason": "Dedicated counter-press principle; the older sub-principle under defend-immediately is a fallback.",
+      "requiresClarification": true
+    },
+    {
+      "term": "גגנפרס",
+      "lang": "he",
+      "normalized": "גגנפרס",
+      "primary": "tad-immediate-counterpress",
+      "secondary": [
+        {
+          "id": "tad-press-after-loss",
+          "weight": 0.65
+        }
+      ],
+      "reason": "Dedicated counter-press principle; the older sub-principle under defend-immediately is a fallback.",
+      "requiresClarification": true
+    },
+    {
+      "term": "חזרה למבנה",
+      "lang": "he",
+      "normalized": "חזרה למבנה",
+      "primary": "tad-recover-shape",
+      "secondary": [
+        {
+          "id": "tad-recover-or-delay",
+          "weight": 0.6
+        }
+      ],
+      "reason": "Exact label of the original sub-principle; the newer parent covers recover-or-delay as a choice.",
+      "requiresClarification": true
+    },
+    {
+      "term": "טמפו",
+      "lang": "he",
+      "normalized": "טמפו",
+      "primary": "ip-tempo",
+      "secondary": [
+        {
+          "id": "ip-change-pace",
+          "weight": 0.55
+        }
+      ],
+      "reason": "More specific sub-principle (tempo control); parent is change of pace/rhythm.",
+      "requiresClarification": true
+    },
+    {
+      "term": "לאחר החטיפה קדימה",
+      "lang": "he",
+      "normalized": "לאחר החטיפה קדימה",
+      "primary": "tda-play-forward-on-regain",
+      "secondary": [
+        {
+          "id": "tda-attack-quickly",
+          "weight": 0.6
+        }
+      ],
+      "reason": "More specific sub-principle; the parent is attack quickly after the regain.",
+      "requiresClarification": true
+    },
+    {
+      "term": "מבנה מאחורי הכדור",
+      "lang": "he",
+      "normalized": "מבנה מאחורי הכדור",
+      "primary": "tad-structure-behind-ball",
+      "secondary": [
+        {
+          "id": "tad-rest-defence",
+          "weight": 0.65
+        }
+      ],
+      "reason": "Exact phrase of the sub-principle; the parent is the rest-defence idea as a whole.",
+      "requiresClarification": true
+    },
+    {
+      "term": "מסירה קדימה",
+      "lang": "he",
+      "normalized": "מסירה קדימה",
+      "primary": "ip-play-forward-pass",
+      "secondary": [
+        {
+          "id": "ip-play-forward",
+          "weight": 0.6
+        }
+      ],
+      "reason": "Exact label of the sub-principle; the parent is pass or dribble forward.",
+      "requiresClarification": true
+    },
+    {
+      "term": "נוער",
+      "lang": "he",
+      "normalized": "נוער",
+      "primary": "ifa-noar",
+      "secondary": [
+        {
+          "id": "age-U17-U19",
+          "weight": 0.85
+        }
+      ],
+      "reason": "IFA official layer name (נוער); the product age band U17-U19 is a close secondary.",
+      "requiresClarification": true
+    },
+    {
+      "term": "סיומת",
+      "lang": "he",
+      "normalized": "סיומת",
+      "primary": "ip-finish",
+      "secondary": [
+        {
+          "id": "ip-score-goals",
+          "weight": 0.6
+        }
+      ],
+      "reason": "More specific finishing action; the parent is the general score-goals principle.",
+      "requiresClarification": true
+    },
+    {
+      "term": "קאונטר פרס",
+      "lang": "he",
+      "normalized": "קאונטר פרס",
+      "primary": "tad-immediate-counterpress",
+      "secondary": [
+        {
+          "id": "tad-press-after-loss",
+          "weight": 0.65
+        }
+      ],
+      "reason": "Dedicated counter-press principle; the older sub-principle under defend-immediately is a fallback.",
+      "requiresClarification": true
+    },
+    {
+      "term": "קבוצת נוער",
+      "lang": "he",
+      "normalized": "קבוצת נוער",
+      "primary": "ifa-noar",
+      "secondary": [
+        {
+          "id": "age-U17-U19",
+          "weight": 0.85
+        }
+      ],
+      "reason": "IFA official layer name (נוער); the product age band U17-U19 is a close secondary.",
+      "requiresClarification": true
+    },
+    {
+      "term": "ריצת חזרה",
+      "lang": "he",
+      "normalized": "ריצת חזרה",
+      "primary": "tad-recovery-runs",
+      "secondary": [
+        {
+          "id": "tad-recover-shape",
+          "weight": 0.5
+        }
+      ],
+      "reason": "More specific new sub-principle; the older recover-shape sub listed the same phrase.",
+      "requiresClarification": true
+    },
+    {
+      "term": "שניים נגד אחד",
+      "lang": "he",
+      "normalized": "שניים נגד אחד",
+      "primary": "ip-2v1",
+      "secondary": [
+        {
+          "id": "ip-create-overload",
+          "weight": 0.55
+        }
+      ],
+      "reason": "More specific sub-principle; the parent is the general overload idea.",
+      "requiresClarification": true
+    }
+  ],
+  "contextTerms": [
+    {
+      "id": "context-environment-indoor",
+      "type": "context",
+      "mapsTo": {
+        "constraint": "environment",
+        "value": "indoor"
+      },
+      "appliesTo": "sessionConstraints.environment.indoor",
+      "label": {
+        "he": "אולם",
+        "en": "Indoor hall"
+      },
+      "terms": {
+        "he": [
+          "אולם",
+          "באולם",
+          "אולם ספורט",
+          "היכל ספורט",
+          "כדורגל אולמות"
+        ],
+        "en": [
+          "indoor",
+          "indoor hall",
+          "sports hall",
+          "gym hall",
+          "indoor facility"
+        ]
+      },
+      "effect": "Cap the usable area to rules-config pitchPresetsM.indoor. Does not change the preset values themselves."
+    },
+    {
+      "id": "context-staffing-soloCoach",
+      "type": "context",
+      "mapsTo": {
+        "constraint": "staffing",
+        "value": "soloCoach"
+      },
+      "appliesTo": "sessionConstraints.staffing.soloCoach",
+      "label": {
+        "he": "מאמן לבד",
+        "en": "Solo coach"
+      },
+      "terms": {
+        "he": [
+          "מאמן לבד",
+          "מאמן יחיד",
+          "אני לבד",
+          "בלי עוזר",
+          "מאמן אחד"
+        ],
+        "en": [
+          "solo coach",
+          "one coach",
+          "coach on my own",
+          "single coach",
+          "no assistant"
+        ]
+      },
+      "effect": "A single coach cannot run different simultaneous stations (checklist 4.1). Identical copies of the same activity that one coach can see remain allowed (sessionConstraints.staffing.soloCoach)."
+    }
+  ],
+  "validationRules": {
+    "noTermHasTwoPrimaries": true,
+    "termNormalization": "trim, collapse whitespace, unify geresh/quotes, casefold",
+    "note": "A term (lang + normalized) may appear in at most one entry's terms arrays; that entry is the primary. Additional meanings go in ambiguousTerms.secondary. contextTerms are a separate namespace and are not principle primaries."
+  },
+  "_source": {
+    "ingestedFrom": "uefa-framework",
+    "path": "vocabulary.json",
+    "sha256": "e5ff0c232746d0fb9e7552e6b587731b59085924b6a0b8c4c520fa6afe88b42b",
+    "importedAt": "2026-11-28T08:23:08.094Z"
+  }
+}

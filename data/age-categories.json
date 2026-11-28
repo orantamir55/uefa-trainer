@@ -1,0 +1,860 @@
+{
+  "_schemaVersion": "1.0",
+  "_note": "Drop-in replacement for soccer-trainer/data/age-categories.json. Keeps seasonStartMonth and categories[].id/label/ageMin/ageMax. Adds 2026/27 birth years using the UEFA/FIFA calendar-year rule. IFA corrections merged 2026-11-06 (approved): birth years and IFA league names from פרסום רשמי 630 (23.9.2026); match formats from תקנון האליפות אוגוסט 2026 נספח ו'. Product decision (Oran, final, 2026-11-06): full 11v11 TRAINING starts at U13 (IFA ילדים ב', born 2014). allowFull11v11 is false for U9–U12 and true from U13. U9–U12 sessions are small-sided and must carry linkTo11v11. Ball size remains IFA-sourced: size 4 through U13, size 5 from U14. ילדים ב' = U13 (born 2014) matches ifa_formats_review.md.",
+  "season": "2026/27",
+  "seasonStartYear": 2026,
+  "seasonStartMonth": 8,
+  "seasonStartMonthNote": "Kept from the developer placeholder (European/Israeli seasons typically open in August–September). IFA 2026/27 opening dates vary by layer (a secondary report of an IFA circular listed senior-youth sides from mid-August 2026 and children from October 2026). The calendar-year age rule does not depend on the month.",
+  "ageRule": {
+    "id": "uefa-fifa-calendar-year",
+    "description": {
+      "he": "במשחקי נוער של UEFA נקבעת הזכאות לפי תאריך לידה: נולד ב־1 בינואר של שנה נתונה או אחריו — לא לפי יום ההולדת ביום המשחק.",
+      "en": "UEFA youth eligibility is a calendar-year cut-off: born on or after 1 January of a stated year, not age-on-the-day of the match."
+    },
+    "formula": "For season YYYY/(YYYY+1), a player in the U-N group was born on or after 1 January (YYYY - N + 1).",
+    "formulaWorkedExample": "2026/27 U17 → born on or after 1 January 2010 (UEFA Women's Under-17 Championship 2026/27, Article 38.03). Same arithmetic: 2026 - 17 + 1 = 2010.",
+    "requestedFormulaNote": "The briefing asked to use 'season age = season start year minus birth year'. For 2026/27 that would treat a player born in 2010 as age 16 (2026-2010). UEFA's 2026/27 U17 rule includes players born in 2010. This file follows the sourced UEFA rule (off-by-one versus that arithmetic). See mapping.md.",
+    "sourceIds": [
+      "src-uefa-wu17-2026-27",
+      "src-uefa-u17-2025-26"
+    ]
+  },
+  "otherAssociationConventions": [
+    {
+      "association": "FA England",
+      "convention": "School year / academic year groups (Future Fit labels such as Under 9 (Year 4)), not a 1 January cut-off.",
+      "sourceIds": [
+        "src-fa-futurefit"
+      ]
+    },
+    {
+      "association": "U.S. Soccer",
+      "convention": "Playing year 1 August–31 July is used in Player Development Initiatives age grouping (widely documented in PDI materials).",
+      "sourceIds": [
+        "src-ussoccer-pdi"
+      ]
+    },
+    {
+      "association": "Israel Football Association",
+      "convention": "פרסום רשמי 630 (23.9.2026) פרק ז' publishes the 2026/27 שנתונים table (calendar-year cohorts). Registration regulations (יולי 2026) art. 18 say the League and Cup Committee sets שנתונים each season.",
+      "sourceIds": [
+        "src-ifa-pirsum-630-2026",
+        "src-ifa-rishum-2026"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "U9-U10",
+      "label": {
+        "he": "עד גיל 9–10",
+        "en": "U9–U10"
+      },
+      "ageMin": 9,
+      "ageMax": 10,
+      "birthYears": [
+        2017,
+        2018
+      ],
+      "birthYearRule": "U9 = born 2018; U10 = born 2017 (2026/27, UEFA calendar formula)",
+      "ifaNamesUnmapped": [],
+      "allowFull11v11": false,
+      "recommendedFormats": [
+        "5v5",
+        "7v7"
+      ],
+      "ifaLayers": [
+        {
+          "birthYear": 2018,
+          "ifaName": "ילדים טרום ג'",
+          "ifaMatchFormat": "7v7"
+        },
+        {
+          "birthYear": 2017,
+          "ifaName": "ילדים טרום ב'",
+          "ifaMatchFormat": "7v7"
+        }
+      ],
+      "ifaMatchFormats": [
+        "7v7"
+      ],
+      "formatNote": {
+        "he": "במשחקי ההתאחדות (טרום ג'/ב') הפורמט הוא 7 נגד 7. 5 נגד 5 אינו פורמט ליגה ב־2026/27 — רק כמשחק מוקטן לאימון (FA Future Fit ל־U9; חוברת IFA-7v7 מזכירה 5 נגד 5 כחוויית כניסה בלבד).",
+        "en": "IFA league matches for טרום ג'/ב' are 7v7. 5v5 is not an IFA 2026/27 league format — training SSG only (FA Future Fit for U9; IFA 7v7 handbook mentions 5v5 as entry experience only)."
+      },
+      "ballSize": {
+        "size": 4,
+        "sourceStatus": "ifa-official",
+        "sourceUrl": "https://www.football.org.il/files/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F%20%D7%94%D7%90%D7%9C%D7%99%D7%A4%D7%95%D7%AA%20-%20%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98%202026.pdf",
+        "sourceNote": "תקנון האליפות אוגוסט 2026 נספח ו' (טרום ב'/ג'): כדור מס' 4. חוברת IFA-7v7 גם מתירה כדור 5 קל (≤350g) כהמלצה נוספת.",
+        "altAllowed": {
+          "size": 5,
+          "qualifier": "light ≤350g",
+          "sourceUrl": "https://www.football.org.il/files/SiteCollectionDocuments/FTP/eitan/IFA/hadraca/2020/IFA-7v7-HEB-22_09_2020-SIMPLE-HD.pdf"
+        }
+      }
+    },
+    {
+      "id": "U11",
+      "label": {
+        "he": "עד גיל 11",
+        "en": "U11"
+      },
+      "ageMin": 11,
+      "ageMax": 11,
+      "birthYears": [
+        2016
+      ],
+      "birthYearRule": "U11 = born 2016 (2026/27)",
+      "allowFull11v11": false,
+      "recommendedFormats": [
+        "9v9",
+        "7v7"
+      ],
+      "ifaLayers": [
+        {
+          "birthYear": 2016,
+          "ifaName": "ילדים טרום א'",
+          "ifaMatchFormat": "9v9"
+        }
+      ],
+      "ifaMatchFormats": [
+        "9v9"
+      ],
+      "formatNote": {
+        "he": "SSG בלבד. בקשת 11נ11 → שלבי משחק ממוקדים. כדור מס׳ 4.",
+        "en": "SSG only. 11v11 request → phases of play. Ball size 4."
+      },
+      "ballSize": {
+        "size": 4,
+        "sourceStatus": "ifa-official",
+        "sourceUrl": "https://www.football.org.il/files/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F%20%D7%94%D7%90%D7%9C%D7%99%D7%A4%D7%95%D7%AA%20-%20%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98%202026.pdf",
+        "sourceNote": "תקנון האליפות אוגוסט 2026 נספח ו' (טרום א'): כדור מס' 4. Product: size 4 through U13."
+      },
+      "recommendedFormatsDefault": "9v9",
+      "trainingSsgNote": {
+        "he": "באימון מותר 7נ7 ו-9נ9; ברירת מחדל 9נ9.",
+        "en": "Training allows both 7v7 and 9v9; default 9v9."
+      }
+    },
+    {
+      "id": "U12",
+      "label": {
+        "he": "עד גיל 12",
+        "en": "U12"
+      },
+      "ageMin": 12,
+      "ageMax": 12,
+      "birthYears": [
+        2015
+      ],
+      "birthYearRule": "U12 = born 2015 (2026/27)",
+      "allowFull11v11": false,
+      "recommendedFormats": [
+        "9v9",
+        "7v7"
+      ],
+      "ifaLayers": [
+        {
+          "birthYear": 2015,
+          "ifaName": "ילדים ג'",
+          "ifaMatchFormat": "9v9"
+        }
+      ],
+      "ifaMatchFormats": [
+        "9v9"
+      ],
+      "formatNote": {
+        "he": "SSG בלבד (מתחת לסף 11נ11=U13). בקשת 11נ11 → שלבי משחק. כדור מס׳ 4.",
+        "en": "SSG only (below 11v11 threshold U13). 11v11 request → phases of play. Ball size 4."
+      },
+      "ballSize": {
+        "size": 4,
+        "sourceStatus": "ifa-official",
+        "sourceUrl": "https://www.football.org.il/files/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F%20%D7%94%D7%90%D7%9C%D7%99%D7%A4%D7%95%D7%AA%20-%20%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98%202026.pdf",
+        "sourceNote": "תקנון האליפות אוגוסט 2026 נספח ו' (ילדים ג'): כדור מס' 4. Product: size 4 through U13."
+      },
+      "recommendedFormatsDefault": "9v9",
+      "trainingSsgNote": {
+        "he": "באימון מותר 7נ7 ו-9נ9; ברירת מחדל 9נ9.",
+        "en": "Training allows both 7v7 and 9v9; default 9v9."
+      }
+    },
+    {
+      "id": "U11-U12",
+      "label": {
+        "he": "עד גיל 11–12",
+        "en": "U11–U12"
+      },
+      "ageMin": 11,
+      "ageMax": 12,
+      "birthYears": [
+        2015,
+        2016
+      ],
+      "birthYearRule": "U11 = born 2016; U12 = born 2015",
+      "allowFull11v11": false,
+      "recommendedFormats": [
+        "9v9",
+        "7v7"
+      ],
+      "ifaLayers": [
+        {
+          "birthYear": 2016,
+          "ifaName": "ילדים טרום א'",
+          "ifaMatchFormat": "9v9"
+        },
+        {
+          "birthYear": 2015,
+          "ifaName": "ילדים ג'",
+          "ifaMatchFormat": "9v9"
+        }
+      ],
+      "ifaMatchFormats": [
+        "9v9"
+      ],
+      "recommendedFormatsTrainingAlso": [
+        "7v7"
+      ],
+      "formatNote": {
+        "he": "קבוצה בלבד — לבחור U11 או U12 בנפרד (סף 11נ11 בין U12 ל-U13)",
+        "en": "Grouping only — pick U11 or U12 separately (11v11 threshold between U12 and U13)"
+      },
+      "ballSize": {
+        "size": null,
+        "sourceStatus": "split-by-exact-age",
+        "sourceNote": "U11=4, U12=4 (product: size 4 through U13)",
+        "byExactAge": {
+          "11": 4,
+          "12": 4
+        }
+      },
+      "selectableForFormat": false,
+      "splitRule": "U11 and U12 are separate chips — 11v11 threshold is between U12 and U13; use exact age",
+      "note": "Kept for older references. Generators/UI must use U11 or U12.",
+      "recommendedFormatsDefault": "9v9",
+      "trainingSsgNote": {
+        "he": "באימון מותר 7נ7 ו-9נ9; ברירת מחדל 9נ9.",
+        "en": "Training allows both 7v7 and 9v9; default 9v9."
+      }
+    },
+    {
+      "id": "U13",
+      "label": {
+        "he": "עד גיל 13",
+        "en": "U13"
+      },
+      "ageMin": 13,
+      "ageMax": 13,
+      "birthYears": [
+        2014
+      ],
+      "birthYearRule": "U13 = born 2014 (2026/27, UEFA calendar formula: 2026-13+1=2014)",
+      "allowFull11v11": true,
+      "recommendedFormats": [
+        "11v11",
+        "9v9"
+      ],
+      "formatNote": {
+        "he": "החלטת מוצר סופית: מותר אימון 11 נגד 11 מלא מ-U13 (ילדים ב׳, ילידי 2014). תואם פורמט משחק ההתאחדות. FA Future Fit משאיר U13 ב-9נ9 — סתירה מתועדת; המוצר הולך עם IFA+אורן.",
+        "en": "Final product decision: full 11v11 training allowed from U13 (ילדים ב׳, born 2014). Matches IFA match format. FA Future Fit keeps U13 on 9v9 — documented conflict; product follows IFA+Oran."
+      },
+      "ifaLayers": [
+        {
+          "birthYear": 2014,
+          "ifaName": "ילדים ב'",
+          "ifaMatchFormat": "11v11"
+        }
+      ],
+      "ifaMatchFormats": [
+        "11v11"
+      ],
+      "ifaMatchFormatConflict": false,
+      "ballSize": {
+        "size": 4,
+        "sourceStatus": "ifa-official",
+        "sourceUrl": "https://www.football.org.il/files/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F%20%D7%94%D7%90%D7%9C%D7%99%D7%A4%D7%95%D7%AA%20-%20%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98%202026.pdf",
+        "sourceNote": "תקנון האליפות אוגוסט 2026 נספח ו' (ילדים ב', 11v11): כדור מס' 4. Confirmed IFA even for 11v11 at this layer.",
+        "productNote": "Coach note / product: size 4 through U13; size 5 from U14"
+      }
+    },
+    {
+      "id": "U14",
+      "label": {
+        "he": "עד גיל 14",
+        "en": "U14"
+      },
+      "ageMin": 14,
+      "ageMax": 14,
+      "birthYears": [
+        2013
+      ],
+      "birthYearRule": "U14 = born 2013 (2026-14+1=2013)",
+      "allowFull11v11": true,
+      "recommendedFormats": [
+        "11v11"
+      ],
+      "formatNote": {
+        "he": "אימון 11 נגד 11 מלא (כבר מותר מ-U13). ילדים א׳ בהתאחדות.",
+        "en": "Full 11v11 sessions (already allowed from U13). IFA ילדים א׳."
+      },
+      "ifaLayers": [
+        {
+          "birthYear": 2013,
+          "ifaName": "ילדים א'",
+          "ifaMatchFormat": "11v11"
+        }
+      ],
+      "ifaMatchFormats": [
+        "11v11"
+      ],
+      "ballSize": {
+        "size": 5,
+        "sourceStatus": "fallback-ifab-fa",
+        "sourceUrl": "https://futurefit.englandfootball.com/futurefit/faqs/what-are-pitch-and-goal-sizes-for-the-different-age-groups/index.html",
+        "sourceNote": "IFA נספח ו' does not cover ילדים א'. Championship ch.6 requires balls per FIFA/IFAB Laws — size 5 for this age. FA Future Fit 2026/27: U14 size 5. Labelled fallback.",
+        "ifaSilence": true,
+        "productNote": "Coach note / product: size 5 from U14"
+      }
+    },
+    {
+      "id": "U13-U14",
+      "label": {
+        "he": "עד גיל 13–14 (קבוצה בלבד — לפצל לפי גיל מדויק)",
+        "en": "U13–U14 (grouping only — split by exact age)"
+      },
+      "ageMin": 13,
+      "ageMax": 14,
+      "birthYears": [
+        2013,
+        2014
+      ],
+      "selectableForFormat": false,
+      "splitRule": "U13+ allowed full 11v11 session (product≥13); exact age still used for ball size etc.",
+      "note": "Kept so older references to the U13-U14 band still resolve. Generators must use exact age 13 vs 14 for format selection.",
+      "ifaNote": "U13=ילדים ב' (IFA match 11v11); U14=ילדים א' (IFA match 11v11). Product: full 11v11 sessions from U13.",
+      "ballSize": {
+        "size": null,
+        "sourceStatus": "split-by-exact-age",
+        "sourceNote": "U13 = size 4 (IFA); U14 = size 5 (fallback IFAB/FA). Generators must use exact age.",
+        "byExactAge": {
+          "13": 4,
+          "14": 5
+        }
+      },
+      "allowFull11v11": true
+    },
+    {
+      "id": "U15-U16",
+      "label": {
+        "he": "עד גיל 15–16",
+        "en": "U15–U16"
+      },
+      "ageMin": 15,
+      "ageMax": 16,
+      "birthYears": [
+        2011,
+        2012
+      ],
+      "birthYearRule": "U15 = born 2012; U16 = born 2011",
+      "allowFull11v11": true,
+      "recommendedFormats": [
+        "11v11"
+      ],
+      "ifaLayers": [
+        {
+          "birthYear": 2012,
+          "ifaName": "נערים ג'",
+          "ifaMatchFormat": "11v11"
+        },
+        {
+          "birthYear": 2011,
+          "ifaName": "נערים ב'",
+          "ifaMatchFormat": "11v11"
+        }
+      ],
+      "ifaMatchFormats": [
+        "11v11"
+      ],
+      "ballSize": {
+        "size": 5,
+        "sourceStatus": "fallback-ifab-fa",
+        "sourceUrl": "https://futurefit.englandfootball.com/futurefit/faqs/what-are-pitch-and-goal-sizes-for-the-different-age-groups/index.html",
+        "sourceNote": "IFA does not publish a separate ball size for נערים ב'/ג'. FIFA/IFAB Law 2 size 5; FA Future Fit U15–U16 size 5. Fallback.",
+        "ifaSilence": true
+      }
+    },
+    {
+      "id": "U17-U19",
+      "label": {
+        "he": "עד גיל 17–19 / נוער",
+        "en": "U17–U19"
+      },
+      "ageMin": 17,
+      "ageMax": 19,
+      "birthYears": [
+        2008,
+        2009,
+        2010
+      ],
+      "birthYearRule": "U17 = born 2010; U18 = born 2009; U19 = born 2008",
+      "allowFull11v11": true,
+      "recommendedFormats": [
+        "11v11"
+      ],
+      "ifaLayers": [
+        {
+          "birthYear": 2010,
+          "ifaName": "נערים א'",
+          "ifaMatchFormat": "11v11"
+        },
+        {
+          "birthYear": 2009,
+          "ifaName": "נוער",
+          "ifaMatchFormat": "11v11"
+        },
+        {
+          "birthYear": 2008,
+          "ifaName": "נוער",
+          "ifaMatchFormat": "11v11"
+        }
+      ],
+      "ifaMatchFormats": [
+        "11v11"
+      ],
+      "ballSize": {
+        "size": 5,
+        "sourceStatus": "fallback-ifab-fa",
+        "sourceUrl": "https://futurefit.englandfootball.com/futurefit/faqs/what-are-pitch-and-goal-sizes-for-the-different-age-groups/index.html",
+        "sourceNote": "IFA does not publish a separate ball size for נערים א'/נוער. FIFA/IFAB size 5; FA Future Fit size 5. Fallback.",
+        "ifaSilence": true
+      }
+    },
+    {
+      "id": "senior",
+      "label": {
+        "he": "בוגרים",
+        "en": "Seniors"
+      },
+      "ageMin": 18,
+      "ageMax": 99,
+      "birthYears": "2007 and earlier (IFA בוגרים; פרסום 630)",
+      "birthYearRule": "IFA בוגרים = born 2007 and earlier for 2026/27. Players born 2008–2009 are נוער, not seniors (overlap only via play-up / חריג גיל).",
+      "aliases": [
+        "adults",
+        "בוגרים"
+      ],
+      "allowFull11v11": true,
+      "recommendedFormats": [
+        "11v11"
+      ],
+      "ifaLayers": [
+        {
+          "ifaName": "בוגרים",
+          "ifaMatchFormat": "11v11",
+          "birthYears": "2007 and earlier"
+        }
+      ],
+      "ballSize": {
+        "size": 5,
+        "sourceStatus": "fallback-ifab",
+        "sourceUrl": "https://www.theifab.com/laws/latest/the-ball/",
+        "sourceNote": "IFA championship ch.6: balls per FIFA Laws of the Game. IFAB Law 2 = size 5 for adult football.",
+        "ifaSilence": "no-numeric-size-in-youth-annex"
+      }
+    }
+  ],
+  "ifaLeagueNamesSourced": [
+    {
+      "id": "ifa-trom-gimel",
+      "nameHe": "ילדים טרום ג'",
+      "birthFrom": "2018-01-01",
+      "birthTo": "2019-12-31",
+      "birthYears": [
+        2018,
+        2019
+      ],
+      "ifaMatchFormat": "7v7",
+      "uefaAgeLabels2026_27": [
+        "U8",
+        "U9"
+      ],
+      "note": "Birth years from פרסום רשמי 630 פרק ז'. Match format from תקנון האליפות אוגוסט 2026 נספח ו' (for trom/ילדים ב'-ג') or implied 11v11 for older layers."
+    },
+    {
+      "id": "ifa-trom-bet",
+      "nameHe": "ילדים טרום ב'",
+      "birthFrom": "2017-01-01",
+      "birthTo": "2017-12-31",
+      "birthYears": [
+        2017
+      ],
+      "ifaMatchFormat": "7v7",
+      "uefaAgeLabels2026_27": [
+        "U10"
+      ],
+      "note": "Birth years from פרסום רשמי 630 פרק ז'. Match format from תקנון האליפות אוגוסט 2026 נספח ו' (for trom/ילדים ב'-ג') or implied 11v11 for older layers."
+    },
+    {
+      "id": "ifa-trom-alef",
+      "nameHe": "ילדים טרום א'",
+      "birthFrom": "2016-01-01",
+      "birthTo": "2016-12-31",
+      "birthYears": [
+        2016
+      ],
+      "ifaMatchFormat": "9v9",
+      "uefaAgeLabels2026_27": [
+        "U11"
+      ],
+      "note": "Birth years from פרסום רשמי 630 פרק ז'. Match format from תקנון האליפות אוגוסט 2026 נספח ו' (for trom/ילדים ב'-ג') or implied 11v11 for older layers."
+    },
+    {
+      "id": "ifa-yeladim-gimel",
+      "nameHe": "ילדים ג'",
+      "birthFrom": "2015-01-01",
+      "birthTo": "2015-12-31",
+      "birthYears": [
+        2015
+      ],
+      "ifaMatchFormat": "9v9",
+      "uefaAgeLabels2026_27": [
+        "U12"
+      ],
+      "note": "Birth years from פרסום רשמי 630 פרק ז'. Match format from תקנון האליפות אוגוסט 2026 נספח ו' (for trom/ילדים ב'-ג') or implied 11v11 for older layers."
+    },
+    {
+      "id": "ifa-yeladim-bet",
+      "nameHe": "ילדים ב'",
+      "birthFrom": "2014-01-01",
+      "birthTo": "2014-12-31",
+      "birthYears": [
+        2014
+      ],
+      "ifaMatchFormat": "11v11",
+      "uefaAgeLabels2026_27": [
+        "U13"
+      ],
+      "note": "Birth years from פרסום רשמי 630 פרק ז'. Match format from תקנון האליפות אוגוסט 2026 נספח ו' (for trom/ילדים ב'-ג') or implied 11v11 for older layers."
+    },
+    {
+      "id": "ifa-yeladim-alef",
+      "nameHe": "ילדים א'",
+      "birthFrom": "2013-01-01",
+      "birthTo": "2013-12-31",
+      "birthYears": [
+        2013
+      ],
+      "ifaMatchFormat": "11v11",
+      "uefaAgeLabels2026_27": [
+        "U14"
+      ],
+      "note": "Birth years from פרסום רשמי 630 פרק ז'. Match format from תקנון האליפות אוגוסט 2026 נספח ו' (for trom/ילדים ב'-ג') or implied 11v11 for older layers."
+    },
+    {
+      "id": "ifa-nearim-gimel",
+      "nameHe": "נערים ג'",
+      "birthFrom": "2012-01-01",
+      "birthTo": "2012-12-31",
+      "birthYears": [
+        2012
+      ],
+      "ifaMatchFormat": "11v11",
+      "uefaAgeLabels2026_27": [
+        "U15"
+      ],
+      "note": "Birth years from פרסום רשמי 630 פרק ז'. Match format from תקנון האליפות אוגוסט 2026 נספח ו' (for trom/ילדים ב'-ג') or implied 11v11 for older layers."
+    },
+    {
+      "id": "ifa-nearim-bet",
+      "nameHe": "נערים ב'",
+      "birthFrom": "2011-01-01",
+      "birthTo": "2011-12-31",
+      "birthYears": [
+        2011
+      ],
+      "ifaMatchFormat": "11v11",
+      "uefaAgeLabels2026_27": [
+        "U16"
+      ],
+      "note": "Birth years from פרסום רשמי 630 פרק ז'. Match format from תקנון האליפות אוגוסט 2026 נספח ו' (for trom/ילדים ב'-ג') or implied 11v11 for older layers."
+    },
+    {
+      "id": "ifa-nearim-alef",
+      "nameHe": "נערים א'",
+      "birthFrom": "2010-01-01",
+      "birthTo": "2010-12-31",
+      "birthYears": [
+        2010
+      ],
+      "ifaMatchFormat": "11v11",
+      "uefaAgeLabels2026_27": [
+        "U17"
+      ],
+      "note": "Birth years from פרסום רשמי 630 פרק ז'. Match format from תקנון האליפות אוגוסט 2026 נספח ו' (for trom/ילדים ב'-ג') or implied 11v11 for older layers."
+    },
+    {
+      "id": "ifa-noar",
+      "nameHe": "נוער",
+      "birthFrom": "2008-01-01",
+      "birthTo": "2009-12-31",
+      "birthYears": [
+        2008,
+        2009
+      ],
+      "ifaMatchFormat": "11v11",
+      "uefaAgeLabels2026_27": [
+        "U18",
+        "U19"
+      ],
+      "note": "Birth years from פרסום רשמי 630 פרק ז'. Match format from תקנון האליפות אוגוסט 2026 נספח ו' (for trom/ילדים ב'-ג') or implied 11v11 for older layers."
+    },
+    {
+      "id": "ifa-senior",
+      "nameHe": "בוגרים",
+      "birthFrom": null,
+      "birthTo": "2007-12-31",
+      "birthYears": "2007 and earlier",
+      "ifaMatchFormat": "11v11",
+      "uefaAgeLabels2026_27": [
+        "senior"
+      ],
+      "note": "Birth years from פרסום רשמי 630 פרק ז'. Match format from תקנון האליפות אוגוסט 2026 נספח ו' (for trom/ילדים ב'-ג') or implied 11v11 for older layers."
+    }
+  ],
+  "singleYearLookup2026_27": {
+    "2008": "U19",
+    "2009": "U18",
+    "2010": "U17",
+    "2011": "U16",
+    "2012": "U15",
+    "2013": "U14",
+    "2014": "U13",
+    "2015": "U12",
+    "2016": "U11",
+    "2017": "U10",
+    "2018": "U9",
+    "2019": "U8 (טרום ג' with 2018; outside product U9+ scope)"
+  },
+  "formatTransition": {
+    "full11v11MinAge": 13,
+    "forbidFull11v11MaxAge": 12,
+    "reason": {
+      "he": "החלטת מוצר סופית (אורן, 2026-11-06): אימון 11נ11 מלא מ-U13 (ילדים ב׳, ילידי 2014). U9–U12 = SSG + קישור עקרונות / שלבי משחק. תואם פורמט משחק IFA; שונה מ-FA Future Fit (U14).",
+      "en": "Final product decision (Oran, 2026-11-06): full 11v11 training from U13 (ילדים ב׳, born 2014). U9–U12 = SSG + principle link / phases of play. Matches IFA match format; differs from FA Future Fit (U14)."
+    },
+    "ssgByAge": {
+      "9-10": [
+        "5v5",
+        "7v7"
+      ],
+      "11-12": [
+        "9v9",
+        "7v7"
+      ],
+      "13+": [
+        "11v11"
+      ]
+    },
+    "sourceIds": [
+      "src-fa-futurefit",
+      "src-ussoccer-pdi",
+      "src-fa-pitch-2024"
+    ],
+    "ifaMatchFull11v11MinBirthYear": 2014,
+    "ifaMatchFull11v11MinAgeLabel": "U13 / ילדים ב'",
+    "ifaConflictNote": {
+      "he": "ההתאחדות מתחילה 11 נגד 11 במשחקים בילדים ב' (ילידי 2014 = U13). כלל המוצר לאימונים עכשיו גם U13 (החלטת אורן הסופית).",
+      "en": "IFA starts 11v11 matches at ילדים ב' (born 2014 = U13). Product training rule now also U13 (Oran final)."
+    },
+    "ssgDefaultByAge": {
+      "9-10": "7v7",
+      "11-12": "9v9",
+      "13+": "11v11"
+    },
+    "productDecision": "oran-final-2026-11-06-u13",
+    "discrepancyWithUefaFrameworkFile": {
+      "he": "קובץ המומחה uefa-framework/age-categories.json עדיין מציין full11v11MinAge=14 (כלל מוצר ישן + FA Future Fit). התוויות הישראליות זהות: יליד 2014 = ילדים ב' = U13. החלטת אורן הסופית דורסת ל-13.",
+      "en": "Expert file uefa-framework/age-categories.json still states full11v11MinAge=14 (old product + FA Future Fit). Israeli labels match: born 2014 = ילדים ב' = U13. Oran's final decision overrides to 13."
+    }
+  },
+  "ifaShnatonimSource": {
+    "id": "src-ifa-pirsum-630-2026",
+    "title": "פרסום רשמי 630 – עדכון נשים מה-23.9.26 (כולל פרק ז' שנתוני הליגה לעונת 2026/27)",
+    "url": "https://www.football.org.il/files/pirsum%20rishmi/%D7%A4%D7%A8%D7%A1%D7%95%D7%9D%20%D7%A8%D7%A9%D7%9E%D7%99%20630%20-%20%D7%A2%D7%93%D7%9B%D7%95%D7%9F%20%D7%A0%D7%A9%D7%99%D7%9D%20%D7%9E%D7%94-23.9.26.pdf",
+    "championshipRegsUrl": "https://www.football.org.il/files/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F%20%D7%94%D7%90%D7%9C%D7%99%D7%A4%D7%95%D7%AA%20-%20%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98%202026.pdf"
+  },
+  "ifaMatchSpecs": {
+    "7v7": {
+      "playersPerSide": 7,
+      "fieldPlayers": 6,
+      "gk": 1,
+      "pitchLengthM": {
+        "min": 40,
+        "max": 50
+      },
+      "pitchWidthM": {
+        "min": 30,
+        "max": 35
+      },
+      "goalWidthM": 5,
+      "goalHeightM": 2,
+      "ballSize": 4,
+      "ballSizeNote": "Championship annex ו' mandates size 4. IFA 7v7 coaching handbook also allows light size 5 (≤350g).",
+      "duration": {
+        "halves": 2,
+        "minutesPerHalf": 35,
+        "breakMin": 10
+      },
+      "minRegistered": 14,
+      "minToStart": 6,
+      "offside": false,
+      "source": "תקנון האליפות אוגוסט 2026 נספח ו' (טרום ב'/ג'); חוברת IFA-7v7 לשערים"
+    },
+    "9v9": {
+      "playersPerSide": 9,
+      "pitchLengthM": {
+        "min": 60,
+        "max": 75
+      },
+      "pitchWidthM": {
+        "min": 45,
+        "max": 55
+      },
+      "goalWidthM": 5,
+      "goalHeightM": 2,
+      "ballSize": 4,
+      "duration": {
+        "thirds": [
+          30,
+          30,
+          20
+        ],
+        "breakMin": 5
+      },
+      "minRegistered": 12,
+      "minToStart": 8,
+      "offside": true,
+      "source": "תקנון האליפות אוגוסט 2026 נספח ו' (טרום א' + ילדים ג')"
+    },
+    "11v11_yeladim_bet": {
+      "playersPerSide": 11,
+      "pitchLengthM": {
+        "min": 90,
+        "max": 105
+      },
+      "pitchWidthM": {
+        "min": 55,
+        "max": 68
+      },
+      "goalWidthM": 7.32,
+      "goalHeightM": 2.44,
+      "ballSize": 4,
+      "duration": {
+        "halves": 2,
+        "minutesPerHalf": 40,
+        "breakMin": 15
+      },
+      "minRegistered": 14,
+      "minToStart": 7,
+      "offside": true,
+      "source": "תקנון האליפות אוגוסט 2026 נספח ו' (ילדים ב') + נספח א' (מידות מגרש לנוער מחוזית/נערים ומטה; שערים 7.32×2.44)"
+    },
+    "11v11_yeladim_alef": {
+      "playersPerSide": 11,
+      "pitchLengthM": {
+        "min": 90,
+        "max": 105
+      },
+      "pitchWidthM": {
+        "min": 55,
+        "max": 68
+      },
+      "goalWidthM": 7.32,
+      "goalHeightM": 2.44,
+      "ballSize": 5,
+      "ballSizeNote": "Annex ו' does not cover ילדים א'; chapter 6 requires FIFA/IFAB ball — size 5 for this age (fallback IFAB; IFA does not publish a separate size for ילדים א').",
+      "duration": {
+        "halves": 2,
+        "minutesPerHalf": 40,
+        "breakMin": 15
+      },
+      "offside": true,
+      "source": "תקנון האליפות אוגוסט 2026 פרק 5 סימן ב' (משך); נספח א' (מגרש/שער)"
+    },
+    "11v11_nearim_bet_gimel": {
+      "playersPerSide": 11,
+      "pitchLengthM": {
+        "min": 90,
+        "max": 105
+      },
+      "pitchWidthM": {
+        "min": 55,
+        "max": 68
+      },
+      "goalWidthM": 7.32,
+      "goalHeightM": 2.44,
+      "ballSize": 5,
+      "duration": {
+        "halves": 2,
+        "minutesPerHalf": 40,
+        "breakMin": 15
+      },
+      "source": "תקנון האליפות אוגוסט 2026 פרק 5 (נערים ב'/ג' 2×40+15); נספח א'"
+    },
+    "11v11_noar_nearim_alef": {
+      "playersPerSide": 11,
+      "pitchLengthM": {
+        "min": 100,
+        "max": 110
+      },
+      "pitchWidthM": {
+        "min": 64,
+        "max": 75
+      },
+      "goalWidthM": 7.32,
+      "goalHeightM": 2.44,
+      "ballSize": 5,
+      "duration": {
+        "halves": 2,
+        "minutesPerHalf": 45,
+        "breakMin": 15
+      },
+      "source": "תקנון האליפות אוגוסט 2026 פרק 5 (נוער/נערים א' 2×45+15); נספח א' (נוער על min 100×64)"
+    },
+    "11v11_senior": {
+      "playersPerSide": 11,
+      "pitchLengthM": {
+        "min": 105,
+        "max": 110
+      },
+      "pitchWidthM": {
+        "min": 68,
+        "max": 75
+      },
+      "goalWidthM": 7.32,
+      "goalHeightM": 2.44,
+      "ballSize": 5,
+      "duration": {
+        "halves": 2,
+        "minutesPerHalf": 45,
+        "breakMin": 15
+      },
+      "source": "תקנון האליפות אוגוסט 2026 פרק 5 + נספח א' (ליגת העל/לאומית)"
+    }
+  },
+  "_ballSizeNote": "ballSize added 2026-11-06 from IFA annex ו' where stated; IFAB/FA Future Fit labelled as fallback elsewhere.",
+  "ballSizeProductPolicy": {
+    "size4ThroughAge": 13,
+    "size5FromAge": 14,
+    "note": {
+      "he": "החלטת מאמן שטח/מוצר: כדור 4 עד U13 כולל; כדור 5 מ-U14. תואם קובץ המומחה UEFA/IFA ל-U13=4 ו-U14=5.",
+      "en": "Field coach / product: ball size 4 through U13 inclusive; size 5 from U14. Matches UEFA expert file (U13=4, U14=5)."
+    },
+    "discrepancyWithExpertFile": null
+  },
+  "_source": {
+    "ingestedFrom": "uefa-framework",
+    "mergedWithLocalSplits": true
+  }
+}

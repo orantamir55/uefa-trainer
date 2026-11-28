@@ -1,0 +1,13 @@
+{
+  "_note": "Last professor library version that passed validate:v2 with 0 errors and 0 warnings. Builds/imports use THIS file, never the live one directly.",
+  "sourcePath": "/workspace/team-handoff/session_framework-v28-load.json",
+  "sourceMtime": "2026-11-28T08:23:06.797Z",
+  "sourceMtimeIsrael": "2026-11-28 10:23:06 Asia/Jerusalem",
+  "pinnedAt": "2026-11-28T08:23:07.783Z",
+  "pinnedAtIsrael": "2026-11-28 10:23:07 Asia/Jerusalem",
+  "sha256": "49a626b109b6dfb68492807d8bb251c9c2cdbb98812ebf37d901f082a5aa1a8f",
+  "validateV2": {
+    "errors": 0,
+    "warnings": 0
+  }
+}

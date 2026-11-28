@@ -1,0 +1,422 @@
+{
+  "_note": "he/en synonyms for local free-text parser — expand with UEFA expert terms",
+  "stripPrefixesHe": [
+    "ב",
+    "ה",
+    "ל",
+    "ו",
+    "מ",
+    "ש",
+    "כ",
+    "מה",
+    "על"
+  ],
+  "numberWords": {
+    "he": {
+      "אחד": 1,
+      "אחת": 1,
+      "שניים": 2,
+      "שתיים": 2,
+      "שלושה": 3,
+      "שלוש": 3,
+      "ארבעה": 4,
+      "ארבע": 4,
+      "חמישה": 5,
+      "חמש": 5,
+      "שישה": 6,
+      "שש": 6,
+      "שבעה": 7,
+      "שבע": 7,
+      "שמונה": 8,
+      "תשעה": 9,
+      "תשע": 9,
+      "עשרה": 10,
+      "עשר": 10,
+      "שתים-עשרה": 12,
+      "שנים-עשר": 12,
+      "ארבע-עשרה": 14,
+      "חמש-עשרה": 15,
+      "שישה-עשר": 16,
+      "שבע-עשרה": 17,
+      "עשרים": 20,
+      "שלושים": 30,
+      "ארבעים": 40,
+      "שישים": 60,
+      "שבעים": 75,
+      "תשעים": 90
+    },
+    "en": {
+      "one": 1,
+      "two": 2,
+      "three": 3,
+      "four": 4,
+      "five": 5,
+      "six": 6,
+      "seven": 7,
+      "eight": 8,
+      "nine": 9,
+      "ten": 10,
+      "twelve": 12,
+      "fourteen": 14,
+      "fifteen": 15,
+      "sixteen": 16,
+      "seventeen": 17,
+      "twenty": 20,
+      "thirty": 30,
+      "forty": 40,
+      "sixty": 60,
+      "seventy": 75,
+      "ninety": 90
+    }
+  },
+  "age": {
+    "patterns": [
+      {
+        "re": "\\bu\\s*-?\\s*(\\d{1,2})\\b",
+        "type": "u"
+      },
+      {
+        "re": "\\bunder\\s*-?\\s*(\\d{1,2})\\b",
+        "type": "u"
+      },
+      {
+        "re": "\\b(20\\d{2})\\b",
+        "type": "birthYear"
+      },
+      {
+        "re": "ילדים\\s*ט['׳']?",
+        "type": "cat",
+        "id": "U9-U10"
+      },
+      {
+        "re": "נערים\\s*ג['׳']?",
+        "type": "cat",
+        "id": "U15-U16"
+      },
+      {
+        "re": "נוער",
+        "type": "cat",
+        "id": "U17-U19"
+      },
+      {
+        "re": "בוגרים|adults?|seniors?",
+        "type": "cat",
+        "id": "senior"
+      }
+    ],
+    "uMap": {
+      "9": "ילדים-ט",
+      "10": "ילדים-ט",
+      "11": "ילדים-י",
+      "12": "ילדים-יא",
+      "13": "נערים-א",
+      "14": "נערים-ב",
+      "15": "נערים-ג",
+      "16": "נוער",
+      "17": "נוער",
+      "18": "נוער",
+      "19": "נוער"
+    }
+  },
+  "format": {
+    "ptp": [
+      "ptp",
+      "play-practice-play",
+      "play practice play",
+      "משחק תרגול משחק",
+      "משחק–תרגול–משחק",
+      "פי טי פי"
+    ],
+    "eleven-v-eleven": [
+      "11v11",
+      "11 v 11",
+      "11against11",
+      "whole-part-whole",
+      "whole part whole",
+      "שלם חלק שלם",
+      "11 נגד 11",
+      "11נגד11",
+      "11 על 11"
+    ]
+  },
+  "duration": {
+    "patterns": [
+      "(\\d{2,3})\\s*(?:דק׳|דק\\'|דקות|דקה|min|mins|minutes?)"
+    ]
+  },
+  "players": {
+    "patterns": [
+      "(\\d{1,2})\\s*(?:שחקני שדה|שחקנים|שחקן|players?|outfield)",
+      "(?:עם|with)\\s*(\\d{1,2})\\s*(?:שחקנים|players?)"
+    ]
+  },
+  "goalkeepers": {
+    "patterns": [
+      "(\\\\d)\\\\s*(?:שוערים|שוער|gks?|goalkeepers?)",
+      "(?:בלי|ללא|no|without)\\\\s*(?:שוער|gk|goalkeeper)",
+      "(?:עם\\\\s+)?שוער(?:\\\\s+אחד)?"
+    ],
+    "noneWords": [
+      "בלי שוער",
+      "ללא שוער",
+      "no gk",
+      "without gk",
+      "no goalkeeper"
+    ],
+    "oneWords": [
+      "שוער אחד",
+      "1 שוער",
+      "one gk",
+      "1 gk",
+      "with a goalkeeper",
+      "עם שוער"
+    ]
+  },
+  "pitch": {
+    "full": [
+      "מגרש מלא",
+      "full pitch",
+      "full field",
+      "11-a-side pitch"
+    ],
+    "half": [
+      "חצי מגרש",
+      "half pitch",
+      "half field"
+    ],
+    "half7": [
+      "חצי מגרש 7",
+      "half 7"
+    ],
+    "quarter": [
+      "רבע מגרש",
+      "quarter"
+    ],
+    "small-sided": [
+      "מגרש קטן",
+      "מיני",
+      "small-sided",
+      "ssg pitch"
+    ],
+    "indoor": [
+      "אולם",
+      "indoor",
+      "hall"
+    ]
+  },
+  "equipment": {
+    "balls": [
+      "כדורים",
+      "כדור",
+      "balls",
+      "ball"
+    ],
+    "cones": [
+      "קונוסים",
+      "קונוס",
+      "cones",
+      "cone",
+      "markers"
+    ],
+    "bibs": [
+      "אפודים",
+      "גופיות",
+      "bibs",
+      "bib",
+      "pinnies"
+    ],
+    "miniGoals": [
+      "שערים קטנים",
+      "מיני שערים",
+      "mini goals",
+      "mini-goals"
+    ],
+    "goals": [
+      "שערים גדולים",
+      "שער מלא",
+      "full goals",
+      "big goals"
+    ]
+  },
+  "gameMoment": {
+    "inPossession": [
+      "בהחזקה",
+      "in possession",
+      "in-possession",
+      "החזקת כדור",
+      "possession",
+      "בנייה",
+      "התקפה"
+    ],
+    "outOfPossession": [
+      "מחוץ להחזקה",
+      "out of possession",
+      "out-of-possession",
+      "הגנה",
+      "defending",
+      "יסודות הגנה",
+      "pressing"
+    ],
+    "transitionAttackToDefence": [
+      "מעבר להתקפה להגנה",
+      "counter-press",
+      "counter press",
+      "לחץ נגדי",
+      "a2d",
+      "מעבר מהתקפה להגנה",
+      "מעבר להגנה",
+      "מעבר התקפה-הגנה",
+      "מעבר התקפה להגנה",
+      "אימון במעבר מהתקפה להגנה"
+    ],
+    "transitionDefenceToAttack": [
+      "מעבר להגנה להתקפה",
+      "counter-attack",
+      "counter attack",
+      "התקפת נגד",
+      "d2a",
+      "מעבר מהגנה להתקפה",
+      "מעבר להתקפה",
+      "מעבר הגנה-התקפה",
+      "מעבר הגנה להתקפה",
+      "אימון במעבר מהגנה להתקפה"
+    ],
+    "setPieces": [
+      "מצבים נייחים",
+      "set pieces",
+      "set-pieces",
+      "קרן",
+      "פנדל",
+      "free kick"
+    ]
+  },
+  "principle": {
+    "build-up": [
+      "בנייה",
+      "build-up",
+      "build up"
+    ],
+    "progression": [
+      "התקדמות",
+      "progression"
+    ],
+    "final-third": [
+      "שליש אחרון",
+      "final third",
+      "finishing",
+      "סיום"
+    ],
+    "press": [
+      "לחץ",
+      "press",
+      "pressing"
+    ],
+    "deny": [
+      "מניעה",
+      "deny"
+    ],
+    "counter-press": [
+      "לחץ נגדי",
+      "counter-press"
+    ],
+    "counter-attack": [
+      "התקפת נגד",
+      "counter-attack"
+    ],
+    "attacking-set": [
+      "מצב נייח התקפי",
+      "attacking set"
+    ],
+    "defending-set": [
+      "מצב נייח הגנתי",
+      "defending set"
+    ]
+  },
+  "subPrinciple": {
+    "split-centre-backs": [
+      "פיצול בלמים",
+      "split centre"
+    ],
+    "third-man": [
+      "שחקן שלישי",
+      "third man"
+    ],
+    "occupy-lanes": [
+      "מילוי מסלולים",
+      "occupy lanes"
+    ],
+    "switch-play": [
+      "החלפת צד",
+      "switch of play",
+      "switch play"
+    ],
+    "create-overloads": [
+      "עודף מספרי",
+      "overloads"
+    ],
+    "cut-back": [
+      "cut-back",
+      "מסירה לאחור"
+    ],
+    "press-triggers": [
+      "טריגרים",
+      "press triggers"
+    ],
+    "compactness": [
+      "קומפקטיות",
+      "compactness"
+    ],
+    "protect-half-spaces": [
+      "half-spaces",
+      "half spaces"
+    ],
+    "force-wide": [
+      "דחיפה החוצה",
+      "force wide"
+    ],
+    "5-sec-rule": [
+      "5 שניות",
+      "5-second",
+      "five second"
+    ],
+    "nearest-press": [
+      "הקרוב לוחץ",
+      "nearest presses"
+    ],
+    "first-pass-forward": [
+      "מסירה ראשונה קדימה",
+      "first pass forward"
+    ],
+    "occupy-space-behind": [
+      "רווח מאחורי",
+      "space behind"
+    ],
+    "near-post-run": [
+      "קורה קרובה",
+      "near post"
+    ],
+    "block-and-attack": [
+      "חסימה ותקיפה",
+      "block and attack"
+    ],
+    "zonal-mark": [
+      "שמירה אזורית",
+      "zonal"
+    ],
+    "first-contact": [
+      "מגע ראשון",
+      "first contact"
+    ]
+  },
+  "typos": {
+    "הגנהה": "הגנה",
+    "מסירותת": "מסירות",
+    "defen ding": "defending",
+    "possission": "possession",
+    "goal keepers": "goalkeepers",
+    "pressng": "pressing",
+    "sesion": "session",
+    "plyers": "players",
+    "mins": "min"
+  }
+}

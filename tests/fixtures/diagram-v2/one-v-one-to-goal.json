@@ -1,0 +1,23 @@
+{
+  "id": "fixture-1v1-to-goal",
+  "name": { "he": "1 נגד 1 לשער עם שוער" },
+  "essence": { "he": "התוקף מקבל מסירה מהמאמן ותוקף את המגן בכדרור עד לבעיטה. המגן לוחץ מהר ומכוון את התוקף לצד. שוער בשער הגדול." },
+  "diagram": {
+    "version": 2,
+    "canvas": { "lengthM": 20, "widthM": 25 },
+    "direction": "up",
+    "elements": [
+      { "kind": "goal", "style": "5x2", "x": 10, "y": 0, "facing": "down" },
+      { "kind": "player", "team": "gk", "x": 10, "y": 1.4 },
+      { "kind": "player", "team": "attack", "x": 7, "y": 21, "label": "9" },
+      { "kind": "player", "team": "defense", "x": 12, "y": 11, "label": "4" },
+      { "kind": "coach", "x": 15, "y": 23.5 },
+      { "kind": "ball", "x": 14.2, "y": 23 },
+      { "kind": "cone", "x": 0, "y": 0 }, { "kind": "cone", "x": 20, "y": 0 }, { "kind": "cone", "x": 0, "y": 25 }, { "kind": "cone", "x": 20, "y": 25 },
+      { "kind": "arrow", "style": "pass", "x1": 14, "y1": 23.2, "x2": 8, "y2": 21.5, "order": 1 },
+      { "kind": "arrow", "style": "move", "x1": 12, "y1": 11.8, "x2": 9, "y2": 17, "order": 2 },
+      { "kind": "arrow", "style": "dribble", "x1": 7, "y1": 20, "x2": 6, "y2": 9, "order": 2 },
+      { "kind": "arrow", "style": "shot", "x1": 6, "y1": 8, "x2": 9, "y2": 0.6, "order": 3 }
+    ]
+  }
+}

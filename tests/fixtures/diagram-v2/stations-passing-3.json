@@ -1,0 +1,209 @@
+{
+  "id": "fixture-stations-passing",
+  "name": {
+    "he": "מסירה וקבלה בשלוש תחנות"
+  },
+  "essence": {
+    "he": "בכל תחנה שלושה שחקנים: מוסרים לשחקן מול, רצים אחרי המסירה ומחליפים מקום. כולם עובדים במקביל, אף אחד לא מחכה."
+  },
+  "diagram": {
+    "version": 2,
+    "canvas": {
+      "lengthM": 51,
+      "widthM": 10,
+      "stationCount": 3,
+      "stationSizeM": {
+        "lengthM": 15,
+        "widthM": 10
+      },
+      "gapM": 3,
+      "layout": "along-length"
+    },
+    "direction": "right",
+    "elements": [
+      {
+        "kind": "player",
+        "team": "attack",
+        "x": 2,
+        "y": 5,
+        "station": 1,
+        "label": "1"
+      },
+      {
+        "kind": "player",
+        "team": "attack",
+        "x": 13,
+        "y": 5,
+        "station": 1,
+        "label": "2"
+      },
+      {
+        "kind": "player",
+        "team": "neutral",
+        "x": 7.5,
+        "y": 8.5,
+        "station": 1
+      },
+      {
+        "kind": "ball",
+        "x": 3.2,
+        "y": 5.8,
+        "station": 1
+      },
+      {
+        "kind": "arrow",
+        "style": "pass",
+        "x1": 3,
+        "y1": 5,
+        "x2": 12,
+        "y2": 5,
+        "order": 1,
+        "station": 1
+      },
+      {
+        "kind": "arrow",
+        "style": "move",
+        "x1": 2,
+        "y1": 3.6,
+        "x2": 11,
+        "y2": 1.6,
+        "order": 2,
+        "station": 1
+      },
+      {
+        "kind": "player",
+        "team": "attack",
+        "x": 20,
+        "y": 5,
+        "station": 2,
+        "label": "3"
+      },
+      {
+        "kind": "player",
+        "team": "attack",
+        "x": 31,
+        "y": 5,
+        "station": 2,
+        "label": "4"
+      },
+      {
+        "kind": "player",
+        "team": "neutral",
+        "x": 25.5,
+        "y": 8.5,
+        "station": 2
+      },
+      {
+        "kind": "ball",
+        "x": 21.2,
+        "y": 5.8,
+        "station": 2
+      },
+      {
+        "kind": "arrow",
+        "style": "pass",
+        "x1": 21,
+        "y1": 5,
+        "x2": 30,
+        "y2": 5,
+        "order": 1,
+        "station": 2
+      },
+      {
+        "kind": "arrow",
+        "style": "move",
+        "x1": 20,
+        "y1": 3.6,
+        "x2": 29,
+        "y2": 1.6,
+        "order": 2,
+        "station": 2
+      },
+      {
+        "kind": "player",
+        "team": "attack",
+        "x": 38,
+        "y": 5,
+        "station": 3,
+        "label": "5"
+      },
+      {
+        "kind": "player",
+        "team": "attack",
+        "x": 49,
+        "y": 5,
+        "station": 3,
+        "label": "6"
+      },
+      {
+        "kind": "player",
+        "team": "neutral",
+        "x": 43.5,
+        "y": 8.5,
+        "station": 3
+      },
+      {
+        "kind": "ball",
+        "x": 39.2,
+        "y": 5.8,
+        "station": 3
+      },
+      {
+        "kind": "arrow",
+        "style": "pass",
+        "x1": 39,
+        "y1": 5,
+        "x2": 48,
+        "y2": 5,
+        "order": 1,
+        "station": 3
+      },
+      {
+        "kind": "arrow",
+        "style": "move",
+        "x1": 38,
+        "y1": 3.6,
+        "x2": 47,
+        "y2": 1.6,
+        "order": 2,
+        "station": 3
+      },
+      {
+        "kind": "cone",
+        "x": 0,
+        "y": 0,
+        "station": 1
+      },
+      {
+        "kind": "cone",
+        "x": 15,
+        "y": 10,
+        "station": 1
+      },
+      {
+        "kind": "cone",
+        "x": 18,
+        "y": 0,
+        "station": 2
+      },
+      {
+        "kind": "cone",
+        "x": 33,
+        "y": 10,
+        "station": 2
+      },
+      {
+        "kind": "cone",
+        "x": 36,
+        "y": 0,
+        "station": 3
+      },
+      {
+        "kind": "cone",
+        "x": 51,
+        "y": 10,
+        "station": 3
+      }
+    ]
+  }
+}

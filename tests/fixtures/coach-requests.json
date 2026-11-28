@@ -1,0 +1,58 @@
+[
+  {
+    "id": "oran-01",
+    "text": "אימון במעבר מהגנה להתקפה",
+    "expect": { "moment": "transitionDefenceToAttack", "minDrills": 3 }
+  },
+  {
+    "id": "he-d2a-short",
+    "text": "מעבר להתקפה",
+    "expect": { "moment": "transitionDefenceToAttack" }
+  },
+  {
+    "id": "he-a2d-hyphen",
+    "text": "מעבר התקפה-הגנה",
+    "expect": { "moment": "transitionAttackToDefence" }
+  },
+  {
+    "id": "he-defend-u10",
+    "text": "12 שחקנים יסודות הגנה",
+    "age": "U9-U10",
+    "players": 12,
+    "goalkeepers": 1,
+    "duration": 75,
+    "expect": { "moment": "outOfPossession" }
+  },
+  {
+    "id": "he-possession",
+    "text": "אימון החזקה ובנייה מהשוער, U13, 14 שחקנים, 75 דקות",
+    "expect": { "moment": "inPossession" }
+  },
+  {
+    "id": "he-set-pieces",
+    "text": "אימון קרנות בהתקפה ובהגנה, U15, 18 שחקנים, 75 דקות",
+    "expect": { "moment": "setPieces" }
+  },
+  {
+    "id": "en-counter-attack",
+    "text": "transition from defence to attack",
+    "lang": "en",
+    "expect": { "moment": "transitionDefenceToAttack" }
+  },
+  {
+    "id": "en-pressing",
+    "text": "pressing session for U12, 14 players, 75 min",
+    "lang": "en",
+    "expect": { "moment": "outOfPossession" }
+  },
+  {
+    "id": "he-11v11-u13",
+    "text": "U13 11v11 pressing, 20 שחקני שדה ו-2 שוערים, 75 דקות",
+    "expect": { "moment": "outOfPossession" }
+  },
+  {
+    "id": "he-vague",
+    "text": "תן לי משהו מגניב",
+    "expect": { "clarify": true }
+  }
+]
