@@ -227,5 +227,9 @@
   "home.more": "עוד אפשרויות",
   "home.continueChoice": "ממשיכים עם הבחירה",
   "home.quick11": "11 נגד 11 · U13",
-  "home.quickPress": "לחץ · U15"
+  "home.quickPress": "לחץ · U15",
+  "diagram.identicalPitches": "×{n} מגרשים · {k} בכל מגרש",
+  "diagram.facing": "כיוון מבט",
+  "diagram.drillArea": "אזור התרגיל",
+  "diagram.repeat": "מגרשים זהים"
 }

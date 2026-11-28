@@ -1199,13 +1199,9 @@ export function generateSession(request, { drillsDoc, formatsDoc, agesDoc, rules
           .sort((a, b) => b.s - a.s);
         pool = candidates.map((c) => c.d);
       }
-      if (!pool.length && requireTopic) {
-        candidates = library
-          .map((d) => ({ d, s: scoreDrill(d, { ...request, ageYears }, phase, prevSetup, rng) }))
-          .filter(({ d, s }) => isOk(d, { requireTopic, skipEquipment: true, skipArea: true }) && s > -50)
-          .sort((a, b) => b.s - a.s);
-        pool = candidates.map((c) => c.d);
-      }
+      // An on-topic drill that does not fit the pitch is not used here; the
+      // nearest-with-area fallback below may still fill the phase. Only the
+      // last-resort pool may skip area.
       // Play / warm-up / final phases: fall back to the NEAREST content rather than dropping the
       // phase (a missing P1/P2 left a broken plan): parent topic, then the game moment, then any
       // age- and count-fit game. The train phase never leaves the topic.
@@ -1223,6 +1219,7 @@ export function generateSession(request, { drillsDoc, formatsDoc, agesDoc, rules
           pool = library
             .filter((d) => !sessionUsedIds.has(d.id) && drillIsComplete(d) && !isCooldownDrill(d)
               && ageAllowed(d, ageCat, ageYears, { nearby: true }) && playersFitDrill(d, request)
+              && areaOk(d, request.field)
               && !(ageYears <= 12 && isFullPitchElevenStyle(d)) && !(ageYears < min11 && (d.isFull11v11 || d.requiresFull11v11))
               && !reservedTrainIds.has(d.id) && !(reservedElevenIds.has(d.id) && !isWhole)
               && (drillMatchesTopic(d, request, { role }) || drillMatchesTopic(d, parentReq, { role, loose: true })))
@@ -1240,8 +1237,13 @@ export function generateSession(request, { drillsDoc, formatsDoc, agesDoc, rules
       // last resort: a full session from the nearest live coverage, never an empty/short plan.
       // Prefer unused shown drills (topic relaxed, kit/area relaxed); only then allow reuse.
       if (!pool.length && !isCool) {
-        const loose = { requireTopic: false, skipEquipment: true, skipArea: true, skipRange: true };
-        pool = library.filter((d) => isOk(d, loose) && (!d.isFull11v11 || ageYears >= min11));
+        const looseKeepArea = { requireTopic: false, skipEquipment: true, skipRange: true };
+        const loose = { ...looseKeepArea, skipArea: true };
+        // Prefer a drill that still fits the pitch; skip area only if nothing does.
+        pool = library.filter((d) => isOk(d, looseKeepArea) && (!d.isFull11v11 || ageYears >= min11));
+        if (!pool.length) {
+          pool = library.filter((d) => isOk(d, loose) && (!d.isFull11v11 || ageYears >= min11));
+        }
         if (!pool.length) {
           pool = library.filter((d) => isOk(d, { ...loose, allowTopicReuse: true }) && !isCooldownDrill(d) && (!d.isFull11v11 || ageYears >= min11));
         }

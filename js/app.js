@@ -1,4 +1,5 @@
 import { initI18n, t, getLang, setLang, bilingual } from './i18n.js';
+import { bindDiagramHosts } from './diagram-observe.js';
 import { loadAllData, collectPrincipleIds } from './load.js';
 import { parseFreeText } from './parser.js';
 import { generateSession, swapPhaseDrill, recalculateForFewerPlayers, rebalancePhaseDuration, unusualNumbersAdaptation, hashSeed, resolveAgeYears, elevenV11FallbackNote, workRestForDuration, drillIsComplete, ensureCompleteDrill } from './generator.js';
@@ -8,7 +9,7 @@ import { taxonomyLabel, CAT_TO_MOMENT } from './taxonomy.js';
 import { formatTimelineLine } from './timeline.js';
 import { parseAgeYearsPhrase, formatAgeLabel, selectableAgeCategories, ballSizeForRequest, approxAgeFromCategory, allowedGameSizes, defaultGameSize, resolveYouthSsg } from './ages.js';
 import { validateSession } from './validator.js';
-import { renderDiagram } from './diagram.js';
+import { renderDiagram, lookupDiagramSpec } from './diagram.js';
 import { saveLastPlan, loadLastPlan } from './last-plan.js';
 import { rebalanceV2, attachV2Doc } from './generator-v2.js';
 import { renderV2Plan, makeV2Face, v2ItemAsDrill, blockLabel, renderV2TopicNotice, bidiIsolateHtml, interpretationLine, renderEssence } from './render-v2.js';
@@ -751,7 +752,7 @@ function renderField() {
       <button class="btn" data-testid="field-timer-reset" type="button">${t('field.timerReset')}</button>
     </div>
     ${renderEssence(d, { lang: getLang(), face: coachFace, testid: 'field-essence' })}
-    <div class="diagram" data-testid="field-diagram">${renderDiagram(d.diagram, { lang: getLang() })}</div>
+    <div class="diagram" data-testid="field-diagram">${renderDiagram(d.diagram, { lang: getLang(), widthPx: (typeof window !== 'undefined' && window.innerWidth) || 360, context: { age: d.age, isPhaseOfPlay: d.isPhaseOfPlay, phaseRole: d.phaseRole } })}</div>
     <p data-testid="field-equip"><strong>${t('field.equipment')}:</strong> ${equipLine(d.equipmentCounts)}</p>
     <p><strong>${drillName(d)}</strong></p>
     <p>${coachFace(d.organisation)}</p>
@@ -928,6 +929,11 @@ function render() {
   // RTL: mixed numeric runs are bidi-isolated so Hebrew screen + print never shows «12–11» for «11–12».
   if (getLang() === 'he') html = bidiIsolateHtml(html);
   root.innerHTML = html;
+  bindDiagramHosts(root, (el) => {
+    const id = el.querySelector('svg[data-diagram-id]')?.getAttribute('data-diagram-id');
+    return id ? lookupDiagramSpec(id) : null;
+  }, getLang);
+
 }
 
 function bind() {

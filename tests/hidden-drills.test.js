@@ -99,9 +99,9 @@ describe('hidden drills (v2.5)', () => {
     assert.equal(aliases['u13-intermediate-11v11-building-up'], 'u13-intermediate-four-part-ip-buildup');
     assert.equal(aliases['u11-u12-intermediate-ptp-pressing'], 'u11-u12-intermediate-ptp-blocks-def-compactness');
   });
-  it('v2.10 shownOnly allowlist is 125 (v2.9 122 plus u15-ssg-main, senior-mdp1-main, oran-t2); overlays stay hidden', () => {
+  it('v2.11 shownOnly allowlist is 120 (v2.10 125 minus five leftover-fit hides); overlays stay hidden', () => {
     const allow = hiddenDoc.shownOnly || [];
-    assert.equal(allow.length, 125);
+    assert.equal(allow.length, 120);
     assert.equal(hidden.filter((h) => h.release === 'v2.8').length, 0);
     assert.equal((hiddenDoc.shownOnlyMeta?.fullyPassed || []).length, 3);
     assert.equal((hiddenDoc.shownOnlyMeta?.awaitingBasisNoteLabel || []).length, 21);
@@ -117,7 +117,13 @@ describe('hidden drills (v2.5)', () => {
       assert.ok(allow.includes(id), id);
       assert.ok(ids.has(id), id);
     }
-    assert.equal(shownIds.length, 125);
+    assert.equal(shownIds.length, 120);
+    const v211Hidden = ['drill-u13-rondo-11v11-shape-then-break', 'drill-u15-ssg-11v11-conditioned', 'drill-u17-tda-prac-6v5-break', 'drill-u15-tad-main-8v7-rest-defence', 'drill-u17-tad-main-9v9-recover-shape'];
+    for (const id of v211Hidden) {
+      assert.ok(hidden.some((h) => h.id === id && h.release === 'v2.11' && h.onHidden === 'hide'), id);
+      assert.ok(!allow.includes(id), id);
+      assert.ok(!ids.has(id), id);
+    }
   });
   it('templates that cannot build a full session from the shown drills are hidden and redirected', () => {
     const shownT = new Set((data.templates.templates || []).map((t) => t.id));

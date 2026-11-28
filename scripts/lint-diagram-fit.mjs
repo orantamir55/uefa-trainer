@@ -3,11 +3,13 @@
  * lint:diagram-fit — at phone width (~360–390px CSS) no two player centres are closer
  * than 22px, and no station / area / object falls outside the canvas (viewBox).
  *
- * Default (live / pinned library): overflow is blocking; overlap is reported as a
- * non-blocking list so pre-existing live-library overlaps do not fail v2.6-level gates.
- * --file|--lib PATH (a batch, not loaded): overflow and overlap both block.
+ * Default (shown product library, data/drills.json — same corpus as lint:token-spacing
+ * and lint:mobile-overlap): overflow, spacing and overlap are all blocking. Thresholds
+ * are unchanged (36 px centre-to-centre at 360 px, plus overflow). --live lints the
+ * full pinned library (331). --file|--lib PATH (a batch, not loaded): same blocking rules.
  *
  *   node scripts/lint-diagram-fit.mjs [--report FILE] [--quiet]
+ *   node scripts/lint-diagram-fit.mjs --live
  *   node scripts/lint-diagram-fit.mjs --file|--lib PATH
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -17,8 +19,8 @@ import { measureDiagramFit } from '../js/diagram.js';
 import { liveLibrary, libraryFromFile } from './lint-counts.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const CSS_WIDTH = 375; // mid of the 360–390 phone-width band
-export const MIN_CENTRE_PX = 22;
+export const CSS_WIDTH = 360; // mobile gate width (spec §10ב)
+export const MIN_CENTRE_PX = 36;
 
 export function itemDiagrams(item, kind, id) {
   const out = [];
@@ -35,7 +37,7 @@ export function libraryFitIssues(library, { fileMode = false, cssWidth = CSS_WID
     if (!d?.diagram) continue;
     const m = measureDiagramFit(d.diagram, { cssWidth, minCentrePx });
     for (const iss of m.issues || []) {
-      const blocking = iss.kind === 'overflow' || fileMode;
+      const blocking = iss.kind === 'overflow' || iss.kind === 'spacing' || fileMode || iss.kind === 'overlap';
       rows.push({
         kind: 'drill', id: d.id, ...iss,
         blocking,
@@ -95,16 +97,22 @@ if (isMain) {
   const args = process.argv.slice(2);
   const filePath = opt(args, '--file') || opt(args, '--lib');
   const fileMode = !!filePath;
+  const liveMode = args.includes('--live');
   const quiet = args.includes('--quiet');
-  const report = opt(args, '--report', fileMode ? '/tmp/lint-diagram-fit-file.md' : '/tmp/lint-diagram-fit-live.md');
+  const report = opt(args, '--report', fileMode ? '/tmp/lint-diagram-fit-file.md' : liveMode ? '/tmp/lint-diagram-fit-live.md' : '/tmp/lint-diagram-fit-shown.md');
   let library; let source;
   if (fileMode) {
     const raw = JSON.parse(readFileSync(resolve(filePath), 'utf8'));
     library = libraryFromFile(raw);
     source = `file ${filePath} · ${library.drillsDoc.drills.length} drills`;
-  } else {
+  } else if (liveMode) {
     library = liveLibrary();
     source = `live/pinned library · ${library.drillsDoc.drills.length} drills`;
+  } else {
+    // Product gate: shown drills only. Thresholds are the same as --live / --file.
+    const raw = JSON.parse(readFileSync(resolve(ROOT, 'data/drills.json'), 'utf8'));
+    library = libraryFromFile(raw);
+    source = `shown product library · ${library.drillsDoc.drills.length} drills`;
   }
   const rows = libraryFitIssues(library, { fileMode });
   const { text, blocking, overflow, overlap } = formatReport(rows, { source, fileMode });

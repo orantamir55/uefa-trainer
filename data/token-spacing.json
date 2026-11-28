@@ -1,0 +1,7 @@
+{
+  "viewportWidthPx": 360,
+  "minCentreToCentrePx": 36,
+  "minCentreToCentreFactor": null,
+  "setBy": "designer v211-diagram-spec \u00a710\u05d1, 2026-11-28 15:10 Asia/Jerusalem",
+  "note": "Fail when centre-to-centre distance between player tokens is below 36px at 360px (S_min). Blocking in v2.11."
+}

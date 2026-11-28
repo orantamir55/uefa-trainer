@@ -13,24 +13,34 @@
  * Design tokens — binding source /workspace/ux/v1/design-spec.md §17. One-line changes only.
  * Team keys: A = attack, B = defense, N = neutral, GK = goalkeeper.
  */
+import { C, DIAGRAM_TIERS, Ctx, resolveTier } from './diagram-v211-draw.js';
+const V211_C = C;
+import { collapseBySignature, identicalPitchesLabelV211, layoutDiagram, tokensPerPitch } from './diagram-v211-layout.js';
+import { renderSvgV211, legendKeysV211 } from './diagram-v211-render.js';
+
+export { DIAGRAM_TIERS, resolveTier, layoutDiagram };
 export const DIAGRAM_COLORS = {
   attack: '#C62828',
   defense: '#1E40AF',
   neutral: '#F2C200',
   gk: '#141414',
   ink: '#141414', // arrows, cones outline, goals, dimensions, numbers on light symbols
-  grass: '#E3F1E1',
-  pitchLine: '#4F7F57',
+  grass: V211_C.grassA,
+  grassA: V211_C.grassA,
+  grassB: V211_C.grassB,
+  dim: V211_C.dim,
+  ring: '#FFFFFF',
+  pitchLine: '#FFFFFF',
   cone: '#C45C12',
   ball: '#FFFFFF',
   coach: '#FFFFFF',
   onDark: '#FFFFFF', // number inside a dark symbol
 };
-/** Symbol sizes in CSS px at the 343px net diagram width of a 375px phone (design-spec §17). */
+/** Mobile-tier symbol sizes in CSS px (fill radius 12 + ring 2 = outer Ø28). There is no 343px cap and no DIAGRAM_MAX_H. */
 export const DIAGRAM_SIZES = {
-  netWidthPx: 343, playerR: 11, gkSide: 20, number: 12, numberTwoDigits: 10,
+  playerR: 12, playerRo: 14, gkSide: 28, number: 13, numberTwoDigits: 11,
   arrow: 2.5, arrowHead: 8, dash: [6, 4], waveLength: 8, waveAmp: 3, shotGap: 4, shotLine: 2.2,
-  orderR: 7, order: 10, cone: 10, ballR: 4, coach: 16, line: 1.5, goal: 2.5, label: 11, zoneLabel: 10,
+  orderR: 8, order: 11, cone: 16, ballR: 5, coach: 16, line: 2, goal: 2.5, label: 11, zoneLabel: 11,
 };
 const TEAM_COLOR = { A: DIAGRAM_COLORS.attack, B: DIAGRAM_COLORS.defense, N: DIAGRAM_COLORS.neutral, GK: DIAGRAM_COLORS.gk };
 const SCALE = 8; // v1: px per metre baseline
@@ -78,14 +88,19 @@ export function resolveDiagramCanvas(spec) {
     const origins = (safe.stationOrigins?.length && safe.stationOrigins) || stationOriginsFor(n, sL, sW, gap, layout);
     return { ...canvas, stationCount: n, stationSizeM: { lengthM: sL, widthM: sW }, gapM: gap, layout, origins, stationBoxes };
   }
+  const providedOrigins = (Array.isArray(safe.stationOrigins) && safe.stationOrigins.length)
+    ? safe.stationOrigins
+    : (stationBoxes.length
+      ? stationBoxes.map((b) => ({ station: Number(b.station) || 1, x: Number(b.x) || 0, y: Number(b.y) || 0 }))
+      : null);
   return {
     lengthM: Number(safe.canvas?.lengthM || safe.pitch?.lengthM) || 30,
     widthM: Number(safe.canvas?.widthM || safe.pitch?.widthM) || 20,
-    stationCount: 1,
+    stationCount: Math.max(1, Number(n) || stationBoxes.length || 1),
     stationSizeM: { lengthM: Number(safe.pitch?.lengthM) || 30, widthM: Number(safe.pitch?.widthM) || 20 },
     gapM: 0,
     layout: 'along-length',
-    origins: [{ station: 1, x: 0, y: 0 }],
+    origins: providedOrigins || [{ station: 1, x: 0, y: 0 }],
     stationBoxes,
   };
 }
@@ -108,6 +123,7 @@ export function stationBoxesOf(spec) {
       y: Number(b.y) || 0,
       lengthM: Number(b.lengthM),
       widthM: Number(b.widthM),
+      ...(Number(b.repeat) >= 2 ? { repeat: Number(b.repeat) } : {}),
     }));
   }
   const sL = canvas.stationSizeM?.lengthM || canvas.lengthM;
@@ -140,6 +156,149 @@ export function stationsInARow(spec) {
   const rows = stationRows(spec);
   return rows.reduce((m, r) => Math.max(m, r.stations.length), 0) || 1;
 }
+
+/**
+ * Display-only: collapse geometrically identical pitches into one full-size
+ * pitch plus a «×N מגרשים» / «×N pitches» label. "Identical" means the same
+ * elements at the same positions relative to the pitch origin (the pitch
+ * offset is ignored). Not a list of ids. Pitches that are not identical are
+ * left in place and still go through stackNarrow. Does not mutate the source.
+ */
+export const STATION_IDENTITY_TOL_M = 0.15;
+export const DIAGRAM_DISPLAY_MAX_PX = 720; // CSS cap; 343 remains the symbol-size design width
+
+export function identicalPitchesLabel(n, tokensOrLang = 'he', lang) {
+  // (n, lang) or (n, tokensPerPitch, lang)
+  let tokens = 0;
+  let loc = 'he';
+  if (lang == null && (tokensOrLang === 'he' || tokensOrLang === 'en')) loc = tokensOrLang;
+  else { tokens = Number(tokensOrLang) || 0; loc = lang || 'he'; }
+  return identicalPitchesLabelV211(n, tokens, loc);
+}
+
+function elementStationBox(e, boxes) {
+  const st = e?.station;
+  if (st != null) {
+    const hit = boxes.find((b) => Number(b.station) === Number(st));
+    if (hit) return hit;
+  }
+  const x = Number(e?.x ?? e?.x1 ?? (Array.isArray(e?.from) ? e.from[0] : NaN));
+  const y = Number(e?.y ?? e?.y1 ?? (Array.isArray(e?.from) ? e.from[1] : NaN));
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+  return boxes.find((b) => x >= b.x - 0.01 && x <= b.x + b.lengthM + 0.01 && y >= b.y - 0.01 && y <= b.y + b.widthM + 0.01) || null;
+}
+
+function labelKey(v) {
+  if (v == null) return '';
+  if (typeof v === 'string' || typeof v === 'number') return String(v);
+  if (typeof v === 'object') return `${v.he || ''}|${v.en || ''}`;
+  return String(v);
+}
+
+/** Station-relative fingerprint of an element, for identity comparison. */
+export function relativeElementParts(e, box) {
+  const ox = Number(box.x) || 0;
+  const oy = Number(box.y) || 0;
+  const rel = (x, y) => [Number(x) - ox, Number(y) - oy];
+  const kind = e.kind || e.type || '';
+  const team = String(e.team || e.role || '');
+  const style = String(e.style || '');
+  const order = e.order != null ? Number(e.order) : null;
+  const label = labelKey(e.label ?? e.num ?? e.number);
+  const pts = [];
+  if (Number.isFinite(Number(e.x)) && Number.isFinite(Number(e.y))) pts.push(rel(e.x, e.y));
+  if (Number.isFinite(Number(e.x1)) && Number.isFinite(Number(e.y1))) pts.push(rel(e.x1, e.y1));
+  if (Number.isFinite(Number(e.x2)) && Number.isFinite(Number(e.y2))) pts.push(rel(e.x2, e.y2));
+  if (Array.isArray(e.from) && e.from.length >= 2) pts.push(rel(e.from[0], e.from[1]));
+  if (Array.isArray(e.to) && e.to.length >= 2) pts.push(rel(e.to[0], e.to[1]));
+  const sizes = [];
+  for (const k of ['length', 'width', 'lengthM', 'widthM', 'r', 'radius']) {
+    if (e[k] != null && Number.isFinite(Number(e[k]))) sizes.push(Number(e[k]));
+  }
+  return { kind, team, style, order, label, pts, sizes };
+}
+
+function partsClose(a, b, tol) {
+  if (a.kind !== b.kind || a.team !== b.team || a.style !== b.style) return false;
+  if (a.order !== b.order || a.label !== b.label) return false;
+  if (a.pts.length !== b.pts.length || a.sizes.length !== b.sizes.length) return false;
+  for (let i = 0; i < a.pts.length; i++) {
+    if (Math.hypot(a.pts[i][0] - b.pts[i][0], a.pts[i][1] - b.pts[i][1]) > tol) return false;
+  }
+  for (let i = 0; i < a.sizes.length; i++) {
+    if (Math.abs(a.sizes[i] - b.sizes[i]) > tol) return false;
+  }
+  return true;
+}
+
+export function stationsGeometricallyIdentical(spec, boxA, boxB, tol = STATION_IDENTITY_TOL_M) {
+  if (!boxA || !boxB) return false;
+  if (Math.abs(Number(boxA.lengthM) - Number(boxB.lengthM)) > tol) return false;
+  if (Math.abs(Number(boxA.widthM) - Number(boxB.widthM)) > tol) return false;
+  const boxes = [boxA, boxB];
+  const els = (spec.elements || []);
+  const a = els.filter((e) => elementStationBox(e, boxes) && Number(elementStationBox(e, boxes).station) === Number(boxA.station)).map((e) => relativeElementParts(e, boxA));
+  const b = els.filter((e) => elementStationBox(e, boxes) && Number(elementStationBox(e, boxes).station) === Number(boxB.station)).map((e) => relativeElementParts(e, boxB));
+  if (a.length !== b.length) return false;
+  const used = new Set();
+  for (const ea of a) {
+    const j = b.findIndex((eb, i) => !used.has(i) && partsClose(ea, eb, tol));
+    if (j < 0) return false;
+    used.add(j);
+  }
+  return true;
+}
+
+export function groupIdenticalStations(spec, tol = STATION_IDENTITY_TOL_M) {
+  const boxes = stationBoxesOf(spec);
+  const groups = [];
+  const used = new Set();
+  for (const b of boxes) {
+    if (used.has(b.station)) continue;
+    const g = [b];
+    used.add(b.station);
+    for (const o of boxes) {
+      if (used.has(o.station)) continue;
+      if (stationsGeometricallyIdentical(spec, b, o, tol)) {
+        g.push(o);
+        used.add(o.station);
+      }
+    }
+    groups.push(g);
+  }
+  return groups;
+}
+
+function shiftElementTo(e, dx, dy) {
+  if (Number.isFinite(Number(e.x)) && Number.isFinite(Number(e.y))) {
+    e.x = Number(e.x) + dx; e.y = Number(e.y) + dy;
+  }
+  if (Number.isFinite(Number(e.x1)) && Number.isFinite(Number(e.y1))) {
+    e.x1 = Number(e.x1) + dx; e.y1 = Number(e.y1) + dy;
+  }
+  if (Number.isFinite(Number(e.x2)) && Number.isFinite(Number(e.y2))) {
+    e.x2 = Number(e.x2) + dx; e.y2 = Number(e.y2) + dy;
+  }
+  if (Array.isArray(e.from) && e.from.length >= 2) e.from = [Number(e.from[0]) + dx, Number(e.from[1]) + dy];
+  if (Array.isArray(e.to) && e.to.length >= 2) e.to = [Number(e.to[0]) + dx, Number(e.to[1]) + dy];
+}
+
+export function collapseIdenticalStations(spec) {
+  if (!spec || typeof spec !== 'object') return spec;
+  const boxes = stationBoxesOf(spec);
+  if (spec.repeat && Number(spec.repeat.count) >= 2 && boxes.length <= 1) {
+    const out = JSON.parse(JSON.stringify(spec));
+    const st = boxes[0]?.station || 1;
+    out._pitchRepeats = { [st]: Number(spec.repeat.count) };
+    out._collapsedIdentical = true;
+    if (out.stationBoxes && out.stationBoxes[0]) out.stationBoxes[0].repeat = Number(spec.repeat.count);
+    return out;
+  }
+  if (boxes.length < 2) return spec;
+  // Spec §10א: identity is station size + element counts, not coordinates.
+  return collapseBySignature(spec, boxes);
+}
+
 
 /**
  * Display-only reflow for narrow screens: when more than 2 stations sit in one
@@ -298,8 +457,32 @@ export function isDiagramV2(spec) {
   return !!spec && typeof spec === 'object' && Number(spec.version) === 2;
 }
 
+/** Metre-canvas library diagrams, including unmigrated ones that still lack `version: 2`.
+ *  Legacy v1 fixtures use `pitch` + grouped `type:"players"` and no `canvas` — those stay on the v1 path.
+ */
+export function isMetreLibraryDiagram(spec) {
+  if (!spec || typeof spec !== 'object') return false;
+  if (Number(spec.version) === 2) return true;
+  if (spec.pitch && !spec.canvas && spec.version == null) return false;
+  const c = spec.canvas || {};
+  if (Number(c.lengthM) > 0 && Number(c.widthM) > 0) return true;
+  if (spec.area && Number(spec.area.lengthM) > 0 && Number(spec.area.widthM) > 0) return true;
+  return (spec.elements || []).some((e) => e && (e.kind === 'area' || e.type === 'area') && (Number(e.lengthM) || Number(e.length)) > 0 && (Number(e.widthM) || Number(e.width)) > 0);
+}
+
+function canvasFromMetreSpec(spec) {
+  const c = spec.canvas || {};
+  if (Number(c.lengthM) > 0 && Number(c.widthM) > 0) return { ...c };
+  if (spec.area && Number(spec.area.lengthM) > 0) {
+    return { lengthM: Number(spec.area.lengthM), widthM: Number(spec.area.widthM) || Number(spec.area.width) };
+  }
+  const el = (spec.elements || []).find((e) => e && (e.kind === 'area' || e.type === 'area') && (Number(e.lengthM) || Number(e.length)) > 0);
+  if (el) return { lengthM: Number(el.lengthM || el.length), widthM: Number(el.widthM || el.width) };
+  return c;
+}
+
 const ARROW_STYLE = { pass: 'pass', move: 'move', run: 'move', movement: 'move', dribble: 'dribble', shot: 'shot', shoot: 'shot' };
-export const V2_KINDS = ['player', 'arrow', 'cone', 'goal', 'miniGoal', 'zone', 'ball', 'coach', 'line'];
+export const V2_KINDS = ['player', 'arrow', 'cone', 'goal', 'miniGoal', 'zone', 'ball', 'coach', 'line', 'disc', 'hurdle', 'ladder', 'gate', 'pole', 'mannequin'];
 export const V2_TEAMS = ['attack', 'defense', 'neutral', 'gk', 'A', 'B', 'N', 'GK'];
 export const V2_ARROW_STYLES = ['pass', 'move', 'dribble', 'shot'];
 const V2_TEAM = { attack: 'A', a: 'A', defense: 'B', defence: 'B', b: 'B', neutral: 'N', n: 'N', gk: 'GK' };
@@ -308,6 +491,16 @@ const V2_TEAM = { attack: 'A', a: 'A', defense: 'B', defence: 'B', b: 'B', neutr
 export function normalizeDiagram(spec) {
   const safe = spec && typeof spec === 'object' ? spec : {};
   if (!isDiagramV2(safe)) {
+    if (isMetreLibraryDiagram(safe)) {
+      const canvasSrc = canvasFromMetreSpec(safe);
+      const promoted = {
+        ...safe,
+        version: 2,
+        canvas: canvasSrc,
+        elements: expandElements(safe.elements),
+      };
+      return normalizeDiagram(promoted);
+    }
     return { version: 1, canvas: resolveDiagramCanvas(safe), direction: safe.direction || null, elements: expandElements(safe.elements) };
   }
   const c = safe.canvas || {};
@@ -817,10 +1010,47 @@ function directionArrow(x1, y1, x2, y2, both, P) {
 }
 
 // ---------------------------------------------------------------- renderers
-export function renderDiagram(spec, { lang = 'he', printBw = false, stackNarrow = true } = {}) {
-  const stacked = stackNarrow ? stackStationsVertically(spec) : spec;
+const DIAGRAM_REGISTRY = new Map();
+let DIAGRAM_REG_SEQ = 0;
+export function lookupDiagramSpec(id) { return DIAGRAM_REGISTRY.get(id) || null; }
+
+export function renderDiagram(spec, { lang = 'he', printBw = false, stackNarrow = true, collapseIdentical = true, tier, widthPx, context = {}, title = '' } = {}) {
+  const resolved = (tier && widthPx) ? { tier, widthPx } : resolveTier({ widthPx, printClass: typeof document !== 'undefined' ? document.body?.className : '' });
+  const useTier = tier || resolved.tier;
+  const useW = widthPx || resolved.widthPx;
+  const collapsed = collapseIdentical ? collapseIdenticalStations(spec) : spec;
+  // After a signature collapse, representatives already sit one per row. stackNarrow still applies to uncollapsed 3-in-a-row pitches.
+  const stacked = (collapsed && collapsed._collapsedIdentical) ? collapsed : (stackNarrow ? stackStationsVertically(collapsed) : collapsed);
   const norm = normalizeDiagram(stacked);
-  const svg = norm.version === 2 ? renderSvgV2(norm, { lang, printBw }) : renderSvgV1(stacked && typeof stacked === 'object' ? stacked : {}, norm, { lang, printBw });
+  if (collapsed && collapsed._pitchRepeats) {
+    norm._pitchRepeats = collapsed._pitchRepeats;
+    if (norm.canvas && Array.isArray(norm.canvas.stationBoxes)) {
+      for (const b of norm.canvas.stationBoxes) {
+        const n = collapsed._pitchRepeats[b.station] ?? collapsed._pitchRepeats[String(b.station)];
+        if (n >= 2) b.repeat = n;
+      }
+    }
+  }
+  if (spec && spec.pitch) norm.pitch = spec.pitch;
+  if (spec && spec.area) norm.area = spec.area;
+  if (spec && spec.repeat) norm.repeat = spec.repeat;
+  if (norm.version === 2) {
+    const drawn = renderSvgV211(norm, { lang, printBw, tier: useTier, widthPx: useW, context, title });
+    if (drawn.zoneNotes) norm.zoneNotes = drawn.zoneNotes;
+    if (drawn.elements) {
+      for (const e of drawn.elements) {
+        const match = (norm.elements || []).find((n) => n === e || (n.x === e.x && n.y === e.y && (n.kind || n.type) === (e.kind || e.type)));
+        if (match && e.inferredSide) match.inferredSide = e.inferredSide;
+        if (match && e._side) match.inferredSide = match.inferredSide || e._side;
+      }
+    }
+    const keysExtra = { hasFacing: (norm.elements || []).some((e) => e.facing != null || e.facingTo != null), hasRepeat: !!(collapsed && (collapsed._pitchRepeats && Object.keys(collapsed._pitchRepeats).length) || spec?.repeat) };
+    const packed = `${drawn.svg}${renderLegend(norm, { lang, printBw, extraKeys: keysExtra })}`;
+    const id = `dg${++DIAGRAM_REG_SEQ}`;
+    DIAGRAM_REGISTRY.set(id, { spec, opts: { lang, printBw, stackNarrow, collapseIdentical, tier, widthPx, context, title } });
+    return packed.replace('<svg ', `<svg data-diagram-id="${id}" `);
+  }
+  const svg = renderSvgV1(stacked && typeof stacked === 'object' ? stacked : {}, norm, { lang, printBw });
   return `${svg}${renderLegend(norm, { lang, printBw })}`;
 }
 
@@ -828,21 +1058,18 @@ function paintGrass(parts, x, y, w, h, bw, lineW = 1.5) {
   parts.push(`<rect x="${r2(x)}" y="${r2(y)}" width="${r2(w)}" height="${r2(h)}" fill="${bw ? '#FFFFFF' : DIAGRAM_COLORS.grass}" stroke="${bw ? DIAGRAM_COLORS.ink : DIAGRAM_COLORS.pitchLine}" stroke-width="${lineW}" ${NS} data-pitch="1"/>`);
 }
 
-/** v2: viewBox in metres; strokes are non-scaling CSS px; symbol sizes are px at the 343px net width. */
+/** v2: viewBox in metres; strokes are non-scaling CSS px; symbol sizes are px at the 343px design width. */
 /**
- * Fixed-pixel sizing: symbols are designed in CSS px (DIAGRAM_SIZES) for a diagram rendered `netW` px wide.
- * The SVG is never shown wider than netW (style max-width), so 1 px of the design = `u` metres of the viewBox,
- * whatever the pitch size: a 22px player stays 22px on a 10×10 rondo and on a 100×64 pitch.
- * Tall canvases are narrowed so the diagram is at most MAX_H px high.
+ * Fixed-pixel sizing: symbols are designed in CSS px (DIAGRAM_SIZES) for a diagram at the 343px design width.
+ * 1 px of the design = `u` metres of the viewBox, whatever the pitch size: a 22px player stays 22px on a
+ * 10×10 rondo and on a 100×64 pitch when the SVG is shown at that design width. The SVG itself scales to
+ * the container width (aspect ratio kept; CSS cap DIAGRAM_DISPLAY_MAX_PX on desktop). Tall canvases still
+ * use MAX_H when computing `u`, so symbols do not inflate on a skinny stacked column.
  */
-export const DIAGRAM_MAX_H = 460;
-export function fitDiagram(boundsW, boundsH, marginPxX, marginPxY) {
-  let netW = DIAGRAM_SIZES.netWidthPx; let u = boundsW / Math.max(40, netW - marginPxX);
-  for (let i = 0; i < 6; i++) {
-    const vw = boundsW + marginPxX * u; const vh = boundsH + marginPxY * u;
-    netW = Math.min(DIAGRAM_SIZES.netWidthPx, (DIAGRAM_MAX_H * vw) / vh);
-    u = boundsW / Math.max(40, netW - marginPxX);
-  }
+export const DIAGRAM_MAX_H = undefined; // removed in v2.11 (spec §0, §7)
+export function fitDiagram(boundsW, boundsH, marginPxX, marginPxY, widthPx = 360) {
+  const netW = Number(widthPx) || 360;
+  const u = boundsW / Math.max(40, netW - (marginPxX || 0));
   return { netW: Math.round(netW), u };
 }
 
@@ -950,7 +1177,9 @@ export function stationRects(norm) {
     const y0 = Number(box?.y ?? o.y ?? 0);
     const sL = Number(box?.lengthM ?? o.lengthM ?? cv.stationSizeM?.lengthM) || L;
     const sW = Number(box?.widthM ?? o.widthM ?? cv.stationSizeM?.widthM) || W;
-    return { x0, y0, L: sL, W: sW, station: o.station };
+    const rect = { x0, y0, L: sL, W: sW, station: o.station };
+    if (Number(box?.repeat) >= 2) rect.repeat = Number(box.repeat);
+    return rect;
   });
 }
 
@@ -989,7 +1218,8 @@ export function diagramViewport(norm) {
     b.x0 = Math.min(b.x0, s.x0); b.y0 = Math.min(b.y0, s.y0);
     b.x1 = Math.max(b.x1, s.x0 + s.L); b.y1 = Math.max(b.y1, s.y0 + s.W);
   }
-  const crop = multi ? null : autoCrop(norm, L, W, boxFor);
+  const hasRepeats = (norm.canvas?.stationBoxes || []).some((s) => Number(s.repeat) >= 2) || (norm._pitchRepeats && Object.values(norm._pitchRepeats).some((n) => Number(n) >= 2));
+  const crop = (multi || hasRepeats) ? null : autoCrop(norm, L, W, boxFor);
   if (crop) Object.assign(b, crop.box);
   const pts = [];
   for (const e of norm.elements || []) {
@@ -1004,6 +1234,9 @@ export function diagramViewport(norm) {
   }
   const vert = dir === 'up' || dir === 'down' || (dir === 'both' && playAxisVertical(norm, boxFor));
   const m = { l: 24, r: vert ? 30 : 14, t: dir && !vert ? 26 : 14, b: 22 };
+  if ((norm.canvas?.stationBoxes || []).some((s) => Number(s.repeat) >= 2) || (norm._pitchRepeats && Object.values(norm._pitchRepeats).some((n) => Number(n) >= 2))) {
+    m.t = Math.max(m.t, 30);
+  }
   let fit = fitDiagram(b.x1 - b.x0, b.y1 - b.y0, m.l + m.r, m.t + m.b);
   const over = 12 * fit.u;
   for (const [x, y] of pts) { b.x0 = Math.min(b.x0, x - over); b.y0 = Math.min(b.y0, y - over); b.x1 = Math.max(b.x1, x + over); b.y1 = Math.max(b.y1, y + over); }
@@ -1014,7 +1247,49 @@ export function diagramViewport(norm) {
 }
 
 /** Phone-width fit: player-centre spacing and whether any object falls outside the viewBox. */
-export function measureDiagramFit(spec, { cssWidth = 375, minCentrePx = 22 } = {}) {
+export function measureDiagramFit(spec, { cssWidth = 360, minCentrePx = 36, tier = 'mobile', context = {} } = {}) {
+  if (spec && (Number(spec.version) === 2 || isDiagramV2(spec) || isMetreLibraryDiagram(spec))) {
+    const collapsed = collapseIdenticalStations(spec);
+    const stacked = (collapsed && collapsed._collapsedIdentical) ? collapsed : stackStationsVertically(collapsed);
+    const norm2 = normalizeDiagram(stacked);
+    if (spec.pitch) norm2.pitch = spec.pitch;
+    if (spec.area) norm2.area = spec.area;
+    if (spec.repeat) norm2.repeat = spec.repeat;
+    if (collapsed && collapsed._pitchRepeats) norm2._pitchRepeats = collapsed._pitchRepeats;
+    const drawn = renderSvgV211(norm2, { tier, widthPx: cssWidth, context });
+    const issues = [];
+    const s = drawn.layout.s;
+    const players = (drawn.layout.elements || []).filter((e) => (e.type === 'player' || e.kind === 'player') && Number.isFinite(Number(e.x)));
+    for (let i = 0; i < players.length; i++) {
+      for (let j = i + 1; j < players.length; j++) {
+        if (players[i].station != null && players[j].station != null && Number(players[i].station) !== Number(players[j].station)) continue;
+        const d = Math.hypot(Number(players[i].x) - Number(players[j].x), Number(players[i].y) - Number(players[j].y)) * s;
+        if (d < minCentrePx - 0.05) issues.push({ kind: 'overlap', a: i, b: j, px: Math.round(d * 10) / 10, minCentrePx, stations: [players[i].station, players[j].station] });
+      }
+    }
+    for (const fp of drawn.layout.failedPairs || []) {
+      issues.push({ kind: 'spacing', a: fp.a, b: fp.b, px: Math.round(fp.dPx * 10) / 10, dM: fp.dM, minCentrePx, needM: (minCentrePx / s) - fp.dM });
+    }
+    const { vx, vy, vw, vh } = drawn.layout;
+    const inside = (x, y, pad = 0) => x >= vx - pad && y >= vy - pad && x <= vx + vw + pad && y <= vy + vh + pad;
+    for (const e of drawn.layout.elements || []) {
+      const kind = e.type || e.kind;
+      if (kind === 'zone' || kind === 'area') {
+        const zx = Number(e.x) || 0;
+        const zy = Number(e.y) || 0;
+        const zL = Number(e.lengthM || e.length || e.w) || 0;
+        const zW = Number(e.widthM || e.width || e.h) || 0;
+        if (zL > 0 && zW > 0) {
+          const overlaps = zx < vx + vw + 2 && zy < vy + vh + 2 && zx + zL > vx - 2 && zy + zW > vy - 2;
+          if (overlaps) continue;
+        }
+      }
+      const x = Number(e.x ?? e.x1 ?? e.from?.[0]);
+      const y = Number(e.y ?? e.y1 ?? e.from?.[1]);
+      if (Number.isFinite(x) && Number.isFinite(y) && !inside(x, y, 2)) issues.push({ kind: 'overflow', what: kind, x, y });
+    }
+    return { version: 2, netW: cssWidth, displayW: cssWidth, u: drawn.layout.u, viewBox: [vx, vy, vw, vh], issues, playerCount: players.length, nudged: drawn.layout.nudged || 0, s: drawn.layout.s };
+  }
   const norm = normalizeDiagram(spec);
   const issues = [];
   if (norm.version !== 2) {
@@ -1027,7 +1302,7 @@ export function measureDiagramFit(spec, { cssWidth = 375, minCentrePx = 22 } = {
         const dx = (Number(players[i].x) - Number(players[j].x)) * SCALE * pxPerUser;
         const dy = (Number(players[i].y) - Number(players[j].y)) * SCALE * pxPerUser;
         const d = Math.hypot(dx, dy);
-        if (d + 1e-6 < minCentrePx) issues.push({ kind: 'overlap', a: i, b: j, px: Math.round(d * 10) / 10, minCentrePx });
+        if (d < minCentrePx - 0.05) issues.push({ kind: 'overlap', a: i, b: j, px: Math.round(d * 10) / 10, minCentrePx });
       }
     }
     const inside = (px, py, pad = 0) => px >= -pad && py >= -pad && px <= lay.w + pad && py <= lay.h + pad;
@@ -1051,7 +1326,7 @@ export function measureDiagramFit(spec, { cssWidth = 375, minCentrePx = 22 } = {
   for (let i = 0; i < players.length; i++) {
     for (let j = i + 1; j < players.length; j++) {
       const d = Math.hypot(Number(players[i].x) - Number(players[j].x), Number(players[i].y) - Number(players[j].y)) * pxPerM;
-      if (d + 1e-6 < minCentrePx) issues.push({ kind: 'overlap', a: i, b: j, px: Math.round(d * 10) / 10, minCentrePx, stations: [players[i].station, players[j].station] });
+      if (d < minCentrePx - 0.05) issues.push({ kind: 'overlap', a: i, b: j, px: Math.round(d * 10) / 10, minCentrePx, stations: [players[i].station, players[j].station] });
     }
   }
   const eps = 1e-4;
@@ -1095,9 +1370,17 @@ function renderSvgV2(norm, { lang, printBw }) {
     segs: norm.elements.filter((e) => e.type === 'arrow' && e.from && e.to).map((e) => ({ e, xy: [...e.from, ...e.to].map(Number) })), badgeLayer: [],
     zoneNotes: (norm.zoneNotes = []) };
   const parts = [];
-  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${r2(vx)} ${r2(vy)} ${r2(vw)} ${r2(vh)}" width="100%" direction="ltr" style="direction:ltr;display:block;max-width:${fit.netW}px;margin:0 auto" role="img" aria-label="${he ? 'תרשים מגרש' : 'Pitch diagram'}" data-testid="diagram-svg" data-diagram-version="2" data-canvas="${L}x${W}" data-direction="${dir || ''}" data-net-width="${fit.netW}" data-m-per-px="${Math.round(u * 10000) / 10000}"${crop ? ` data-crop="${[b.x0, b.y0, b.x1, b.y1].map(r2).join(' ')}"` : ''}${printBw ? ' data-bw="1"' : ''}>`);
+  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${r2(vx)} ${r2(vy)} ${r2(vw)} ${r2(vh)}" width="100%" direction="ltr" style="direction:ltr;display:block;width:100%;height:auto;margin:0 auto" role="img" aria-label="${he ? 'תרשים מגרש' : 'Pitch diagram'}" data-testid="diagram-svg" data-diagram-version="2" data-canvas="${L}x${W}" data-direction="${dir || ''}" data-net-width="${fit.netW}" data-m-per-px="${Math.round(u * 10000) / 10000}"${crop ? ` data-crop="${[b.x0, b.y0, b.x1, b.y1].map(r2).join(' ')}"` : ''}${printBw ? ' data-bw="1"' : ''}>`);
   if (crop) parts.push(`<defs><clipPath id="dgc${++CLIP_SEQ}"><rect x="${r2(vx)}" y="${r2(vy)}" width="${r2(vw)}" height="${r2(vh)}"/></clipPath></defs><g clip-path="url(#dgc${CLIP_SEQ})">`);
   for (const s of stations) paintGrass(parts, s.x0, s.y0, s.L, s.W, printBw);
+  for (const s of stations) {
+    const n = Number(s.repeat) || Number(norm._pitchRepeats?.[s.station]) || 0;
+    if (n < 2) continue;
+    const label = identicalPitchesLabel(n, lang);
+    const lx = s.x0 + s.L / 2;
+    const ly = s.y0 - 8 * u;
+    parts.push(`<text x="${r2(lx)}" y="${r2(ly)}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="${r2(DIAGRAM_SIZES.label * u)}" font-weight="700" fill="${DIAGRAM_COLORS.ink}" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="${r2(3 * u)}" stroke-linejoin="round" paint-order="stroke" data-testid="pitch-repeat-label" data-pitch-repeat="${n}"${he ? ' direction="rtl" unicode-bidi="plaintext"' : ''}>${esc(label)}</text>`);
+  }
   // dimensions on two edges (first station; every station shares its size), outside every goal
   const fs = DIAGRAM_SIZES.label * u;
   const unit = he ? 'מ׳' : 'm';
@@ -1143,6 +1426,11 @@ function renderSvgV2(norm, { lang, printBw }) {
   return parts.join('');
 }
 
+function widthPxOfV1(w, h) {
+  // v1 diagrams scale to the container; no 343px / 460px cap.
+  return 360;
+}
+
 /** v1 layout: pixel viewBox grows to include every station and object, with padding. */
 export function v1Layout(norm, safe = {}) {
   const canvas = norm.canvas || {};
@@ -1172,7 +1460,7 @@ export function v1Layout(norm, safe = {}) {
   const h = contentH + padY * 2 + bottomH;
   const x0 = padX - x0m * SCALE; // pixel of metre 0
   const y0 = padY - y0m * SCALE;
-  const netW = Math.round(Math.min(DIAGRAM_SIZES.netWidthPx, (DIAGRAM_MAX_H * w) / h));
+  const netW = Math.round(widthPxOfV1(w, h));
   const u = w / Math.max(1, netW);
   return { L, W, p, multi, stations, padX, padY, bottomH, w, h, x0, y0, netW, u, x0m, y0m, x1m, y1m };
 }
@@ -1181,7 +1469,7 @@ export function v1Layout(norm, safe = {}) {
 function renderSvgV1(safe, norm, { lang, printBw }) {
   const { L, W, p, multi, w, h, x0, y0, netW, u } = v1Layout(norm, safe);
   const parts = [];
-  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="100%" direction="ltr" style="direction:ltr;display:block;max-width:${netW}px;margin:0 auto" role="img" aria-label="${lang==='he'?'תרשים מגרש':'Pitch diagram'}" data-testid="diagram-svg" data-diagram-version="1" data-canvas="${L}x${W}" data-net-width="${netW}"${printBw ? ' data-bw="1"' : ''}>`);
+  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="100%" direction="ltr" style="direction:ltr;display:block;width:100%;height:auto;margin:0 auto" role="img" aria-label="${lang==='he'?'תרשים מגרש':'Pitch diagram'}" data-testid="diagram-svg" data-diagram-version="1" data-canvas="${L}x${W}" data-net-width="${netW}"${printBw ? ' data-bw="1"' : ''}>`);
   const paintStation = (ox, oy, sL, sW) => {
     const rx = x0 + ox * SCALE, ry = y0 + oy * SCALE, rw = sL * SCALE, rh = sW * SCALE;
     parts.push(`<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${printBw ? '#FFFFFF' : DIAGRAM_COLORS.grass}"/>`);

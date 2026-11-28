@@ -66,20 +66,24 @@ test('stackStationsVertically: a 3×2 grid of small squares becomes 2×3, not a 
   assert.ok(out.canvas.widthM < 50, `three rows should stay well under a 6-square column, got ${out.canvas.widthM}`);
 });
 
-test('renderDiagram stackNarrow is on by default and can be turned off', () => {
+test('renderDiagram: signature collapse stacks remaining pitches; stackNarrow still applies when collapse is off', () => {
   const src = byId['drill-oran-t1-3v2-to-4v3'].diagram;
-  const off = renderDiagram(src, { lang: 'he', stackNarrow: false });
-  const on = renderDiagram(src, { lang: 'he' });
+  const def = renderDiagram(src, { lang: 'he' });
   const explicit = renderDiagram(src, { lang: 'he', stackNarrow: true });
-  assert.equal(on, explicit, 'default matches stackNarrow: true');
+  const stripId = (h) => String(h).replace(/data-diagram-id="[^"]+"/g, '');
+  assert.equal(stripId(def), stripId(explicit), 'default matches stackNarrow: true');
+  const off = renderDiagram(src, { lang: 'he', collapseIdentical: false, stackNarrow: false });
+  const stacked = renderDiagram(src, { lang: 'he', collapseIdentical: false, stackNarrow: true });
   const viewBox = (html) => {
     const m = String(html).match(/viewBox="([^"]+)"/);
     return m ? m[1].split(/\s+/).map(Number) : null;
   };
-  const a = viewBox(off);
-  const b = viewBox(on);
-  assert.ok(a && b);
-  assert.ok(a[2] > a[3], `default viewBox should be wider than tall, got ${a}`);
-  assert.ok(b[3] > b[2], `column viewBox should be taller than wide, got ${b}`);
-  assert.notEqual(off, on);
+  const wide = viewBox(off);
+  const tall = viewBox(stacked);
+  const collapsed = viewBox(def);
+  assert.ok(wide && tall && collapsed);
+  assert.ok(wide[2] > wide[3], `uncollapsed along-length viewBox should be wider than tall, got ${wide}`);
+  assert.ok(tall[3] > tall[2], `stackNarrow column should be taller than wide, got ${tall}`);
+  assert.ok(collapsed[3] > collapsed[2], 'collapsed representatives sit one per row');
+  assert.notEqual(off, stacked);
 });

@@ -58,6 +58,7 @@ export const VIEWPORT_WIDTH_PX = 360;
 export const PLAYER_PLAYER_MIN_OVERLAP_PX = 1;
 export const PLAYER_CONE_MIN_OVERLAP_PX = 1;
 export const LABEL_OVERLAP_TOLERANCE_PX = 2;
+export const CENTRE_MIN_PX = 36;
 
 function argValue(flag, fallback) {
   const i = process.argv.indexOf(flag);
@@ -65,7 +66,7 @@ function argValue(flag, fallback) {
 }
 
 const STACK_NARROW = !process.argv.includes('--no-stack-narrow');
-const OUT_DIR = argValue('--out', '/workspace/qa/v29-mobile');
+const OUT_DIR = argValue('--out', '/workspace/qa/v211/mobile-overlap');
 const PORT_OPT = argValue('--port', '');
 
 function loadPuppeteerCore() {
@@ -160,10 +161,17 @@ function startServer(html) {
   });
 }
 
-const MEASURE_FN = ({ playerMin, coneMin, labelTol }) => {
+const MEASURE_FN = ({ playerMin, coneMin, labelTol, centreMin }) => {
   const box = (el) => {
     const r = el.getBoundingClientRect();
     return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
+  };
+  const tokenBodyBox = (el) => {
+    const polys = [...el.querySelectorAll('polygon')];
+    const body = el.querySelector('circle, rect')
+      || polys.slice().sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width)[0]
+      || el;
+    return box(body);
   };
   const overlap = (a, b) => {
     const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
@@ -190,7 +198,7 @@ const MEASURE_FN = ({ playerMin, coneMin, labelTol }) => {
 
   return [...document.querySelectorAll('.probe')].map((probe) => {
     const svg = probe.querySelector('.diagram > svg, .diagram svg');
-    const players = [...(svg?.querySelectorAll('g[data-kind="player"]') || [])].map(box).filter((b) => b.width > 0 && b.height > 0);
+    const players = [...(svg?.querySelectorAll('g[data-kind="player"]') || [])].map(tokenBodyBox).filter((b) => b.width > 0 && b.height > 0);
     const cones = [...(svg?.querySelectorAll('g[data-kind="cone"]') || [])].map(box).filter((b) => b.width > 0 && b.height > 0);
     const labelEls = [];
     if (svg) {
@@ -201,6 +209,14 @@ const MEASURE_FN = ({ playerMin, coneMin, labelTol }) => {
       }
     }
     const labels = labelEls.map(box).filter((b) => b.width > 0 && b.height > 0);
+    const centres = players.map((b) => ({ cx: (b.left + b.right) / 2, cy: (b.top + b.bottom) / 2 }));
+    let centreShort = 0;
+    for (let i = 0; i < centres.length; i++) {
+      for (let j = i + 1; j < centres.length; j++) {
+        const d = Math.hypot(centres[i].cx - centres[j].cx, centres[i].cy - centres[j].cy);
+        if (d < (centreMin ?? 36) - 0.05) centreShort++;
+      }
+    }
     const playerPlayer = countPairs(players, players, playerMin, playerMin, true);
     const playerCone = countPairs(players, cones, coneMin, coneMin, false);
     const labelPlayer = countPairs(labels, players, labelTol + 1e-6, labelTol + 1e-6, false);
@@ -213,7 +229,8 @@ const MEASURE_FN = ({ playerMin, coneMin, labelTol }) => {
       playerCone,
       labelPlayer,
       labelLabel,
-      total: playerPlayer + playerCone + labelPlayer + labelLabel,
+      total: playerPlayer + playerCone + labelPlayer + labelLabel + centreShort,
+      centreShort,
       svgWidth: svg ? svg.getBoundingClientRect().width : 0,
     };
   });
@@ -280,6 +297,7 @@ async function main() {
       playerMin: PLAYER_PLAYER_MIN_OVERLAP_PX,
       coneMin: PLAYER_CONE_MIN_OVERLAP_PX,
       labelTol: LABEL_OVERLAP_TOLERANCE_PX,
+      centreMin: CENTRE_MIN_PX,
     });
     mkdirSync(OUT_DIR, { recursive: true });
     const { failing, missed } = writeReport({ results, templates, templateDiagrams, stackNarrow: STACK_NARROW, mustCatch });

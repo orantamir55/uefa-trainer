@@ -227,5 +227,9 @@
   "home.more": "More options",
   "home.continueChoice": "Continue with this choice",
   "home.quick11": "11v11 · U13",
-  "home.quickPress": "Pressing · U15"
+  "home.quickPress": "Pressing · U15",
+  "diagram.identicalPitches": "×{n} pitches · {k} per pitch",
+  "diagram.facing": "Facing",
+  "diagram.drillArea": "Drill area",
+  "diagram.repeat": "Identical pitches"
 }

@@ -90,7 +90,7 @@ describe('C — multi-station diagrams follow expert layout', () => {
     assert.equal(canvas.lengthM, 54);
     assert.equal(canvas.widthM, 20);
     assert.equal(canvas.stationCount, 2);
-    const svg = renderDiagram(d.diagram, { lang: 'en' });
+    const svg = renderDiagram(d.diagram, { lang: 'en', collapseIdentical: false });
     assert.match(svg, /data-canvas="54x20"/);
     assert.match(svg, /54×20m/);
     // two station outlines exist (plus possibly zone rects)

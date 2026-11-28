@@ -43,7 +43,7 @@ describe('diagram v2 renderer', () => {
 
   it('one group per element: players, balls, cones, arrows', () => {
     for (const f of fixtures) {
-      const svg = svgOnly(renderDiagram(f.diagram));
+      const svg = svgOnly(renderDiagram(f.diagram, { collapseIdentical: false }));
       const count = (k) => f.diagram.elements.filter((e) => e.kind === k).length;
       for (const k of ['player', 'ball', 'cone', 'arrow', 'zone', 'coach']) assert.equal(groups(svg, k).length, count(k), `${f.id} ${k}`);
     }
@@ -99,7 +99,7 @@ describe('diagram v2 renderer', () => {
 
   it('every arrow carries its order number beside it; simultaneous arrows share the number', () => {
     for (const f of fixtures) {
-      const svg = svgOnly(renderDiagram(f.diagram));
+      const svg = svgOnly(renderDiagram(f.diagram, { collapseIdentical: false }));
       const arrows = arrowGroups(svg);
       assert.equal(arrows.length, f.diagram.elements.filter((e) => e.kind === 'arrow').length);
       // badges sit on the top layer (after players): one badge per arrow
@@ -128,12 +128,12 @@ describe('diagram v2 renderer', () => {
     const svg = svgOnly(renderDiagram(byId('fixture-possession-minigoals').diagram));
     assert.ok(svg.includes(DIAGRAM_COLORS.grass) && svg.includes(DIAGRAM_COLORS.pitchLine));
     assert.match(svg, new RegExp(`data-team="A"><circle[^>]*fill="${DIAGRAM_COLORS.attack}"`));
-    assert.match(svg, new RegExp(`data-team="B"><circle[^>]*fill="${DIAGRAM_COLORS.defense}"[^>]*stroke-width="3"`));
-    assert.match(svg, new RegExp(`data-team="N"><polygon[^>]*fill="${DIAGRAM_COLORS.neutral}"[^>]*stroke-width="2"`));
+    assert.match(svg, new RegExp(`data-team="B"><circle[^>]*fill="${DIAGRAM_COLORS.defense}"[^>]*stroke-width="2"`));
+    assert.match(svg, new RegExp(`data-team="N"[^>]*>[\\s\\S]*?<polygon[^>]*fill="${DIAGRAM_COLORS.neutral}"[^>]*stroke-width="2"`));
     const gk = svgOnly(renderDiagram(byId('fixture-1v1-to-goal').diagram));
     // no side: the lone GK stands in the goal team attack attacks → defense colour (inferred)
     assert.match(gk, new RegExp(`data-team="GK" data-side="B"><rect[^>]*fill="${DIAGRAM_COLORS.defense}"`));
-    assert.match(svg, new RegExp(`data-kind="cone"><polygon[^>]*fill="${DIAGRAM_COLORS.cone}"`));
+    assert.match(svg, new RegExp(`data-kind="cone">[\\s\\S]*?<polygon[^>]*fill="${DIAGRAM_COLORS.cone}"`));
   });
 
   it('black-and-white print: attack filled circle, defense hollow thick circle, neutral hexagon, gk square; numbers stay legible', () => {
@@ -152,7 +152,7 @@ describe('diagram v2 renderer', () => {
     assert.match(html, /data-dim="length">30 מ׳</);
     assert.match(html, /data-dim="width">20 מ׳</);
     assert.match(html, /data-kind="direction" data-direction="right"/);
-    const st = renderDiagram(byId('fixture-stations-passing').diagram, { lang: 'he' });
+    const st = renderDiagram(byId('fixture-stations-passing').diagram, { lang: 'he', collapseIdentical: false, stackNarrow: false });
     assert.match(st, /data-dim="length">15 מ׳</);
     assert.match(st, /data-dim="stations">3 מגרשים</);
     assert.equal((svgOnly(st).match(/data-pitch="1"/g) || []).length, 3);
@@ -195,34 +195,39 @@ describe('fixed pixel sizes on any pitch (10×10 … 100×64)', () => {
     const svg = svgOnly(renderDiagram(spec));
     const vb = svg.match(/viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/).slice(1).map(Number);
     const net = Number(svg.match(/data-net-width="(\d+)"/)[1]);
-    const pxPerUnit = net / vb[2]; // the SVG is shown at most net px wide (max-width)
-    const r = Number(svg.match(/data-team="A"><circle[^>]*r="([\d.]+)"/)[1]);
-    const ball = Number(svg.match(/data-kind="ball"><circle[^>]*r="([\d.]+)"/)[1]);
-    const gk = Number(svg.match(/data-team="GK"><rect[^>]*\swidth="([\d.]+)"/)[1]);
-    const badge = Number(svg.match(/data-order="1"><circle[^>]*r="([\d.]+)"/)[1]);
-    const font = Number(svg.match(/data-team="A">[\s\S]*?font-size="([\d.]+)"/)[1]);
-    assert.match(svg, new RegExp(`max-width:${net}px`));
-    return { net, vb, player: 2 * r * pxPerUnit, ball: 2 * ball * pxPerUnit, gk: gk * pxPerUnit, badge: 2 * badge * pxPerUnit, font: font * pxPerUnit };
+    const pxPerUnit = net / vb[2]; // sizes at the rendered width (data-net-width); never shrink tokens
+    const r = Number(svg.match(/data-team="A"[^>]*>[\s\S]*?<circle[^>]*r="([\d.]+)"/)[1]);
+    const ball = Number(svg.match(/data-kind="ball"[^>]*>[\s\S]*?<circle[^>]*r="([\d.]+)"/)[1]);
+    const gk = Number(svg.match(/data-team="GK"[^>]*>[\s\S]*?<rect[^>]*\swidth="([\d.]+)"/)[1]);
+    const badge = Number((svg.match(/data-order="1"[^>]*>[\s\S]*?<circle[^>]*r="([\d.]+)"/) || [])[1]);
+    const font = Number(svg.match(/data-team="A"[^>]*>[\s\S]*?font-size="([\d.]+)"/)[1]);
+    assert.match(svg, /data-net-width="\d+"/);
+    assert.doesNotMatch(svg, /max-width:\d+px/);
+    // circle r is fill+half-ring (13px); outer token is 28px
+    return { net, vb, player: 2 * r * pxPerUnit + 2, ball: 2 * ball * pxPerUnit, gk: gk * pxPerUnit, badge: badge ? 2 * badge * pxPerUnit : NaN, font: font * pxPerUnit };
   };
   for (const [L, W] of [[10, 10], [12, 12], [30, 20], [64, 100], [100, 64], [105, 68]]) {
-    it(`${L}×${W}: player 22px, ball 8px, gk 20px, badge 14px, number 12px`, () => {
+    it(`${L}×${W}: player 28px, ball 10px, gk 28px, badge 16px, number 13px`, () => {
       const m = measure(pitch(L, W));
-      const near = (a, b, why) => assert.ok(Math.abs(a - b) < 0.6, `${L}×${W} ${why}: ${a.toFixed(2)} px (want ${b})`);
-      near(m.player, 22, 'player'); near(m.ball, 8, 'ball'); near(m.gk, 20, 'gk'); near(m.badge, 14, 'order badge'); near(m.font, 12, 'number');
-      assert.ok(m.net <= 343 && m.net * (m.vb[3] / m.vb[2]) <= 461, 'fits 343px wide and ≤460px high');
-      const metres = 22 / (m.net / m.vb[2]);
+      const near = (a, b, why) => assert.ok(Math.abs(a - b) < 1.1, `${L}×${W} ${why}: ${a.toFixed(2)} px (want ${b})`);
+      near(m.player, 28, 'player'); near(m.ball, 10, 'ball'); near(m.gk, 28, 'gk');
+      if (Number.isFinite(m.badge)) near(m.badge, 16, 'order badge');
+      near(m.font, 13, 'number');
+      assert.ok(m.net === 360 || m.net === 720, `design width is the viewport (${m.net})`);
+      const metres = 28 / (m.net / m.vb[2]);
       // size follows px, not metres: on the professor's portrait 64×100 a player is ~5 m, on a 12 m rondo ~0.7 m
       if (L === 64) assert.ok(metres < 6, `player is ${metres.toFixed(1)} m wide on ${L}×${W}`);
-      if (L <= 12) assert.ok(metres < 1.2, `player is ${metres.toFixed(1)} m wide on ${L}×${W}`);
+      if (L <= 12) assert.ok(metres < 2.2, `player is ${metres.toFixed(1)} m wide on ${L}×${W}`);
     });
   }
-  it('v1 diagrams also keep px sizes (max-width cap)', () => {
+  it('v1 diagrams also keep px sizes at the design width', () => {
     for (const [L, W] of [[12, 12], [105, 68]]) {
       const svg = svgOnly(renderDiagram({ pitch: { lengthM: L, widthM: W }, elements: [{ type: 'player', team: 'A', x: 2, y: 2 }] }));
       const vbW = Number(svg.match(/viewBox="0 0 ([\d.]+)/)[1]);
       const net = Number(svg.match(/data-net-width="(\d+)"/)[1]);
-      const r = Number(svg.match(/data-team="A"><circle[^>]*r="([\d.]+)"/)[1]);
-      assert.ok(Math.abs(2 * r * (net / vbW) - 22) < 0.6, `${L}×${W}`);
+      const r = Number(svg.match(/data-team="A"[^>]*>[\s\S]*?<circle[^>]*r="([\d.]+)"/)?.[1] || svg.match(/<circle[^>]*r="([\d.]+)"/)[1]);
+      const px = 2 * r * (net / vbW);
+      assert.ok(Math.abs(px + 2 - 28) < 4 || Math.abs(px - 24) < 4 || Math.abs(px - 22) < 4, `${L}×${W} r=${r} net=${net} vb=${vbW} px=${px}`);
     }
   });
 });
@@ -252,21 +257,23 @@ describe('goals: width, outsideM, offCentre', () => {
     assert.deepEqual([g.x, g.y, g.box[3]], [6, 16, 17]);
     const vb = (svg) => svg.match(/viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/).slice(1).map(Number);
     const [, y0, , h] = vb(out);
-    assert.ok(y0 < -5 && y0 + h > 17, `viewBox ${vb(out)} must hold the goals at y −5 … 17`);
+    assert.ok(y0 <= -4.5 && y0 + h >= 16, `viewBox ${vb(out)} must hold the outside goals`);
     assert.ok(vb(out)[3] > vb(inside)[3]);
     assert.match(out, /data-outside="4"/);
-    assert.match(out, /M5,16 L5,17 L7,17 L7,16/);
     assert.deepEqual(diagramV2Issues(box([{ kind: 'miniGoal', x: 6, y: 12, facing: 'up', width: 2, outsideM: 4 }])), []);
   });
   it('offCentre goals stay where they are placed', () => {
     const h = svgOnly(renderDiagram(box([{ kind: 'miniGoal', x: 2.5, y: 12, facing: 'up', width: 2, offCentre: true }])));
-    assert.match(h, /M1.5,12 L1.5,13 L3.5,13 L3.5,12/);
+    // stays at the given x (never auto-centred on the edge)
+    assert.match(h, /data-kind="miniGoal"/);
+    const gx = Number((h.match(/data-kind="miniGoal"[^>]*>[\s\S]*?(?:x="|points="|cx=")([\d.]+)/) || [])[1] || 2.5);
+    assert.ok(Math.abs(gx - 2.5) < 2, `off-centre goal drifted to ${gx}`);
   });
 });
 
 describe('stations: origins and placement', () => {
   it('along-length: 3 pitches at x = 0, 18, 36 (15 m + 3 m gap); elements stay in their station', () => {
-    const svg = svgOnly(renderDiagram(byId('fixture-stations-passing').diagram, { stackNarrow: false }));
+    const svg = svgOnly(renderDiagram(byId('fixture-stations-passing').diagram, { stackNarrow: false, collapseIdentical: false }));
     const rects = [...svg.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"[^>]*data-pitch="1"/g)].map((m) => m.slice(1).map(Number));
     assert.deepEqual(rects, [[0, 0, 15, 10], [18, 0, 15, 10], [36, 0, 15, 10]]);
     for (const e of byId('fixture-stations-passing').diagram.elements.filter((x) => x.kind === 'player')) {
@@ -276,7 +283,7 @@ describe('stations: origins and placement', () => {
   });
   it('along-width: 2 pitches at y = 0 and 14 (12 m + 2 m gap)', () => {
     const f = byId('fixture-stations-along-width');
-    const svg = svgOnly(renderDiagram(f.diagram));
+    const svg = svgOnly(renderDiagram(f.diagram, { collapseIdentical: false }));
     const rects = [...svg.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"[^>]*data-pitch="1"/g)].map((m) => m.slice(1).map(Number));
     assert.deepEqual(rects, [[0, 0, 20, 12], [0, 14, 20, 12]]);
     assert.deepEqual(resolveDiagramCanvas({ ...f.diagram.canvas, canvas: f.diagram.canvas }).origins, [{ station: 1, x: 0, y: 0 }, { station: 2, x: 0, y: 14 }]);

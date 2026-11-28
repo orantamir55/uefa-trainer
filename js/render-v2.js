@@ -243,7 +243,11 @@ export function renderV2Card(item, session, opts) {
   const surplus = V2_SURPLUS[item.playerAllocation?.surplusHandling];
   const squad = { outfield: Number(session.outfieldPlayers ?? ((session.players || 0) - (session.goalkeepers || 0))), gk: Number(session.goalkeepers ?? 0) };
   const squadN = squad.outfield + squad.gk;
-  const diagramSvg = item.diagram ? renderDiagram(item.diagram, { lang }) : '';
+  const diagramSvg = item.diagram ? renderDiagram(item.diagram, {
+    lang,
+    widthPx: (typeof window !== 'undefined' && window.innerWidth) || 360,
+    context: { age: item.age || opts.age || session?.age || session?.ageBand, isPhaseOfPlay: item.isPhaseOfPlay, phaseRole: item.phaseRole || item.phaseId || item.slotRole || item.id || opts.phaseRole, moment: item.moment, outfield: item.outfield, gk: item.gk, isFull11v11: item.isFull11v11 },
+  }) : '';
   const orgMain = item.organisationIsOran ? face(item.organisation) : face(item.organisation);
   const name = face(item.name);
   return `
