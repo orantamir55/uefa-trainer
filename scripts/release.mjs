@@ -58,6 +58,7 @@ writeFileSync(join(dir, 'RELEASE.md'), `# ${version}
 ## Gates
 ${readFileSync(gatesFile, 'utf8').trim()}
 ${notes ? `\n## Notes\n${notes}\n` : ''}`);
+execFileSync(process.execPath, [join(root, 'scripts/build-pwa.mjs'), version], { cwd: root, stdio: 'inherit' });
 for (const f of ['standalone.html', 'SHA256SUMS', 'RELEASE.md']) chmodSync(join(dir, f), 0o444);
 chmodSync(dir, 0o555);
 console.log(`RELEASED ${version} → ${out}\n  sha256 ${sha}\n  built ${il(built)}`);

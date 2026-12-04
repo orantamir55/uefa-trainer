@@ -96,9 +96,9 @@ describe('hidden drills (v2.5)', () => {
     assert.equal(aliases['u13-intermediate-11v11-building-up'], 'u13-intermediate-four-part-ip-buildup');
     assert.equal(aliases['u11-u12-intermediate-ptp-pressing'], 'u11-u12-intermediate-ptp-blocks-def-compactness');
   });
-  it('v2.17 shownOnly allowlist is 191 (110 + 15 W1 + 15 B1 + 15 B2 + 19 new part-4 + 17 B3 + 5 B1fill − 3 token-spacing hides − 2 old part-4 still shown); v2.6 overlays stay hidden', () => {
+  it('v2.18 shownOnly allowlist is 209 (191 + 15 B4 r2 + 3 re-shown token-spacing drills); v2.6 overlays stay hidden', () => {
     const allow = hiddenDoc.shownOnly || [];
-    assert.equal(allow.length, 191);
+    assert.equal(allow.length, 209);
     assert.equal(hidden.filter((h) => h.release === 'v2.8').length, 0);
     assert.equal((hiddenDoc.shownOnlyMeta?.fullyPassed || []).length, 3);
     assert.equal((hiddenDoc.shownOnlyMeta?.awaitingBasisNoteLabel || []).length, 21);
@@ -112,7 +112,7 @@ describe('hidden drills (v2.5)', () => {
       assert.ok(allow.includes(id), id);
       assert.ok(ids.has(id), id);
     }
-    assert.equal(shownIds.length, 191);
+    assert.equal(shownIds.length, 209);
     const v213StillShown = ['drill-u17-tda-prac-6v5-break', 'drill-u15-tad-main-8v7-rest-defence'];
     for (const id of v213StillShown) {
       assert.ok(!hidden.some((h) => h.id === id), id);
@@ -127,7 +127,20 @@ describe('hidden drills (v2.5)', () => {
     }
     assert.equal(hidden.filter((h) => h.release === 'v2.16').length, 15);
     assert.equal(hidden.filter((h) => h.release === 'v2.6').length, 28);
-    assert.equal(hidden.filter((h) => h.release === 'v2.17').length, 21); // 18 newly listed old part-4 finals (1 already hidden in v2.16) + 3 token-spacing hides
+    assert.equal(hidden.filter((h) => h.release === 'v2.17').length, 18); // 18 old part-4 finals; the 3 token-spacing hides were re-shown in v2.18
+    const v218Reshown = ['drill-u17-tf-main-8v8-plus-2gk-long-pass-into-the-target-zone', 'drill-u17-hp-prac-6v6-plus-2gk-the-touchline-trap', 'drill-senior-hp-main-8v8-plus-2gk-man-oriented-then-zonal-press'];
+    for (const id of v218Reshown) {
+      assert.ok(!hidden.some((h) => h.id === id), id);
+      assert.ok(allow.includes(id), id);
+      assert.ok(ids.has(id), id);
+    }
+    const v218B4 = ['drill-u14-blk-prac-6v6-plus-2gk-mid-block-close-the-middle', 'drill-u17-blk-final-11v11-mid-block-defend-the-central-corridor', 'drill-senior-tdd-main-9v9-plus-2gk-rest-defence-in-the-corridor'];
+    for (const id of v218B4) {
+      assert.ok(allow.includes(id), id);
+      assert.ok(ids.has(id), id);
+    }
+    assert.equal(hidden.length, 61);
+
 
   });
   it('templates that cannot build a full session from the shown drills are hidden and redirected', () => {

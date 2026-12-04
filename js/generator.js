@@ -1690,6 +1690,10 @@ export function recalculateForFewerPlayers(session, actualPlayers, rules = {}, c
         length = Math.round(side);
         width = Math.round(side);
       }
+      const maxL = Number(session.request?.field?.lengthM) || 105;
+      const maxW = Number(session.request?.field?.widthM) || 68;
+      if (length > maxL) length = maxL;
+      if (width > maxW) width = maxW;
       areaM = { length, width };
       if (diagram) {
         const oldL = Number(diagram.canvas?.lengthM || diagram.pitch?.lengthM) || length;

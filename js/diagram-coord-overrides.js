@@ -51,6 +51,7 @@ function sameXY(e, move, eps = 0.05) {
 
 function matchMove(e, move) {
   if (move.kind && elKind(e) !== move.kind) return false;
+  if (move.id != null && String(e.id || '') !== String(move.id)) return false;
   if (move.station != null && Number(e.station) !== Number(move.station)) return false;
   if (move.order != null && Number(e.order) !== Number(move.order)) return false;
   if (move.team != null && elTeam(e) !== String(move.team).toLowerCase()) return false;
@@ -64,6 +65,7 @@ function applyMove(e, move) {
   if (Array.isArray(e.from)) out.from = e.from.slice();
   if (Array.isArray(e.to)) out.to = e.to.slice();
   if (Array.isArray(move.badgeOffsetM)) out.badgeOffsetM = move.badgeOffsetM.slice();
+  if (Array.isArray(move.labelOffsetM)) out.labelOffsetM = move.labelOffsetM.slice();
   const dx = move.dx != null ? Number(move.dx) : (move.toX != null && move.x != null ? Number(move.toX) - Number(move.x) : 0);
   const dy = move.dy != null ? Number(move.dy) : (move.toY != null && move.y != null ? Number(move.toY) - Number(move.y) : 0);
   if (dx || dy) {

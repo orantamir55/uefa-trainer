@@ -217,7 +217,7 @@ export function depthRulesForSession(s, { drillsById = new Map(), path = `sessio
   });
   // schema_delta_v2 §11.3 (R3-WAIT): zero players waiting — active players per block = squad; §11.2 workRest per block/drill
   const WAIT_RE = /מחכים|ממתינים|בתור|נכנס אחרי|הגל הבא|גל כניסה|נחים בצד|עומדים בצד|\bwaiting\b|\bqueue\b|\bin line\b|enters after|next wave|entry wave|resting players/i;
-  const WAIT_NEG = /(?:בלי|ללא|לא|אין) תור|לא בתור|אף אחד לא מחכ(?:ה|ים)|לא מחכ(?:ה|ים)|אין ממתינים|(?:nobody|no one|no-one) (?:is )?wait(?:s|ing)?|(?:is )?not waiting|\bno queue|\bnot (?:in|from) an? (?:[a-z]+ )?queue|wait for the trigger|wait(?:s|ing)? in (?:a |their |his |the )?(?:compact )?shape|מחכים במערך|מחכים במבנה/gi;
+  const WAIT_NEG = /(?:בלי|ללא|לא|אין) תור|לא בתור|אף אחד לא מחכ(?:ה|ים)|לא מחכ(?:ה|ים)|אין ממתינים|(?:nobody|no one|no-one) (?:is )?wait(?:s|ing)?|(?:is )?not waiting|\bno queue|\bnot (?:in|from) an? (?:[a-z]+ )?queue|wait for the trigger|wait(?:s|ing)? in (?:a |their |his |the )?(?:compact )?shape|מחכים במערך|מחכים במבנה|wait(?:s|ing)? for the (?:two )?recovering teammates|wait(?:s|ing)? for the recoverers|wait(?:s|ing)? until (?:the |their )?(?:two )?recoverers|wait(?:s|ing)? as the counter players|in line with|ממתינים ל־?\d* ?החברים שחוזרים|ממתינים כשחקני התקפת הנגד/gi;
   // Oran's own session #1 is kept exactly as he wrote it (his waves included) — R3-WAIT applies to everything else.
   if (s.id !== 'session-001-oran-example') items.forEach((b, i) => {
     const bid = ids[i] || `#${i}`;

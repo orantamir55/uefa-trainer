@@ -1,5 +1,5 @@
 {
-  "_note": "v2.13 product-side coordinate nudges. Not applied to the professor's library. Render/measure only.",
+  "_note": "v2.13–v2.18 product-side coordinate nudges. Not applied to the professor's library. Render/measure only.",
   "overrides": {
     "drill-u17-tda-prac-6v5-break": {
       "reason": "Two order badges (5 and 6, station 2) jam at the 560px height cap. Nudge preferred badge positions only (no player/arrow geometry or text changes).",
@@ -56,6 +56,51 @@
           "y": 22.96,
           "dx": -0.53,
           "dy": -0.73
+        }
+      ]
+    },
+    "drill-u17-tf-main-8v8-plus-2gk-long-pass-into-the-target-zone": {
+      "reason": "Left 'target zone' label sits 33.8px from the width dimension (55m). Nudge the label 2m into the field, no zone or dim geometry change.",
+      "moves": [
+        {
+          "kind": "zone",
+          "id": "u17-tf-main-8v8-plus-2gk-long-pass-into-the-target-zone-lbl1",
+          "x": 0,
+          "y": 0,
+          "labelOffsetM": [
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    "drill-u17-hp-prac-6v6-plus-2gk-the-touchline-trap": {
+      "reason": "Trap-zone letter A sits 25.3px from order badge 2. Nudge the letter 4m toward the left of the zone, clear of badge 2 and of attack 2.",
+      "moves": [
+        {
+          "kind": "zone",
+          "id": "u17-hp-prac-6v6-plus-2gk-the-touchline-trap-lbl1",
+          "x": 8,
+          "y": 0,
+          "labelOffsetM": [
+            -4,
+            0
+          ]
+        }
+      ]
+    },
+    "drill-senior-hp-main-8v8-plus-2gk-man-oriented-then-zonal-press": {
+      "reason": "Right-lane label sits 35.8px from order badge 1. Nudge the label 2m along the lane (plus x), staying clear of player 3.",
+      "moves": [
+        {
+          "kind": "zone",
+          "id": "senior-hp-main-8v8-plus-2gk-man-oriented-then-zonal-press-lbl3",
+          "x": 0,
+          "y": 36,
+          "labelOffsetM": [
+            2,
+            0
+          ]
         }
       ]
     }

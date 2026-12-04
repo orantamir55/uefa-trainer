@@ -603,10 +603,12 @@ export function renderSvgV211(norm, { lang = 'he', printBw = false, tier = 'mobi
         const fsSnap = L.fs;
         const y0Snap = L.y0;
         const cxSnap = L.cx;
+        const lo = e.labelOffsetM;
         labelJobs.push({
           id: `zone-${x}-${y}`, kind: 'zone', priority: 4,
           anchor: { x: x + w / 2, y: y + h / 2 },
           preferred: { x: zCx, y: zCy },
+          postOffsetM: Array.isArray(lo) && lo.length >= 2 ? [Number(lo[0]) || 0, Number(lo[1]) || 0] : null,
           w: zW, h: zH,
           render: (nx, ny) => {
             const dx = nx - zCx, dy = ny - zCy;
@@ -678,6 +680,17 @@ export function renderSvgV211(norm, { lang = 'he', printBw = false, tier = 'mobi
       job.x = Number(job.x) + dx;
       job.box.x += dx;
     }
+  }
+  // Overlay labelOffsetM: applied after auto-placement so v2.17 layouts stay put.
+  for (const job of placedLabels) {
+    const off = job.postOffsetM;
+    if (!Array.isArray(off) || off.length < 2) continue;
+    const ox = Number(off[0]) || 0;
+    const oy = Number(off[1]) || 0;
+    if (!ox && !oy) continue;
+    job.x = Number(job.x) + ox;
+    job.y = Number(job.y) + oy;
+    if (job.box) { job.box.x += ox; job.box.y += oy; }
   }
   const dimBits = [];
   for (const job of placedLabels) {

@@ -191,7 +191,25 @@
     "drill-u15-fin2-main-7v7-plus-2gk-one-versus-one-with-the-goalkeeper",
     "drill-u13-gk1-prac-4v4-plus-2gk-catch-or-parry",
     "drill-u15-gk3-prac-5v5-plus-gk-face-the-1v1-and-sweep",
-    "drill-senior-gk5-main-8v8-plus-2gk-gk-organises-the-back-four"
+    "drill-senior-gk5-main-8v8-plus-2gk-gk-organises-the-back-four",
+    "drill-u14-blk-prac-6v6-plus-2gk-mid-block-close-the-middle",
+    "drill-u15-blk-main-9v9-plus-2gk-mid-block-steer-to-the-channels",
+    "drill-u17-blk-final-11v11-mid-block-defend-the-central-corridor",
+    "drill-u13-blk-prac-6v6-plus-2gk-shift-to-the-ball-side",
+    "drill-u15-blk-main-6v6-plus-gk-defend-the-box-and-the-second-ball",
+    "drill-u15-blk-act-3v3-on-three-pitches-defend-the-wing",
+    "drill-u14-blk-main-7v7-plus-2gk-double-up-in-the-wide-channel",
+    "drill-u14-blk-prac-5v5-plus-gk-delay-until-the-recoverers-arrive",
+    "drill-u17-blk-main-6v6-plus-gk-delay-and-the-help-line",
+    "drill-u15-blk-prac-6v6-plus-2gk-block-the-shot-and-the-pass",
+    "drill-u14-tdd-act-3v3-on-three-pitches-defend-the-counter",
+    "drill-u15-tdd-main-8v8-plus-2gk-three-rest-defenders-against-the-counter",
+    "drill-u17-tdd-final-11v11-stop-the-counter-outnumbered",
+    "drill-senior-tdd-prac-7v7-plus-2gk-rest-defence-at-the-cone-line",
+    "drill-senior-tdd-main-9v9-plus-2gk-rest-defence-in-the-corridor",
+    "drill-u17-tf-main-8v8-plus-2gk-long-pass-into-the-target-zone",
+    "drill-u17-hp-prac-6v6-plus-2gk-the-touchline-trap",
+    "drill-senior-hp-main-8v8-plus-2gk-man-oriented-then-zonal-press"
   ],
   "shownOnlyMeta": {
     "source": "/workspace/soccer-trainer/docs/hebrew-clear-b1d-review.md#רשימת-סטטוס-לגרסה-v2.6",
@@ -824,33 +842,6 @@
       "reason": "v2.17: old 11v11 part-4 drill replaced by a new full-pitch 11v11 conditioned final game. Hidden, not rewritten.",
       "date": "2026-12-04",
       "release": "v2.17"
-    },
-    {
-      "id": "drill-u17-tf-main-8v8-plus-2gk-long-pass-into-the-target-zone",
-      "replacedBy": null,
-      "onHidden": "hide",
-      "reason": "v2.17: failed lint:token-spacing (one pair 33.8px < 36px at 360px). Hidden, not rewritten.",
-      "date": "2026-12-04",
-      "release": "v2.17",
-      "gate": "lint:token-spacing"
-    },
-    {
-      "id": "drill-u17-hp-prac-6v6-plus-2gk-the-touchline-trap",
-      "replacedBy": null,
-      "onHidden": "hide",
-      "reason": "v2.17: failed lint:token-spacing at 360px (centre-to-centre below 36px). Hidden, not rewritten.",
-      "date": "2026-12-04",
-      "release": "v2.17",
-      "gate": "lint:token-spacing"
-    },
-    {
-      "id": "drill-senior-hp-main-8v8-plus-2gk-man-oriented-then-zonal-press",
-      "replacedBy": null,
-      "onHidden": "hide",
-      "reason": "v2.17: failed lint:token-spacing at 360px (centre-to-centre below 36px). Hidden, not rewritten.",
-      "date": "2026-12-04",
-      "release": "v2.17",
-      "gate": "lint:token-spacing"
     }
   ],
   "hiddenTemplates": [

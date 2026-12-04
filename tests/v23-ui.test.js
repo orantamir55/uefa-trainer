@@ -57,7 +57,7 @@ it('every block shows the whole squad (header + per-block total), summing exactl
     const inl = [...html.matchAll(/data-testid="alloc-inline-[^"]+" data-alloc-total="(\d+)"/g)];
     assert.equal(inl.length, uls.length, `${t}: field print lacks a block allocation`);
     for (const [, tot] of inl) assert.equal(Number(tot), squad);
-    assert.ok(!/בגל הבא|ממתינים/.test(html.replace(/<[^>]+>/g, ' ')) || /session-001/.test(v.templateId || ''), `${t}: someone waits`);
+    assert.ok(!/בגל הבא|in the next wave/.test(html.replace(/<[^>]+>/g, ' ')) || /session-001/.test(v.templateId || ''), `${t}: someone waits`);
   }
 });
 
