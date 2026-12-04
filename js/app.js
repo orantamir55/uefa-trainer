@@ -14,7 +14,7 @@ import { renderDiagramPhases212, wrapDiagramHost212, bindDiagramPhaseTabs, setDi
 import { wrapDiagramFs213, bindDiagramFullscreen } from './diagram-fs.js';
 import { setDiagramCoordOverrides } from './diagram-coord-overrides.js';
 import { saveLastPlan, loadLastPlan } from './last-plan.js';
-import { rebalanceV2, attachV2Doc } from './generator-v2.js';
+import { rebalanceV2, attachV2Doc, ptpHeadingLine } from './generator-v2.js';
 import { renderV2Plan, makeV2Face, v2ItemAsDrill, blockLabel, renderV2TopicNotice, bidiIsolateHtml, interpretationLine, renderEssence } from './render-v2.js';
 import { displayDrillName, organisationForNumbers, organisationForSession, scrubInternalText, humanGameSize } from './coach-text.js';
 
@@ -201,7 +201,7 @@ async function sharePlan() {
   if (!v2) return;
   const items = v2.blocks || v2.parts || [];
   const text = `${bilingual(v2.formatLabel)} | ${bilingual(v2.title)}\n` +
-    items.map((it) => `${blockLabel(it.id, getLang())} (${it.durationMin}′): ${bilingual(it.name)}`).join('\n');
+    items.map((it, i) => `${v2.blocks ? ptpHeadingLine(i, it.id, getLang(), it.durationMin) : `${blockLabel(it.id, getLang())} (${it.durationMin}′)`}: ${bilingual(it.name)}`).join('\n');
   if (navigator.share) {
     try {
       await navigator.share({ title: t('plan.title'), text });
@@ -291,7 +291,7 @@ function listFieldSteps(session) {
     items.forEach((it, i) => {
       // v2: transitionMin is INSIDE the block — the timer runs the activity part, then the block's own transition.
       const trans = Math.max(0, Math.min(it.transitionMin || 0, it.durationMin - 1));
-      const phase = { phaseId: it.id, phaseRole: it.id, durationMin: it.durationMin, transitionMinAfter: i < items.length - 1 ? trans : 0, label: { he: blockLabel(it.id, 'he'), en: blockLabel(it.id, 'en') }, v2: true };
+      const phase = { phaseId: it.id, phaseRole: it.id, durationMin: it.durationMin, transitionMinAfter: i < items.length - 1 ? trans : 0, label: { he: session.v2.blocks ? ptpHeadingLine(i, it.id, 'he', it.durationMin) : blockLabel(it.id, 'he', { index: i }), en: session.v2.blocks ? ptpHeadingLine(i, it.id, 'en', it.durationMin) : blockLabel(it.id, 'en', { index: i }) }, v2: true };
       const activity = i < items.length - 1 ? it.durationMin - trans : it.durationMin;
       steps.push({ phase, drill: v2ItemAsDrill(it), durationMin: activity, blockIdx: 0, blockCount: 1, v2Item: it, v2Idx: i });
     });

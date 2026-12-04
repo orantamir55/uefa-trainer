@@ -59,14 +59,45 @@ const PART_NAMES = {
   mainTraining: { he: 'אימון מרכזי', en: 'Main training' },
   finalGame: { he: 'משחק סיום', en: 'Final game' },
 };
+export const PTP_DISPLAY_HEADINGS = ['P1', 'P2', 'T1', 'T2', 'T3', 'P3', 'P4'];
+
+/** Display-only PTP heading. Map by slot id when it is one of the 7; otherwise by position (first 7). Never P5. */
+export function ptpDisplayHeading(index, id) {
+  const key = String(id || '');
+  if (PTP_DISPLAY_HEADINGS.includes(key)) return key;
+  const i = Number(index);
+  if (Number.isInteger(i) && i >= 0 && i < PTP_DISPLAY_HEADINGS.length) return PTP_DISPLAY_HEADINGS[i];
+  return key === 'P5' ? 'P4' : key;
+}
+
+/** Display-only descriptive titles after the PTP code (HE/EN). Not library content. */
+export const PTP_BLOCK_TITLES = {
+  P1: { he: 'משחק פתיחה', en: 'Opening game' },
+  P2: { he: 'משחק שני', en: 'Game 2' },
+  T1: { he: 'אימון 1', en: 'Train 1' },
+  T2: { he: 'אימון 2', en: 'Train 2' },
+  T3: { he: 'אימון 3', en: 'Train 3' },
+  P3: { he: 'משחק גדול', en: 'Big game' },
+  P4: { he: 'משחק סיום: תחרות', en: 'Final fun game' },
+};
+
+/** Visible PTP heading: «P1 · משחק פתיחה · 10′». Duration omitted when not passed. */
+export function ptpHeadingLine(index, id, lang = 'he', durationMin) {
+  const code = ptpDisplayHeading(index, id);
+  const title = (PTP_BLOCK_TITLES[code] || {})[lang === 'he' ? 'he' : 'en'] || '';
+  const parts = [code, title];
+  if (durationMin != null && durationMin !== '') parts.push(`${durationMin}′`);
+  return parts.filter(Boolean).join(' · ');
+}
+
 export const BLOCK_LABEL = {
-  P1: { he: 'משחק פתיחה', en: 'Opening game (P1)' },
-  P2: { he: 'משחק שני', en: 'Game 2 (P2)' },
-  T1: { he: 'אימון 1', en: 'Train 1 (T1)' },
-  T2: { he: 'אימון 2', en: 'Train 2 (T2)' },
-  T3: { he: 'אימון 3', en: 'Train 3 (T3)' },
-  P3: { he: 'משחק גדול', en: 'Big game (P3)' },
-  P4: { he: 'משחק סיום: תחרות', en: 'Final fun game (P4)' },
+  P1: { he: 'P1', en: 'P1' },
+  P2: { he: 'P2', en: 'P2' },
+  T1: { he: 'T1', en: 'T1' },
+  T2: { he: 'T2', en: 'T2' },
+  T3: { he: 'T3', en: 'T3' },
+  P3: { he: 'P3', en: 'P3' },
+  P4: { he: 'P4', en: 'P4' },
   activation: { he: 'הפעלה', en: 'Activation' },
   practice: { he: 'תרגול', en: 'Practice' },
   mainTraining: { he: 'אימון מרכזי', en: 'Main training' },

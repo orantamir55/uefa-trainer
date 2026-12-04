@@ -20,7 +20,7 @@
     "library:load": "node scripts/pin-framework.mjs --from \"$LIB\" && node scripts/import-framework.mjs && node scripts/validate-schema-v2.mjs && node scripts/validate-scaling.mjs && node scripts/build-standalone.mjs && node scripts/lint-counts.mjs --quiet --report-only",
     "lint:hebrew": "node scripts/lint-hebrew.mjs",
     "lint:counts": "node scripts/lint-counts.mjs",
-    "gates": "npm test && npm run validate:v2 && npm run build:standalone && npm run print-rtl && npm run lint:hebrew && npm run lint:counts -- --report /workspace/release-notes/v2.14-count-mismatches.md && npm run lint:diagram-fit && npm run lint:glossary && npm run lint:mobile-overlap && npm run lint:en-no-hebrew && npm run lint:token-spacing && npm run lint:diagram-phases",
+    "gates": "npm test && npm run validate:v2 && npm run build:standalone && npm run print-rtl && npm run lint:hebrew && npm run lint:counts -- --report /workspace/release-notes/v2.16-count-mismatches.md && npm run lint:diagram-fit && npm run lint:glossary && npm run lint:mobile-overlap && npm run lint:en-no-hebrew && npm run lint:token-spacing && npm run lint:viewport-fit && npm run lint:diagram-phases",
     "merge:batch": "node scripts/merge-batch-he-en.mjs",
     "lint:diagram-fit": "node scripts/lint-diagram-fit.mjs",
     "lint:mobile-overlap": "node scripts/lint-mobile-overlap.mjs",
@@ -30,6 +30,7 @@
     "lint:batch-parity": "node scripts/lint-batch-parity.mjs",
     "overlay:batch": "node scripts/overlay-merged-batch.mjs",
     "lint:token-spacing": "node scripts/lint-token-spacing.mjs",
+    "lint:viewport-fit": "node scripts/lint-viewport-fit.mjs",
     "lint:diagram-phases": "node scripts/lint-diagram-phases.mjs"
   },
   "devDependencies": {

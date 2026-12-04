@@ -384,9 +384,12 @@ export function arrow(style, p0, p1, X, s, { bend = 0, via = null, tokFrom = tru
   return { svg: `<g data-kind="arrow" data-style="${style}">${body}${headp}</g>`, mid, tang, pts };
 }
 
-export function badge(x, y, n, X) {
+export function badge(x, y, n, X, { compact = false } = {}) {
   const P = (v) => X.px(v);
-  return `<g data-order="${n}"><circle cx="${f(x)}" cy="${f(y)}" r="${f(P(X.t.badge))}" fill="${WHITE}" stroke="${INK}" stroke-width="1.5" ${NS211}/>${svgText(x, y + P(0.3), String(n), X.t.badgeFont, INK, X)}</g>`;
+  const scale = compact ? 0.55 : 1;
+  const r = P(X.t.badge) * scale;
+  const font = X.t.badgeFont * (compact ? 0.7 : 1);
+  return `<g data-order="${n}"${compact ? ' data-compact="1"' : ''}><circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${WHITE}" stroke="${INK}" stroke-width="${compact ? 1 : 1.5}" ${NS211}/>${svgText(x, y + P(0.3) * scale, String(n), font, INK, X)}</g>`;
 }
 
 export function hatchDef(X, hid = 'net') {

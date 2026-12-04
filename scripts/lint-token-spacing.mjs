@@ -131,11 +131,11 @@ function buildPage(items) {
     .field-mode { padding: 0; }
     .probe { margin: 0 0 24px; width: 360px; }
     .probe .diagram { width: 360px; margin: 0; border: 0; padding: 0; max-width: none; }
-    .probe .diagram > svg { width: 360px; min-height: 0; max-height: none; }
+    .probe .diagram svg { width: 360px; min-height: 0; max-height: none; }
     .probe.is-full-pitch { width: 740px; }
-    .probe.is-full-pitch .diagram, .probe.is-full-pitch .diagram > svg { width: 740px; max-height: 360px; }
+    .probe.is-full-pitch .diagram, .probe.is-full-pitch .diagram svg { width: 740px; max-height: 360px; }
     .probe.is-full-pitch.is-tall { width: 360px; }
-    .probe.is-full-pitch.is-tall .diagram, .probe.is-full-pitch.is-tall .diagram > svg { width: 360px; max-height: 740px; }
+    .probe.is-full-pitch.is-tall .diagram, .probe.is-full-pitch.is-tall .diagram svg { width: 360px; max-height: 740px; }
   </style>
 </head>
 <body>
@@ -174,47 +174,76 @@ function startServer(html) {
 }
 
 const MEASURE_FN = ({ minPx }) => [...document.querySelectorAll('.probe')].map((probe) => {
-  const svg = probe.querySelector('.diagram > svg, .diagram svg');
-  const tokens = [...(svg?.querySelectorAll('g[data-kind="player"]') || [])]
-    .map((el) => {
-      // Centre of the token body (circle / GK square / hex), not the group box
-      // which also contains the facing wedge and would shift the centre.
+  const markOf = (el, kind, bodyEl) => {
+    const r = (bodyEl || el).getBoundingClientRect();
+    return {
+      kind,
+      cx: r.left + r.width / 2,
+      cy: r.top + r.height / 2,
+      diameter: (r.width + r.height) / 2,
+      w: r.width,
+      h: r.height,
+    };
+  };
+  const marksForSvg = (svg) => {
+    const tokens = [...svg.querySelectorAll('g[data-kind="player"]')].map((el) => {
       const polys = [...el.querySelectorAll('polygon')];
       const body = el.querySelector('circle, rect')
         || polys.slice().sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width)[0]
         || el;
-      const r = body.getBoundingClientRect();
-      return {
-        cx: r.left + r.width / 2,
-        cy: r.top + r.height / 2,
-        diameter: (r.width + r.height) / 2,
-        w: r.width,
-        h: r.height,
-      };
-    })
-    .filter((t) => t.w > 0 && t.h > 0);
+      return markOf(el, 'token', body);
+    }).filter((t) => t.w > 0 && t.h > 0);
+    const labels = [...svg.querySelectorAll('g[data-zone-label], text[data-dim], text[data-zone-label]:not(g[data-zone-label] text)')]
+      .filter((el) => !el.closest('g[data-kind="player"]') && !el.closest('g[data-order]'))
+      .map((el) => markOf(el, 'label'))
+      .filter((t) => t.w > 0 && t.h > 0);
+    const badges = [...svg.querySelectorAll('g[data-order]')].map((el) => {
+      const body = el.querySelector('circle, text') || el;
+      return markOf(el, 'badge', body);
+    }).filter((t) => t.w > 0 && t.h > 0);
+    return [...tokens, ...labels, ...badges];
+  };
+  const svgs = [...probe.querySelectorAll('.diagram svg[data-diagram-id]')];
   const pairs = [];
-  for (let i = 0; i < tokens.length; i++) {
-    for (let j = i + 1; j < tokens.length; j++) {
-      const a = tokens[i];
-      const b = tokens[j];
-      const dist = Math.hypot(a.cx - b.cx, a.cy - b.cy);
-      const diameter = (a.diameter + b.diameter) / 2;
-      const min = minPx;
-      if (dist < min - 0.05) {
-        pairs.push({
-          a: i, b: j, dist: Math.round(dist * 10) / 10,
-          min: Math.round(min * 10) / 10,
-          diameter: Math.round(diameter * 10) / 10,
-        });
+  let nMarks = 0;
+  for (const svg of svgs) {
+    const marks = marksForSvg(svg);
+    nMarks += marks.length;
+    for (let i = 0; i < marks.length; i++) {
+      for (let j = i + 1; j < marks.length; j++) {
+        const a = marks[i];
+        const b = marks[j];
+        const dist = Math.hypot(a.cx - b.cx, a.cy - b.cy);
+        const diameter = (a.diameter + b.diameter) / 2;
+        const kinds = `${a.kind}-${b.kind}`;
+        const mixedToken = (a.kind === 'token') !== (b.kind === 'token') && (a.kind === 'token' || b.kind === 'token');
+        const compactNums = a.kind === 'badge' && b.kind === 'badge';
+        let fail = false;
+        let min = minPx;
+        if (mixedToken || compactNums) {
+          // On-arrow step numbers stay close by design; they (and labels vs tokens) must not overlap.
+          const overlapX = Math.abs(a.cx - b.cx) * 2 < (a.w + b.w) - 1;
+          const overlapY = Math.abs(a.cy - b.cy) * 2 < (a.h + b.h) - 1;
+          fail = overlapX && overlapY;
+          min = 0;
+        } else {
+          fail = dist < min - 0.05;
+        }
+        if (fail) {
+          pairs.push({
+            a: i, b: j, kinds, dist: Math.round(dist * 10) / 10,
+            min: Math.round(min * 10) / 10,
+            diameter: Math.round(diameter * 10) / 10,
+          });
+        }
       }
     }
   }
-  const worst = pairs.slice().sort((p, q) => p.dist / p.min - q.dist / q.min)[0] || null;
+  const worst = pairs.slice().sort((p, q) => p.dist / p.min - q.dist / p.min)[0] || null;
   return {
     id: probe.getAttribute('data-drill-id'),
     titleHe: probe.getAttribute('data-title-he'),
-    tokens: tokens.length,
+    tokens: nMarks,
     failingPairs: pairs.length,
     worst,
   };

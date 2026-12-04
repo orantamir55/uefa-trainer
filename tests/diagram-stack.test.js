@@ -66,24 +66,20 @@ test('stackStationsVertically: a 3×2 grid of small squares becomes 2×3, not a 
   assert.ok(out.canvas.widthM < 50, `three rows should stay well under a 6-square column, got ${out.canvas.widthM}`);
 });
 
-test('renderDiagram: signature collapse stacks remaining pitches; stackNarrow still applies when collapse is off', () => {
+test('renderDiagram: after signature collapse, remaining distinct pitches are full-width A, B areas', () => {
   const src = byId['drill-oran-t1-3v2-to-4v3'].diagram;
   const def = renderDiagram(src, { lang: 'he' });
   const explicit = renderDiagram(src, { lang: 'he', stackNarrow: true });
   const stripId = (h) => String(h).replace(/data-diagram-id="[^"]+"/g, '');
   assert.equal(stripId(def), stripId(explicit), 'default matches stackNarrow: true');
+  assert.match(def, /data-testid="diagram-area-heading-A">A</);
+  assert.match(def, /data-testid="diagram-area-heading-B">B</);
+  assert.ok(!/data-testid="diagram-area-heading-C">/.test(def), 'identical 40×30 pitches stay ×N as area A');
+  assert.match(def, /data-canvas="40x30"/);
+  assert.match(def, /data-canvas="30x25"/);
   const off = renderDiagram(src, { lang: 'he', collapseIdentical: false, stackNarrow: false });
-  const stacked = renderDiagram(src, { lang: 'he', collapseIdentical: false, stackNarrow: true });
-  const viewBox = (html) => {
-    const m = String(html).match(/viewBox="([^"]+)"/);
-    return m ? m[1].split(/\s+/).map(Number) : null;
-  };
-  const wide = viewBox(off);
-  const tall = viewBox(stacked);
-  const collapsed = viewBox(def);
-  assert.ok(wide && tall && collapsed);
-  assert.ok(wide[2] > wide[3], `uncollapsed along-length viewBox should be wider than tall, got ${wide}`);
-  assert.ok(tall[3] > tall[2], `stackNarrow column should be taller than wide, got ${tall}`);
-  assert.ok(collapsed[3] > collapsed[2], 'collapsed representatives sit one per row');
-  assert.notEqual(off, stacked);
+  assert.match(off, /data-testid="diagram-area-heading-A">A</);
+  assert.match(off, /data-testid="diagram-area-heading-B">B</);
+  assert.ok(!/data-testid="diagram-area-heading-C">/.test(off), 'same-signature 40×30 stations stay one area when collapse is off');
+  assert.equal((off.match(/data-testid="diagram-area-heading-/g) || []).length, 2);
 });

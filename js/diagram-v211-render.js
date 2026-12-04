@@ -545,9 +545,11 @@ export function renderSvgV211(norm, { lang = 'he', printBw = false, tier = 'mobi
         const mid = [(x1 + x2) / 2, (y1 + y2) / 2];
         const nrmx = -Math.sin(drawn.tang);
         const nrmy = Math.cos(drawn.tang);
-        const br = (X.t.badge + 2) * laid.u;
-        let bx0 = mid[0] + nrmx * 13 * laid.u;
-        let by0 = mid[1] + nrmy * 13 * laid.u;
+        const compact = !!context.compactOrders;
+        const br = (X.t.badge + 2) * laid.u * (compact ? 0.55 : 1);
+        const standOff = (compact ? 6 : 13) * laid.u;
+        let bx0 = mid[0] + nrmx * standOff;
+        let by0 = mid[1] + nrmy * standOff;
         const off = e.badgeOffsetM;
         if (Array.isArray(off) && off.length >= 2) {
           bx0 += Number(off[0]) || 0;
@@ -560,7 +562,7 @@ export function renderSvgV211(norm, { lang = 'he', printBw = false, tier = 'mobi
           preferred: { x: bx0, y: by0 },
           w: br * 2, h: br * 2,
           text: String(ord),
-          render: (x, y) => badge(x, y, ord, X),
+          render: (x, y) => badge(x, y, ord, X, { compact }),
         });
       }
     } else if (k === 'zone' || k === 'area') {
@@ -610,7 +612,7 @@ export function renderSvgV211(norm, { lang = 'he', printBw = false, tier = 'mobi
             const dx = nx - zCx, dy = ny - zCy;
             const t = linesSnap.map((ln, i) => `<text x="${r2(cxSnap + dx)}" y="${r2(y0Snap + dy + (i + 0.8) * fsSnap * 1.2)}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="${r2(fsSnap)}" font-weight="${ln.bold ? 700 : 400}" fill="${INK}" stroke="#FFFFFF" stroke-width="${r2(3 * laid.u)}" stroke-linejoin="round" paint-order="stroke" data-zone-label="1" data-fs="${r2(fsSnap / laid.u)}"${/[֐-׿]/.test(ln.s) ? ' direction="rtl" unicode-bidi="plaintext"' : ''}>${esc211(ln.s)}</text>`).join('');
             const plate = `<rect x="${r2(nx - zW / 2)}" y="${r2(ny - zH / 2)}" width="${r2(zW)}" height="${r2(zH)}" rx="${r2(2 * laid.u)}" fill="#FFFFFF" fill-opacity="0.85" data-label-plate="1"/>`;
-            return `${plate}${t}`;
+            return `<g data-zone-label="1">${plate}${t}</g>`;
           },
         });
       }
@@ -663,6 +665,20 @@ export function renderSvgV211(norm, { lang = 'he', printBw = false, tier = 'mobi
   }
   const viewPlace = { x: vx0, y: vy0, w: vx1 - vx0, h: vy1 - vy0 };
   const placedLabels = placeLabels211(labelJobs, { obstacles, view: viewPlace, padM, labelPadM: padM });
+  // v2.16: keep labels inside the width of the frame so scale (and 36px tokens) stay put.
+  const insetX = padM;
+  for (const job of placedLabels) {
+    if (!job.box) continue;
+    let dx = 0;
+    if (job.box.x < laid.vx + insetX) dx = laid.vx + insetX - job.box.x;
+    if (job.box.x + job.box.w + dx > laid.vx + laid.vw - insetX) {
+      dx = laid.vx + laid.vw - insetX - (job.box.x + job.box.w);
+    }
+    if (Math.abs(dx) > 1e-6) {
+      job.x = Number(job.x) + dx;
+      job.box.x += dx;
+    }
+  }
   const dimBits = [];
   for (const job of placedLabels) {
     const lead = (job.leader && job.box) ? leaderLine211(job.anchor.x, job.anchor.y, job.box) : '';

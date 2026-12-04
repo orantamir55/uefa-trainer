@@ -80,12 +80,12 @@ describe('U9–U12 PTP-blocks', () => {
 
 describe("Oran's session-001 is used as is", () => {
   const req = { ageYears: 12, taxonomyCategory: ORAN.taxonomy.mainCategory, taxonomySubCategory: ORAN.taxonomy.subCategory, players: 20, goalkeepers: 2, durationMin: 90 };
-  it('v2.10: session-001 stays the source; oran-p4 and oran-t2 are shown', () => {
+  it('v2.10: session-001 stays the source; oran-p4 is shown; oran-t2 is hidden in v2.16', () => {
     const s = gen(req);
     const shown = new Set((ctx.drillsDoc.drills || []).map((d) => d.id));
     const items = s.blocks || s.parts || [];
     assert.ok(shown.has('drill-oran-p4-3v2-four-seconds'));
-    assert.ok(shown.has('drill-oran-t2-4v3-wide-overlap'));
+    assert.ok(!shown.has('drill-oran-t2-4v3-wide-overlap'));
     assert.ok(items.length >= 4, 'full session');
     for (const b of items) {
       assert.ok(shown.has(b.drillId), `hidden drill ${b.drillId}`);

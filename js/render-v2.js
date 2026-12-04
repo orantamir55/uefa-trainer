@@ -2,7 +2,7 @@
  * Schema-v2 plan rendering (mobile-first, RTL; class names follow the designer's v1 styles).
  * Pure functions: every visible string goes through `face` (Hebrew coach terms scrubber).
  */
-import { SCORING_BASIS_LABEL, BLOCK_LABEL } from './generator-v2.js';
+import { SCORING_BASIS_LABEL, BLOCK_LABEL, ptpDisplayHeading, PTP_DISPLAY_HEADINGS, ptpHeadingLine } from './generator-v2.js';
 import { scrubCoachTerms, pickLocalized, scriptFitsLang } from './coach-text.js';
 import { taxonomyLabel } from './taxonomy.js';
 import { normalizeDiagram, legendKeys, renderLegendKeys } from './diagram.js';
@@ -48,7 +48,9 @@ const V2_AREA_ROLE = {
   wave: { he: 'גל', en: 'Wave' }, waves: { he: 'גלים', en: 'Waves' }, 'wave-opposite': { he: 'גל נגדי', en: 'Opposite wave' }, rotation: { he: 'רוטציה', en: 'Rotation' },
 };
 
-export function blockLabel(id, lang = 'he') {
+export function blockLabel(id, lang = 'he', { index } = {}) {
+  const heading = ptpDisplayHeading(index, id);
+  if (PTP_DISPLAY_HEADINGS.includes(heading)) return heading;
   return (BLOCK_LABEL[id] || { he: 'בלוק', en: 'Block' })[lang === 'he' ? 'he' : 'en'];
 }
 export function scoringBasisLabel(basis, lang = 'he') {
@@ -257,7 +259,7 @@ export function renderV2Card(item, session, opts) {
   const name = face(item.name);
   return `
   <article class="card phase-card v2-card" data-testid="phase-${id}" data-phase-id="${id}" data-v2-item="${id}" data-block-count="1" data-pressure="${v2Esc(item.pressureLevel || '')}">
-    <h3 data-testid="phase-title-${id}">${v2Esc(blockLabel(id, lang))} · ${item.durationMin}′${debug ? ` <span class="dev-seed">[${v2Esc(id)}]</span>` : ''}</h3>
+    <h3 data-testid="phase-title-${id}">${v2Esc(session.blocks ? ptpHeadingLine(opts.blockIndex, id, lang, item.durationMin) : `${blockLabel(id, lang)} · ${item.durationMin}′`)}${debug ? ` <span class="dev-seed">[${v2Esc(id)}]</span>` : ''}</h3>
     ${readOnly ? '' : `<div class="stepper no-print" data-testid="phase-time-${id}">
       <button type="button" data-testid="phase-time-dec-${id}" data-v2time="${id}" data-dir="-1" aria-label="${T('פחות דקה', 'One minute less')}">−</button>
       <span class="val">${item.durationMin}</span>
@@ -387,7 +389,7 @@ export function renderV2Plan(session, opts) {
   ${renderDroppedLine(session, opts)}
   ${renderSheetLegend(session, opts)}
   <div data-testid="session-output" data-structure-model="${v2Esc(session.structureModel)}">
-    ${items.map((it) => renderV2Card(it, session, opts)).join('')}
+    ${items.map((it, i) => renderV2Card(it, session, { ...opts, blockIndex: i })).join('')}
   </div>
   ${renderV2Footer(session, opts)}`;
 }

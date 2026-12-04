@@ -15,7 +15,7 @@
  */
 import { C, DIAGRAM_TIERS, Ctx, resolveTier } from './diagram-v211-draw.js';
 const V211_C = C;
-import { collapseBySignature, identicalPitchesLabelV211, layoutDiagram, tokensPerPitch, isFullPitchArea211, declaredPitchSizeM211, fullscreenLayoutBox211, FULLSCREEN_WIDTH_PX, FULLSCREEN_HEIGHT_PX } from './diagram-v211-layout.js';
+import { collapseBySignature, groupIdenticalStationsBySignature, identicalPitchesLabelV211, layoutDiagram, tokensPerPitch, isFullPitchArea211, declaredPitchSizeM211, fullscreenLayoutBox211, FULLSCREEN_WIDTH_PX, FULLSCREEN_HEIGHT_PX } from './diagram-v211-layout.js';
 import { renderSvgV211, legendKeysV211 } from './diagram-v211-render.js';
 import { filterDiagramByOrders212 } from './diagram-phases.js';
 import { applyDiagramCoordOverrides } from './diagram-coord-overrides.js';
@@ -301,6 +301,108 @@ export function collapseIdenticalStations(spec) {
   return collapseBySignature(spec, boxes);
 }
 
+/** v2.16 display-only: one full-width diagram per distinct remaining area. Identical pitches already collapsed to ×N stay one area. */
+export const AREA_LETTERS_216 = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+
+export function splitDistinctAreaSpecs(spec) {
+  if (!spec || typeof spec !== 'object') return [{ letter: 'A', spec }];
+  const boxes = stationBoxesOf(spec);
+  if (boxes.length <= 1) return [{ letter: 'A', spec, box: boxes[0] || null }];
+  // Same identity as ×N collapse (size + element counts). Only different leftover areas become A, B, C.
+  const groups = groupIdenticalStationsBySignature(spec, boxes);
+  if (groups.length <= 1) return [{ letter: 'A', spec, box: boxes[0] || null }];
+  const live = boxes;
+  const areas = [];
+  groups.forEach((g, i) => {
+    const copy = JSON.parse(JSON.stringify(spec));
+    const stations = new Set(g.map((b) => Number(b.station)));
+    const els = (copy.elements || []).filter((e) => {
+      const box = elementStationBox(e, live);
+      return box && stations.has(Number(box.station));
+    });
+    const minX = Math.min(...g.map((b) => Number(b.x) || 0));
+    const minY = Math.min(...g.map((b) => Number(b.y) || 0));
+    for (const e of els) shiftElementTo(e, -minX, -minY);
+    const maxX = Math.max(...g.map((b) => (Number(b.x) || 0) + Number(b.lengthM)));
+    const maxY = Math.max(...g.map((b) => (Number(b.y) || 0) + Number(b.widthM)));
+    const L = maxX - minX;
+    const W = maxY - minY;
+    const newBoxes = g.map((b) => ({
+      station: b.station,
+      x: (Number(b.x) || 0) - minX,
+      y: (Number(b.y) || 0) - minY,
+      lengthM: b.lengthM,
+      widthM: b.widthM,
+      repeat: b.repeat,
+    }));
+    copy.elements = els;
+    copy.canvas = {
+      ...(copy.canvas || {}),
+      lengthM: L,
+      widthM: W,
+      stationCount: g.length,
+      gapM: g.length === 1 ? 0 : (copy.canvas && copy.canvas.gapM) || 0,
+      layout: (copy.canvas && copy.canvas.layout) || 'along-length',
+      stationSizeM: { lengthM: Number(g[0].lengthM), widthM: Number(g[0].widthM) },
+      stationOrigins: newBoxes.map((b) => ({ station: b.station, x: b.x, y: b.y })),
+      stationBoxes: newBoxes,
+    };
+    copy.stationBoxes = copy.canvas.stationBoxes;
+    copy.stationOrigins = copy.canvas.stationOrigins;
+    copy.stationCount = g.length;
+    const repeats = {};
+    for (const b of newBoxes) {
+      if (Number(b.repeat) >= 2) repeats[b.station] = Number(b.repeat);
+    }
+    if (Object.keys(repeats).length) {
+      copy._pitchRepeats = repeats;
+      copy._collapsedIdentical = true;
+    } else {
+      delete copy._pitchRepeats;
+    }
+    areas.push({ letter: AREA_LETTERS_216[i] || String(i + 1), spec: copy, box: g[0] });
+  });
+  return areas;
+}
+
+export function uniqueArrowOrders(spec) {
+  const nums = new Set();
+  for (const e of spec?.elements || []) {
+    const k = e.kind || e.type;
+    if ((k === 'arrow' || k === 'pass' || k === 'move' || k === 'dribble' || k === 'shot') && e.order != null && e.order !== '') {
+      nums.add(Number(e.order));
+    }
+  }
+  return [...nums].filter((n) => Number.isFinite(n)).sort((a, b) => a - b);
+}
+
+export function stepStyleLabel216(style, lang = 'he') {
+  const key = ARROW_STYLE[style] || ARROW_STYLE[String(style || '').toLowerCase()] || style || 'pass';
+  return (LEGEND[key] || LEGEND.pass)[lang === 'en' ? 'en' : 'he'];
+}
+
+export function renderStepList216(spec, lang = 'he') {
+  const orders = uniqueArrowOrders(spec);
+  if (orders.length <= 4) return '';
+  const by = new Map();
+  for (const e of spec.elements || []) {
+    if (e.order == null || e.order === '') continue;
+    const n = Number(e.order);
+    if (!by.has(n)) by.set(n, e);
+  }
+  const he = lang !== 'en';
+  const items = orders.map((n) => {
+    const e = by.get(n) || {};
+    const label = stepStyleLabel216(e.style, lang);
+    return `<li data-testid="diagram-step-${n}">${v2Esc216(label)}</li>`;
+  }).join('');
+  const title = he ? 'השלבים' : 'Steps';
+  return `<div class="diagram-steps" data-testid="diagram-steps"><p class="diagram-steps-title">${title}</p><ol>${items}</ol></div>`;
+}
+
+function v2Esc216(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
 
 /**
  * Display-only reflow for narrow screens: when more than 2 stations sit in one
@@ -1030,6 +1132,47 @@ export function renderDiagram(spec, { lang = 'he', printBw = false, stackNarrow 
   const collapsed = collapseIdentical ? collapseIdenticalStations(source) : source;
   // After a signature collapse, representatives already sit one per row. stackNarrow still applies to uncollapsed 3-in-a-row pitches.
   const stacked = (collapsed && collapsed._collapsedIdentical) ? collapsed : (stackNarrow ? stackStationsVertically(collapsed) : collapsed);
+  const areas = splitDistinctAreaSpecs(stacked);
+  const id = `dg${++DIAGRAM_REG_SEQ}`;
+  DIAGRAM_REGISTRY.set(id, { spec, opts: { lang, printBw, stackNarrow, collapseIdentical, tier, widthPx, context, title, phaseOrders, drillId } });
+
+  const renderOne = (areaSpec) => {
+    const norm = normalizeDiagram(areaSpec);
+    if (areaSpec && areaSpec._pitchRepeats) {
+      norm._pitchRepeats = areaSpec._pitchRepeats;
+      if (norm.canvas && Array.isArray(norm.canvas.stationBoxes)) {
+        for (const b of norm.canvas.stationBoxes) {
+          const n = areaSpec._pitchRepeats[b.station] ?? areaSpec._pitchRepeats[String(b.station)];
+          if (n >= 2) b.repeat = n;
+        }
+      }
+    }
+    if (spec && spec.pitch) norm.pitch = spec.pitch;
+    if (spec && spec.area) norm.area = spec.area;
+    if (spec && spec.repeat) norm.repeat = spec.repeat;
+    const compactOrders = uniqueArrowOrders(areaSpec).length > 4;
+    const drawn = renderSvgV211(norm, { lang, printBw, tier: useTier, widthPx: useW, context: { ...context, compactOrders }, title });
+    if (drawn.zoneNotes) norm.zoneNotes = drawn.zoneNotes;
+    if (drawn.elements) {
+      for (const e of drawn.elements) {
+        const match = (norm.elements || []).find((n) => n === e || (n.x === e.x && n.y === e.y && (n.kind || n.type) === (e.kind || e.type)));
+        if (match && e.inferredSide) match.inferredSide = e.inferredSide;
+        if (match && e._side) match.inferredSide = match.inferredSide || e._side;
+      }
+    }
+    const svg = String(drawn.svg || '').replace('<svg ', `<svg data-diagram-id="${id}" `);
+    return { norm, svg, steps: renderStepList216(areaSpec, lang), drawn };
+  };
+
+  if ((normalizeDiagram(stacked).version === 2) && areas.length > 1) {
+    const rendered = areas.map((a) => ({ ...a, ...renderOne(a.spec) }));
+    const sections = rendered.map((a) => `<section class="diagram-area" data-area="${a.letter}" data-testid="diagram-area-${a.letter}"><h4 class="diagram-area-heading" data-testid="diagram-area-heading-${a.letter}">${a.letter}</h4>${a.svg}${a.steps}</section>`).join('');
+    const merged = { version: 2, elements: rendered.flatMap((a) => a.norm.elements || []), zoneNotes: rendered.flatMap((a) => a.norm.zoneNotes || []) };
+    if (spec && spec.pitch) merged.pitch = spec.pitch;
+    const keysExtra = { hasFacing: merged.elements.some((e) => e.facing != null || e.facingTo != null), hasRepeat: rendered.some((a) => a.spec?._pitchRepeats && Object.keys(a.spec._pitchRepeats).length) || !!spec?.repeat };
+    return `<div class="diagram-areas">${sections}${renderLegend(merged, { lang, printBw, extraKeys: keysExtra })}</div>`;
+  }
+
   const norm = normalizeDiagram(stacked);
   if (collapsed && collapsed._pitchRepeats) {
     norm._pitchRepeats = collapsed._pitchRepeats;
@@ -1044,20 +1187,8 @@ export function renderDiagram(spec, { lang = 'he', printBw = false, stackNarrow 
   if (spec && spec.area) norm.area = spec.area;
   if (spec && spec.repeat) norm.repeat = spec.repeat;
   if (norm.version === 2) {
-    const drawn = renderSvgV211(norm, { lang, printBw, tier: useTier, widthPx: useW, context, title });
-    if (drawn.zoneNotes) norm.zoneNotes = drawn.zoneNotes;
-    if (drawn.elements) {
-      for (const e of drawn.elements) {
-        const match = (norm.elements || []).find((n) => n === e || (n.x === e.x && n.y === e.y && (n.kind || n.type) === (e.kind || e.type)));
-        if (match && e.inferredSide) match.inferredSide = e.inferredSide;
-        if (match && e._side) match.inferredSide = match.inferredSide || e._side;
-      }
-    }
-    const keysExtra = { hasFacing: (norm.elements || []).some((e) => e.facing != null || e.facingTo != null), hasRepeat: !!(collapsed && (collapsed._pitchRepeats && Object.keys(collapsed._pitchRepeats).length) || spec?.repeat) };
-    const packed = `${drawn.svg}${renderLegend(norm, { lang, printBw, extraKeys: keysExtra })}`;
-    const id = `dg${++DIAGRAM_REG_SEQ}`;
-    DIAGRAM_REGISTRY.set(id, { spec, opts: { lang, printBw, stackNarrow, collapseIdentical, tier, widthPx, context, title, phaseOrders, drillId } });
-    return packed.replace('<svg ', `<svg data-diagram-id="${id}" `);
+    const one = renderOne(stacked);
+    return `${one.svg}${one.steps}${renderLegend(one.norm, { lang, printBw, extraKeys: { hasFacing: (one.norm.elements || []).some((e) => e.facing != null || e.facingTo != null), hasRepeat: !!(collapsed && (collapsed._pitchRepeats && Object.keys(collapsed._pitchRepeats).length) || spec?.repeat) } })}`;
   }
   const svg = renderSvgV1(stacked && typeof stacked === 'object' ? stacked : {}, norm, { lang, printBw });
   return `${svg}${renderLegend(norm, { lang, printBw })}`;

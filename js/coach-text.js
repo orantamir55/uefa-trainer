@@ -355,6 +355,8 @@ export const HEBREW_LATIN_WHITELIST = [
   /^m2$/,
   /^U\d{1,2}$/i,
   /^U\d{1,2}[–—-]U?\d{1,2}$/i,
+  /^(P[1-4]|T[1-3])$/,  // v2.15 PTP headings (same in HE and EN; never P5)
+  /^[A-G]$/,            // v2.16 distinct-area headings
 ];
 
 export function scanHebrewLatin(text) {

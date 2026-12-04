@@ -15,14 +15,11 @@ const ids = new Set(lib.map((d) => d.id));
 
 describe('hidden drills (v2.5)', () => {
   it('every entry is documented (reason, date) and the drill left data/drills.json and every template', () => {
-    // v2.10: cover-p3 and all seven drill-oran-* are shown, including t2.
-    // u15-ssg-main and senior-mdp1-main are shown (captain 28.11.2026 14:16; mobile-overlap 0).
+    // v2.10: cover-p3 and the remaining drill-oran-* stay shown (t2 hidden in v2.16).
     assert.ok(!hidden.some((h) => h.id.includes('cover-p3')));
-    const oranShown = ['drill-oran-p1-4v4-plus-2n', 'drill-oran-p2-5v5-plus-1n-directional', 'drill-oran-p3-9v9-plus-4n', 'drill-oran-t1-3v2-to-4v3', 'drill-oran-t2-4v3-wide-overlap', 'drill-oran-t3-5v4-gk-waves', 'drill-oran-p4-3v2-four-seconds'];
+    const oranShown = ['drill-oran-p1-4v4-plus-2n', 'drill-oran-p2-5v5-plus-1n-directional', 'drill-oran-p3-9v9-plus-4n', 'drill-oran-t1-3v2-to-4v3', 'drill-oran-t3-5v4-gk-waves', 'drill-oran-p4-3v2-four-seconds'];
     assert.ok(!hidden.some((h) => oranShown.includes(h.id)));
-    for (const id of ['drill-u15-ssg-main-8v7-cond', 'drill-senior-mdp1-main-8v8-recover', 'drill-oran-t2-4v3-wide-overlap']) {
-      assert.ok(!hidden.some((h) => h.id === id), id);
-    }
+    assert.ok(!hidden.some((h) => h.id === 'drill-senior-mdp1-main-8v8-recover'));
     for (const h of hidden) {
       assert.ok(h.reason && /^\d{4}-\d{2}-\d{2}$/.test(h.date), `${h.id} needs reason + date`);
       assert.ok(!ids.has(h.id), `${h.id} still in the library`);
@@ -99,9 +96,9 @@ describe('hidden drills (v2.5)', () => {
     assert.equal(aliases['u13-intermediate-11v11-building-up'], 'u13-intermediate-four-part-ip-buildup');
     assert.equal(aliases['u11-u12-intermediate-ptp-pressing'], 'u11-u12-intermediate-ptp-blocks-def-compactness');
   });
-  it('v2.13 shownOnly allowlist is 125 (v2.11 120 plus five leftover-fit unhides); overlays stay hidden', () => {
+  it('v2.16 shownOnly allowlist is 110 (125 minus 15 fit/spacing/overlap hides); v2.6 overlays stay hidden', () => {
     const allow = hiddenDoc.shownOnly || [];
-    assert.equal(allow.length, 125);
+    assert.equal(allow.length, 110);
     assert.equal(hidden.filter((h) => h.release === 'v2.8').length, 0);
     assert.equal((hiddenDoc.shownOnlyMeta?.fullyPassed || []).length, 3);
     assert.equal((hiddenDoc.shownOnlyMeta?.awaitingBasisNoteLabel || []).length, 21);
@@ -113,17 +110,25 @@ describe('hidden drills (v2.5)', () => {
     for (const h of hidden) assert.ok(!ids.has(h.id), `${h.id} still shown`);
     assert.ok(ids.has('drill-u15-ssg-prac-8v8'));
     // v2.10: cover-p3, all seven oran-*, u11-ssg-t1 / u11-ssg-p1, and the three newly unhidden drills are shown
-    for (const id of ['drill-u11-cover-p3-8v8-plus-2gk-cover-all-time', 'drill-u9-cover-p3-7v7-cover-all-time', 'drill-oran-p1-4v4-plus-2n', 'drill-oran-p2-5v5-plus-1n-directional', 'drill-oran-p3-9v9-plus-4n', 'drill-oran-t1-3v2-to-4v3', 'drill-oran-t2-4v3-wide-overlap', 'drill-oran-t3-5v4-gk-waves', 'drill-oran-p4-3v2-four-seconds', 'drill-u11-ssg-p1-4v4-directional', 'drill-u11-ssg-t1-5v4-step-up', 'drill-u15-ssg-main-8v7-cond', 'drill-senior-mdp1-main-8v8-recover']) {
+    for (const id of ['drill-u11-cover-p3-8v8-plus-2gk-cover-all-time', 'drill-u9-cover-p3-7v7-cover-all-time', 'drill-oran-p1-4v4-plus-2n', 'drill-oran-p2-5v5-plus-1n-directional', 'drill-oran-p3-9v9-plus-4n', 'drill-oran-t1-3v2-to-4v3', 'drill-oran-t3-5v4-gk-waves', 'drill-oran-p4-3v2-four-seconds', 'drill-u11-ssg-p1-4v4-directional', 'drill-u11-ssg-t1-5v4-step-up', 'drill-senior-mdp1-main-8v8-recover']) {
       assert.ok(allow.includes(id), id);
       assert.ok(ids.has(id), id);
     }
-    assert.equal(shownIds.length, 125);
-    const v213Unhidden = ['drill-u13-rondo-11v11-shape-then-break', 'drill-u15-ssg-11v11-conditioned', 'drill-u17-tda-prac-6v5-break', 'drill-u15-tad-main-8v7-rest-defence', 'drill-u17-tad-main-9v9-recover-shape'];
-    for (const id of v213Unhidden) {
+    assert.equal(shownIds.length, 110);
+    const v213StillShown = ['drill-u13-rondo-11v11-shape-then-break', 'drill-u17-tda-prac-6v5-break', 'drill-u15-tad-main-8v7-rest-defence'];
+    for (const id of v213StillShown) {
       assert.ok(!hidden.some((h) => h.id === id), id);
       assert.ok(allow.includes(id), id);
       assert.ok(ids.has(id), id);
     }
+    const v216Hidden = ['drill-oran-t2-4v3-wide-overlap', 'drill-u15-ssg-main-8v7-cond', 'drill-u17-tad-main-9v9-recover-shape', 'drill-u15-ssg-11v11-conditioned'];
+    for (const id of v216Hidden) {
+      assert.ok(hidden.some((h) => h.id === id && h.release === 'v2.16'), id);
+      assert.ok(!allow.includes(id), id);
+      assert.ok(!ids.has(id), id);
+    }
+    assert.equal(hidden.filter((h) => h.release === 'v2.16').length, 15);
+    assert.equal(hidden.filter((h) => h.release === 'v2.6').length, 28);
   });
   it('templates that cannot build a full session from the shown drills are hidden and redirected', () => {
     const shownT = new Set((data.templates.templates || []).map((t) => t.id));

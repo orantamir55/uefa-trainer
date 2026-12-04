@@ -533,3 +533,18 @@ bdi { unicode-bidi: isolate; }
     zoom: 0.72;
   }
 }
+
+/* v2.16: one full-width diagram per distinct area, plus a step list when there are more than 4 orders */
+.diagram-areas { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.diagram-area { width: 100%; }
+.diagram-area-heading { margin: 0 0 4px; font: 700 14px/1.2 Arial, Helvetica, sans-serif; color: #141414; }
+.diagram-area svg { width: 100%; height: auto; display: block; }
+.diagram-steps { margin: 8px 0 0; color: #141414; }
+.diagram-steps-title { margin: 0 0 4px; font: 600 13px/1.3 Arial, Helvetica, sans-serif; }
+.diagram-steps ol { margin: 0; padding-inline-start: 1.4em; font: 13px/1.45 Arial, Helvetica, sans-serif; }
+.diagram-step-n { font-weight: 700; padding-inline-end: 0.2em; }
+@media print {
+  .diagram-areas { gap: 8px; break-inside: avoid; }
+  .diagram-area { break-inside: avoid; }
+  .diagram-steps { break-inside: avoid; }
+}

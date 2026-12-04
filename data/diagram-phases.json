@@ -50,41 +50,6 @@
         }
       ]
     },
-    "drill-u17-sp-prac-7v6-att-corner": {
-      "source": "arrow-order",
-      "phases": [
-        {
-          "label": {
-            "he": "שלב 1",
-            "en": "Phase 1"
-          },
-          "orders": [
-            1
-          ]
-        },
-        {
-          "label": {
-            "he": "שלב 2",
-            "en": "Phase 2"
-          },
-          "orders": [
-            1,
-            2
-          ]
-        },
-        {
-          "label": {
-            "he": "שלב 3",
-            "en": "Phase 3"
-          },
-          "orders": [
-            1,
-            2,
-            3
-          ]
-        }
-      ]
-    },
     "drill-u15-ssg-prac-8v8": {
       "source": "arrow-order",
       "phases": [
@@ -285,101 +250,7 @@
         }
       ]
     },
-    "drill-u11-protect-t3-4v4-plus-1gk-protect-goal-goalkeeper": {
-      "source": "arrow-order",
-      "phases": [
-        {
-          "label": {
-            "he": "שלב 1",
-            "en": "Phase 1"
-          },
-          "orders": [
-            1
-          ]
-        },
-        {
-          "label": {
-            "he": "שלב 2",
-            "en": "Phase 2"
-          },
-          "orders": [
-            1,
-            2
-          ]
-        },
-        {
-          "label": {
-            "he": "שלב 3",
-            "en": "Phase 3"
-          },
-          "orders": [
-            1,
-            2,
-            3
-          ]
-        },
-        {
-          "label": {
-            "he": "שלב 4",
-            "en": "Phase 4"
-          },
-          "orders": [
-            1,
-            2,
-            3,
-            4
-          ]
-        }
-      ]
-    },
     "drill-u11-ip-p1-3v3-plus-1-tempo": {
-      "source": "arrow-order",
-      "phases": [
-        {
-          "label": {
-            "he": "שלב 1",
-            "en": "Phase 1"
-          },
-          "orders": [
-            1
-          ]
-        },
-        {
-          "label": {
-            "he": "שלב 2",
-            "en": "Phase 2"
-          },
-          "orders": [
-            1,
-            2
-          ]
-        },
-        {
-          "label": {
-            "he": "שלב 3",
-            "en": "Phase 3"
-          },
-          "orders": [
-            1,
-            2,
-            3
-          ]
-        },
-        {
-          "label": {
-            "he": "שלב 4",
-            "en": "Phase 4"
-          },
-          "orders": [
-            1,
-            2,
-            3,
-            4
-          ]
-        }
-      ]
-    },
-    "drill-u13-tec-act-4v4-turn": {
       "source": "arrow-order",
       "phases": [
         {
