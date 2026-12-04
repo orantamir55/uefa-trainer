@@ -206,6 +206,7 @@
   "plan.leftover": "שחקנים נוספים",
   "field.waterHint": "שותים ועוברים לתרגיל הבא",
   "duration.unit": "דק׳",
+  "error.noSessionYet": "עדיין אין אימון כזה. אפשר לבחור נושא אחר או גיל אחר.",
   "error.generateFailed": "לא הצלחנו לבנות אימון. נסו לנסח אחרת או לבחור נושא.",
   "field.timerPause": "עצירה",
   "field.timerReset": "איפוס",

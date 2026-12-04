@@ -457,7 +457,7 @@ function scoreDrill(drill, request, phase, prevSetupId, rng) {
   let s = rng() * 0.2;
   if ((drill.phaseRoles || []).some((r) => phaseMatchesRole(phase, r) || canonicalPhaseId(r)===canonicalPhaseId(phase.phaseRole||phase.id))) s += 5;
   if ((drill.phaseTypes || []).includes(phase.phaseType)) s += 2;
-  if ((drill.gameMoments || []).includes(request.gameMoment)) s += 3;
+  if ([...(drill.gameMoments || []), drill.gameMoment].filter(Boolean).includes(request.gameMoment)) s += 3;
   if ((drill.principles || []).includes(request.principle)) s += 4;
   if (request.preferPhaseOfPlay && drill.isPhaseOfPlay) s += 6;
   if ((drill.principles || []).includes(request.subPrinciple)) s += 2;
@@ -1337,7 +1337,9 @@ export function generateSession(request, { drillsDoc, formatsDoc, agesDoc, rules
       alternatives: picked.slice(1).map((d) => ({
         drill: d,
         link11v11Principle: ageYears < min11 ? (d.link11v11Principle || link) : d.link11v11Principle || null,
-        linkTo11v11Text: d.linkTo11v11Text || d.linkTo11v11 || null,
+        linkTo11v11Text: d.linkTo11v11Text || ((d.linkTo11v11He || d.linkTo11v11)
+          ? { he: d.linkTo11v11He || (d.linkTo11v11 && d.linkTo11v11.he) || null, en: (d.linkTo11v11 && d.linkTo11v11.en) || (typeof d.linkTo11v11 === 'string' ? d.linkTo11v11 : null) }
+          : null),
       })),
       link11v11Principle: link,
       ...(nearestNote && primary ? { drillSwitchNote: nearestNote, nearestFallback: true } : {}),
@@ -1409,6 +1411,9 @@ export function generateSession(request, { drillsDoc, formatsDoc, agesDoc, rules
       const areaCfg = rules.areaPerPlayerByType || {};
   function fitOne(d) {
     if (!d?.areaM) return d;
+    // Full 11v11 conditioned games stay on a 105×68 pitch (v2.17). New finals
+    // often omit areaType; do not squash them to the directional-ssg m² range.
+    if (isElevenGameDrill(d) || isFullPitchElevenStyle(d)) return d;
     const range = areaCfg[d.areaType] || areaCfg['directional-ssg'] || areaCfg.possession;
     if (!range) return d;
     return fitDrillAreaToPlayers(d, request.players, request.field, range).drill;
@@ -1634,7 +1639,12 @@ export function recalculateForFewerPlayers(session, actualPlayers, rules = {}, c
     let organisationNumbers = d.organisationNumbers;
 
     if (hit.adaptInclusive && incl && inclArea) {
-      areaM = { length: inclArea.length, width: inclArea.width };
+      // Numbers may shrink to the arrived squad; a full 11v11 game keeps 105×68.
+      const keepFull = isElevenGameDrill(d) || isFullPitchElevenStyle(d) || d.drillCategory === 'full-11v11'
+        || (Number(d.areaM?.length) >= 100 && Number(d.areaM?.width) >= 60)
+        || (Number(d.diagram?.canvas?.lengthM) >= 100 && Number(d.diagram?.canvas?.widthM) >= 60);
+      const useArea = keepFull ? { length: 105, width: 68, pitchType: 'full11' } : inclArea;
+      areaM = { length: useArea.length, width: useArea.width };
       organisationNumbers = {
         ...(d.organisationNumbers || {}),
         attack: incl.attack,
@@ -1644,14 +1654,14 @@ export function recalculateForFewerPlayers(session, actualPlayers, rules = {}, c
         shape: incl.shape,
         totalOnPitch: incl.totalOnPitch,
       };
-      diagram = syncDiagramPlayers(d.diagram, incl, inclArea);
+      diagram = syncDiagramPlayers(d.diagram, incl, useArea);
       equipmentCounts = scaleEquipmentCounts({
         ...equipmentCounts,
         bibs: Math.min(Number(equipmentCounts.bibs || incl.outfield), incl.outfield) || incl.outfield,
         balls: Math.max(1, Math.min(Number(equipmentCounts.balls || 6), 6)),
       }, ratio);
-      d.name = adaptedDrillName(d.name || d.title, incl, inclArea);
-      d.title = d.title ? adaptedDrillName(d.title, incl, inclArea) : d.title;
+      d.name = adaptedDrillName(d.name || d.title, incl, useArea);
+      d.title = d.title ? adaptedDrillName(d.title, incl, useArea) : d.title;
       d.minPlayers = incl.totalOnPitch;
       d.maxPlayers = incl.totalOnPitch;
       d.minOutfieldPlayers = incl.outfield;

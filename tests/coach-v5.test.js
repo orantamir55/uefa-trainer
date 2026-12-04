@@ -147,13 +147,15 @@ describe('M5 — after fewer-players, drill names and formatId follow the real s
     assert.ok(!/\(goals\)/.test(banner), banner);
   });
 
-  it('17+2 is named «משחק 9 נגד 8» on a half pitch, formatId 9v8', () => {
+  it('17+2 is named «משחק 9 נגד 8» on a full 105×68 pitch, formatId 9v8', () => {
     const full = generateSession(reqFor(AGES[4], { gameMoment: 'inPossession' }), ctx(), { seed: 42 });
     const next = recalculateForFewerPlayers(full, 17, data.rules, ctx(), { goalkeepers: 2 });
     assert.equal(next.formatId, '9v8');
     const whole = next.phases.find((p) => /whole-1/.test(String(p.phaseRole || p.phaseId)));
     assert.match(whole.drill.name.he, /9 נגד 8/);
-    assert.match(whole.drill.name.he, /חצי מגרש/);
+    assert.equal(whole.drill.areaM.length, 105);
+    assert.equal(whole.drill.areaM.width, 68);
+    assert.ok(!/חצי מגרש/.test(whole.drill.name.he), whole.drill.name.he);
     assert.ok(!/11 נגד 11/.test(whole.drill.name.he));
   });
 });

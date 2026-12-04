@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { mergeDiagram, mergeBatches, geometryOf, assignObjectIds, labelClass } from '../scripts/merge-batch-he-en.mjs';
+import { applyMergedDrill, mergeRulesField } from '../scripts/lib/overlay-batch.mjs';
 import { renderDiagram, normalizeDiagram } from '../js/diagram.js';
 
 const P = (team, x, y, label, station = 1, extra = {}) => ({ kind: 'player', team, x, y, label, station, ...extra });
@@ -112,4 +113,49 @@ test('the v2.7 merged batch keeps English geometry for both languages', function
     if (!p.drill?.diagram) return;
     assert.deepEqual(geometryOf(p.drill.diagram), geometryOf(enPhases[i].drill.diagram), p.drillId);
   });
+});
+
+test('overlay deep-merges objects; a string rules goes to rules.text and keeps library scoring (batch-w1-release-he-v2.json)', () => {
+  const he = JSON.parse(readFileSync(new URL('../data/inputs/batch-w1-release-he-v2-c41e2c4fc7fbc05c66643df3faa35351.json', import.meta.url), 'utf8'));
+  assert.ok(Array.isArray(he.drills) && he.drills.length >= 1);
+  const sample = he.drills[0];
+  const lib = {
+    id: sample.id,
+    rules: { scoring: { basis: 'keep-me', basisNote: { he: 'ניקוד ספרייה', en: 'library scoring' } }, en: 'library en' },
+    taxonomy: { mainCategory: 'keep-cat', subCategory: 'keep-sub' },
+  };
+  const asString = applyMergedDrill(lib, { id: sample.id, rules: 'כללים חדשים מתוך הבאצ׳' });
+  assert.equal(asString.rules.text, 'כללים חדשים מתוך הבאצ׳');
+  assert.deepEqual(asString.rules.scoring, lib.rules.scoring);
+  assert.equal(asString.rules.en, 'library en');
+  const withObj = applyMergedDrill(lib, sample);
+  assert.ok(withObj.rules && typeof withObj.rules === 'object');
+  assert.ok(withObj.id === sample.id);
+  // mergeRulesField unit: string override
+  assert.deepEqual(mergeRulesField({ scoring: { basis: 'x' } }, 'hello').scoring, { basis: 'x' });
+  assert.equal(mergeRulesField({ scoring: { basis: 'x' } }, 'hello').text, 'hello');
+});
+
+test('deep-merge of rules and rules.scoring keeps both EN and HE (W1 r4 locked copies)', () => {
+  const syntheticEn = { rules: { en: 'English rules', scoring: { en: 'English scoring', basis: 'expert-recommendation' } } };
+  const syntheticHe = { rules: { he: 'כללים בעברית', scoring: { he: 'ניקוד בעברית', basis: 'expert-recommendation' } } };
+  // applyMergedDrill recursive merge of rules + rules.scoring
+  const a = applyMergedDrill({ id: 'x', rules: syntheticEn.rules }, { id: 'x', rules: syntheticHe.rules });
+  assert.equal(a.rules.en, 'English rules');
+  assert.equal(a.rules.he, 'כללים בעברית');
+  assert.equal(a.rules.scoring.en, 'English scoring');
+  assert.equal(a.rules.scoring.he, 'ניקוד בעברית');
+  assert.equal(a.rules.scoring.basis, 'expert-recommendation');
+  const en = JSON.parse(readFileSync(new URL('../data/inputs/batch-w1-fix-en-28bbac8d85ac0e562602de39b2c4df54.json', import.meta.url), 'utf8'));
+  const he = JSON.parse(readFileSync(new URL('../data/inputs/batch-w1-release-he-v2-c41e2c4fc7fbc05c66643df3faa35351.json', import.meta.url), 'utf8'));
+  const { merged } = mergeBatches(en, he);
+  assert.ok(merged.drills.length >= 1);
+  for (const d of merged.drills) {
+    assert.ok(d.rules && typeof d.rules === 'object', d.id);
+    assert.equal(typeof d.rules.en, 'string', `${d.id} rules.en`);
+    assert.equal(typeof d.rules.he, 'string', `${d.id} rules.he`);
+    assert.ok(d.rules.scoring && typeof d.rules.scoring === 'object', `${d.id} scoring`);
+    assert.equal(typeof d.rules.scoring.en, 'string', `${d.id} scoring.en`);
+    assert.equal(typeof d.rules.scoring.he, 'string', `${d.id} scoring.he`);
+  }
 });

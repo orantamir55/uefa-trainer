@@ -122,10 +122,17 @@ export function relatedThemes(theme) {
   return RELATED_THEMES[theme] || [theme];
 }
 
+function drillMoments(drill) {
+  const out = [];
+  if (Array.isArray(drill?.gameMoments)) out.push(...drill.gameMoments);
+  if (drill?.gameMoment) out.push(drill.gameMoment);
+  return out;
+}
+
 function bagOf(drill) {
   const parts = [
     ...(drill.themes || []),
-    ...(drill.gameMoments || []),
+    ...drillMoments(drill),
     ...(drill.principles || []),
     drill.ssgFormat,
     drill.areaType,
@@ -153,7 +160,7 @@ export function drillMatchesTopic(drill, request = {}, { loose = false, role = '
   const moment = request.gameMoment;
   if (!theme && !principle && !moment) return true;
   if (principle && (drill.principles || []).includes(principle)) return true;
-  if (moment && (drill.gameMoments || []).some((x) => normalizeMoment(x) === normalizeMoment(moment))) return true;
+  if (moment && drillMoments(drill).some((x) => normalizeMoment(x) === normalizeMoment(moment))) return true;
   const canon = normalizeMoment(moment);
   const themes = drill.themes || [];
   const bag = bagOf(drill);

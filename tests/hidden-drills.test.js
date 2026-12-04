@@ -96,15 +96,13 @@ describe('hidden drills (v2.5)', () => {
     assert.equal(aliases['u13-intermediate-11v11-building-up'], 'u13-intermediate-four-part-ip-buildup');
     assert.equal(aliases['u11-u12-intermediate-ptp-pressing'], 'u11-u12-intermediate-ptp-blocks-def-compactness');
   });
-  it('v2.16 shownOnly allowlist is 110 (125 minus 15 fit/spacing/overlap hides); v2.6 overlays stay hidden', () => {
+  it('v2.17 shownOnly allowlist is 191 (110 + 15 W1 + 15 B1 + 15 B2 + 19 new part-4 + 17 B3 + 5 B1fill − 3 token-spacing hides − 2 old part-4 still shown); v2.6 overlays stay hidden', () => {
     const allow = hiddenDoc.shownOnly || [];
-    assert.equal(allow.length, 110);
+    assert.equal(allow.length, 191);
     assert.equal(hidden.filter((h) => h.release === 'v2.8').length, 0);
     assert.equal((hiddenDoc.shownOnlyMeta?.fullyPassed || []).length, 3);
     assert.equal((hiddenDoc.shownOnlyMeta?.awaitingBasisNoteLabel || []).length, 21);
-    const pinned = JSON.parse(readFileSync(new URL('../data/session_framework.pinned.json', import.meta.url), 'utf8'));
-    const liveIds = new Set((pinned.drills || []).map((d) => d.id));
-    for (const id of allow) assert.ok(liveIds.has(id), `${id} is not in the live library`);
+    for (const id of allow) assert.ok(ids.has(id), `${id} is not in the shown library`);
     const shownIds = [...ids];
     for (const id of shownIds) assert.ok(allow.includes(id), `shown ${id} is not on the allowlist`);
     for (const h of hidden) assert.ok(!ids.has(h.id), `${h.id} still shown`);
@@ -114,8 +112,8 @@ describe('hidden drills (v2.5)', () => {
       assert.ok(allow.includes(id), id);
       assert.ok(ids.has(id), id);
     }
-    assert.equal(shownIds.length, 110);
-    const v213StillShown = ['drill-u13-rondo-11v11-shape-then-break', 'drill-u17-tda-prac-6v5-break', 'drill-u15-tad-main-8v7-rest-defence'];
+    assert.equal(shownIds.length, 191);
+    const v213StillShown = ['drill-u17-tda-prac-6v5-break', 'drill-u15-tad-main-8v7-rest-defence'];
     for (const id of v213StillShown) {
       assert.ok(!hidden.some((h) => h.id === id), id);
       assert.ok(allow.includes(id), id);
@@ -129,6 +127,8 @@ describe('hidden drills (v2.5)', () => {
     }
     assert.equal(hidden.filter((h) => h.release === 'v2.16').length, 15);
     assert.equal(hidden.filter((h) => h.release === 'v2.6').length, 28);
+    assert.equal(hidden.filter((h) => h.release === 'v2.17').length, 21); // 18 newly listed old part-4 finals (1 already hidden in v2.16) + 3 token-spacing hides
+
   });
   it('templates that cannot build a full session from the shown drills are hidden and redirected', () => {
     const shownT = new Set((data.templates.templates || []).map((t) => t.id));

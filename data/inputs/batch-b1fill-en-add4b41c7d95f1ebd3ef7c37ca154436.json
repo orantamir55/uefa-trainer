@@ -1,0 +1,3346 @@
+{
+ "version": "b1fill-en",
+ "round": 3,
+ "updated": "2026-12-04T19:56:41",
+ "base": {
+  "pinnedV29": {
+   "file": "soccer-trainer-v2/data/session_framework.pinned.json",
+   "md5": "47900e93d19548cf43cee8de39165b79"
+  },
+  "liveLibrary": {
+   "md5": "abded39e8184404d267e730254c35855",
+   "written": false
+  }
+ },
+ "note": "Batch 1 fill (batch 1 gaps: finishing and goalkeeping): new English drills from topic-coverage-map.md section 8. drills = full batch-format drill objects (English only). Labelled diagram elements carry a stable id; the Hebrew batch must keep the ids. Nothing here is written to the live library.",
+ "drills": [
+  {
+   "id": "drill-u17-fin1-prac-6v4-plus-gk-strike-driven-or-first-time",
+   "nameEn": "6v4 plus a goalkeeper: strike with the laces, place first time, or volley",
+   "primaryAgeBand": "U17-U19",
+   "principle": "ip-shoot",
+   "taxonomy": {
+    "mainCategory": "technique",
+    "subCategory": "shooting-technique"
+   },
+   "objective": "The attackers strike the ball cleanly in a live game: a driven shot with the laces from outside the penalty area, a first-time finish, or a volley.",
+   "organisation": "Pitch 1 is 42 by 45 metres with a full-size goal and a goalkeeper on the right end line (penalty area marked, 40.32 metres wide and 16.5 metres deep), two mini-goals on the left end line, and a shooting zone 9.5 metres deep just outside the penalty area, 12 cones in total. On pitch 1 the game is 6 versus 4 plus a goalkeeper (11 players). Pitch 2 is 25 by 20 metres with two mini-goals at each end, and on pitch 2 the game is 3 versus 3 (6 players). One assistant (a second coach or a substitute) counts the score on pitch 2, and the head coach judges the type of finish and the score on pitch 1. Offside is judged by the defenders: they raise a hand, the way you play without a referee. With more or fewer players, the coach adds or removes a player in a team or on a pitch. Nobody waits.",
+   "numbers": {
+    "organisationNumbers": {
+     "attack": 6,
+     "defense": 4,
+     "neutrals": {
+      "count": 0
+     },
+     "gk": 1,
+     "gkAttack": 0,
+     "gkDefense": 1,
+     "totalOnPitch": 11,
+     "shape": "6v4+GK",
+     "allActive": true,
+     "extras": 0,
+     "perStation": [
+      {
+       "station": 1,
+       "attack": 6,
+       "defense": 4,
+       "neutrals": 0,
+       "walls": 0,
+       "linePlayers": 0,
+       "joiners": 0,
+       "gkAttack": 0,
+       "gkDefense": 1,
+       "totalOnPitch": 11,
+       "shape": "6v4+GK"
+      },
+      {
+       "station": 2,
+       "attack": 3,
+       "defense": 3,
+       "neutrals": 0,
+       "walls": 0,
+       "linePlayers": 0,
+       "joiners": 0,
+       "gkAttack": 0,
+       "gkDefense": 0,
+       "totalOnPitch": 6,
+       "shape": "3v3"
+      }
+     ]
+    },
+    "numericalRatio": {
+     "attack": 6,
+     "defense": 4,
+     "neutrals": 0,
+     "gk": 1,
+     "gkAttack": 0,
+     "gkDefense": 1,
+     "label": "6v4+GK",
+     "shape": "6v4+GK",
+     "totalOnPitch": 11,
+     "inPossession": "6v4"
+    },
+    "areaM": {
+     "length": 42,
+     "width": 45
+    },
+    "stations": {
+     "count": 2,
+     "min": 1,
+     "max": 2,
+     "playersPerStation": [
+      11,
+      6
+     ],
+     "gapM": 8
+    },
+    "minPlayers": 11,
+    "maxPlayers": 22,
+    "scaling": {
+     "unit": {
+      "attack": {
+       "base": 6,
+       "min": 4,
+       "max": 9
+      },
+      "defense": {
+       "base": 4,
+       "min": 2,
+       "max": 7
+      },
+      "neutrals": {
+       "base": 0,
+       "min": 0,
+       "max": 4
+      },
+      "gk": {
+       "base": 1,
+       "min": 1,
+       "max": 2
+      }
+     },
+     "ratio": {
+      "attackMinusDefense": 2
+     },
+     "unitSize": {
+      "min": 11,
+      "max": 22
+     },
+     "units": {
+      "min": 1,
+      "max": 3
+     },
+     "surplus": [
+      "addNeutral",
+      "addToAttack",
+      "addToDefense",
+      "addUnit"
+     ],
+     "shortage": [
+      "removeNeutral",
+      "removeFromAttack",
+      "removeFromDefense",
+      "removeUnit"
+     ],
+     "gkPolicy": "required",
+     "noGkReplacement": "fieldPlayer",
+     "equipmentFormula": {
+      "perUnit": {
+       "cones": 4,
+       "bibs": 11,
+       "goals": 1,
+       "miniGoals": 2
+      }
+     },
+     "areaPerPlayerM2": {
+      "min": 120.3,
+      "max": 240.5
+     }
+    },
+    "equipmentCounts": {
+     "balls": 16,
+     "bibs": 16,
+     "cones": 12,
+     "goals": 1,
+     "miniGoals": 6
+    },
+    "referenceSquad": 17,
+    "allActiveAtReference": true,
+    "perStation": [
+     {
+      "station": 1,
+      "attack": 6,
+      "defense": 4,
+      "neutrals": 0,
+      "walls": 0,
+      "linePlayers": 0,
+      "joiners": 0,
+      "gkAttack": 0,
+      "gkDefense": 1,
+      "totalOnPitch": 11,
+      "shape": "6v4+GK"
+     },
+     {
+      "station": 2,
+      "attack": 3,
+      "defense": 3,
+      "neutrals": 0,
+      "walls": 0,
+      "linePlayers": 0,
+      "joiners": 0,
+      "gkAttack": 0,
+      "gkDefense": 0,
+      "totalOnPitch": 6,
+      "shape": "3v3"
+     }
+    ]
+   },
+   "rules": "The offside law applies, and attackers must stay onside. The defenders judge offside themselves: they raise a hand, the way you play without a referee. A first-time finish is a shot with the first touch after a pass. A volley is a strike of the ball before it bounces on the ground, and a half-volley is a strike of the ball just after it bounces. A goal from a shot played from the shooting zone or from further out counts 2 points; a first-time finish from inside the penalty area counts 2 points; a volley or a half-volley that goes in counts 3 points; any other goal counts 1 point. When the defenders or the goalkeeper win the ball they score 1 point in a mini-goal. On pitch 2, a goal in a mini-goal counts 1 point. The assistant counts the score on pitch 2, and the head coach judges the type of finish and the score on pitch 1. After every bout two attackers swap with two defenders, two players change pitches, and the goalkeeper swaps with a player who comes from the other pitch, so the roles rotate every bout. The team with more points wins. If the score is level at the end, play one more round. Play 4 bouts of 4 minutes with 1 minute and 30 seconds rest. The rest is active: players pass and move with a ball, and nobody stands still. These work and rest times are a professional recommendation for this drill, not a UEFA requirement.",
+   "coachingPoints": [
+    "Head and knee over the ball for a driven shot with the laces, and follow through toward the target.",
+    "For a placed finish, use the inside of the foot and pick a side of the goal before you strike.",
+    "For a volley, get in line early, keep the knee over the ball and strike through the middle.",
+    "The goalkeeper is set before the shot: feet ready, hands in front, and eyes on the ball."
+   ],
+   "progressions": {
+    "easier": "To make it easier, a shot from the shooting zone may bounce once before it is struck.",
+    "harder": "To make it harder, only first-time finishes, volleys and shots from the shooting zone count."
+   },
+   "timings": {
+    "reps": 4,
+    "workSec": 240,
+    "restSec": 90,
+    "note": "These work and rest times are a professional recommendation for this drill, not a UEFA requirement."
+   },
+   "diagram": {
+    "version": 2,
+    "canvas": {
+     "lengthM": 75.0,
+     "widthM": 45.0,
+     "stationCount": 2,
+     "gapM": 8,
+     "layout": "along-length",
+     "stationSizeM": {
+      "lengthM": 42,
+      "widthM": 45
+     },
+     "stationOrigins": [
+      {
+       "station": 1,
+       "x": 0.0,
+       "y": 0.0
+      },
+      {
+       "station": 2,
+       "x": 50.0,
+       "y": 12.5
+      }
+     ]
+    },
+    "teamLabels": {
+     "attack": "Attack",
+     "defense": "Defence"
+    },
+    "elements": [
+     {
+      "kind": "zone",
+      "x": 0.0,
+      "y": 0.0,
+      "length": 42,
+      "width": 45,
+      "station": 1
+     },
+     {
+      "kind": "zone",
+      "x": 25.5,
+      "y": 2.34,
+      "length": 16.5,
+      "width": 40.32,
+      "station": 1
+     },
+     {
+      "kind": "zone",
+      "x": 16.0,
+      "y": 0.0,
+      "length": 9.5,
+      "width": 45,
+      "station": 1
+     },
+     {
+      "kind": "zone",
+      "x": 50.0,
+      "y": 12.5,
+      "length": 25,
+      "width": 20,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 0.0,
+      "y": 0.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 42.0,
+      "y": 0.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 0.0,
+      "y": 45.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 42.0,
+      "y": 45.0,
+      "station": 1
+     },
+     {
+      "kind": "goal",
+      "style": "full",
+      "x": 42.0,
+      "y": 22.5,
+      "facing": "left",
+      "width": 7.32,
+      "station": 1
+     },
+     {
+      "kind": "miniGoal",
+      "x": 0.0,
+      "y": 14.0,
+      "facing": "right",
+      "width": 2,
+      "station": 1
+     },
+     {
+      "kind": "miniGoal",
+      "x": 0.0,
+      "y": 31.0,
+      "facing": "right",
+      "width": 2,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 16.0,
+      "y": 0.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 16.0,
+      "y": 45.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 25.5,
+      "y": 0.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 25.5,
+      "y": 45.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 50.0,
+      "y": 12.5,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 75.0,
+      "y": 12.5,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 50.0,
+      "y": 32.5,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 75.0,
+      "y": 32.5,
+      "station": 2
+     },
+     {
+      "kind": "miniGoal",
+      "x": 50.0,
+      "y": 18.5,
+      "facing": "right",
+      "width": 2,
+      "station": 2
+     },
+     {
+      "kind": "miniGoal",
+      "x": 50.0,
+      "y": 26.5,
+      "facing": "right",
+      "width": 2,
+      "station": 2
+     },
+     {
+      "kind": "miniGoal",
+      "x": 75.0,
+      "y": 18.5,
+      "facing": "left",
+      "width": 2,
+      "station": 2
+     },
+     {
+      "kind": "miniGoal",
+      "x": 75.0,
+      "y": 26.5,
+      "facing": "left",
+      "width": 2,
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "gk",
+      "x": 40.5,
+      "y": 22.5,
+      "label": "GK",
+      "side": "defense",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 8.0,
+      "y": 10.0,
+      "label": "1",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 8.0,
+      "y": 35.0,
+      "label": "2",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 18.0,
+      "y": 22.5,
+      "label": "3",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 28.0,
+      "y": 8.0,
+      "label": "4",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 28.0,
+      "y": 37.0,
+      "label": "5",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 32.0,
+      "y": 22.5,
+      "label": "6",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 24.0,
+      "y": 16.0,
+      "label": "1",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 24.0,
+      "y": 29.0,
+      "label": "2",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 34.0,
+      "y": 14.0,
+      "label": "3",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 34.0,
+      "y": 31.0,
+      "label": "4",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 54.0,
+      "y": 22.5,
+      "label": "1",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 60.0,
+      "y": 15.5,
+      "label": "2",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 60.0,
+      "y": 29.5,
+      "label": "3",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 72.0,
+      "y": 17.5,
+      "label": "1",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 72.0,
+      "y": 27.5,
+      "label": "2",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 66.0,
+      "y": 22.5,
+      "label": "3",
+      "station": 2
+     },
+     {
+      "kind": "ball",
+      "x": 8.56,
+      "y": 10.7,
+      "station": 1
+     },
+     {
+      "kind": "ball",
+      "x": 54.59,
+      "y": 23.18,
+      "station": 2
+     },
+     {
+      "kind": "arrow",
+      "style": "pass",
+      "x1": 8.56,
+      "y1": 10.7,
+      "x2": 17.44,
+      "y2": 21.8,
+      "order": 1,
+      "station": 1
+     },
+     {
+      "kind": "arrow",
+      "style": "pass",
+      "x1": 17.44,
+      "y1": 21.8,
+      "x2": 31.1,
+      "y2": 22.46,
+      "order": 2,
+      "station": 1
+     },
+     {
+      "kind": "arrow",
+      "style": "shot",
+      "x1": 31.1,
+      "y1": 22.46,
+      "x2": 42.4,
+      "y2": 22.5,
+      "order": 3,
+      "station": 1
+     },
+     {
+      "kind": "arrow",
+      "style": "move",
+      "x1": 28.0,
+      "y1": 37.0,
+      "x2": 33.0,
+      "y2": 36.0,
+      "order": 4,
+      "station": 1
+     },
+     {
+      "kind": "arrow",
+      "style": "pass",
+      "x1": 54.59,
+      "y1": 23.18,
+      "x2": 59.41,
+      "y2": 28.82,
+      "order": 1,
+      "station": 2
+     },
+     {
+      "kind": "arrow",
+      "style": "shot",
+      "x1": 59.41,
+      "y1": 28.82,
+      "x2": 75.4,
+      "y2": 26.5,
+      "order": 2,
+      "station": 2
+     },
+     {
+      "kind": "arrow",
+      "style": "move",
+      "x1": 60.0,
+      "y1": 15.5,
+      "x2": 67.0,
+      "y2": 16.5,
+      "order": 3,
+      "station": 2
+     }
+    ],
+    "direction": "right",
+    "stationCount": 2,
+    "stationBoxes": [
+     {
+      "station": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "lengthM": 42,
+      "widthM": 45,
+      "attack": 6,
+      "defense": 4,
+      "neutrals": 0,
+      "gk": 1
+     },
+     {
+      "station": 2,
+      "x": 50.0,
+      "y": 12.5,
+      "lengthM": 25,
+      "widthM": 20,
+      "attack": 3,
+      "defense": 3,
+      "neutrals": 0,
+      "gk": 0
+     }
+    ]
+   },
+   "newDrill": true,
+   "group": "b1fill-new",
+   "closesGap": "FIN-1",
+   "fillsSubtopic": "FIN-1 (batch 1 fill, U17-U19)",
+   "library": {
+    "drillType": "finishing",
+    "drillCategory": "finishing",
+    "gameMoment": "inPossession",
+    "subPrinciples": [
+     "ip-finish",
+     "ip-score-goals"
+    ],
+    "ageBands": [
+     "U17-U19"
+    ],
+    "ballSize": 5,
+    "targetLicenceLevel": "A",
+    "slotRole": "practice",
+    "poolScope": "subCategory",
+    "isPhaseOfPlay": false,
+    "isFull11v11": false,
+    "requiresFull11v11": false,
+    "needsGoalkeeper": true,
+    "sourceType": "expert-design",
+    "sourceIds": [
+     "src-expert"
+    ],
+    "references": [
+     {
+      "name": "UEFA Coaching Convention 2020 (licence principles only, not a drill catalogue)",
+      "url": "https://editorial.uefa.com/resources/025d-0f8430a3fa11-5122cbe26f9c-1000/uefa_coaching_convention_2020.pdf",
+      "country": "UEFA",
+      "note": "Coaching principles and inspiration only; the drill design is our own, not a UEFA or FA standard."
+     },
+     {
+      "name": "England Football Learning (inspiration only)",
+      "url": "https://learn.englandfootball.com/",
+      "country": "England",
+      "note": "Coaching principles and inspiration only; the drill design is our own, not a UEFA or FA standard."
+     }
+    ],
+    "linkTo11v11": "In the 11 versus 11 game the striker must be able to drive from the edge of the box, place a first-time finish or volley a cross.",
+    "questionsForPlayers": [
+     "Which type of strike gave you the most goals?"
+    ],
+    "onLossOfPossession": {
+     "action": "press-then-play",
+     "text": {
+      "en": "When the attackers lose the ball they press at once to stop the pass into a mini-goal."
+     }
+    }
+   },
+   "changeNote": "Batch 1 fill (batch 1 gaps: finishing and goalkeeping) new drill: professional English content and a v2 diagram written for this batch. Hebrew is written by the field coach.",
+   "topic": "FIN-1"
+  },
+  {
+   "id": "drill-u15-fin2-main-7v7-plus-2gk-one-versus-one-with-the-goalkeeper",
+   "nameEn": "7v7 plus two goalkeepers: finish one versus one against the goalkeeper",
+   "primaryAgeBand": "U15-U16",
+   "principle": "ip-finish",
+   "taxonomy": {
+    "mainCategory": "finishing",
+    "subCategory": "finishing-under-pressure"
+   },
+   "objective": "The attackers time the run behind the defence and finish 1 versus 1 against the goalkeeper, and the goalkeeper comes off the line and stays big.",
+   "organisation": "Pitch 1 is 60 by 50 metres with a full-size goal and a goalkeeper at each end (penalty areas marked, 40.32 metres wide and 16.5 metres deep). Each penalty area is the one-versus-one zone, marked with 12 cones in total. On pitch 1 the game is 7 versus 7 plus two goalkeepers (16 players). Pitch 2 is 25 by 20 metres with two mini-goals at each end, and on pitch 2 the game is 3 versus 3 (6 players). One assistant (a second coach or a substitute) counts the score on pitch 2, and the head coach judges the one versus one and the score on pitch 1. Offside is judged by the defenders: they raise a hand, the way you play without a referee. With more or fewer players, the coach adds or removes a player in a team or on a pitch. Nobody waits.",
+   "numbers": {
+    "organisationNumbers": {
+     "attack": 7,
+     "defense": 7,
+     "neutrals": {
+      "count": 0
+     },
+     "gk": 2,
+     "gkAttack": 1,
+     "gkDefense": 1,
+     "totalOnPitch": 16,
+     "shape": "7v7+2GK",
+     "allActive": true,
+     "extras": 0,
+     "perStation": [
+      {
+       "station": 1,
+       "attack": 7,
+       "defense": 7,
+       "neutrals": 0,
+       "walls": 0,
+       "linePlayers": 0,
+       "joiners": 0,
+       "gkAttack": 1,
+       "gkDefense": 1,
+       "totalOnPitch": 16,
+       "shape": "7v7+2GK"
+      },
+      {
+       "station": 2,
+       "attack": 3,
+       "defense": 3,
+       "neutrals": 0,
+       "walls": 0,
+       "linePlayers": 0,
+       "joiners": 0,
+       "gkAttack": 0,
+       "gkDefense": 0,
+       "totalOnPitch": 6,
+       "shape": "3v3"
+      }
+     ]
+    },
+    "numericalRatio": {
+     "attack": 7,
+     "defense": 7,
+     "neutrals": 0,
+     "gk": 2,
+     "gkAttack": 1,
+     "gkDefense": 1,
+     "label": "7v7+2GK",
+     "shape": "7v7+2GK",
+     "totalOnPitch": 16,
+     "inPossession": "7v7"
+    },
+    "areaM": {
+     "length": 60,
+     "width": 50
+    },
+    "stations": {
+     "count": 2,
+     "min": 1,
+     "max": 2,
+     "playersPerStation": [
+      16,
+      6
+     ],
+     "gapM": 8
+    },
+    "minPlayers": 14,
+    "maxPlayers": 22,
+    "scaling": {
+     "unit": {
+      "attack": {
+       "base": 7,
+       "min": 5,
+       "max": 10
+      },
+      "defense": {
+       "base": 7,
+       "min": 5,
+       "max": 10
+      },
+      "neutrals": {
+       "base": 0,
+       "min": 0,
+       "max": 4
+      },
+      "gk": {
+       "base": 2,
+       "min": 2,
+       "max": 2
+      }
+     },
+     "ratio": {
+      "attackMinusDefense": 0
+     },
+     "unitSize": {
+      "min": 14,
+      "max": 22
+     },
+     "units": {
+      "min": 1,
+      "max": 3
+     },
+     "surplus": [
+      "addNeutral",
+      "addToAttack",
+      "addToDefense",
+      "addUnit"
+     ],
+     "shortage": [
+      "removeNeutral",
+      "removeFromAttack",
+      "removeFromDefense",
+      "removeUnit"
+     ],
+     "gkPolicy": "required",
+     "noGkReplacement": "fieldPlayer",
+     "equipmentFormula": {
+      "perUnit": {
+       "cones": 4,
+       "bibs": 16,
+       "goals": 2,
+       "miniGoals": 0
+      }
+     },
+     "areaPerPlayerM2": {
+      "min": 131.2,
+      "max": 262.5
+     }
+    },
+    "equipmentCounts": {
+     "balls": 14,
+     "bibs": 20,
+     "cones": 12,
+     "goals": 2,
+     "miniGoals": 4
+    },
+    "referenceSquad": 22,
+    "allActiveAtReference": true,
+    "perStation": [
+     {
+      "station": 1,
+      "attack": 7,
+      "defense": 7,
+      "neutrals": 0,
+      "walls": 0,
+      "linePlayers": 0,
+      "joiners": 0,
+      "gkAttack": 1,
+      "gkDefense": 1,
+      "totalOnPitch": 16,
+      "shape": "7v7+2GK"
+     },
+     {
+      "station": 2,
+      "attack": 3,
+      "defense": 3,
+      "neutrals": 0,
+      "walls": 0,
+      "linePlayers": 0,
+      "joiners": 0,
+      "gkAttack": 0,
+      "gkDefense": 0,
+      "totalOnPitch": 6,
+      "shape": "3v3"
+     }
+    ]
+   },
+   "rules": "The offside law applies, and attackers must stay onside. The defenders judge offside themselves: they raise a hand, the way you play without a referee. A one versus one with the goalkeeper is when an attacker takes the ball into the one-versus-one zone and finishes without a further pass, with no defender inside that zone. A goal from a one versus one with the goalkeeper counts 3 points; any other goal counts 1 point. On pitch 2, a goal in a mini-goal counts 1 point. The assistant counts the score on pitch 2, and the head coach judges the one versus one and the score on pitch 1. After every bout the teams swap ends, two players change pitches, and each goalkeeper swaps with a field player, so the roles rotate every bout. The team with more points wins. If the score is level at the end, play one more round. Play 4 bouts of 5 minutes with 1 minute and 30 seconds rest. The rest is active: players pass and move with a ball, and nobody stands still. These work and rest times are a professional recommendation for this drill, not a UEFA requirement.",
+   "coachingPoints": [
+    "Time the run so you stay onside: start when the pass is played, not before.",
+    "Once you are in the one versus one, look up, take a touch out of your feet if you need it, and pick a side.",
+    "If the goalkeeper is close, take the ball around him or lift it; if he stays on his line, finish early and low.",
+    "Goalkeeper: come off the line, make yourself big, stay on your feet and take the ball at the attacker's last touch."
+   ],
+   "progressions": {
+    "easier": "To make it easier, the attacker may take any number of touches in the one-versus-one zone, and a defender may not recover into the zone at all.",
+    "harder": "To make it harder, the finish in the one-versus-one zone must be with no more than two touches."
+   },
+   "timings": {
+    "reps": 4,
+    "workSec": 300,
+    "restSec": 90,
+    "note": "These work and rest times are a professional recommendation for this drill, not a UEFA requirement."
+   },
+   "diagram": {
+    "version": 2,
+    "canvas": {
+     "lengthM": 93.0,
+     "widthM": 50.0,
+     "stationCount": 2,
+     "gapM": 8,
+     "layout": "along-length",
+     "stationSizeM": {
+      "lengthM": 60,
+      "widthM": 50
+     },
+     "stationOrigins": [
+      {
+       "station": 1,
+       "x": 0.0,
+       "y": 0.0
+      },
+      {
+       "station": 2,
+       "x": 68.0,
+       "y": 15.0
+      }
+     ]
+    },
+    "teamLabels": {
+     "attack": "Attack",
+     "defense": "Defence"
+    },
+    "elements": [
+     {
+      "kind": "zone",
+      "x": 0.0,
+      "y": 0.0,
+      "length": 60,
+      "width": 50,
+      "station": 1
+     },
+     {
+      "kind": "zone",
+      "x": 0.0,
+      "y": 4.84,
+      "length": 16.5,
+      "width": 40.32,
+      "station": 1
+     },
+     {
+      "kind": "zone",
+      "x": 43.5,
+      "y": 4.84,
+      "length": 16.5,
+      "width": 40.32,
+      "station": 1
+     },
+     {
+      "kind": "zone",
+      "x": 68.0,
+      "y": 15.0,
+      "length": 25,
+      "width": 20,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 0.0,
+      "y": 0.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 60.0,
+      "y": 0.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 0.0,
+      "y": 50.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 60.0,
+      "y": 50.0,
+      "station": 1
+     },
+     {
+      "kind": "goal",
+      "style": "full",
+      "x": 0.0,
+      "y": 25.0,
+      "facing": "right",
+      "width": 7.32,
+      "station": 1
+     },
+     {
+      "kind": "goal",
+      "style": "full",
+      "x": 60.0,
+      "y": 25.0,
+      "facing": "left",
+      "width": 7.32,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 16.5,
+      "y": 4.84,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 16.5,
+      "y": 45.16,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 43.5,
+      "y": 4.84,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 43.5,
+      "y": 45.16,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 68.0,
+      "y": 15.0,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 93.0,
+      "y": 15.0,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 68.0,
+      "y": 35.0,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 93.0,
+      "y": 35.0,
+      "station": 2
+     },
+     {
+      "kind": "miniGoal",
+      "x": 68.0,
+      "y": 21.0,
+      "facing": "right",
+      "width": 2,
+      "station": 2
+     },
+     {
+      "kind": "miniGoal",
+      "x": 68.0,
+      "y": 29.0,
+      "facing": "right",
+      "width": 2,
+      "station": 2
+     },
+     {
+      "kind": "miniGoal",
+      "x": 93.0,
+      "y": 21.0,
+      "facing": "left",
+      "width": 2,
+      "station": 2
+     },
+     {
+      "kind": "miniGoal",
+      "x": 93.0,
+      "y": 29.0,
+      "facing": "left",
+      "width": 2,
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "gk",
+      "x": 3.0,
+      "y": 25.0,
+      "label": "GK",
+      "side": "attack",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "gk",
+      "x": 57.0,
+      "y": 25.0,
+      "label": "GK",
+      "side": "defense",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 19.0,
+      "y": 10.0,
+      "label": "1",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 19.0,
+      "y": 25.0,
+      "label": "2",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 19.0,
+      "y": 40.0,
+      "label": "3",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 30.0,
+      "y": 7.0,
+      "label": "4",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 30.0,
+      "y": 43.0,
+      "label": "5",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 41.0,
+      "y": 16.0,
+      "label": "6",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 41.0,
+      "y": 34.0,
+      "label": "7",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 27.0,
+      "y": 18.0,
+      "label": "1",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 27.0,
+      "y": 32.0,
+      "label": "2",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 38.0,
+      "y": 5.0,
+      "label": "3",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 36.0,
+      "y": 25.0,
+      "label": "4",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 38.0,
+      "y": 45.0,
+      "label": "5",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 51.0,
+      "y": 12.0,
+      "label": "6",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 51.0,
+      "y": 38.0,
+      "label": "7",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 72.0,
+      "y": 25.0,
+      "label": "1",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 78.0,
+      "y": 18.0,
+      "label": "2",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 78.0,
+      "y": 32.0,
+      "label": "3",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 90.0,
+      "y": 20.0,
+      "label": "1",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 90.0,
+      "y": 30.0,
+      "label": "2",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 84.0,
+      "y": 25.0,
+      "label": "3",
+      "station": 2
+     },
+     {
+      "kind": "ball",
+      "x": 19.83,
+      "y": 24.66,
+      "station": 1
+     },
+     {
+      "kind": "ball",
+      "x": 72.59,
+      "y": 24.32,
+      "station": 2
+     },
+     {
+      "kind": "arrow",
+      "style": "pass",
+      "x1": 19.83,
+      "y1": 24.66,
+      "x2": 40.17,
+      "y2": 16.34,
+      "order": 1,
+      "station": 1
+     },
+     {
+      "kind": "arrow",
+      "style": "dribble",
+      "x1": 40.17,
+      "y1": 16.34,
+      "x2": 50.0,
+      "y2": 18.0,
+      "order": 2,
+      "station": 1
+     },
+     {
+      "kind": "arrow",
+      "style": "shot",
+      "x1": 50.0,
+      "y1": 18.0,
+      "x2": 60.4,
+      "y2": 25.0,
+      "order": 3,
+      "station": 1
+     },
+     {
+      "kind": "arrow",
+      "style": "move",
+      "x1": 41.0,
+      "y1": 34.0,
+      "x2": 50.0,
+      "y2": 32.0,
+      "order": 4,
+      "station": 1
+     },
+     {
+      "kind": "arrow",
+      "style": "pass",
+      "x1": 72.59,
+      "y1": 24.32,
+      "x2": 77.41,
+      "y2": 18.68,
+      "order": 1,
+      "station": 2
+     },
+     {
+      "kind": "arrow",
+      "style": "shot",
+      "x1": 77.41,
+      "y1": 18.68,
+      "x2": 93.4,
+      "y2": 21.0,
+      "order": 2,
+      "station": 2
+     },
+     {
+      "kind": "arrow",
+      "style": "move",
+      "x1": 78.0,
+      "y1": 32.0,
+      "x2": 85.0,
+      "y2": 31.0,
+      "order": 3,
+      "station": 2
+     }
+    ],
+    "direction": "right",
+    "stationCount": 2,
+    "stationBoxes": [
+     {
+      "station": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "lengthM": 60,
+      "widthM": 50,
+      "attack": 7,
+      "defense": 7,
+      "neutrals": 0,
+      "gk": 2
+     },
+     {
+      "station": 2,
+      "x": 68.0,
+      "y": 15.0,
+      "lengthM": 25,
+      "widthM": 20,
+      "attack": 3,
+      "defense": 3,
+      "neutrals": 0,
+      "gk": 0
+     }
+    ]
+   },
+   "newDrill": true,
+   "group": "b1fill-new",
+   "closesGap": "FIN-2",
+   "fillsSubtopic": "FIN-2 (batch 1 fill, U15-U16)",
+   "library": {
+    "drillType": "smallSidedGame",
+    "drillCategory": "ssg",
+    "gameMoment": "inPossession",
+    "subPrinciples": [
+     "ip-forward-runs",
+     "ip-play-forward-pass",
+     "ip-score-goals"
+    ],
+    "ageBands": [
+     "U15-U16"
+    ],
+    "ballSize": 5,
+    "targetLicenceLevel": "B",
+    "slotRole": "mainTraining",
+    "poolScope": "subCategory",
+    "isPhaseOfPlay": false,
+    "isFull11v11": false,
+    "requiresFull11v11": false,
+    "needsGoalkeeper": true,
+    "sourceType": "expert-design",
+    "sourceIds": [
+     "src-expert"
+    ],
+    "references": [
+     {
+      "name": "UEFA Coaching Convention 2020 (licence principles only, not a drill catalogue)",
+      "url": "https://editorial.uefa.com/resources/025d-0f8430a3fa11-5122cbe26f9c-1000/uefa_coaching_convention_2020.pdf",
+      "country": "UEFA",
+      "note": "Coaching principles and inspiration only; the drill design is our own, not a UEFA or FA standard."
+     },
+     {
+      "name": "England Football Learning (inspiration only)",
+      "url": "https://learn.englandfootball.com/",
+      "country": "England",
+      "note": "Coaching principles and inspiration only; the drill design is our own, not a UEFA or FA standard."
+     }
+    ],
+    "linkTo11v11": "In the 11 versus 11 game a well-timed pass behind the back line creates a 1 versus 1 with the goalkeeper, and that chance must be finished.",
+    "questionsForPlayers": [
+     "When did you decide to finish, and where did the goalkeeper go?"
+    ],
+    "onLossOfPossession": {
+     "action": "recover-shape",
+     "text": {
+      "en": "The team that loses the ball recovers behind the ball, and the goalkeeper organises the line."
+     }
+    }
+   },
+   "changeNote": "Batch 1 fill (batch 1 gaps: finishing and goalkeeping) new drill: professional English content and a v2 diagram written for this batch. Hebrew is written by the field coach.",
+   "topic": "FIN-2"
+  },
+  {
+   "id": "drill-u13-gk1-prac-4v4-plus-2gk-catch-or-parry",
+   "nameEn": "4v4 plus two goalkeepers on two pitches: catch, or parry away from the middle",
+   "primaryAgeBand": "U13",
+   "principle": "oop-protect-goal",
+   "taxonomy": {
+    "mainCategory": "goalkeeping",
+    "subCategory": "shot-stopping"
+   },
+   "objective": "The goalkeepers use the right set position and handling: they catch the ball when they can, and when they cannot they parry it away from the middle of the goal.",
+   "organisation": "There are two pitches of 30 by 22 metres, each with a 5 by 2 metre goal at each end, and a 6-metre-wide, 6-metre-deep channel in front of each goal, 16 cones in total. On each pitch the game is 4 versus 4 plus two goalkeepers (10 players). One assistant (a second coach or a substitute) judges the parries and the score on pitch 2, and the head coach judges the parries and the score on pitch 1. With more or fewer players, the coach adds or removes a player in a team or on a pitch. Nobody waits.",
+   "numbers": {
+    "organisationNumbers": {
+     "attack": 4,
+     "defense": 4,
+     "neutrals": {
+      "count": 0
+     },
+     "gk": 2,
+     "gkAttack": 1,
+     "gkDefense": 1,
+     "totalOnPitch": 10,
+     "shape": "4v4+2GK",
+     "allActive": true,
+     "extras": 0,
+     "perStation": [
+      {
+       "station": 1,
+       "attack": 4,
+       "defense": 4,
+       "neutrals": 0,
+       "walls": 0,
+       "linePlayers": 0,
+       "joiners": 0,
+       "gkAttack": 1,
+       "gkDefense": 1,
+       "totalOnPitch": 10,
+       "shape": "4v4+2GK"
+      },
+      {
+       "station": 2,
+       "attack": 4,
+       "defense": 4,
+       "neutrals": 0,
+       "walls": 0,
+       "linePlayers": 0,
+       "joiners": 0,
+       "gkAttack": 1,
+       "gkDefense": 1,
+       "totalOnPitch": 10,
+       "shape": "4v4+2GK"
+      }
+     ]
+    },
+    "numericalRatio": {
+     "attack": 4,
+     "defense": 4,
+     "neutrals": 0,
+     "gk": 2,
+     "gkAttack": 1,
+     "gkDefense": 1,
+     "label": "4v4+2GK",
+     "shape": "4v4+2GK",
+     "totalOnPitch": 10,
+     "inPossession": "4v4"
+    },
+    "areaM": {
+     "length": 30,
+     "width": 22
+    },
+    "stations": {
+     "count": 2,
+     "min": 1,
+     "max": 2,
+     "playersPerStation": [
+      10,
+      10
+     ],
+     "gapM": 4
+    },
+    "minPlayers": 10,
+    "maxPlayers": 22,
+    "scaling": {
+     "unit": {
+      "attack": {
+       "base": 4,
+       "min": 2,
+       "max": 7
+      },
+      "defense": {
+       "base": 4,
+       "min": 2,
+       "max": 7
+      },
+      "neutrals": {
+       "base": 0,
+       "min": 0,
+       "max": 4
+      },
+      "gk": {
+       "base": 2,
+       "min": 2,
+       "max": 2
+      }
+     },
+     "ratio": {
+      "attackMinusDefense": 0
+     },
+     "unitSize": {
+      "min": 10,
+      "max": 20
+     },
+     "units": {
+      "min": 1,
+      "max": 3
+     },
+     "surplus": [
+      "addNeutral",
+      "addToAttack",
+      "addToDefense",
+      "addUnit"
+     ],
+     "shortage": [
+      "removeNeutral",
+      "removeFromAttack",
+      "removeFromDefense",
+      "removeUnit"
+     ],
+     "gkPolicy": "required",
+     "noGkReplacement": "fieldPlayer",
+     "equipmentFormula": {
+      "perUnit": {
+       "cones": 4,
+       "bibs": 10,
+       "goals": 2,
+       "miniGoals": 0
+      }
+     },
+     "areaPerPlayerM2": {
+      "min": 46.2,
+      "max": 92.4
+     }
+    },
+    "equipmentCounts": {
+     "balls": 12,
+     "bibs": 16,
+     "cones": 16,
+     "goals": 4,
+     "miniGoals": 0
+    },
+    "referenceSquad": 20,
+    "allActiveAtReference": true,
+    "perStation": [
+     {
+      "station": 1,
+      "attack": 4,
+      "defense": 4,
+      "neutrals": 0,
+      "walls": 0,
+      "linePlayers": 0,
+      "joiners": 0,
+      "gkAttack": 1,
+      "gkDefense": 1,
+      "totalOnPitch": 10,
+      "shape": "4v4+2GK"
+     },
+     {
+      "station": 2,
+      "attack": 4,
+      "defense": 4,
+      "neutrals": 0,
+      "walls": 0,
+      "linePlayers": 0,
+      "joiners": 0,
+      "gkAttack": 1,
+      "gkDefense": 1,
+      "totalOnPitch": 10,
+      "shape": "4v4+2GK"
+     }
+    ]
+   },
+   "rules": "There is no offside in this practice. A catch is when the goalkeeper holds the ball. A parry is when the goalkeeper pushes the ball away and does not hold it. A goal counts 1 point. A catch counts 2 points for the goalkeeper's team. A parry that sends the ball away from the middle of the goal, out of the 6-metre-wide channel in front of the goal, counts 1 point for the goalkeeper's team. A goal scored from a rebound after a parry into that middle channel counts 2 points for the attackers. The assistant judges the parries and the score on pitch 2, and the head coach judges the parries and the score on pitch 1. After every bout the two goalkeepers on each pitch swap with two outfield players, and the teams swap ends, so the roles rotate every bout and all 10 players take a turn in goal. The team with more points wins. If the score is level at the end, play one more round. Play 5 bouts of 3 minutes with 1 minute rest. The rest is active: players pass and move with a ball, and nobody stands still. These work and rest times are a professional recommendation for this drill, not a UEFA requirement.",
+   "coachingPoints": [
+    "Be set before the shot: feet the width of the shoulders, hands in front, weight on the toes.",
+    "If you can hold the ball, catch it with the hands behind the ball and bring it into the body.",
+    "If you cannot catch it, parry it high or wide, away from the middle of the goal, and get up at once.",
+    "After a save, look up and roll or throw the ball to a team-mate who is free."
+   ],
+   "progressions": {
+    "easier": "To make it easier, the attackers may not follow in for the rebound, so the goalkeeper has time to hold the ball.",
+    "harder": "To make it harder, only a catch counts for the goalkeeper's team, and a parry does not."
+   },
+   "timings": {
+    "reps": 5,
+    "workSec": 180,
+    "restSec": 60,
+    "note": "These work and rest times are a professional recommendation for this drill, not a UEFA requirement."
+   },
+   "diagram": {
+    "version": 2,
+    "canvas": {
+     "lengthM": 64.0,
+     "widthM": 22.0,
+     "stationCount": 2,
+     "gapM": 4,
+     "layout": "along-length",
+     "stationSizeM": {
+      "lengthM": 30,
+      "widthM": 22
+     },
+     "stationOrigins": [
+      {
+       "station": 1,
+       "x": 0.0,
+       "y": 0.0
+      },
+      {
+       "station": 2,
+       "x": 34.0,
+       "y": 0.0
+      }
+     ]
+    },
+    "teamLabels": {
+     "attack": "Attack",
+     "defense": "Defence"
+    },
+    "elements": [
+     {
+      "kind": "zone",
+      "x": 0.0,
+      "y": 0.0,
+      "length": 30,
+      "width": 22,
+      "station": 1
+     },
+     {
+      "kind": "zone",
+      "x": 0.0,
+      "y": 8.0,
+      "length": 6,
+      "width": 6,
+      "station": 1
+     },
+     {
+      "kind": "zone",
+      "x": 24.0,
+      "y": 8.0,
+      "length": 6,
+      "width": 6,
+      "station": 1
+     },
+     {
+      "kind": "zone",
+      "x": 34.0,
+      "y": 0.0,
+      "length": 30,
+      "width": 22,
+      "station": 2
+     },
+     {
+      "kind": "zone",
+      "x": 34.0,
+      "y": 8.0,
+      "length": 6,
+      "width": 6,
+      "station": 2
+     },
+     {
+      "kind": "zone",
+      "x": 58.0,
+      "y": 8.0,
+      "length": 6,
+      "width": 6,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 0.0,
+      "y": 0.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 30.0,
+      "y": 0.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 0.0,
+      "y": 22.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 30.0,
+      "y": 22.0,
+      "station": 1
+     },
+     {
+      "kind": "goal",
+      "style": "5x2",
+      "x": 0.0,
+      "y": 11.0,
+      "facing": "right",
+      "width": 5,
+      "station": 1
+     },
+     {
+      "kind": "goal",
+      "style": "5x2",
+      "x": 30.0,
+      "y": 11.0,
+      "facing": "left",
+      "width": 5,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 6.0,
+      "y": 8.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 6.0,
+      "y": 14.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 24.0,
+      "y": 8.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 24.0,
+      "y": 14.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 34.0,
+      "y": 0.0,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 64.0,
+      "y": 0.0,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 34.0,
+      "y": 22.0,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 64.0,
+      "y": 22.0,
+      "station": 2
+     },
+     {
+      "kind": "goal",
+      "style": "5x2",
+      "x": 34.0,
+      "y": 11.0,
+      "facing": "right",
+      "width": 5,
+      "station": 2
+     },
+     {
+      "kind": "goal",
+      "style": "5x2",
+      "x": 64.0,
+      "y": 11.0,
+      "facing": "left",
+      "width": 5,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 40.0,
+      "y": 8.0,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 40.0,
+      "y": 14.0,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 58.0,
+      "y": 8.0,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 58.0,
+      "y": 14.0,
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "gk",
+      "x": 1.6,
+      "y": 11.0,
+      "label": "GK",
+      "side": "attack",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "gk",
+      "x": 28.4,
+      "y": 11.0,
+      "label": "GK",
+      "side": "defense",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 6.0,
+      "y": 4.0,
+      "label": "1",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 6.0,
+      "y": 18.0,
+      "label": "2",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 12.0,
+      "y": 11.0,
+      "label": "3",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 18.0,
+      "y": 4.0,
+      "label": "4",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 20.0,
+      "y": 18.0,
+      "label": "1",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 24.0,
+      "y": 4.0,
+      "label": "2",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 27.0,
+      "y": 19.0,
+      "label": "3",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 13.0,
+      "y": 18.0,
+      "label": "4",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "gk",
+      "x": 35.6,
+      "y": 11.0,
+      "label": "GK",
+      "side": "attack",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "gk",
+      "x": 62.4,
+      "y": 11.0,
+      "label": "GK",
+      "side": "defense",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 40.0,
+      "y": 4.0,
+      "label": "1",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 40.0,
+      "y": 18.0,
+      "label": "2",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 46.0,
+      "y": 11.0,
+      "label": "3",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 52.0,
+      "y": 4.0,
+      "label": "4",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 54.0,
+      "y": 18.0,
+      "label": "1",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 58.0,
+      "y": 4.0,
+      "label": "2",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 61.0,
+      "y": 19.0,
+      "label": "3",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 47.0,
+      "y": 18.0,
+      "label": "4",
+      "station": 2
+     },
+     {
+      "kind": "ball",
+      "x": 6.59,
+      "y": 4.68,
+      "station": 1
+     },
+     {
+      "kind": "ball",
+      "x": 40.59,
+      "y": 4.68,
+      "station": 2
+     },
+     {
+      "kind": "arrow",
+      "style": "pass",
+      "x1": 6.59,
+      "y1": 4.68,
+      "x2": 11.41,
+      "y2": 10.32,
+      "order": 1,
+      "station": 1
+     },
+     {
+      "kind": "arrow",
+      "style": "shot",
+      "x1": 11.41,
+      "y1": 10.32,
+      "x2": 30.4,
+      "y2": 11.0,
+      "order": 2,
+      "station": 1
+     },
+     {
+      "kind": "arrow",
+      "style": "move",
+      "x1": 6.0,
+      "y1": 18.0,
+      "x2": 12.0,
+      "y2": 18.0,
+      "order": 3,
+      "station": 1
+     },
+     {
+      "kind": "arrow",
+      "style": "pass",
+      "x1": 40.59,
+      "y1": 4.68,
+      "x2": 45.41,
+      "y2": 10.32,
+      "order": 1,
+      "station": 2
+     },
+     {
+      "kind": "arrow",
+      "style": "shot",
+      "x1": 45.41,
+      "y1": 10.32,
+      "x2": 64.4,
+      "y2": 11.0,
+      "order": 2,
+      "station": 2
+     },
+     {
+      "kind": "arrow",
+      "style": "move",
+      "x1": 40.0,
+      "y1": 18.0,
+      "x2": 46.0,
+      "y2": 18.0,
+      "order": 3,
+      "station": 2
+     }
+    ],
+    "direction": "right",
+    "stationCount": 2,
+    "stationBoxes": [
+     {
+      "station": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "lengthM": 30,
+      "widthM": 22,
+      "attack": 4,
+      "defense": 4,
+      "neutrals": 0,
+      "gk": 2
+     },
+     {
+      "station": 2,
+      "x": 34.0,
+      "y": 0.0,
+      "lengthM": 30,
+      "widthM": 22,
+      "attack": 4,
+      "defense": 4,
+      "neutrals": 0,
+      "gk": 2
+     }
+    ]
+   },
+   "newDrill": true,
+   "group": "b1fill-new",
+   "closesGap": "GK-1",
+   "fillsSubtopic": "GK-1 (batch 1 fill, U13)",
+   "library": {
+    "drillType": "goalkeeping",
+    "drillCategory": "ssg-small",
+    "gameMoment": "outOfPossession",
+    "subPrinciples": [
+     "oop-prevent-scoring",
+     "ip-shoot"
+    ],
+    "ageBands": [
+     "U13"
+    ],
+    "ballSize": 4,
+    "targetLicenceLevel": "B",
+    "slotRole": "practice",
+    "poolScope": "subCategory",
+    "isPhaseOfPlay": false,
+    "isFull11v11": false,
+    "requiresFull11v11": false,
+    "needsGoalkeeper": true,
+    "sourceType": "expert-design",
+    "sourceIds": [
+     "src-expert"
+    ],
+    "references": [
+     {
+      "name": "UEFA Coaching Convention 2020 (licence principles only, not a drill catalogue)",
+      "url": "https://editorial.uefa.com/resources/025d-0f8430a3fa11-5122cbe26f9c-1000/uefa_coaching_convention_2020.pdf",
+      "country": "UEFA",
+      "note": "Coaching principles and inspiration only; the drill design is our own, not a UEFA or FA standard."
+     },
+     {
+      "name": "England Football Learning (inspiration only)",
+      "url": "https://learn.englandfootball.com/",
+      "country": "England",
+      "note": "Coaching principles and inspiration only; the drill design is our own, not a UEFA or FA standard."
+     }
+    ],
+    "linkTo11v11": "In the 11 versus 11 game the goalkeeper must catch what he can and, when he has to parry, send the ball away from the middle of the goal.",
+    "questionsForPlayers": [
+     "When did you choose to catch, and when did you choose to parry?"
+    ],
+    "onLossOfPossession": {
+     "action": "press-then-play",
+     "text": {
+      "en": "The team that loses the ball presses at once to stop the next shot."
+     }
+    }
+   },
+   "changeNote": "Batch 1 fill (batch 1 gaps: finishing and goalkeeping) new drill: professional English content and a v2 diagram written for this batch. Hebrew is written by the field coach.",
+   "topic": "GK-1"
+  },
+  {
+   "id": "drill-u15-gk3-prac-5v5-plus-gk-face-the-1v1-and-sweep",
+   "nameEn": "5v5 plus a goalkeeper: face the 1v1 and sweep the through ball",
+   "primaryAgeBand": "U15-U16",
+   "principle": "oop-protect-goal",
+   "taxonomy": {
+    "mainCategory": "goalkeeping",
+    "subCategory": "one-v-one-and-sweeper"
+   },
+   "objective": "The goalkeeper reads the through ball, sweeps it when he can, and when he cannot he comes off the line, stays big and wins the 1 versus 1.",
+   "organisation": "Pitch 1 is 50 by 50 metres with a full-size goal and a goalkeeper on the right end line (penalty area marked, 40.32 metres wide and 16.5 metres deep), two mini-goals on the left end line, and a high-line band 8.5 metres deep whose front edge is 16.5 metres from the penalty area, 12 cones in total. On pitch 1 the game is 5 versus 5 plus a goalkeeper (11 players): the 5 defenders are a back four on the high-line band and one midfielder. Pitch 2 is 25 by 20 metres with two mini-goals at each end, and on pitch 2 the game is 3 versus 3 (6 players). One assistant (a second coach or a substitute) counts the score on pitch 2, and the head coach judges the sweep and the score on pitch 1. Offside is judged by the defenders: they raise a hand, the way you play without a referee. With more or fewer players, the coach adds or removes a player in a team or on a pitch. Nobody waits.",
+   "numbers": {
+    "organisationNumbers": {
+     "attack": 5,
+     "defense": 5,
+     "neutrals": {
+      "count": 0
+     },
+     "gk": 1,
+     "gkAttack": 0,
+     "gkDefense": 1,
+     "totalOnPitch": 11,
+     "shape": "5v5+GK",
+     "allActive": true,
+     "extras": 0,
+     "perStation": [
+      {
+       "station": 1,
+       "attack": 5,
+       "defense": 5,
+       "neutrals": 0,
+       "walls": 0,
+       "linePlayers": 0,
+       "joiners": 0,
+       "gkAttack": 0,
+       "gkDefense": 1,
+       "totalOnPitch": 11,
+       "shape": "5v5+GK"
+      },
+      {
+       "station": 2,
+       "attack": 3,
+       "defense": 3,
+       "neutrals": 0,
+       "walls": 0,
+       "linePlayers": 0,
+       "joiners": 0,
+       "gkAttack": 0,
+       "gkDefense": 0,
+       "totalOnPitch": 6,
+       "shape": "3v3"
+      }
+     ]
+    },
+    "numericalRatio": {
+     "attack": 5,
+     "defense": 5,
+     "neutrals": 0,
+     "gk": 1,
+     "gkAttack": 0,
+     "gkDefense": 1,
+     "label": "5v5+GK",
+     "shape": "5v5+GK",
+     "totalOnPitch": 11,
+     "inPossession": "5v5"
+    },
+    "areaM": {
+     "length": 50,
+     "width": 50
+    },
+    "stations": {
+     "count": 2,
+     "min": 1,
+     "max": 2,
+     "playersPerStation": [
+      11,
+      6
+     ],
+     "gapM": 8
+    },
+    "minPlayers": 11,
+    "maxPlayers": 22,
+    "scaling": {
+     "unit": {
+      "attack": {
+       "base": 5,
+       "min": 3,
+       "max": 8
+      },
+      "defense": {
+       "base": 5,
+       "min": 3,
+       "max": 8
+      },
+      "neutrals": {
+       "base": 0,
+       "min": 0,
+       "max": 4
+      },
+      "gk": {
+       "base": 1,
+       "min": 1,
+       "max": 2
+      }
+     },
+     "ratio": {
+      "attackMinusDefense": 0
+     },
+     "unitSize": {
+      "min": 11,
+      "max": 22
+     },
+     "units": {
+      "min": 1,
+      "max": 3
+     },
+     "surplus": [
+      "addNeutral",
+      "addToAttack",
+      "addToDefense",
+      "addUnit"
+     ],
+     "shortage": [
+      "removeNeutral",
+      "removeFromAttack",
+      "removeFromDefense",
+      "removeUnit"
+     ],
+     "gkPolicy": "required",
+     "noGkReplacement": "fieldPlayer",
+     "equipmentFormula": {
+      "perUnit": {
+       "cones": 4,
+       "bibs": 11,
+       "goals": 1,
+       "miniGoals": 2
+      }
+     },
+     "areaPerPlayerM2": {
+      "min": 159.1,
+      "max": 318.2
+     }
+    },
+    "equipmentCounts": {
+     "balls": 14,
+     "bibs": 16,
+     "cones": 12,
+     "goals": 1,
+     "miniGoals": 6
+    },
+    "referenceSquad": 17,
+    "allActiveAtReference": true,
+    "perStation": [
+     {
+      "station": 1,
+      "attack": 5,
+      "defense": 5,
+      "neutrals": 0,
+      "walls": 0,
+      "linePlayers": 0,
+      "joiners": 0,
+      "gkAttack": 0,
+      "gkDefense": 1,
+      "totalOnPitch": 11,
+      "shape": "5v5+GK"
+     },
+     {
+      "station": 2,
+      "attack": 3,
+      "defense": 3,
+      "neutrals": 0,
+      "walls": 0,
+      "linePlayers": 0,
+      "joiners": 0,
+      "gkAttack": 0,
+      "gkDefense": 0,
+      "totalOnPitch": 6,
+      "shape": "3v3"
+     }
+    ]
+   },
+   "rules": "The offside law applies, and attackers must stay onside. The defenders judge offside themselves: they raise a hand, the way you play without a referee. A sweep is when the goalkeeper wins the ball in front of his penalty area before an attacker, and the back four were on or in front of the front edge of the high-line band until the pass was played. If a defender has already dropped behind the band before the pass, that action is not a sweep, and the attackers receive a free pass from the middle of the pitch. A one versus one is when an attacker has the ball inside the penalty area with no defender between him and the goalkeeper. A goal counts 1 point. A sweep counts 2 points for the defending team, and a save in a one versus one counts 1 point for the defending team. The defenders score 1 more point if they then pass into a mini-goal. On pitch 2, a goal in a mini-goal counts 1 point. The assistant counts the score on pitch 2, and the head coach judges the sweep and the score on pitch 1. After every bout two attackers swap with two defenders, two players change pitches, and the goalkeeper swaps with a player who comes from the other pitch, so the roles rotate every bout. The team with more points wins. If the score is level at the end, play one more round. Play 4 bouts of 4 minutes with 1 minute and 30 seconds rest. The rest is active: players pass and move with a ball, and nobody stands still. These work and rest times are a professional recommendation for this drill, not a UEFA requirement.",
+   "coachingPoints": [
+    "Start high enough to sweep, and decide early: if you can win the ball, go; if not, recover to the 1v1.",
+    "In the one versus one come off the line, make yourself big, stay on your feet and take the ball at the attacker's last touch.",
+    "Do not dive at the attacker's feet early: delay, show him one side, then take the ball.",
+    "Talk to the back four: call the line, and call when you are coming for the ball."
+   ],
+   "progressions": {
+    "easier": "To make it easier, the back four may not recover into the penalty area, so the goalkeeper faces a clear 1v1 more often.",
+    "harder": "To make it harder, the attackers may also dribble through the high-line band, not only pass behind it."
+   },
+   "timings": {
+    "reps": 4,
+    "workSec": 240,
+    "restSec": 90,
+    "note": "These work and rest times are a professional recommendation for this drill, not a UEFA requirement."
+   },
+   "diagram": {
+    "version": 2,
+    "canvas": {
+     "lengthM": 83.0,
+     "widthM": 50.0,
+     "stationCount": 2,
+     "gapM": 8,
+     "layout": "along-length",
+     "stationSizeM": {
+      "lengthM": 50,
+      "widthM": 50
+     },
+     "stationOrigins": [
+      {
+       "station": 1,
+       "x": 0.0,
+       "y": 0.0
+      },
+      {
+       "station": 2,
+       "x": 58.0,
+       "y": 15.0
+      }
+     ]
+    },
+    "teamLabels": {
+     "attack": "Attack",
+     "defense": "Defence"
+    },
+    "elements": [
+     {
+      "kind": "zone",
+      "x": 0.0,
+      "y": 0.0,
+      "length": 50,
+      "width": 50,
+      "station": 1
+     },
+     {
+      "kind": "zone",
+      "x": 33.5,
+      "y": 4.84,
+      "length": 16.5,
+      "width": 40.32,
+      "station": 1
+     },
+     {
+      "kind": "zone",
+      "x": 17.0,
+      "y": 0.0,
+      "length": 8.5,
+      "width": 50,
+      "station": 1
+     },
+     {
+      "kind": "zone",
+      "x": 58.0,
+      "y": 15.0,
+      "length": 25,
+      "width": 20,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 0.0,
+      "y": 0.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 50.0,
+      "y": 0.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 0.0,
+      "y": 50.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 50.0,
+      "y": 50.0,
+      "station": 1
+     },
+     {
+      "kind": "goal",
+      "style": "full",
+      "x": 50.0,
+      "y": 25.0,
+      "facing": "left",
+      "width": 7.32,
+      "station": 1
+     },
+     {
+      "kind": "miniGoal",
+      "x": 0.0,
+      "y": 16.0,
+      "facing": "right",
+      "width": 2,
+      "station": 1
+     },
+     {
+      "kind": "miniGoal",
+      "x": 0.0,
+      "y": 34.0,
+      "facing": "right",
+      "width": 2,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 17.0,
+      "y": 0.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 17.0,
+      "y": 50.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 25.5,
+      "y": 0.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 25.5,
+      "y": 50.0,
+      "station": 1
+     },
+     {
+      "kind": "cone",
+      "x": 58.0,
+      "y": 15.0,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 83.0,
+      "y": 15.0,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 58.0,
+      "y": 35.0,
+      "station": 2
+     },
+     {
+      "kind": "cone",
+      "x": 83.0,
+      "y": 35.0,
+      "station": 2
+     },
+     {
+      "kind": "miniGoal",
+      "x": 58.0,
+      "y": 21.0,
+      "facing": "right",
+      "width": 2,
+      "station": 2
+     },
+     {
+      "kind": "miniGoal",
+      "x": 58.0,
+      "y": 29.0,
+      "facing": "right",
+      "width": 2,
+      "station": 2
+     },
+     {
+      "kind": "miniGoal",
+      "x": 83.0,
+      "y": 21.0,
+      "facing": "left",
+      "width": 2,
+      "station": 2
+     },
+     {
+      "kind": "miniGoal",
+      "x": 83.0,
+      "y": 29.0,
+      "facing": "left",
+      "width": 2,
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "gk",
+      "x": 47.8,
+      "y": 25.0,
+      "label": "GK",
+      "side": "defense",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 4.0,
+      "y": 6.0,
+      "label": "1",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 4.0,
+      "y": 25.0,
+      "label": "2",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 4.0,
+      "y": 43.0,
+      "label": "3",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 10.0,
+      "y": 13.0,
+      "label": "4",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 10.0,
+      "y": 37.0,
+      "label": "5",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 17.0,
+      "y": 8.0,
+      "label": "1",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 17.0,
+      "y": 18.0,
+      "label": "2",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 17.0,
+      "y": 32.0,
+      "label": "3",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 17.0,
+      "y": 42.0,
+      "label": "4",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 12.5,
+      "y": 25.0,
+      "label": "5",
+      "station": 1
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 62.0,
+      "y": 25.0,
+      "label": "1",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 68.0,
+      "y": 18.0,
+      "label": "2",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 68.0,
+      "y": 32.0,
+      "label": "3",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 80.0,
+      "y": 20.0,
+      "label": "1",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 80.0,
+      "y": 30.0,
+      "label": "2",
+      "station": 2
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 74.0,
+      "y": 25.0,
+      "label": "3",
+      "station": 2
+     },
+     {
+      "kind": "ball",
+      "x": 4.4,
+      "y": 25.8,
+      "station": 1
+     },
+     {
+      "kind": "ball",
+      "x": 62.59,
+      "y": 25.68,
+      "station": 2
+     },
+     {
+      "kind": "arrow",
+      "style": "pass",
+      "x1": 4.4,
+      "y1": 25.8,
+      "x2": 9.6,
+      "y2": 36.2,
+      "order": 1,
+      "station": 1
+     },
+     {
+      "kind": "arrow",
+      "style": "pass",
+      "x1": 9.6,
+      "y1": 36.2,
+      "x2": 40.0,
+      "y2": 16.0,
+      "order": 2,
+      "station": 1
+     },
+     {
+      "kind": "arrow",
+      "style": "move",
+      "x1": 10.0,
+      "y1": 13.0,
+      "x2": 40.0,
+      "y2": 16.0,
+      "order": 3,
+      "station": 1
+     },
+     {
+      "kind": "arrow",
+      "style": "pass",
+      "x1": 62.59,
+      "y1": 25.68,
+      "x2": 67.41,
+      "y2": 31.32,
+      "order": 1,
+      "station": 2
+     },
+     {
+      "kind": "arrow",
+      "style": "shot",
+      "x1": 67.41,
+      "y1": 31.32,
+      "x2": 83.4,
+      "y2": 29.0,
+      "order": 2,
+      "station": 2
+     },
+     {
+      "kind": "arrow",
+      "style": "move",
+      "x1": 68.0,
+      "y1": 18.0,
+      "x2": 75.0,
+      "y2": 19.0,
+      "order": 3,
+      "station": 2
+     }
+    ],
+    "direction": "right",
+    "stationCount": 2,
+    "stationBoxes": [
+     {
+      "station": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "lengthM": 50,
+      "widthM": 50,
+      "attack": 5,
+      "defense": 5,
+      "neutrals": 0,
+      "gk": 1
+     },
+     {
+      "station": 2,
+      "x": 58.0,
+      "y": 15.0,
+      "lengthM": 25,
+      "widthM": 20,
+      "attack": 3,
+      "defense": 3,
+      "neutrals": 0,
+      "gk": 0
+     }
+    ]
+   },
+   "newDrill": true,
+   "group": "b1fill-new",
+   "closesGap": "GK-3",
+   "fillsSubtopic": "GK-3 (batch 1 fill, U15-U16)",
+   "library": {
+    "drillType": "goalkeeping",
+    "drillCategory": "ssg-small",
+    "gameMoment": "outOfPossession",
+    "subPrinciples": [
+     "oop-prevent-scoring",
+     "oop-prevent-chances"
+    ],
+    "ageBands": [
+     "U15-U16"
+    ],
+    "ballSize": 5,
+    "targetLicenceLevel": "B",
+    "slotRole": "practice",
+    "poolScope": "subCategory",
+    "isPhaseOfPlay": false,
+    "isFull11v11": false,
+    "requiresFull11v11": false,
+    "needsGoalkeeper": true,
+    "sourceType": "expert-design",
+    "sourceIds": [
+     "src-expert"
+    ],
+    "references": [
+     {
+      "name": "UEFA Coaching Convention 2020 (licence principles only, not a drill catalogue)",
+      "url": "https://editorial.uefa.com/resources/025d-0f8430a3fa11-5122cbe26f9c-1000/uefa_coaching_convention_2020.pdf",
+      "country": "UEFA",
+      "note": "Coaching principles and inspiration only; the drill design is our own, not a UEFA or FA standard."
+     },
+     {
+      "name": "England Football Learning (inspiration only)",
+      "url": "https://learn.englandfootball.com/",
+      "country": "England",
+      "note": "Coaching principles and inspiration only; the drill design is our own, not a UEFA or FA standard."
+     }
+    ],
+    "linkTo11v11": "In the 11 versus 11 game the goalkeeper must know when to sweep a through ball and when to stay and face the 1 versus 1.",
+    "questionsForPlayers": [
+     "How did you decide to sweep or to stay?"
+    ],
+    "onLossOfPossession": {
+     "action": "press-then-play",
+     "text": {
+      "en": "When the attackers lose the ball they press at once to stop the pass into a mini-goal."
+     }
+    }
+   },
+   "changeNote": "Batch 1 fill (batch 1 gaps: finishing and goalkeeping) new drill: professional English content and a v2 diagram written for this batch. Hebrew is written by the field coach.",
+   "topic": "GK-3"
+  },
+  {
+   "id": "drill-senior-gk5-main-8v8-plus-2gk-gk-organises-the-back-four",
+   "nameEn": "8v8 plus two goalkeepers: the goalkeeper organises the back four",
+   "primaryAgeBand": "senior",
+   "principle": "oop-protect-goal",
+   "taxonomy": {
+    "mainCategory": "goalkeeping",
+    "subCategory": "goalkeeper-in-team-play"
+   },
+   "objective": "The goalkeeper sets the height of the back four, keeps it compact with clear calls, and protects the space behind the line.",
+   "organisation": "One pitch of 70 by 55 metres with a full-size goal and a goalkeeper at each end (penalty areas marked, 40.32 metres wide and 16.5 metres deep) and a defensive band 16 metres deep in front of each penalty area, 12 cones in total. The game is 8 versus 8 plus two goalkeepers (18 players). Each team defends with a back four and four midfield or forward players. One assistant (a second coach or a substitute) watches the cone lines and keeps the score. With more or fewer players, the coach adds or removes a player in a team or on a pitch. Nobody waits.",
+   "numbers": {
+    "organisationNumbers": {
+     "attack": 8,
+     "defense": 8,
+     "neutrals": {
+      "count": 0
+     },
+     "gk": 2,
+     "gkAttack": 1,
+     "gkDefense": 1,
+     "totalOnPitch": 18,
+     "shape": "8v8+2GK",
+     "allActive": true,
+     "extras": 0,
+     "perStation": [
+      {
+       "station": 1,
+       "attack": 8,
+       "defense": 8,
+       "neutrals": 0,
+       "walls": 0,
+       "linePlayers": 0,
+       "joiners": 0,
+       "gkAttack": 1,
+       "gkDefense": 1,
+       "totalOnPitch": 18,
+       "shape": "8v8+2GK"
+      }
+     ]
+    },
+    "numericalRatio": {
+     "attack": 8,
+     "defense": 8,
+     "neutrals": 0,
+     "gk": 2,
+     "gkAttack": 1,
+     "gkDefense": 1,
+     "label": "8v8+2GK",
+     "shape": "8v8+2GK",
+     "totalOnPitch": 18,
+     "inPossession": "8v8"
+    },
+    "areaM": {
+     "length": 70,
+     "width": 55
+    },
+    "stations": {
+     "count": 1,
+     "min": 1,
+     "max": 1,
+     "playersPerStation": 18,
+     "gapM": 4
+    },
+    "minPlayers": 14,
+    "maxPlayers": 22,
+    "scaling": {
+     "unit": {
+      "attack": {
+       "base": 8,
+       "min": 6,
+       "max": 11
+      },
+      "defense": {
+       "base": 8,
+       "min": 6,
+       "max": 11
+      },
+      "neutrals": {
+       "base": 0,
+       "min": 0,
+       "max": 4
+      },
+      "gk": {
+       "base": 2,
+       "min": 2,
+       "max": 2
+      }
+     },
+     "ratio": {
+      "attackMinusDefense": 0
+     },
+     "unitSize": {
+      "min": 14,
+      "max": 22
+     },
+     "units": {
+      "min": 1,
+      "max": 2
+     },
+     "surplus": [
+      "addNeutral",
+      "addToAttack",
+      "addToDefense",
+      "addUnit"
+     ],
+     "shortage": [
+      "removeNeutral",
+      "removeFromAttack",
+      "removeFromDefense",
+      "removeUnit"
+     ],
+     "gkPolicy": "required",
+     "noGkReplacement": "fieldPlayer",
+     "equipmentFormula": {
+      "perUnit": {
+       "cones": 4,
+       "bibs": 18,
+       "goals": 2,
+       "miniGoals": 0
+      }
+     },
+     "areaPerPlayerM2": {
+      "min": 149.7,
+      "max": 299.4
+     }
+    },
+    "equipmentCounts": {
+     "balls": 12,
+     "bibs": 16,
+     "cones": 12,
+     "goals": 2,
+     "miniGoals": 0
+    },
+    "referenceSquad": 18,
+    "allActiveAtReference": true,
+    "perStation": [
+     {
+      "station": 1,
+      "attack": 8,
+      "defense": 8,
+      "neutrals": 0,
+      "walls": 0,
+      "linePlayers": 0,
+      "joiners": 0,
+      "gkAttack": 1,
+      "gkDefense": 1,
+      "totalOnPitch": 18,
+      "shape": "8v8+2GK"
+     }
+    ]
+   },
+   "rules": "The offside law applies, and attackers must stay onside. A regain is when a team wins the ball from the opponent by a tackle, an interception or a loose ball. When a team is defending, its back four must stand inside its defensive band while the ball is in the other team's half; a back-four player who is outside the band while the ball is there gives the attackers a free pass from where the ball is. A goal counts 1 point. A goal from a pass played behind the back four, received in the space between the band and the goal, counts 2 points. A regain with all four of the back four inside the defensive band counts 1 point for the defending team. After every bout the teams keep their ends for one more bout and then swap, and each goalkeeper swaps with a field player, so the roles rotate every bout. The team with more points wins. If the score is level at the end, play one more round. The coach speaks only between bouts. Play 4 bouts of 6 minutes with 2 minutes rest. The rest is active: players pass and move with a ball, and nobody stands still. These work and rest times are a professional recommendation for this drill, not a UEFA requirement.",
+   "coachingPoints": [
+    "Set the height of the line with your starting position and a clear call: step up, or drop.",
+    "Keep the four compact: no more than the width of the band from the first defender to the last.",
+    "When the ball is played behind, come if you can win it, and call 'keeper' so the defenders do not go for it.",
+    "The back four listen first, then look: the goalkeeper sees the whole picture."
+   ],
+   "progressions": {
+    "easier": "To make it easier, the back four may leave the band by one player, the full-back on the far side, without the free pass.",
+    "harder": "To make it harder, a regain counts only when the goalkeeper has called the line before the ball is won."
+   },
+   "timings": {
+    "reps": 4,
+    "workSec": 360,
+    "restSec": 120,
+    "note": "These work and rest times are a professional recommendation for this drill, not a UEFA requirement."
+   },
+   "diagram": {
+    "version": 2,
+    "canvas": {
+     "lengthM": 70.0,
+     "widthM": 55.0
+    },
+    "teamLabels": {
+     "attack": "Attack",
+     "defense": "Defence"
+    },
+    "elements": [
+     {
+      "kind": "zone",
+      "x": 0.0,
+      "y": 0.0,
+      "length": 70,
+      "width": 55
+     },
+     {
+      "kind": "zone",
+      "x": 0.0,
+      "y": 7.34,
+      "length": 16.5,
+      "width": 40.32
+     },
+     {
+      "kind": "zone",
+      "x": 53.5,
+      "y": 7.34,
+      "length": 16.5,
+      "width": 40.32
+     },
+     {
+      "kind": "zone",
+      "x": 16.5,
+      "y": 0.0,
+      "length": 16,
+      "width": 55
+     },
+     {
+      "kind": "zone",
+      "x": 37.5,
+      "y": 0.0,
+      "length": 16,
+      "width": 55
+     },
+     {
+      "kind": "cone",
+      "x": 0.0,
+      "y": 0.0
+     },
+     {
+      "kind": "cone",
+      "x": 70.0,
+      "y": 0.0
+     },
+     {
+      "kind": "cone",
+      "x": 0.0,
+      "y": 55.0
+     },
+     {
+      "kind": "cone",
+      "x": 70.0,
+      "y": 55.0
+     },
+     {
+      "kind": "goal",
+      "style": "full",
+      "x": 0.0,
+      "y": 27.5,
+      "facing": "right",
+      "width": 7.32
+     },
+     {
+      "kind": "goal",
+      "style": "full",
+      "x": 70.0,
+      "y": 27.5,
+      "facing": "left",
+      "width": 7.32
+     },
+     {
+      "kind": "cone",
+      "x": 16.5,
+      "y": 0.0
+     },
+     {
+      "kind": "cone",
+      "x": 16.5,
+      "y": 55.0
+     },
+     {
+      "kind": "cone",
+      "x": 32.5,
+      "y": 0.0
+     },
+     {
+      "kind": "cone",
+      "x": 32.5,
+      "y": 55.0
+     },
+     {
+      "kind": "cone",
+      "x": 37.5,
+      "y": 0.0
+     },
+     {
+      "kind": "cone",
+      "x": 37.5,
+      "y": 55.0
+     },
+     {
+      "kind": "cone",
+      "x": 53.5,
+      "y": 0.0
+     },
+     {
+      "kind": "cone",
+      "x": 53.5,
+      "y": 55.0
+     },
+     {
+      "kind": "player",
+      "team": "gk",
+      "x": 3.0,
+      "y": 27.5,
+      "label": "GK",
+      "side": "attack"
+     },
+     {
+      "kind": "player",
+      "team": "gk",
+      "x": 67.0,
+      "y": 27.5,
+      "label": "GK",
+      "side": "defense"
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 12.0,
+      "y": 12.0,
+      "label": "1"
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 12.0,
+      "y": 27.5,
+      "label": "2"
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 12.0,
+      "y": 43.0,
+      "label": "3"
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 24.0,
+      "y": 10.0,
+      "label": "4"
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 24.0,
+      "y": 45.0,
+      "label": "5"
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 32.0,
+      "y": 20.0,
+      "label": "6"
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 32.0,
+      "y": 35.0,
+      "label": "7"
+     },
+     {
+      "kind": "player",
+      "team": "attack",
+      "x": 42.0,
+      "y": 27.5,
+      "label": "8"
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 50.0,
+      "y": 10.0,
+      "label": "1"
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 52.0,
+      "y": 27.5,
+      "label": "2"
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 50.0,
+      "y": 45.0,
+      "label": "3"
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 60.0,
+      "y": 12.0,
+      "label": "4"
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 60.0,
+      "y": 27.5,
+      "label": "5"
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 60.0,
+      "y": 43.0,
+      "label": "6"
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 40.0,
+      "y": 14.0,
+      "label": "7"
+     },
+     {
+      "kind": "player",
+      "team": "defense",
+      "x": 40.0,
+      "y": 41.0,
+      "label": "8"
+     },
+     {
+      "kind": "ball",
+      "x": 32.72,
+      "y": 20.54
+     },
+     {
+      "kind": "arrow",
+      "style": "pass",
+      "x1": 32.72,
+      "y1": 20.54,
+      "x2": 41.28,
+      "y2": 26.96,
+      "order": 1
+     },
+     {
+      "kind": "arrow",
+      "style": "move",
+      "x1": 32.0,
+      "y1": 35.0,
+      "x2": 44.0,
+      "y2": 40.0,
+      "order": 2
+     }
+    ],
+    "direction": "right"
+   },
+   "newDrill": true,
+   "group": "b1fill-new",
+   "closesGap": "GK-5",
+   "fillsSubtopic": "GK-5 (batch 1 fill, senior)",
+   "library": {
+    "drillType": "smallSidedGame",
+    "drillCategory": "phase-of-play",
+    "gameMoment": "outOfPossession",
+    "subPrinciples": [
+     "oop-prevent-chances",
+     "oop-progressive-defending"
+    ],
+    "ageBands": [
+     "senior"
+    ],
+    "ballSize": 5,
+    "targetLicenceLevel": "A",
+    "slotRole": "mainTraining",
+    "poolScope": "subCategory",
+    "isPhaseOfPlay": false,
+    "isFull11v11": false,
+    "requiresFull11v11": false,
+    "needsGoalkeeper": true,
+    "sourceType": "expert-design",
+    "sourceIds": [
+     "src-expert"
+    ],
+    "references": [
+     {
+      "name": "UEFA Coaching Convention 2020 (licence principles only, not a drill catalogue)",
+      "url": "https://editorial.uefa.com/resources/025d-0f8430a3fa11-5122cbe26f9c-1000/uefa_coaching_convention_2020.pdf",
+      "country": "UEFA",
+      "note": "Coaching principles and inspiration only; the drill design is our own, not a UEFA or FA standard."
+     },
+     {
+      "name": "England Football Learning (inspiration only)",
+      "url": "https://learn.englandfootball.com/",
+      "country": "England",
+      "note": "Coaching principles and inspiration only; the drill design is our own, not a UEFA or FA standard."
+     }
+    ],
+    "linkTo11v11": "In the 11 versus 11 game the goalkeeper is the one who sees the whole defensive line and must organise it.",
+    "questionsForPlayers": [
+     "What call did you use to step the line up, and did the four follow?"
+    ],
+    "onLossOfPossession": {
+     "action": "recover-shape",
+     "text": {
+      "en": "The team that loses the ball drops into its defensive band, and the goalkeeper sets the line."
+     }
+    }
+   },
+   "changeNote": "Batch 1 fill (batch 1 gaps: finishing and goalkeeping) new drill: professional English content and a v2 diagram written for this batch. Hebrew is written by the field coach.",
+   "topic": "GK-5"
+  }
+ ],
+ "diagramOverrides": {},
+ "hidden": [],
+ "labelsNeedingHebrew": []
+}

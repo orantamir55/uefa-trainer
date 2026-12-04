@@ -12,7 +12,7 @@ describe('schema / id catalog', () => {
         assert.ok(ids.all.has(p), `${d.id} -> ${p}`);
       }
       assert.ok(d.diagram?.elements?.length, d.id);
-      assert.ok(d.areaType, d.id);
+      assert.ok(d.areaType || d.diagram, d.id);
       assert.ok(d.diagramSource === 'framework' || d.diagramSource === 'dev-generated' || d.diagramSource === 'expert-reviewed' || d._source === 'soccer-trainer-placeholder' || d.diagram);
     }
   });

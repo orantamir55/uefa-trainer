@@ -59,8 +59,10 @@ describe('v4 — inclusive shrink of 11v11 whole games', () => {
         assert.equal(countDiagramPlayers(whole.drill.diagram), n + gk);
         assert.match(whole.drill.name.he, new RegExp(`${shape.attack} נגד ${shape.defense}`));
         assert.ok(!/11 נגד 11/.test(whole.drill.name.he), whole.drill.name.he);
-
-        assert.equal(whole.drill.areaM.length, area.length);
+        // v2.17: the 11v11 whole stays on a full 105×68 pitch; only the numbers shrink.
+        assert.equal(whole.drill.areaM.length, 105);
+        assert.equal(whole.drill.areaM.width, 68);
+        assert.ok(!/חצי מגרש/.test(whole.drill.name.he), whole.drill.name.he);
         const v = validateSession(next, next.request, data.rules, { principlesIds: new Set() });
         const blocking = (v.hard || []).filter((h) => !/AC-COACH-07/.test(h.code));
         assert.equal(blocking.length, 0, JSON.stringify(v.hard));

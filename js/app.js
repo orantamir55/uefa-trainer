@@ -166,6 +166,17 @@ function runGenerate(partial, meta = {}) {
 
   session.validation = validation;
   attachV2(session);
+  if (session?.noSessionYet || session?.topicGap?.reason === 'part-fit') {
+    const msg = getLang() === 'he'
+      ? (session.topicGap?.message?.he || t('error.noSessionYet'))
+      : (session.topicGap?.message?.en || t('error.noSessionYet'));
+    state.generateError = msg;
+    state.view = 'home';
+    state.session = null;
+    state.request = request;
+    render();
+    return;
+  }
   state.request = request;
   state.session = session;
   state.parseMeta = meta;

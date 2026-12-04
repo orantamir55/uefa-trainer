@@ -1,0 +1,14 @@
+{
+  "version": "meta-linkTo11v11-oran-p3",
+  "updated": "2026-12-04",
+  "note": "Captain-approved metadata only: add linkTo11v11 on drill-oran-p3-9v9-plus-4n. No other field and no live-library write. Wording copied from the common library phrase used on U11-U12 P3 drills (e.g. drill-u11-tad-p3-8v8-plus-2gk-counterpress).",
+  "drills": [
+    {
+      "id": "drill-oran-p3-9v9-plus-4n",
+      "linkTo11v11": {
+        "he": "אותו מצב בדיוק קורה ב־11 נגד 11, ואותה מטרה.",
+        "en": "The same moment scales to the full 11v11 game, with the same aim."
+      }
+    }
+  ]
+}

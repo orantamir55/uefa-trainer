@@ -1,5 +1,6 @@
 import { collectPrincipleIds } from './ids.js';
 import { setTaxonomyData } from './taxonomy.js';
+import { setPartTags } from './part-fit.js';
 export { collectPrincipleIds };
 /** Resolve data URLs relative to app root. Prefers ingested UEFA copies under data/. */
 export async function loadJson(path) {
@@ -31,6 +32,7 @@ function inlineKeyFromPath(path) {
     'taxonomy-tags.json': 'taxonomyTags',
     'diagram-phases.json': 'diagramPhases',
     'diagram-coord-overrides.json': 'diagramCoordOverrides',
+    'drill-part-tags.json': 'partTags',
   };
   return map[name];
 }
@@ -40,6 +42,7 @@ export async function loadAllData(base = '.') {
     const d = globalThis.__INLINE_DATA__;
     const ages = d.ages && d.ifaAgeGroups ? { ...d.ages, ifaAgeGroups: d.ifaAgeGroups } : d.ages;
     if (d.taxonomyIndex || d.taxonomyTags) setTaxonomyData(d.taxonomyIndex, d.taxonomyTags);
+    if (d.partTags) setPartTags(d.partTags);
     return {
       config: d.config || {},
       drills: d.drills,
@@ -57,30 +60,41 @@ export async function loadAllData(base = '.') {
       taxonomyTags: d.taxonomyTags || null,
       diagramPhases: d.diagramPhases || null,
       diagramCoordOverrides: d.diagramCoordOverrides || null,
+      partTags: d.partTags || null,
     };
   }
   const root = base.replace(/\/$/, '');
-  const [
-    config, drills, formats, principles, ages, rules, vocabulary, defaults, lexicon, catalog, templates, ifaAgeGroups, taxonomyIndex, taxonomyTags, diagramPhases, diagramCoordOverrides
-  ] = await Promise.all([
-    loadJson(`${root}/data/config.json`).catch(() => ({})),
-    loadJson(`${root}/data/drills.json`),
-    loadJson(`${root}/data/session-formats.json`),
-    loadJson(`${root}/data/game-principles.json`),
-    loadJson(`${root}/data/age-categories.json`),
-    loadJson(`${root}/data/rules-config.json`),
-    loadJson(`${root}/data/vocabulary.json`),
-    loadJson(`${root}/data/defaults.json`),
-    loadJson(`${root}/data/parser-lexicon.json`).catch(() => ({})),
-    loadJson(`${root}/data/id-catalog.json`).catch(() => null),
-    loadJson(`${root}/data/session-templates.json`).catch(() => ({ templates: [] })),
-    loadJson(`${root}/data/ifa-age-groups.json`).catch(() => null),
-    loadJson(`${root}/data/taxonomy-index.json`).catch(() => null),
-    loadJson(`${root}/data/taxonomy-tags.json`).catch(() => null),
-    loadJson(`${root}/data/diagram-phases.json`).catch(() => null),
-    loadJson(`${root}/data/diagram-coord-overrides.json`).catch(() => null),
+  // Load in small waves: python's http.server backlog is 5, so a 17-wide
+  // Promise.all can drop connections (Failed to fetch) on index.html.
+  const load = (path, fallback) => (fallback !== undefined
+    ? loadJson(`${root}${path}`).catch(() => fallback)
+    : loadJson(`${root}${path}`));
+  const wave = (rows) => Promise.all(rows.map((r) => load(...r)));
+  const [config, drills, formats, principles, ages, rules] = await wave([
+    ['/data/config.json', {}],
+    ['/data/drills.json'],
+    ['/data/session-formats.json'],
+    ['/data/game-principles.json'],
+    ['/data/age-categories.json'],
+    ['/data/rules-config.json'],
+  ]);
+  const [vocabulary, defaults, lexicon, catalog, templates, ifaAgeGroups] = await wave([
+    ['/data/vocabulary.json'],
+    ['/data/defaults.json'],
+    ['/data/parser-lexicon.json', {}],
+    ['/data/id-catalog.json', null],
+    ['/data/session-templates.json', { templates: [] }],
+    ['/data/ifa-age-groups.json', null],
+  ]);
+  const [taxonomyIndex, taxonomyTags, diagramPhases, diagramCoordOverrides, partTags] = await wave([
+    ['/data/taxonomy-index.json', null],
+    ['/data/taxonomy-tags.json', null],
+    ['/data/diagram-phases.json', null],
+    ['/data/diagram-coord-overrides.json', null],
+    ['/data/drill-part-tags.json', null],
   ]);
   if (ages && ifaAgeGroups) ages.ifaAgeGroups = ifaAgeGroups;
   if (taxonomyIndex || taxonomyTags) setTaxonomyData(taxonomyIndex, taxonomyTags);
-  return { config, drills, formats, principles, ages, rules, vocabulary, defaults, lexicon, catalog, templates, ifaAgeGroups, taxonomyIndex, taxonomyTags, diagramPhases, diagramCoordOverrides };
+  if (partTags) setPartTags(partTags);
+  return { config, drills, formats, principles, ages, rules, vocabulary, defaults, lexicon, catalog, templates, ifaAgeGroups, taxonomyIndex, taxonomyTags, diagramPhases, diagramCoordOverrides, partTags };
 }

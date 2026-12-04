@@ -20,7 +20,6 @@ const CONVERTED = [
   'drill-u9-fin-p4-3v2-close',
   'drill-u11-ip-p1-3v3-plus-1-tempo',
   'drill-u15-cond-prac-1v1-shield-and-turn',
-  'drill-u14-oop-11v11-high-press',
   'drill-senior-mdp1-prac-6v6-circulate',
   'drill-u17-tad-prac-6v6-rest-defence',
   'drill-u17-pos-prac-central-midfielder-receive-and-switch',

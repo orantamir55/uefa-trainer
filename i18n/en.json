@@ -206,6 +206,7 @@
   "plan.leftover": "Spare players",
   "field.waterHint": "Time to drink water and move to the next phase",
   "duration.unit": "min",
+  "error.noSessionYet": "There is no such session yet. Please pick another topic or another age.",
   "error.generateFailed": "We could not build a plan. Check the request or pick a game moment, then try again.",
   "field.timerPause": "Pause",
   "field.timerReset": "Reset",

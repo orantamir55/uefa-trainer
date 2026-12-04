@@ -71,12 +71,47 @@ export function flattenMergedDrill(d) {
   return out;
 }
 
+function isPlainObject(v) {
+  return !!v && typeof v === 'object' && !Array.isArray(v);
+}
+
+/** Deep-merge plain objects. Arrays and scalars from `b` win. */
+export function deepMergeObjects(a, b) {
+  if (b === undefined) return deepClone(a);
+  if (!isPlainObject(a) || !isPlainObject(b)) return deepClone(b);
+  const out = deepClone(a);
+  for (const [k, v] of Object.entries(b)) {
+    out[k] = (isPlainObject(out[k]) && isPlainObject(v)) ? deepMergeObjects(out[k], v) : deepClone(v);
+  }
+  return out;
+}
+
+/** If the override's rules is a string, store it in rules.text and keep library rules.scoring. */
+export function mergeRulesField(libraryRules, incoming) {
+  if (typeof incoming === 'string') {
+    const base = isPlainObject(libraryRules) ? deepClone(libraryRules) : {};
+    base.text = incoming;
+    return base;
+  }
+  if (incoming == null) return libraryRules == null ? incoming : deepClone(libraryRules);
+  if (isPlainObject(libraryRules) && isPlainObject(incoming)) return deepMergeObjects(libraryRules, incoming);
+  return deepClone(incoming);
+}
+
 /** Merge fields win. Library-only keys (phaseRoles, _source, …) are kept when the merge has no value. */
 export function applyMergedDrill(libDrill, mergedDrill) {
   const inc = flattenMergedDrill(mergedDrill);
   const out = libDrill ? deepClone(libDrill) : {};
-  for (const [k, v] of Object.entries(inc)) out[k] = deepClone(v);
-  if (mergedDrill.numbers) out.numbers = deepClone(mergedDrill.numbers);
+  for (const [k, v] of Object.entries(inc)) {
+    if (k === 'rules') out.rules = mergeRulesField(out.rules, v);
+    else if (isPlainObject(out[k]) && isPlainObject(v)) out[k] = deepMergeObjects(out[k], v);
+    else out[k] = deepClone(v);
+  }
+  if (mergedDrill.numbers) {
+    out.numbers = isPlainObject(out.numbers)
+      ? deepMergeObjects(out.numbers, mergedDrill.numbers)
+      : deepClone(mergedDrill.numbers);
+  }
   if (inc.stations) out.stations = deepClone(inc.stations);
   if (inc.progressions) out.progressions = deepClone(inc.progressions);
   if (inc.equipmentCounts) out.equipmentCounts = deepClone(inc.equipmentCounts);

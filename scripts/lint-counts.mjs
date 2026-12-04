@@ -438,22 +438,25 @@ export function libraryMismatches({ drillsDoc, templatesDoc } = liveLibrary()) {
 export async function sessionMismatches({ sample = 240 } = {}) {
   const { buildSessionV2 } = await import('../js/generator-v2.js');
   const { setTaxonomyData } = await import('../js/taxonomy.js');
+  const { isNoSession, setPartTags } = await import('../js/part-fit.js');
   const { allocate } = await import('./allocate.mjs');
   const drillsDoc = R('data/drills.json'); const templatesDoc = R('data/session-templates.json'); const taxonomy = R('data/taxonomy-index.json');
   try { setTaxonomyData?.(taxonomy); } catch {}
+  try { setPartTags(R('data/drill-part-tags.json')); } catch {}
   const topics = [];
   for (const c of taxonomy.categories) { topics.push({ taxonomyCategory: c.id }); for (const s of (c.subIds || []).slice(0, 1)) topics.push({ taxonomyCategory: c.id, taxonomySubCategory: s }); }
   // the validate-scaling (N, gk) grid, sampled deterministically, crossed with ages and topics
   const combos = []; for (let N = 6; N <= 30; N++) for (let gk = 0; gk <= 2; gk++) combos.push([N, gk]);
   const AGES = [8, 10, 11, 12, 13, 15, 17];
   const rows = []; let built = 0; let blocks = 0; let noted = 0;
-  for (let i = 0; i < sample; i++) {
+  const maxTries = Math.max(sample * 25, 500);
+  for (let i = 0; built < sample && i < maxTries; i++) {
     const [N, gk] = combos[(i * 37) % combos.length];
     const ageYears = AGES[(i * 5) % AGES.length];
     const topic = topics[(i * 11) % topics.length];
     const req = { ageYears, players: N, goalkeepers: gk, durationMin: [60, 75, 90][i % 3], ...topic };
     let s; try { s = buildSessionV2(req, { drillsDoc, templatesDoc }, { seed: 1 + (i % 3) }); } catch (e) { rows.push({ kind: 'session', id: `גיל ${ageYears} · ${N}+${gk} · ${topic.taxonomySubCategory || topic.taxonomyCategory}`, field: 'build', written: `${N}+${gk}`, shown: String(e.message).slice(0, 80), suggestion: 'בדיקת מחולל', blocking: true }); continue; }
-    if (!s) continue;
+    if (!s || isNoSession(s)) continue;
     built++;
     const total = N + gk;
     for (const it of s.blocks || s.parts || []) {

@@ -13,6 +13,7 @@ import { allocatePlayers, allocate, allocateRelaxed, shapeLabel, formatLabelFor 
 import { syncDiagramPlayers, inclusiveGameShape, hashSeed, generateSession } from './generator.js';
 import { syncV2Diagram } from './diagram-sync.js';
 import { isElevenGameDrill } from './drill-ids.js';
+import { drillFitsPart, isFullPitchEleven, noSessionResult, isNoSession, NO_SESSION_YET, setPartTags, getPartTags } from './part-fit.js';
 import { RELEASE_CONFIG, PREVIEW_LABEL } from './release-config.js';
 import { DEFAULT_OBJECTIVE_NOTE } from './request-merge.js';
 import { taxonomyLabel, isContrastiveSub, contrastiveFamily, parentContentNote, CAT_TO_MOMENT, getTaxonomyIndex, getTaxonomyTags } from './taxonomy.js';
@@ -237,8 +238,8 @@ function v2ScoreDrill(d, slot, ctx) {
   if (MAIN_POOL_SLOTS.has(slot)) s += d.poolScope === 'mainCategory' ? 12 : 0;
   else s += d.poolScope === 'subCategory' ? 6 : 0;
   s -= v2AgeDistance(d, ctx.band) * 9;
-  if (ctx.preferPop && slot === 'finalGame' && isPopFallback(d)) s += 25;
-  if (!ctx.preferPop && slot === 'finalGame' && isPopFallback(d)) s -= 20;
+  if (slot === 'finalGame' && !ctx.youth && isFullPitchEleven(d)) s += 40;
+  if (slot === 'finalGame' && !ctx.youth && isPopFallback(d)) s -= 20;
   if (d.source === 'oran-example' && ctx.oran) s += 30;
   s += ctx.rng() * 4;
   return s;
@@ -276,9 +277,9 @@ function pickDrills(library, slots, ctx) {
     let best = null; let bestS = -Infinity;
     for (const d of library) {
       if (used.has(d.id)) continue;
-      // Below 20+2 the final game is the captain's fallback (largest possible game / phase of play): that game is
-      // re-shaped for everybody by buildItem, so its own scaling range (e.g. 11v11 = 22+) must not rule it out.
-      const fallbackFinal = ctx.preferPop && slot === 'finalGame' && (isPopFallback(d) || isElevenGameDrill(d));
+      if (!drillFitsPart(d, slot, { youth: !!ctx.youth })) continue;
+      // An 11v11 final stays a full-pitch 11v11 game even below 20+2; do not rule it out on scaling.
+      const fallbackFinal = !ctx.youth && slot === 'finalGame' && (isPopFallback(d) || isElevenGameDrill(d));
       let relaxPenalty = 0;
       if (!fallbackFinal && d.scaling && ctx.total) {
         if (ctx.relaxAlloc) relaxPenalty = relaxLevel(d) * 12;
@@ -514,7 +515,7 @@ function buildItem(slot, d, item, ctx, minutes, transitionMin, isPtp) {
   let alloc;
   let fallbackShape = null;
   if (singleArea && ctx.fallbackApplied && ctx.fallback.format === 'largest-possible-game' && isElevenGameDrill(d)) {
-    // only a real 11v11 game drill (by its fields) becomes the inclusive largest game; an SSG final game keeps its own shape
+    // Arrive-squad allocation may shrink the numbers, but a full-pitch 11v11 final keeps 105×68 (dims below).
     const sh = inclusiveGameShape(ctx.outfield, ctx.goalkeepers);
     alloc = allocatePlayers(ctx.total, ctx.goalkeepers, { attack: sh.attack, defense: sh.defense, neutrals: 0, gk: Math.min(2, ctx.goalkeepers) }, { singleArea: ctx.total <= 24, directional: false });
     fallbackShape = sh;
@@ -530,7 +531,9 @@ function buildItem(slot, d, item, ctx, minutes, transitionMin, isPtp) {
   }
   if (!alloc.formatLabel) alloc.formatLabel = formatLabelFor(alloc.perArea.map((p) => ({ attack: p.breakdown.attack, defense: p.breakdown.defense, neutrals: p.breakdown.neutrals, gk: p.breakdown.gk, targets: p.breakdown.targetPlayer || 0 })));
   const b0 = base.attack + base.defense + base.neutrals + base.gk;
-  const dims = fallbackShape
+  const dims = (!ctx.youth && slot === 'finalGame' && isFullPitchEleven(d))
+    ? { length: 105, width: 68 }
+    : fallbackShape
     ? (ctx.outfield >= 19 ? { length: 70, width: 50 } : ctx.outfield >= 14 ? { length: 52, width: 40 } : { length: 40, width: 30 })
     : alloc.source === 'scaling' && alloc.units?.[0]?.areaM ? alloc.units[0].areaM
     : capDims(scaleArea(d.areaM || item?.areaM, b0, alloc.perArea[0].players), ctx.band, alloc.perArea[0].players);
@@ -627,8 +630,18 @@ function questionsFrom(template, picks) {
   let list = [];
   if (Array.isArray(q)) list = q.map(locStr).filter(Boolean);
   else if (q && Array.isArray(q.he)) list = q.he.map((he, i) => ({ he, en: (q.en || [])[i] || he }));
+  const asPairs = (q) => {
+    if (!q) return [];
+    if (Array.isArray(q)) return q.map(locStr).filter(Boolean);
+    if (Array.isArray(q.he) || Array.isArray(q.en)) {
+      const n = Math.max((q.he || []).length, (q.en || []).length);
+      return Array.from({ length: n }, (_, i) => ({ he: (q.he || [])[i] || (q.en || [])[i], en: (q.en || [])[i] || (q.he || [])[i] })).filter((v) => v.he);
+    }
+    const v = locStr(q);
+    return v ? [v] : [];
+  };
   for (const d of Object.values(picks)) {
-    for (const x of d.questionsForPlayers || []) { const v = locStr(x); if (v && list.length < 4 && !list.some((o) => o.he === v.he)) list.push(v); }
+    for (const v of asPairs(d.questionsForPlayers)) { if (v && list.length < 4 && !list.some((o) => o.he === v.he)) list.push(v); }
   }
   const generic = [
     L('מתי כדאי לשחק קדימה, ומתי לשמור על הכדור?', 'When should we play forward, and when should we keep the ball?'),
@@ -855,6 +868,7 @@ export function wholeTemplateFor(templates, library, { youth, band, main, sub, t
     for (const slot of tSlots) {
       const d = byId.get(items[slot]?.drillId);
       if (!d || (youth && (d.requiresFull11v11 || d.isFull11v11))) { ok = false; break; }
+      if (!drillFitsPart(d, slot, { youth })) { ok = false; break; }
       const fallbackFinal = !youth && slot === 'finalGame' && (isPopFallback(d) || isElevenGameDrill(d));
       if (!fallbackFinal && d.scaling && !relaxAlloc && !allocate(d, total, goalkeepers, { maxSide: maxSideFor({ youth, band }) })) { ok = false; break; }
       picks[slot] = d;
@@ -889,10 +903,15 @@ export function buildSessionV2(request, { drillsDoc, templatesDoc }, opts = {}) 
   const wantedSub = opts.wanted !== undefined ? opts.wanted : (request.taxonomySubCategory || request.requestedSubCategory || null);
   let topic = opts.topic || resolveV2Topic({ ...request, ageYears }, library, { wanted: wantedSub, coNamed: !!opts.coNamed, emptySub: opts.emptySub || null });
   if (!topic) {
-    const fb = resolveV2Fallback({ ...request, ageYears }, library, { wanted: wantedSub, emptySub: opts.emptySub || null });
-    if (!fb) return null;
-    topic = fb.topic;
-    request = { ...request, ...fb.buildReq };
+    const oranTplEarly = templates.find((t) => t.id === ORAN_ID);
+    const oSub = oranTplEarly?.taxonomy?.subCategory;
+    const oMain = oranTplEarly?.taxonomy?.mainCategory;
+    if (youth && oranTplEarly && wantedSub && wantedSub === oSub) {
+      topic = { mode: 'topic', main: oMain, sub: oSub, allowMode: 'sub' };
+      request = { ...request, taxonomyCategory: oMain, taxonomySubCategory: oSub };
+    } else {
+      return noSessionResult('part-fit');
+    }
   }
   const main = topic.main || categoryOfRequest(request);
   const sub = topic.sub;
@@ -929,7 +948,7 @@ export function buildSessionV2(request, { drillsDoc, templatesDoc }, opts = {}) 
   else if (!(oranMode && picks)) {
     picks = pickDrills(library, slots, ctx) || pickDrills(library, slots, { ...ctx, rng: () => 0.5 });
   }
-  if (!picks) return null;
+  if (!picks) return noSessionResult('part-fit');
 
   // primary template = the authored session most of the picked drills come from
   const tplVotes = new Map();
@@ -972,7 +991,10 @@ export function buildSessionV2(request, { drillsDoc, templatesDoc }, opts = {}) 
   ctx.fallback = fallback;
   ctx.fallbackApplied = fallback.applied;
   if (!youth && fallback.applied && fallback.format === 'phase-of-play' && fallbackDrill && !Object.values(picks).some((d) => d.id === fallbackDrill.id)) {
-    picks.finalGame = fallbackDrill;
+    if (!picks.finalGame || !isElevenGameDrill(picks.finalGame)) picks.finalGame = fallbackDrill;
+  }
+  if (!youth && picks.finalGame && isElevenGameDrill(picks.finalGame)) {
+    fallback.keptElevenFinal = true;
   }
   Object.assign(ctx, { outfield, goalkeepers, total, ballSize, modernFallback: primary?.modernPrinciples || [] });
 
@@ -1479,13 +1501,22 @@ export function attachV2Doc(s, { drillsDoc, templatesDoc }, opts = {}) {
   let v2 = null;
   if (topic) {
     try { v2 = buildSessionV2(buildReq, { drillsDoc, templatesDoc }, { seed: s.seed, topic, wanted: buildReq.taxonomySubCategory ?? wanted }); } catch (err) { v2 = null; }
-    if (v2 && !(v2.blocks || v2.parts || []).length) v2 = null;
+    if (v2 && v2.noSession) { /* keep the sentinel */ }
+    else if (v2 && !(v2.blocks || v2.parts || []).length) v2 = null;
   }
   // Hard rules on whatever was built: no 11v11 below U13; no unapproved wave-2 plan when the gate is on.
   if (v2 && youth && (v2.structureModel !== 'PTP-blocks' || v2.parts)) v2 = null;
   if (v2 && hard && v2.review?.wave === 2) v2 = null;
   // A subject family (the goalkeeper) is kept when its drills can fill every block; otherwise the nearest plan below.
   if (v2 && r.taxonomySubject && v2.taxonomy?.mainCategory !== r.taxonomySubject) v2 = null;
+  if (v2 && v2.noSession) {
+    const n = { mode: 'part-fit', ...NO_SESSION_YET };
+    s.v2 = null;
+    s.v2Topic = n;
+    s.noSessionYet = true;
+    s.topicGap = { categoryId: main, subCategoryId: wanted || emptySub || null, message: { he: n.he, en: n.en }, chips: [], noPlan: true, reason: 'part-fit' };
+    return s;
+  }
   // v2.4 binding rule: NEVER a message without a session. Widen step by step (resolveV2Fallback) until a full plan exists.
   if (!v2) {
     const fb = resolveV2Fallback(req, library, { wanted: wanted || null, emptySub });

@@ -332,53 +332,6 @@
         }
       ]
     },
-    "drill-u14-oop-11v11-high-press": {
-      "source": "arrow-order",
-      "phases": [
-        {
-          "label": {
-            "he": "שלב 1",
-            "en": "Phase 1"
-          },
-          "orders": [
-            1
-          ]
-        },
-        {
-          "label": {
-            "he": "שלב 2",
-            "en": "Phase 2"
-          },
-          "orders": [
-            1,
-            2
-          ]
-        },
-        {
-          "label": {
-            "he": "שלב 3",
-            "en": "Phase 3"
-          },
-          "orders": [
-            1,
-            2,
-            3
-          ]
-        },
-        {
-          "label": {
-            "he": "שלב 4",
-            "en": "Phase 4"
-          },
-          "orders": [
-            1,
-            2,
-            3,
-            4
-          ]
-        }
-      ]
-    },
     "drill-senior-mdp1-prac-6v6-circulate": {
       "source": "arrow-order",
       "phases": [

@@ -1,0 +1,2995 @@
+{
+  "version": "w1-release",
+  "round": 1,
+  "updated": "2026-12-04T18:22:18",
+  "base": {
+    "en": "/workspace/soccer-trainer-v2/data/session_framework.pinned.json",
+    "enMd5": "47900e93d19548cf43cee8de39165b79",
+    "enDerived": "/workspace/field-coach-work/w1/batch-w1-release-en-derived.json",
+    "enSourceNote": "Pinned library (data/session_framework.pinned.json = session_framework-v210-load.json = v2.14/v2.15 pin). releases/v2.14 holds no pinned json. The 15 drills are library drills, so there is no professor batch EN; enDerived is the same English text rearranged into batch shape for merge-batch-he-en.mjs."
+  },
+  "note": "Week-1 release HE for 15 hidden drills. Text fields in batch shape (objective, organisation, rules incl. scoring, coachingPoints, progressions, timings) plus the library text fields at the same paths (description, flow/howItWorks/procedure, onLossRule, onLossOfPossession.text, linkTo11v11, smallerVariant.name, ageAdaptations[].note). numbers copied from the library, unchanged. Diagrams: library diagrams already carry {en,he} arrow labels; only drill-u15-tad-prac-6v5-counterpress has plain labels (GK), given as pairs in diagramOverrides with geometry and ids unchanged. Glossary v1.2. Number 1 is written as אחד/אחת where Hebrew needs it (נקודה אחת).",
+  "drills": [
+    {
+      "id": "drill-u11-sp-t2-6v5-throw-continue",
+      "nameEn": "6v5 — from the throw to the goal",
+      "primaryAgeBand": "U11-U12",
+      "principle": "sp-throw-ins",
+      "taxonomy": {
+        "mainCategory": "set-pieces",
+        "subCategory": "throw-ins"
+      },
+      "numbers": {
+        "organisationNumbers": {
+          "attack": 6,
+          "defense": 5,
+          "neutrals": 0,
+          "gk": 0,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "totalOnPitch": 11,
+          "shape": "6v5",
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 6,
+          "defense": 5,
+          "neutrals": 0,
+          "gk": 0,
+          "shape": "6v5",
+          "totalOnPitch": 11,
+          "effectiveAttack": 6,
+          "effectiveDefense": 5,
+          "effectiveShape": "6v5"
+        },
+        "areaM": {
+          "length": 40,
+          "width": 28
+        },
+        "stations": {
+          "count": 1,
+          "min": 1,
+          "max": 1,
+          "playersPerStation": 11
+        },
+        "minPlayers": 11,
+        "maxPlayers": 22,
+        "scaling": {
+          "unit": {
+            "attack": {
+              "base": 6,
+              "min": 4,
+              "max": 7
+            },
+            "defense": {
+              "base": 5,
+              "min": 3,
+              "max": 6
+            },
+            "neutrals": {
+              "base": 0,
+              "min": 0,
+              "max": 1
+            },
+            "gk": {
+              "base": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ratio": {
+            "attackMinusDefense": 1
+          },
+          "unitSize": {
+            "min": 7,
+            "max": 14
+          },
+          "units": {
+            "min": 1,
+            "max": 2
+          },
+          "surplus": [
+            "addToAttack",
+            "addToDefense",
+            "addNeutral"
+          ],
+          "shortage": [
+            "removeNeutral",
+            "removeFromAttack",
+            "removeFromDefense",
+            "removeUnit"
+          ],
+          "areaPerPlayerM2": {
+            "min": 76.4,
+            "max": 137.5
+          },
+          "gkPolicy": "none",
+          "noGkReplacement": "smallGoals",
+          "equipmentFormula": {
+            "perUnit": {
+              "cones": 8,
+              "bibs": 11,
+              "goals": 0
+            }
+          }
+        },
+        "equipmentCounts": {
+          "balls": 10,
+          "cones": 12,
+          "bibs": 18,
+          "miniGoals": 4,
+          "goals": 0
+        },
+        "areaPerPlayerM2": 101.8
+      },
+      "name": {
+        "he": "6 נגד 5: מזריקת החוץ עד השער",
+        "en": "6v5 — from the throw to the goal"
+      },
+      "description": "6 נגד 5 מהוצאת חוץ, ולידו משחק של 4 נגד 3. זורקים, מחזירים את הכדור לזורק ויוצאים לשחק. שער תוך 5 שניות מההוצאה שווה 2. אחרי איבוד כדור לוחצים מיד.",
+      "objective": "השחקנים מחברים את הוצאת החוץ להמשך המשחק.",
+      "organisation": "מגרש אחד בגודל 40×28 מטר. משחקים 6 נגד 5, ויש 11 שחקנים על המגרש.",
+      "rules": {
+        "he": "משחקים 6 נגד 5. הוצאת החוץ מהירה, בוחרים מה לעשות לפי הלחץ, וכל הקבוצה זזה יחד עם הזריקה.",
+        "scoring": {
+          "he": "שער תוך 5 שניות מההוצאה שווה 2 נקודות. שער של הקבוצה הגדולה אחרי יותר מ־5 שניות שווה נקודה אחת. שער של הקבוצה הקטנה אחרי חטיפה שווה נקודה אחת.",
+          "basis": "expert-recommendation",
+          "basisNote": {
+            "he": "המלצה מקצועית שלנו, ולא דרישה של אופ״א"
+          }
+        }
+      },
+      "coachingPoints": [
+        "זורקים, מחזירים לזורק ויוצאים לשחק.",
+        "הכול סגור? זורקים אחורה לשחקן פנוי.",
+        "איבדנו כדור אחרי ההוצאה? סוגרים את הקו מבפנים.",
+        "יש 5 שניות מההוצאה כדי להבקיע שער כפול."
+      ],
+      "progressions": {
+        "easier": "הזמן לשער כפול נשאר 5 שניות, ו־5 המגינים משחקים בחצי עצימות ב־2 הדקות הראשונות.",
+        "harder": "הזמן לשער כפול נשאר 5 שניות, והזורק לא רשאי לקבל את הכדור חזרה."
+      },
+      "timings": {
+        "reps": 3,
+        "workSec": 200,
+        "restSec": 20,
+        "note": "זמני העבודה והמנוחה הם המלצה מקצועית שלנו, ולא דרישה של אופ״א."
+      },
+      "smallerVariant": {
+        "organisationNumbers": {
+          "attack": 4,
+          "defense": 3,
+          "gk": 0,
+          "neutrals": 0,
+          "totalOnPitch": 7
+        },
+        "areaM": {
+          "length": 50,
+          "width": 28
+        },
+        "name": "4 נגד 3"
+      },
+      "ageAdaptations": [
+        {
+          "ageBand": "U9-U10",
+          "note": "ב־U9-U10 הארגון זהה, עם כדור מספר 4 ובפורמט המשחק של הגיל."
+        },
+        {
+          "ageBand": "U13",
+          "note": "ב־U13 הארגון זהה, ברוחב 55 מטר ועם כדור מספר 4."
+        }
+      ],
+      "linkTo11v11": "אותו מצב משחק חוזר גם במשחק המלא של 11 נגד 11, עם אותה מטרה.",
+      "flow": "מגרש של 40×28 מטר עם 6 נגד 5 ושער קטן בכל קצה, ולידו מגרש של 25×18 מטר עם 4 נגד 3. כל התקפה מתחילה בהוצאת חוץ של הקבוצה הגדולה. הדפוס הוא: זורקים, מחזירים לזורק ויוצאים לתוך המגרש. הטריגר לזריקה אחורה הוא מצב שבו כל האפשרויות קדימה סגורות. יש 5 שניות: שער תוך 5 שניות מההוצאה שווה 2, והמאמן סופר בקול. אחרי איבוד כדור מההוצאה סוגרים את הקו מבפנים. אחרי חטיפה הקבוצה הקטנה מבקיעה בשער שמולה. אחרי כל סדרה 3 שחקנים מכל מגרש מתחלפים.",
+      "howItWorks": "מגרש של 40×28 מטר עם 6 נגד 5 ושער קטן בכל קצה, ולידו מגרש של 25×18 מטר עם 4 נגד 3. כל התקפה מתחילה בהוצאת חוץ של הקבוצה הגדולה. הדפוס הוא: זורקים, מחזירים לזורק ויוצאים לתוך המגרש. הטריגר לזריקה אחורה הוא מצב שבו כל האפשרויות קדימה סגורות. יש 5 שניות: שער תוך 5 שניות מההוצאה שווה 2, והמאמן סופר בקול. אחרי איבוד כדור מההוצאה סוגרים את הקו מבפנים. אחרי חטיפה הקבוצה הקטנה מבקיעה בשער שמולה. אחרי כל סדרה 3 שחקנים מכל מגרש מתחלפים.",
+      "procedure": "מגרש של 40×28 מטר עם 6 נגד 5 ושער קטן בכל קצה, ולידו מגרש של 25×18 מטר עם 4 נגד 3. כל התקפה מתחילה בהוצאת חוץ של הקבוצה הגדולה. הדפוס הוא: זורקים, מחזירים לזורק ויוצאים לתוך המגרש. הטריגר לזריקה אחורה הוא מצב שבו כל האפשרויות קדימה סגורות. יש 5 שניות: שער תוך 5 שניות מההוצאה שווה 2, והמאמן סופר בקול. אחרי איבוד כדור מההוצאה סוגרים את הקו מבפנים. אחרי חטיפה הקבוצה הקטנה מבקיעה בשער שמולה. אחרי כל סדרה 3 שחקנים מכל מגרש מתחלפים.",
+      "onLossRule": {
+        "he": "אחרי איבוד כדור מההוצאה סוגרים את הקו מבפנים, ואז לוחצים."
+      },
+      "onLossOfPossession": {
+        "action": "immediate-transition",
+        "actionDetail": "topic-matched-transition",
+        "text": "אחרי איבוד כדור מההוצאה סוגרים את הקו מבפנים, ואז לוחצים."
+      }
+    },
+    {
+      "id": "drill-u11-compact-t1-3v3-shift-together-semi",
+      "nameEn": "3v3: shift together, semi-active",
+      "primaryAgeBand": "U11-U12",
+      "principle": "oop-keep-compact",
+      "taxonomy": {
+        "mainCategory": "out-of-possession",
+        "subCategory": "compactness-and-shape"
+      },
+      "numbers": {
+        "organisationNumbers": {
+          "attack": 3,
+          "defense": 3,
+          "neutrals": 0,
+          "gk": 0,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "totalOnPitch": 6,
+          "shape": "3v3",
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 3,
+          "defense": 3,
+          "neutrals": 0,
+          "gk": 0,
+          "shape": "3v3",
+          "totalOnPitch": 6,
+          "effectiveAttack": 3,
+          "effectiveDefense": 3,
+          "effectiveShape": "3v3"
+        },
+        "areaM": {
+          "length": 26,
+          "width": 18
+        },
+        "stations": {
+          "count": 1,
+          "min": 1,
+          "max": 3,
+          "playersPerStation": 6
+        },
+        "minPlayers": 4,
+        "maxPlayers": 22,
+        "scaling": {
+          "unit": {
+            "attack": {
+              "base": 3,
+              "min": 2,
+              "max": 4
+            },
+            "defense": {
+              "base": 3,
+              "min": 2,
+              "max": 4
+            },
+            "neutrals": {
+              "base": 0,
+              "min": 0,
+              "max": 1
+            },
+            "gk": {
+              "base": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ratio": {
+            "attackMinusDefense": 0
+          },
+          "unitSize": {
+            "min": 4,
+            "max": 9
+          },
+          "units": {
+            "min": 1,
+            "max": 4
+          },
+          "surplus": [
+            "addToAttack",
+            "addToDefense",
+            "addNeutral"
+          ],
+          "shortage": [
+            "removeNeutral",
+            "removeFromAttack",
+            "removeFromDefense",
+            "removeUnit"
+          ],
+          "areaPerPlayerM2": {
+            "min": 58.5,
+            "max": 105.3
+          },
+          "gkPolicy": "none",
+          "noGkReplacement": "smallGoals",
+          "equipmentFormula": {
+            "perUnit": {
+              "cones": 4,
+              "bibs": 6,
+              "goals": 2
+            }
+          }
+        },
+        "equipmentCounts": {
+          "balls": 15,
+          "cones": 12,
+          "bibs": 18,
+          "miniGoals": 6,
+          "goals": 0
+        },
+        "areaPerPlayerM2": 78
+      },
+      "name": {
+        "he": "3 נגד 3: זזים יחד בחצי עצימות",
+        "en": "3v3: shift together, semi-active"
+      },
+      "description": "לחץ בחצי עצימות: הקבוצה בלי כדור זזה יחד עם כל מסירה וחותכת מסירות, בלי לתקל.",
+      "objective": "השחקנים לומדים לזוז יחד עם הכדור, לאט וללא הלחץ של תיקול.",
+      "organisation": "מגרש אחד בגודל 26×18 מטר. משחקים 3 נגד 3, ויש 6 שחקנים על המגרש.",
+      "rules": {
+        "he": "אסור לתקל, מותר רק לחתוך מסירות, וכל הקבוצה זזה יחד אחרי כל מסירה.",
+        "scoring": {
+          "he": "חיתוך מסירה שווה נקודה אחת לקבוצה בלי כדור. כל שער של הקבוצה עם כדור שווה נקודה אחת.",
+          "basis": "expert-recommendation",
+          "basisNote": {
+            "he": "המלצה מקצועית"
+          }
+        }
+      },
+      "coachingPoints": [
+        "זזים יחד כמו חבל: כשאחד זז, כולם זזים.",
+        "המרחק בין חברי הקבוצה נשאר קצר.",
+        "מסתכלים על הכדור ועל חבר הקבוצה שעומד לידך.",
+        "השחקן האחרון מכוון את כולם בקול."
+      ],
+      "progressions": {
+        "easier": "הקבוצה עם הכדור מוסרת רק אחרי 3 שניות. הכלל נשאר: לא מתקלים וזזים יחד.",
+        "harder": "הקבוצה עם הכדור מוסרת בנגיעה אחת. הכלל נשאר: לא מתקלים וזזים יחד."
+      },
+      "timings": {
+        "reps": 3,
+        "workSec": 140,
+        "restSec": 40,
+        "note": "זמני העבודה והמנוחה הם המלצה מקצועית שלנו, ולא דרישה של אופ״א."
+      },
+      "smallerVariant": {
+        "organisationNumbers": {
+          "attack": 2,
+          "defense": 2,
+          "gk": 0,
+          "neutrals": 0,
+          "totalOnPitch": 4
+        },
+        "areaM": {
+          "length": 21,
+          "width": 15
+        },
+        "name": "2 נגד 2"
+      },
+      "ageAdaptations": [
+        {
+          "ageBand": "U9-U10",
+          "note": "ב־U9-U10 משחקים את אותו משחק, עם פחות שחקנים ומגרש קטן יותר."
+        }
+      ],
+      "linkTo11v11": "במשחק המלא הצורה זהה: קווים קצרים, כל הקבוצה זזה לצד הכדור, והמרכז נשאר סגור.",
+      "flow": "לחץ בחצי עצימות: הקבוצה עם הכדור מתחילה מהקו שלה ומעבירה את הכדור לאט, והקבוצה בלי כדור זזה יחד לצד הכדור. אסור לתקל, אבל מותר לחתוך מסירה. כל מסירה לצד מזיזה את כל הקבוצה, והשחקן הרחוק נכנס פנימה. חיתוך מסירה שווה נקודה לקבוצה בלי כדור, ושער בשער קטן שווה נקודה לקבוצה עם הכדור. כל 3 דקות הקבוצות מחליפות תפקידים.",
+      "howItWorks": "לחץ בחצי עצימות: הקבוצה עם הכדור מתחילה מהקו שלה ומעבירה את הכדור לאט, והקבוצה בלי כדור זזה יחד לצד הכדור. אסור לתקל, אבל מותר לחתוך מסירה. כל מסירה לצד מזיזה את כל הקבוצה, והשחקן הרחוק נכנס פנימה. חיתוך מסירה שווה נקודה לקבוצה בלי כדור, ושער בשער קטן שווה נקודה לקבוצה עם הכדור. כל 3 דקות הקבוצות מחליפות תפקידים.",
+      "procedure": "לחץ בחצי עצימות: הקבוצה עם הכדור מתחילה מהקו שלה ומעבירה את הכדור לאט, והקבוצה בלי כדור זזה יחד לצד הכדור. אסור לתקל, אבל מותר לחתוך מסירה. כל מסירה לצד מזיזה את כל הקבוצה, והשחקן הרחוק נכנס פנימה. חיתוך מסירה שווה נקודה לקבוצה בלי כדור, ושער בשער קטן שווה נקודה לקבוצה עם הכדור. כל 3 דקות הקבוצות מחליפות תפקידים.",
+      "onLossRule": {
+        "he": "אחרי חיתוך מסירה הכדור עובר לקבוצה השנייה, והיא מתחילה מהקו שלה."
+      },
+      "onLossOfPossession": {
+        "action": "immediate-transition",
+        "actionDetail": "topic-matched-transition",
+        "text": "אחרי חיתוך מסירה הכדור עובר לקבוצה השנייה, והיא מתחילה מהקו שלה."
+      }
+    },
+    {
+      "id": "drill-u11-protect-t2-3v2-plus-1n-clear-it-far",
+      "nameEn": "3v2+1N: clear it far from the goal",
+      "primaryAgeBand": "U11-U12",
+      "principle": "oop-protect-goal",
+      "taxonomy": {
+        "mainCategory": "out-of-possession",
+        "subCategory": "defending-the-box"
+      },
+      "numbers": {
+        "organisationNumbers": {
+          "attack": 3,
+          "defense": 2,
+          "neutrals": 1,
+          "gk": 0,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "totalOnPitch": 6,
+          "shape": "3v2+1N",
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 3,
+          "defense": 2,
+          "neutrals": 1,
+          "gk": 0,
+          "shape": "3v2+1N",
+          "totalOnPitch": 6,
+          "effectiveAttack": 3,
+          "effectiveDefense": 2,
+          "effectiveShape": "3v2"
+        },
+        "areaM": {
+          "length": 26,
+          "width": 18
+        },
+        "stations": {
+          "count": 1,
+          "min": 1,
+          "max": 3,
+          "playersPerStation": 6
+        },
+        "minPlayers": 4,
+        "maxPlayers": 22,
+        "scaling": {
+          "unit": {
+            "attack": {
+              "base": 3,
+              "min": 2,
+              "max": 4
+            },
+            "defense": {
+              "base": 2,
+              "min": 1,
+              "max": 3
+            },
+            "neutrals": {
+              "base": 1,
+              "min": 1,
+              "max": 2
+            },
+            "gk": {
+              "base": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ratio": {
+            "attackMinusDefense": 1
+          },
+          "unitSize": {
+            "min": 4,
+            "max": 9
+          },
+          "units": {
+            "min": 1,
+            "max": 4
+          },
+          "surplus": [
+            "addToAttack",
+            "addToDefense",
+            "addNeutral"
+          ],
+          "shortage": [
+            "removeNeutral",
+            "removeFromAttack",
+            "removeFromDefense",
+            "removeUnit"
+          ],
+          "areaPerPlayerM2": {
+            "min": 58.5,
+            "max": 105.3
+          },
+          "gkPolicy": "none",
+          "noGkReplacement": "smallGoals",
+          "equipmentFormula": {
+            "perUnit": {
+              "cones": 4,
+              "bibs": 6,
+              "goals": 1
+            }
+          }
+        },
+        "equipmentCounts": {
+          "balls": 15,
+          "cones": 12,
+          "bibs": 18,
+          "miniGoals": 3,
+          "goals": 0
+        },
+        "areaPerPlayerM2": 78
+      },
+      "name": {
+        "he": "3 נגד 2 + נייטרלי: מנקים רחוק מהשער",
+        "en": "3v2+1N: clear it far from the goal"
+      },
+      "description": "התוקפים תוקפים שער קטן אחד, והמגינים מנקים את הכדור רחוק, מעבר לקו של התוקפים.",
+      "objective": "השחקנים מנקים את הכדור רחוק מהשער ולא לאמצע.",
+      "organisation": "מגרש אחד בגודל 26×18 מטר. משחקים 3 נגד 2 ועוד נייטרלי אחד, ויש 6 שחקנים על המגרש.",
+      "rules": {
+        "he": "אחרי חטיפה מנקים רחוק, מעבר לקו של התוקפים, ולא לאמצע.",
+        "scoring": {
+          "he": "ניקוי מעבר לקו של התוקפים שווה 2 נקודות למגינים. שער שווה נקודה אחת לתוקפים.",
+          "basis": "expert-recommendation",
+          "basisNote": {
+            "he": "המלצה מקצועית"
+          }
+        }
+      },
+      "coachingPoints": [
+        "מנקים לצד, לא לאמצע מול השער.",
+        "תחת לחץ בועטים חזק ורחוק.",
+        "אם יש זמן, מכדררים החוצה.",
+        "אחרי הניקוי כולם עולים קדימה."
+      ],
+      "progressions": {
+        "easier": "התוקפים מוגבלים ל־3 מסירות לפני בעיטה. הכלל נשאר: מנקים רחוק ולא לאמצע.",
+        "harder": "ניקוי נחשב רק אם הכדור עובר את הקו באוויר. הכלל נשאר: מנקים רחוק ולא לאמצע."
+      },
+      "timings": {
+        "reps": 3,
+        "workSec": 200,
+        "restSec": 20,
+        "note": "זמני העבודה והמנוחה הם המלצה מקצועית שלנו, ולא דרישה של אופ״א."
+      },
+      "smallerVariant": {
+        "organisationNumbers": {
+          "attack": 2,
+          "defense": 2,
+          "gk": 0,
+          "neutrals": 0,
+          "totalOnPitch": 4
+        },
+        "areaM": {
+          "length": 21,
+          "width": 15
+        },
+        "name": "2 נגד 2"
+      },
+      "ageAdaptations": [
+        {
+          "ageBand": "U9-U10",
+          "note": "ב־U9-U10 משחקים את אותו משחק, עם פחות שחקנים ומגרש קטן יותר."
+        }
+      ],
+      "linkTo11v11": "במשחק המלא ההגנה על השער זהה: עומדים בצד השער, חוסמים בעיטות, מנקים רחוק ומדברים עם השוער.",
+      "flow": "בקצה אחד של המגרש יש שער קטן אחד, והתוקפים מתחילים מהקו שממול. המגינים שומרים על השער, ואחרי חטיפה הם מרחיקים את הכדור: במסירה או בכדרור מעבר לקו של התוקפים. ניקוי כזה שווה 2 נקודות למגינים. שער שווה נקודה לתוקפים. כל 3 דקות הקבוצות מתחלפות. הנייטרלי עומד על הקו של התוקפים, משחק איתם רק אחורה, ומתחלף בכל סבב.",
+      "howItWorks": "בקצה אחד של המגרש יש שער קטן אחד, והתוקפים מתחילים מהקו שממול. המגינים שומרים על השער, ואחרי חטיפה הם מרחיקים את הכדור: במסירה או בכדרור מעבר לקו של התוקפים. ניקוי כזה שווה 2 נקודות למגינים. שער שווה נקודה לתוקפים. כל 3 דקות הקבוצות מתחלפות. הנייטרלי עומד על הקו של התוקפים, משחק איתם רק אחורה, ומתחלף בכל סבב.",
+      "procedure": "בקצה אחד של המגרש יש שער קטן אחד, והתוקפים מתחילים מהקו שממול. המגינים שומרים על השער, ואחרי חטיפה הם מרחיקים את הכדור: במסירה או בכדרור מעבר לקו של התוקפים. ניקוי כזה שווה 2 נקודות למגינים. שער שווה נקודה לתוקפים. כל 3 דקות הקבוצות מתחלפות. הנייטרלי עומד על הקו של התוקפים, משחק איתם רק אחורה, ומתחלף בכל סבב.",
+      "onLossRule": {
+        "he": "אחרי ניקוי התוקפים מביאים כדור חדש ומתחילים מהקו."
+      },
+      "onLossOfPossession": {
+        "action": "immediate-transition",
+        "actionDetail": "topic-matched-transition",
+        "text": "אחרי ניקוי התוקפים מביאים כדור חדש ומתחילים מהקו."
+      }
+    },
+    {
+      "id": "drill-u11-protect-p1-4v4-plus-1n-opponents-goal-side",
+      "nameEn": "4v4+1N: on the opponent's goal side",
+      "primaryAgeBand": "U11-U12",
+      "principle": "oop-protect-goal",
+      "taxonomy": {
+        "mainCategory": "out-of-possession",
+        "subCategory": "defending-the-box"
+      },
+      "numbers": {
+        "organisationNumbers": {
+          "attack": 4,
+          "defense": 4,
+          "neutrals": 1,
+          "gk": 0,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "totalOnPitch": 9,
+          "shape": "4v4+1N",
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 4,
+          "defense": 4,
+          "neutrals": 1,
+          "gk": 0,
+          "shape": "4v4+1N",
+          "totalOnPitch": 9,
+          "effectiveAttack": 4,
+          "effectiveDefense": 4,
+          "effectiveShape": "4v4"
+        },
+        "areaM": {
+          "length": 26,
+          "width": 18
+        },
+        "stations": {
+          "count": 1,
+          "min": 1,
+          "max": 2,
+          "playersPerStation": 9
+        },
+        "minPlayers": 6,
+        "maxPlayers": 22,
+        "scaling": {
+          "unit": {
+            "attack": {
+              "base": 4,
+              "min": 3,
+              "max": 5
+            },
+            "defense": {
+              "base": 4,
+              "min": 3,
+              "max": 5
+            },
+            "neutrals": {
+              "base": 1,
+              "min": 0,
+              "max": 2
+            },
+            "gk": {
+              "base": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ratio": {
+            "attackMinusDefense": 0
+          },
+          "unitSize": {
+            "min": 6,
+            "max": 12
+          },
+          "units": {
+            "min": 1,
+            "max": 2
+          },
+          "surplus": [
+            "addToAttack",
+            "addToDefense",
+            "addNeutral"
+          ],
+          "shortage": [
+            "removeNeutral",
+            "removeFromAttack",
+            "removeFromDefense",
+            "removeUnit"
+          ],
+          "areaPerPlayerM2": {
+            "min": 39,
+            "max": 70.2
+          },
+          "gkPolicy": "none",
+          "noGkReplacement": "smallGoals",
+          "equipmentFormula": {
+            "perUnit": {
+              "cones": 4,
+              "bibs": 9,
+              "goals": 2
+            }
+          }
+        },
+        "equipmentCounts": {
+          "balls": 10,
+          "cones": 8,
+          "bibs": 18,
+          "miniGoals": 4,
+          "goals": 0
+        },
+        "areaPerPlayerM2": 52
+      },
+      "name": {
+        "he": "4 נגד 4 + נייטרלי: עומדים בין היריב לשער",
+        "en": "4v4+1N: on the opponent's goal side"
+      },
+      "description": "כל שחקן בלי כדור עומד בין היריב שלו לשער שלנו, וחיתוך מסירה שווה כפול.",
+      "objective": "השחקנים עומדים בין היריב לשער, ועדיין רואים את הכדור.",
+      "organisation": "מגרש אחד בגודל 26×18 מטר. משחקים 4 נגד 4 ועוד נייטרלי אחד, ויש 9 שחקנים על המגרש. 2 השוערים הם הנייטרלים, אחד בכל מגרש.",
+      "rules": {
+        "he": "בלי כדור עומדים בין היריב לשער שלנו.",
+        "scoring": {
+          "he": "חיתוך מסירה שווה 2 נקודות. שער שווה נקודה אחת.",
+          "basis": "expert-recommendation",
+          "basisNote": {
+            "he": "המלצה מקצועית"
+          }
+        }
+      },
+      "coachingPoints": [
+        "היריב לפניך והשער מאחוריך.",
+        "עומדים קצת לכיוון הכדור, ולא ישר מאחורי היריב.",
+        "רואים את הכדור ואת היריב בלי להסתובב עם הראש כל הזמן.",
+        "אחרי חיתוך מסירה מתקדמים קדימה."
+      ],
+      "progressions": {
+        "easier": "מרחיבים מעט את המגרש, וכל שחקן מוגבל ל־4 נגיעות. הכלל נשאר: עומדים בין היריב לשער שלנו.",
+        "harder": "מגבילים כל שחקן ל־2 נגיעות. הכלל נשאר: עומדים בין היריב לשער שלנו."
+      },
+      "timings": {
+        "reps": 4,
+        "workSec": 120,
+        "restSec": 30,
+        "note": "זמני העבודה והמנוחה הם המלצה מקצועית שלנו, ולא דרישה של אופ״א."
+      },
+      "smallerVariant": {
+        "organisationNumbers": {
+          "attack": 3,
+          "defense": 3,
+          "gk": 0,
+          "neutrals": 0,
+          "totalOnPitch": 6
+        },
+        "areaM": {
+          "length": 21,
+          "width": 15
+        },
+        "name": "3 נגד 3"
+      },
+      "ageAdaptations": [
+        {
+          "ageBand": "U9-U10",
+          "note": "ב־U9-U10 משחקים את אותו משחק, עם פחות שחקנים ומגרש קטן יותר."
+        }
+      ],
+      "linkTo11v11": "במשחק המלא ההגנה על השער זהה: עומדים בצד השער, חוסמים בעיטות, מנקים רחוק ומדברים עם השוער.",
+      "flow": "הקבוצה שספגה שער מתחילה מקו השער שלה. כשהקבוצה מאבדת את הכדור, כל שחקן בוחר יריב ועומד בינו לבין השער שלנו, קצת לכיוון הכדור. חיתוך מסירה שווה 2 נקודות, ושער שווה נקודה אחת. אחרי חיתוך מסירה תוקפים מיד. הנייטרלי משחק עם הקבוצה שיש לה את הכדור.",
+      "howItWorks": "הקבוצה שספגה שער מתחילה מקו השער שלה. כשהקבוצה מאבדת את הכדור, כל שחקן בוחר יריב ועומד בינו לבין השער שלנו, קצת לכיוון הכדור. חיתוך מסירה שווה 2 נקודות, ושער שווה נקודה אחת. אחרי חיתוך מסירה תוקפים מיד. הנייטרלי משחק עם הקבוצה שיש לה את הכדור.",
+      "procedure": "הקבוצה שספגה שער מתחילה מקו השער שלה. כשהקבוצה מאבדת את הכדור, כל שחקן בוחר יריב ועומד בינו לבין השער שלנו, קצת לכיוון הכדור. חיתוך מסירה שווה 2 נקודות, ושער שווה נקודה אחת. אחרי חיתוך מסירה תוקפים מיד. הנייטרלי משחק עם הקבוצה שיש לה את הכדור.",
+      "onLossRule": {
+        "he": "אחרי איבוד כדור כל שחקן מוצא יריב ועומד בצד השער שלו."
+      },
+      "onLossOfPossession": {
+        "action": "immediate-transition",
+        "actionDetail": "topic-matched-transition",
+        "text": "אחרי איבוד כדור כל שחקן מוצא יריב ועומד בצד השער שלו."
+      }
+    },
+    {
+      "id": "drill-u9-body-p1-3v3-plus-1n-stop-get-side",
+      "nameEn": "3v3+1N: stop and get side-on",
+      "primaryAgeBand": "U9-U10",
+      "principle": "oop-mark",
+      "taxonomy": {
+        "mainCategory": "out-of-possession",
+        "subCategory": "defending-1v1"
+      },
+      "numbers": {
+        "organisationNumbers": {
+          "attack": 3,
+          "defense": 3,
+          "neutrals": 1,
+          "gk": 0,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "totalOnPitch": 7,
+          "shape": "3v3+1N",
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 3,
+          "defense": 3,
+          "neutrals": 1,
+          "gk": 0,
+          "shape": "3v3+1N",
+          "totalOnPitch": 7,
+          "effectiveAttack": 3,
+          "effectiveDefense": 3,
+          "effectiveShape": "3v3"
+        },
+        "areaM": {
+          "length": 22,
+          "width": 16
+        },
+        "stations": {
+          "count": 1,
+          "min": 1,
+          "max": 3,
+          "playersPerStation": 7
+        },
+        "minPlayers": 4,
+        "maxPlayers": 22,
+        "scaling": {
+          "unit": {
+            "attack": {
+              "base": 3,
+              "min": 2,
+              "max": 4
+            },
+            "defense": {
+              "base": 3,
+              "min": 2,
+              "max": 4
+            },
+            "neutrals": {
+              "base": 1,
+              "min": 0,
+              "max": 2
+            },
+            "gk": {
+              "base": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ratio": {
+            "attackMinusDefense": 0
+          },
+          "unitSize": {
+            "min": 4,
+            "max": 10
+          },
+          "units": {
+            "min": 1,
+            "max": 3
+          },
+          "surplus": [
+            "addToAttack",
+            "addToDefense",
+            "addNeutral"
+          ],
+          "shortage": [
+            "removeNeutral",
+            "removeFromAttack",
+            "removeFromDefense",
+            "removeUnit"
+          ],
+          "areaPerPlayerM2": {
+            "min": 37.7,
+            "max": 67.9
+          },
+          "gkPolicy": "none",
+          "noGkReplacement": "smallGoals",
+          "equipmentFormula": {
+            "perUnit": {
+              "cones": 4,
+              "bibs": 7,
+              "goals": 2
+            }
+          }
+        },
+        "equipmentCounts": {
+          "balls": 10,
+          "cones": 8,
+          "bibs": 14,
+          "miniGoals": 4,
+          "goals": 0
+        },
+        "areaPerPlayerM2": 50.3
+      },
+      "name": {
+        "he": "3 נגד 3 + נייטרלי: עוצרים ועומדים בעמידה צדית",
+        "en": "3v3+1N: stop and get side-on"
+      },
+      "description": "אחרי איבוד כדור השחקן הקרוב לכדור עוצר ועובר לעמידה צדית, ורק אחרי זה נכנס לכדור.",
+      "objective": "השחקן עובר לעמידה צדית אל הכדור, כשהגוף בין התוקף לשער, לפני שהוא נכנס לכדור.",
+      "organisation": "מגרש אחד בגודל 22×16 מטר. משחקים 3 נגד 3 ועוד נייטרלי אחד, ויש 7 שחקנים על המגרש.",
+      "rules": {
+        "he": "קוראים «צד!» ועוברים לעמידה צדית לפני כל כניסה לכדור.",
+        "scoring": {
+          "he": "שער שווה נקודה אחת. חטיפה אחרי הקריאה «צד!» שווה 2 נקודות.",
+          "basis": "expert-recommendation",
+          "basisNote": {
+            "he": "המלצה מקצועית"
+          }
+        }
+      },
+      "coachingPoints": [
+        "רגל אחת קדימה, והגוף בעמידה צדית אל הכדור.",
+        "הברכיים כפופות והמשקל על קדמת כף הרגל.",
+        "העיניים על הכדור ולא על הרגליים.",
+        "עוצרים במרחק 2 צעדים, לא יותר קרוב."
+      ],
+      "progressions": {
+        "easier": "מרחיבים מעט את המגרש, והמגן רשאי לקחת את כל הזמן שהוא צריך כדי לעבור לעמידה צדית. הכלל נשאר: קוראים «צד» ועוברים לעמידה צדית לפני כל כניסה לכדור.",
+        "harder": "מגבילים את הקבוצה עם הכדור ל־2 נגיעות. הכלל נשאר: קוראים «צד» ועוברים לעמידה צדית לפני כל כניסה לכדור."
+      },
+      "timings": {
+        "reps": 4,
+        "workSec": 100,
+        "restSec": 20,
+        "note": "זמני העבודה והמנוחה הם המלצה מקצועית שלנו, ולא דרישה של אופ״א."
+      },
+      "smallerVariant": {
+        "organisationNumbers": {
+          "attack": 2,
+          "defense": 2,
+          "gk": 0,
+          "neutrals": 0,
+          "totalOnPitch": 4
+        },
+        "areaM": {
+          "length": 17,
+          "width": 12
+        },
+        "name": "2 נגד 2"
+      },
+      "ageAdaptations": [
+        {
+          "ageBand": "U11-U12",
+          "note": "ב־U11-U12 משחקים את אותו משחק, עם כדור מספר 4 ובפורמט המשחק של הגיל."
+        }
+      ],
+      "linkTo11v11": "במשחק המלא כל מגן עומד באותה עמידה: צד אל הכדור, הגוף בין התוקף לשער, ומכוון את התוקף אל האגף.",
+      "flow": "משחקים על מגרש עם שער קטן בכל קצה, והנייטרלי משחק עם הקבוצה שיש לה את הכדור. הקבוצה שספגה שער מתחילה מקו השער שלה. הטריגר הוא איבוד כדור: השחקן הקרוב לכדור עוצר במרחק 2 צעדים וקורא «צד!». רק אחרי שהוא עומד בעמידה צדית מותר לו להיכנס לכדור. שער שווה נקודה אחת, וחטיפה אחרי הקריאה «צד!» שווה 2 נקודות. אחרי כל שער המשחק מתחדש מיד מהקו.",
+      "howItWorks": "משחקים על מגרש עם שער קטן בכל קצה, והנייטרלי משחק עם הקבוצה שיש לה את הכדור. הקבוצה שספגה שער מתחילה מקו השער שלה. הטריגר הוא איבוד כדור: השחקן הקרוב לכדור עוצר במרחק 2 צעדים וקורא «צד!». רק אחרי שהוא עומד בעמידה צדית מותר לו להיכנס לכדור. שער שווה נקודה אחת, וחטיפה אחרי הקריאה «צד!» שווה 2 נקודות. אחרי כל שער המשחק מתחדש מיד מהקו.",
+      "procedure": "משחקים על מגרש עם שער קטן בכל קצה, והנייטרלי משחק עם הקבוצה שיש לה את הכדור. הקבוצה שספגה שער מתחילה מקו השער שלה. הטריגר הוא איבוד כדור: השחקן הקרוב לכדור עוצר במרחק 2 צעדים וקורא «צד!». רק אחרי שהוא עומד בעמידה צדית מותר לו להיכנס לכדור. שער שווה נקודה אחת, וחטיפה אחרי הקריאה «צד!» שווה 2 נקודות. אחרי כל שער המשחק מתחדש מיד מהקו.",
+      "onLossRule": {
+        "he": "אחרי איבוד כדור השחקן הקרוב עוצר ועובר לעמידה צדית, ושאר השחקנים חוזרים אחורה כדי לסגור את השער."
+      },
+      "onLossOfPossession": {
+        "action": "immediate-transition",
+        "actionDetail": "topic-matched-transition",
+        "text": "אחרי איבוד כדור השחקן הקרוב עוצר ועובר לעמידה צדית, ושאר השחקנים חוזרים אחורה כדי לסגור את השער."
+      }
+    },
+    {
+      "id": "drill-u11-1v1d-p2-4v3-isolated-defender",
+      "nameEn": "3v2+1N: an isolated defender",
+      "primaryAgeBand": "U11-U12",
+      "principle": "oop-mark",
+      "taxonomy": {
+        "mainCategory": "out-of-possession",
+        "subCategory": "defending-1v1"
+      },
+      "numbers": {
+        "organisationNumbers": {
+          "attack": 3,
+          "defense": 2,
+          "neutrals": 1,
+          "gk": 0,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "totalOnPitch": 6,
+          "shape": "3v2+1N",
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 3,
+          "defense": 2,
+          "neutrals": 1,
+          "gk": 0,
+          "shape": "3v2+1N",
+          "totalOnPitch": 6,
+          "effectiveAttack": 3,
+          "effectiveDefense": 2,
+          "effectiveShape": "3v2"
+        },
+        "areaM": {
+          "length": 26,
+          "width": 18
+        },
+        "stations": {
+          "count": 1,
+          "min": 1,
+          "max": 3,
+          "playersPerStation": 6
+        },
+        "minPlayers": 4,
+        "maxPlayers": 22,
+        "scaling": {
+          "unit": {
+            "attack": {
+              "base": 3,
+              "min": 2,
+              "max": 4
+            },
+            "defense": {
+              "base": 2,
+              "min": 1,
+              "max": 3
+            },
+            "neutrals": {
+              "base": 1,
+              "min": 1,
+              "max": 2
+            },
+            "gk": {
+              "base": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ratio": {
+            "attackMinusDefense": 1
+          },
+          "unitSize": {
+            "min": 4,
+            "max": 9
+          },
+          "units": {
+            "min": 1,
+            "max": 4
+          },
+          "surplus": [
+            "addToAttack",
+            "addToDefense",
+            "addNeutral"
+          ],
+          "shortage": [
+            "removeNeutral",
+            "removeFromAttack",
+            "removeFromDefense",
+            "removeUnit"
+          ],
+          "areaPerPlayerM2": {
+            "min": 58.5,
+            "max": 105.3
+          },
+          "gkPolicy": "none",
+          "noGkReplacement": "smallGoals",
+          "equipmentFormula": {
+            "perUnit": {
+              "cones": 4,
+              "bibs": 6,
+              "goals": 2
+            }
+          }
+        },
+        "equipmentCounts": {
+          "balls": 15,
+          "cones": 12,
+          "bibs": 18,
+          "miniGoals": 6,
+          "goals": 0
+        },
+        "areaPerPlayerM2": 78
+      },
+      "name": {
+        "he": "3 נגד 2 + נייטרלי: מגן בודד",
+        "en": "3v2+1N: an isolated defender"
+      },
+      "description": "המגן הקרוב מגן אחד על אחד, והחבר שלו מכסה מאחור ולא קופץ לכדור מוקדם מדי.",
+      "objective": "השחקנים מגינים אחד על אחד כשהם נשארים לבד מול הכדור.",
+      "organisation": "מגרש אחד בגודל 26×18 מטר. משחקים 3 נגד 2 ועוד נייטרלי אחד, ויש 6 שחקנים על המגרש.",
+      "rules": {
+        "he": "עומדים עם הגוף בין היריב לשער, ברגל קרובה, והחבר שמאחור מכסה.",
+        "scoring": {
+          "he": "חטיפה של המגן הקרוב שווה נקודה אחת. שער של המגינים אחרי חטיפה שווה 2 נקודות. שער של התוקפים שווה נקודה אחת.",
+          "basis": "expert-recommendation",
+          "basisNote": {
+            "he": "המלצה מקצועית"
+          }
+        }
+      },
+      "coachingPoints": [
+        "מכוונים את התוקף אל הרגל החלשה שלו.",
+        "לא צוללים לפני שהכדור מתרחק מהרגל.",
+        "המכסה עומד באלכסון, כמה מטרים מאחור.",
+        "המכסה מדבר: «אני מאחוריך»."
+      ],
+      "progressions": {
+        "easier": "מוסיפים נייטרלי לקבוצה עם הכדור. הכלל נשאר: הגוף בין היריב לשער, והחבר שמאחור מכסה.",
+        "harder": "בלי נייטרלי, וכל סבב נמשך 60 שניות. הכלל נשאר: הגוף בין היריב לשער, והחבר שמאחור מכסה."
+      },
+      "timings": {
+        "reps": 3,
+        "workSec": 160,
+        "restSec": 20,
+        "note": "זמני העבודה והמנוחה הם המלצה מקצועית שלנו, ולא דרישה של אופ״א."
+      },
+      "smallerVariant": {
+        "organisationNumbers": {
+          "attack": 2,
+          "defense": 2,
+          "gk": 0,
+          "neutrals": 0,
+          "totalOnPitch": 4
+        },
+        "areaM": {
+          "length": 21,
+          "width": 15
+        },
+        "name": "2 נגד 2"
+      },
+      "ageAdaptations": [
+        {
+          "ageBand": "U9-U10",
+          "note": "ב־U9-U10 משחקים את אותו משחק, עם פחות שחקנים ומגרש קטן יותר."
+        }
+      ],
+      "linkTo11v11": "במשחק המלא ההגנה אחד על אחד זהה: הגוף בין היריב לשער, איזון, ואז חטיפה ומשחק קדימה.",
+      "flow": "מגרש עם שער קטן בכל קצה. התוקפים מתחילים עם כדור מהקו ומכדררים, ואחרי כל סיום הם מתחילים מחדש מיד. המגן הקרוב לכדור מגן אחד על אחד ומכוון את התוקף אל הרגל החלשה שלו. הטריגר להיכנס לכדור הוא נגיעה ארוכה של התוקף. חטיפה של המגן הקרוב שווה נקודה אחת, ושער של המגינים אחרי חטיפה שווה 2 נקודות. כל 3 דקות הקבוצות מחליפות תפקידים. הנייטרלי עומד על הקו של התוקפים, משחק איתם רק אחורה, ומתחלף בכל סבב.",
+      "howItWorks": "מגרש עם שער קטן בכל קצה. התוקפים מתחילים עם כדור מהקו ומכדררים, ואחרי כל סיום הם מתחילים מחדש מיד. המגן הקרוב לכדור מגן אחד על אחד ומכוון את התוקף אל הרגל החלשה שלו. הטריגר להיכנס לכדור הוא נגיעה ארוכה של התוקף. חטיפה של המגן הקרוב שווה נקודה אחת, ושער של המגינים אחרי חטיפה שווה 2 נקודות. כל 3 דקות הקבוצות מחליפות תפקידים. הנייטרלי עומד על הקו של התוקפים, משחק איתם רק אחורה, ומתחלף בכל סבב.",
+      "procedure": "מגרש עם שער קטן בכל קצה. התוקפים מתחילים עם כדור מהקו ומכדררים, ואחרי כל סיום הם מתחילים מחדש מיד. המגן הקרוב לכדור מגן אחד על אחד ומכוון את התוקף אל הרגל החלשה שלו. הטריגר להיכנס לכדור הוא נגיעה ארוכה של התוקף. חטיפה של המגן הקרוב שווה נקודה אחת, ושער של המגינים אחרי חטיפה שווה 2 נקודות. כל 3 דקות הקבוצות מחליפות תפקידים. הנייטרלי עומד על הקו של התוקפים, משחק איתם רק אחורה, ומתחלף בכל סבב.",
+      "onLossRule": {
+        "he": "אחרי חטיפה יוצאים לשער הקטן. אם התוקף עבר את המגן, המכסה נכנס במקומו והמגן שהוכרע רודף אחרי התוקף."
+      },
+      "onLossOfPossession": {
+        "action": "immediate-transition",
+        "actionDetail": "topic-matched-transition",
+        "text": "אחרי חטיפה יוצאים לשער הקטן. אם התוקף עבר את המגן, המכסה נכנס במקומו והמגן שהוכרע רודף אחרי התוקף."
+      }
+    },
+    {
+      "id": "drill-u11-tad-t1-5v4-delay-or-press",
+      "nameEn": "5v4 — press or delay",
+      "primaryAgeBand": "U11-U12",
+      "principle": "tad-recover-or-delay",
+      "taxonomy": {
+        "mainCategory": "transition-attack-to-defence",
+        "subCategory": "counter-press"
+      },
+      "numbers": {
+        "organisationNumbers": {
+          "attack": 5,
+          "defense": 4,
+          "neutrals": 0,
+          "gk": 0,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "totalOnPitch": 9,
+          "shape": "5v4",
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 5,
+          "defense": 4,
+          "neutrals": 0,
+          "gk": 0,
+          "shape": "5v4",
+          "totalOnPitch": 9,
+          "effectiveAttack": 5,
+          "effectiveDefense": 4,
+          "effectiveShape": "5v4"
+        },
+        "areaM": {
+          "length": 30,
+          "width": 22
+        },
+        "stations": {
+          "count": 1,
+          "min": 1,
+          "max": 2,
+          "playersPerStation": 9
+        },
+        "minPlayers": 9,
+        "maxPlayers": 22,
+        "scaling": {
+          "unit": {
+            "attack": {
+              "base": 5,
+              "min": 4,
+              "max": 6
+            },
+            "defense": {
+              "base": 4,
+              "min": 3,
+              "max": 5
+            },
+            "neutrals": {
+              "base": 0,
+              "min": 0,
+              "max": 1
+            },
+            "gk": {
+              "base": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ratio": {
+            "attackMinusDefense": 1
+          },
+          "unitSize": {
+            "min": 7,
+            "max": 14
+          },
+          "units": {
+            "min": 1,
+            "max": 2
+          },
+          "surplus": [
+            "addToAttack",
+            "addToDefense",
+            "addNeutral",
+            "addTargetPlayer"
+          ],
+          "shortage": [
+            "removeNeutral",
+            "removeFromAttack",
+            "removeFromDefense",
+            "removeUnit"
+          ],
+          "areaPerPlayerM2": {
+            "min": 55,
+            "max": 99
+          },
+          "gkPolicy": "none",
+          "noGkReplacement": "smallGoals",
+          "equipmentFormula": {
+            "perUnit": {
+              "cones": 6,
+              "bibs": 9,
+              "goals": 0
+            }
+          }
+        },
+        "equipmentCounts": {
+          "balls": 10,
+          "cones": 12,
+          "bibs": 18,
+          "miniGoals": 4,
+          "goals": 0
+        },
+        "areaPerPlayerM2": 73.3
+      },
+      "name": {
+        "he": "5 נגד 4: לוחצים או מעכבים",
+        "en": "5v4 — press or delay"
+      },
+      "description": "5 נגד 4, והלחץ מתחיל בחצי עצימות. אחרי איבוד כדור השחקנים מחליטים: אם הם קרובים לכדור, לוחצים מיד, ואם המרחק גדול, מעכבים וחוזרים למבנה. ההחלטה היא המטרה.",
+      "objective": "השחקנים בוחרים בין לחץ מיידי לבין עיכוב.",
+      "organisation": "מגרש אחד בגודל 30×22 מטר. משחקים 5 נגד 4, ויש 9 שחקנים על המגרש.",
+      "rules": {
+        "he": "משחקים 5 נגד 4. אחרי איבוד כדור לוחצים או מעכבים, ו־2 שחקנים נשארים מאחורי הכדור.",
+        "scoring": {
+          "he": "החלטה נכונה (לחץ כשקרוב, עיכוב כשרחוק) שווה נקודה אחת. חטיפה תוך 4 שניות, ואחריה שער, מזכה ב־2 נקודות.",
+          "basis": "expert-recommendation",
+          "basisNote": {
+            "he": "המלצה מקצועית שלנו, ולא דרישה של אופ״א"
+          }
+        }
+      },
+      "coachingPoints": [
+        "בחצי עצימות מזהים את רגע האיבוד ומגיבים בצעד ראשון.",
+        "מדברים: «לחץ!» או «אחורה!».",
+        "2 שחקנים תמיד נשארים מאחורי הכדור.",
+        "את הקריאה «לחץ!» או «אחורה!» קורא השחקן הקרוב, והאחרים ממשיכים אחריו."
+      ],
+      "progressions": {
+        "easier": "הקבוצה המגינה נשארת בחצי עצימות עד ההצלחה השלישית ברצף ב־5 נגד 4. הכלל נשאר: אחרי איבוד כדור לוחצים או מעכבים, ו־2 שחקנים נשארים מאחורי הכדור.",
+        "harder": "הקבוצה המגינה לוחצת בעצימות מלאה כבר מהגל הראשון ב־5 נגד 4. הכלל נשאר: אחרי איבוד כדור לוחצים או מעכבים, ו־2 שחקנים נשארים מאחורי הכדור."
+      },
+      "timings": {
+        "reps": 3,
+        "workSec": 160,
+        "restSec": 20,
+        "note": "זמני העבודה והמנוחה הם המלצה מקצועית שלנו, ולא דרישה של אופ״א."
+      },
+      "smallerVariant": {
+        "organisationNumbers": {
+          "attack": 4,
+          "defense": 3,
+          "gk": 0,
+          "neutrals": 0,
+          "totalOnPitch": 7
+        },
+        "areaM": {
+          "length": 36,
+          "width": 22
+        },
+        "name": "4 נגד 3"
+      },
+      "ageAdaptations": [
+        {
+          "ageBand": "U9-U10",
+          "note": "ב־U9-U10 הארגון זהה, עם כדור מספר 4 ובפורמט המשחק של הגיל."
+        },
+        {
+          "ageBand": "U13",
+          "note": "ב־U13 הארגון זהה, ברוחב 55 מטר ועם כדור מספר 4."
+        }
+      ],
+      "linkTo11v11": "אותו מצב משחק חוזר גם במשחק המלא של 11 נגד 11, עם אותה מטרה.",
+      "flow": "2 מגרשים של 30×22 מטר, 5 נגד 4, עם קו שמסומן באמצע. המאמן משחרר כדור לקבוצה של 4. כשקבוצת ה־5 מאבדת את הכדור, קודם כול בודקים מרחק: אם הכדור במרחק של עד 2 צעדים מהשחקן הקרוב ביותר, לוחצים (קודם מי שאיבד, ואחריו השני על המסירה הקרובה). אם הכדור רחוק, מעכבים וחוזרים מאחורי הקו. ב־3 הדקות הראשונות היריב משחק בחצי עצימות, כדי שיהיה לשחקנים זמן לקרוא «לחץ!» או «אחורה!». אחרי חטיפה תוך 4 שניות קבוצת ה־5 תוקפת את השער הקטן. אחרי שער או כדור שיצא החוצה המאמן משחרר כדור חדש. כל 3 דקות הקבוצות מתחלפות.",
+      "howItWorks": "2 מגרשים של 30×22 מטר, 5 נגד 4, עם קו שמסומן באמצע. המאמן משחרר כדור לקבוצה של 4. כשקבוצת ה־5 מאבדת את הכדור, קודם כול בודקים מרחק: אם הכדור במרחק של עד 2 צעדים מהשחקן הקרוב ביותר, לוחצים (קודם מי שאיבד, ואחריו השני על המסירה הקרובה). אם הכדור רחוק, מעכבים וחוזרים מאחורי הקו. ב־3 הדקות הראשונות היריב משחק בחצי עצימות, כדי שיהיה לשחקנים זמן לקרוא «לחץ!» או «אחורה!». אחרי חטיפה תוך 4 שניות קבוצת ה־5 תוקפת את השער הקטן. אחרי שער או כדור שיצא החוצה המאמן משחרר כדור חדש. כל 3 דקות הקבוצות מתחלפות.",
+      "procedure": "2 מגרשים של 30×22 מטר, 5 נגד 4, עם קו שמסומן באמצע. המאמן משחרר כדור לקבוצה של 4. כשקבוצת ה־5 מאבדת את הכדור, קודם כול בודקים מרחק: אם הכדור במרחק של עד 2 צעדים מהשחקן הקרוב ביותר, לוחצים (קודם מי שאיבד, ואחריו השני על המסירה הקרובה). אם הכדור רחוק, מעכבים וחוזרים מאחורי הקו. ב־3 הדקות הראשונות היריב משחק בחצי עצימות, כדי שיהיה לשחקנים זמן לקרוא «לחץ!» או «אחורה!». אחרי חטיפה תוך 4 שניות קבוצת ה־5 תוקפת את השער הקטן. אחרי שער או כדור שיצא החוצה המאמן משחרר כדור חדש. כל 3 דקות הקבוצות מתחלפות.",
+      "onLossRule": {
+        "type": "press-or-delay-rest-defence",
+        "he": "אחרי איבוד כדור השחקן הקרוב לוחץ או מעכב לפי המרחק, ו־2 שחקנים נשארים מאחורי הכדור."
+      },
+      "onLossOfPossession": {
+        "action": "five-second-press",
+        "actionDetail": "press-or-delay-rest-defence",
+        "text": "אחרי איבוד כדור השחקן הקרוב לוחץ או מעכב לפי המרחק, ו־2 שחקנים נשארים מאחורי הכדור."
+      }
+    },
+    {
+      "id": "drill-u15-tad-prac-6v5-counterpress",
+      "nameEn": "6v5 plus two goalkeepers — press or delay",
+      "primaryAgeBand": "U15-U16",
+      "principle": "tad-recover-or-delay",
+      "taxonomy": {
+        "mainCategory": "transition-attack-to-defence",
+        "subCategory": "counter-press"
+      },
+      "numbers": {
+        "organisationNumbers": {
+          "attack": 6,
+          "defense": 5,
+          "neutrals": 0,
+          "gk": 2,
+          "gkAttack": 1,
+          "gkDefense": 1,
+          "totalOnPitch": 13,
+          "shape": "6v5+2GK",
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 6,
+          "defense": 5,
+          "neutrals": 0,
+          "gk": 2,
+          "shape": "6v5+2GK",
+          "totalOnPitch": 13,
+          "effectiveAttack": 6,
+          "effectiveDefense": 5,
+          "effectiveShape": "6v5"
+        },
+        "areaM": {
+          "length": 50,
+          "width": 64
+        },
+        "stations": {
+          "count": 1,
+          "min": 1,
+          "max": 1,
+          "playersPerStation": 13
+        },
+        "minPlayers": 13,
+        "maxPlayers": 22,
+        "scaling": {
+          "unit": {
+            "attack": {
+              "base": 6,
+              "min": 6,
+              "max": 8
+            },
+            "defense": {
+              "base": 5,
+              "min": 5,
+              "max": 7
+            },
+            "neutrals": {
+              "base": 0,
+              "min": 0,
+              "max": 3
+            },
+            "gk": {
+              "base": 2,
+              "min": 2,
+              "max": 2
+            }
+          },
+          "ratio": {
+            "attackMinusDefense": 1
+          },
+          "unitSize": {
+            "min": 13,
+            "max": 22
+          },
+          "units": {
+            "min": 1,
+            "max": 2
+          },
+          "surplus": [
+            "addToAttack",
+            "addToDefense",
+            "addNeutral",
+            "addTargetPlayer"
+          ],
+          "shortage": [
+            "removeNeutral",
+            "removeFromAttack",
+            "removeFromDefense",
+            "removeUnit"
+          ],
+          "areaPerPlayerM2": {
+            "min": 184.6,
+            "max": 332.3
+          },
+          "gkPolicy": "required",
+          "noGkReplacement": "fieldPlayer",
+          "equipmentFormula": {
+            "perUnit": {
+              "cones": 8,
+              "bibs": 11,
+              "goals": 2
+            }
+          }
+        },
+        "equipmentCounts": {
+          "balls": 11,
+          "cones": 14,
+          "bibs": 20,
+          "miniGoals": 2,
+          "goals": 2
+        },
+        "areaPerPlayerM2": 246.2
+      },
+      "name": {
+        "he": "6 נגד 5 ועוד 2 שוערים: לחץ או עיכוב",
+        "en": "6v5 plus two goalkeepers — press or delay"
+      },
+      "description": "6 נגד 5 ועוד 2 שוערים. אחרי איבוד כדור השחקנים בוחרים: אם הם קרובים, לוחצים מיד, ואם המרחק גדול, מעכבים וחוזרים למבנה. לפחות 2 שחקנים נשארים מאחורי הכדור.",
+      "objective": "השחקנים בוחרים בין לחץ לעיכוב, כשיש מבנה מסודר מאחור.",
+      "organisation": "מגרש אחד בגודל 50×64 מטר. משחקים 6 נגד 5 ועוד 2 שוערים, ויש 13 שחקנים על המגרש.",
+      "rules": {
+        "he": "משחקים 6 נגד 5 עם שוערים. אחרי איבוד כדור לוחצים או מעכבים, ו־2 שחקנים נשארים מאחורי הכדור.",
+        "scoring": {
+          "he": "חטיפה בתוך 5 שניות שווה נקודה אחת. שער אחריה שווה 2 נקודות. אם כל 6 השחקנים נמצאים מעבר לקו הכדור ברגע האיבוד, היריב מקבל נקודה.",
+          "basis": "expert-recommendation",
+          "basisNote": {
+            "he": "המלצה מקצועית שלנו, ולא דרישה של אופ״א"
+          }
+        }
+      },
+      "coachingPoints": [
+        "rest defence: 2 בלמים וקשר אחורי נשארים בעמדה בזמן שאנחנו תוקפים.",
+        "השחקן הרחוק סוגר את מסירת ההחלפה.",
+        "לוחצים רק כש־2 חברי קבוצה קרובים.",
+        "3 שחקני ה־rest defence מדברים ומסמנים את החלוצים של היריב עוד לפני שהכדור הולך לאיבוד."
+      ],
+      "progressions": {
+        "easier": "בגל הראשון של כל סדרה ב־6 נגד 5 עם שוערים משחק מגן אחד פחות. הכלל נשאר: אחרי איבוד כדור לוחצים או מעכבים, ו־2 שחקנים נשארים מאחורי הכדור.",
+        "harder": "משחקים במספר שווה של שחקנים, ויש פחות זמן לקיים את הכלל ב־6 נגד 5 עם שוערים. הכלל נשאר: אחרי איבוד כדור לוחצים או מעכבים, ו־2 שחקנים נשארים מאחורי הכדור."
+      },
+      "timings": {
+        "reps": 3,
+        "workSec": 360,
+        "restSec": 60,
+        "note": "זמני העבודה והמנוחה הם המלצה מקצועית שלנו, ולא דרישה של אופ״א."
+      },
+      "smallerVariant": {
+        "organisationNumbers": {
+          "attack": 5,
+          "defense": 4,
+          "gk": 1,
+          "neutrals": 0,
+          "totalOnPitch": 10
+        },
+        "areaM": {
+          "length": 36,
+          "width": 40
+        },
+        "name": "5 נגד 4 ועוד שוער"
+      },
+      "ageAdaptations": [
+        {
+          "ageBand": "U14",
+          "note": "ב־U14 הארגון זהה, ברוחב מלא ועם כדור מספר 5."
+        },
+        {
+          "ageBand": "U17-U19",
+          "note": "ב־U17-U19 הארגון זהה, ברוחב מלא ועם כדור מספר 5."
+        }
+      ],
+      "linkTo11v11": "אותו מצב משחק חוזר גם במשחק המלא של 11 נגד 11, עם אותה מטרה.",
+      "flow": "חצי מגרש ברוחב 64 מטר עם 2 שערים מלאים: 6 תוקפים מול 5, ושוער בכל שער. לידו 5 נגד 4 לשערים קטנים. השוער של ה־6 מתחיל במסירה לבלם, וה־6 תוקפים בזמן ש־2 בלמים וקשר אחורי נשארים מאחור כ־rest defence. ב־6 הדקות הראשונות היריב משחק בחצי עצימות אחרי חטיפה, כדי לתרגל את המבנה, ואחר כך בעצימות מלאה. ברגע האיבוד השחקן הקרוב לוחץ, השחקן הרחוק סוגר את מסירת ההחלפה, ו־3 שחקני ה־rest defence נשארים בעמדה. ממשיכים ללחוץ רק כשיש 2 חברי קבוצה קרובים, ולכל היותר 5 שניות. אם חוטפים בתוך 5 השניות, הכדור הולך ישר לשחקן הפנוי לסיום. כל 6 דקות הקבוצות מתחלפות עם התחנה.",
+      "howItWorks": "חצי מגרש ברוחב 64 מטר עם 2 שערים מלאים: 6 תוקפים מול 5, ושוער בכל שער. לידו 5 נגד 4 לשערים קטנים. השוער של ה־6 מתחיל במסירה לבלם, וה־6 תוקפים בזמן ש־2 בלמים וקשר אחורי נשארים מאחור כ־rest defence. ב־6 הדקות הראשונות היריב משחק בחצי עצימות אחרי חטיפה, כדי לתרגל את המבנה, ואחר כך בעצימות מלאה. ברגע האיבוד השחקן הקרוב לוחץ, השחקן הרחוק סוגר את מסירת ההחלפה, ו־3 שחקני ה־rest defence נשארים בעמדה. ממשיכים ללחוץ רק כשיש 2 חברי קבוצה קרובים, ולכל היותר 5 שניות. אם חוטפים בתוך 5 השניות, הכדור הולך ישר לשחקן הפנוי לסיום. כל 6 דקות הקבוצות מתחלפות עם התחנה.",
+      "procedure": "חצי מגרש ברוחב 64 מטר עם 2 שערים מלאים: 6 תוקפים מול 5, ושוער בכל שער. לידו 5 נגד 4 לשערים קטנים. השוער של ה־6 מתחיל במסירה לבלם, וה־6 תוקפים בזמן ש־2 בלמים וקשר אחורי נשארים מאחור כ־rest defence. ב־6 הדקות הראשונות היריב משחק בחצי עצימות אחרי חטיפה, כדי לתרגל את המבנה, ואחר כך בעצימות מלאה. ברגע האיבוד השחקן הקרוב לוחץ, השחקן הרחוק סוגר את מסירת ההחלפה, ו־3 שחקני ה־rest defence נשארים בעמדה. ממשיכים ללחוץ רק כשיש 2 חברי קבוצה קרובים, ולכל היותר 5 שניות. אם חוטפים בתוך 5 השניות, הכדור הולך ישר לשחקן הפנוי לסיום. כל 6 דקות הקבוצות מתחלפות עם התחנה.",
+      "onLossRule": {
+        "type": "press-or-delay-rest-defence",
+        "he": "אחרי איבוד כדור השחקן הקרוב לוחץ או מעכב לפי המרחק, ו־2 שחקנים נשארים מאחורי הכדור."
+      },
+      "onLossOfPossession": {
+        "action": "five-second-press",
+        "actionDetail": "press-or-delay-rest-defence",
+        "text": "אחרי איבוד כדור השחקן הקרוב לוחץ או מעכב לפי המרחק, ו־2 שחקנים נשארים מאחורי הכדור."
+      }
+    },
+    {
+      "id": "drill-u9-pdm-p1-3v3-scan",
+      "nameEn": "3v3 — a scan before the receive",
+      "primaryAgeBand": "U9-U10",
+      "principle": "ip-create-passing-options",
+      "taxonomy": {
+        "mainCategory": "perception-decision-making",
+        "subCategory": "scanning"
+      },
+      "numbers": {
+        "organisationNumbers": {
+          "attack": 3,
+          "defense": 3,
+          "neutrals": 1,
+          "gk": 0,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "totalOnPitch": 7,
+          "shape": "3v3+1N",
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 3,
+          "defense": 3,
+          "neutrals": 1,
+          "gk": 0,
+          "shape": "3v3+1N",
+          "totalOnPitch": 7,
+          "effectiveAttack": 3,
+          "effectiveDefense": 3,
+          "effectiveShape": "3v3"
+        },
+        "areaM": {
+          "length": 22,
+          "width": 16
+        },
+        "stations": {
+          "count": 1,
+          "min": 1,
+          "max": 2,
+          "playersPerStation": 7
+        },
+        "minPlayers": 6,
+        "maxPlayers": 22,
+        "scaling": {
+          "unit": {
+            "attack": {
+              "base": 3,
+              "min": 2,
+              "max": 4
+            },
+            "defense": {
+              "base": 3,
+              "min": 2,
+              "max": 4
+            },
+            "neutrals": {
+              "base": 1,
+              "min": 1,
+              "max": 2
+            },
+            "gk": {
+              "base": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ratio": {
+            "attackMinusDefense": 0
+          },
+          "unitSize": {
+            "min": 5,
+            "max": 10
+          },
+          "units": {
+            "min": 1,
+            "max": 3
+          },
+          "surplus": [
+            "addToAttack",
+            "addToDefense",
+            "addNeutral"
+          ],
+          "shortage": [
+            "removeNeutral",
+            "removeFromAttack",
+            "removeFromDefense",
+            "removeUnit"
+          ],
+          "areaPerPlayerM2": {
+            "min": 37.7,
+            "max": 67.9
+          },
+          "gkPolicy": "none",
+          "noGkReplacement": "smallGoals",
+          "equipmentFormula": {
+            "perUnit": {
+              "cones": 4,
+              "bibs": 7,
+              "goals": 0
+            }
+          }
+        },
+        "equipmentCounts": {
+          "balls": 10,
+          "cones": 8,
+          "bibs": 14,
+          "miniGoals": 4,
+          "goals": 0
+        },
+        "areaPerPlayerM2": 50.3
+      },
+      "name": {
+        "he": "3 נגד 3: סורקים לפני שמקבלים את הכדור",
+        "en": "3v3 — a scan before the receive"
+      },
+      "description": "משחק של 3 נגד 3. לפני שהכדור מגיע, השחקן מרים את הראש וסורק את המגרש. קבלת הכדור באה אחרי הסריקה ולא לפניה. אין תרגיל סריקה מחוץ למשחק.",
+      "objective": "השחקנים סורקים לפני קבלת הכדור, תוך כדי משחק אמיתי.",
+      "organisation": "מגרש אחד בגודל 22×16 מטר. משחקים 3 נגד 3 ועוד נייטרלי אחד, ויש 7 שחקנים על המגרש.",
+      "rules": {
+        "he": "משחקים 3 נגד 3. סורקים לפני כל קבלה, ואז מוסרים או מתקדמים עם הכדור.",
+        "scoring": {
+          "he": "קריאה נכונה לחבר הפנוי לפני הקבלה שווה נקודה אחת. שער שווה 2 נקודות.",
+          "basis": "expert-recommendation",
+          "basisNote": {
+            "he": "המלצה מקצועית שלנו, ולא דרישה של אופ״א"
+          }
+        }
+      },
+      "coachingPoints": [
+        "מציצים מעבר לכתף לפני שהכדור מגיע.",
+        "2 סריקות: אחת לחבר קבוצה ואחת ליריב.",
+        "מקבלים עם ראש מורם.",
+        "קוראים בקול בשם של חבר הקבוצה הפנוי."
+      ],
+      "progressions": {
+        "easier": "מגדילים את המגרש ב־5 מטר ב־3 נגד 3. הכלל נשאר: סורקים לפני כל קבלה, ואז מוסרים או מתקדמים עם הכדור.",
+        "harder": "מגבילים ל־2 נגיעות ב־3 נגד 3. הכלל נשאר: סורקים לפני כל קבלה, ואז מוסרים או מתקדמים עם הכדור."
+      },
+      "timings": {
+        "reps": 4,
+        "workSec": 100,
+        "restSec": 20,
+        "note": "זמני העבודה והמנוחה הם המלצה מקצועית שלנו, ולא דרישה של אופ״א."
+      },
+      "smallerVariant": {
+        "organisationNumbers": {
+          "attack": 2,
+          "defense": 2,
+          "gk": 0,
+          "neutrals": 0,
+          "totalOnPitch": 4
+        },
+        "areaM": {
+          "length": 18,
+          "width": 14
+        },
+        "name": "2 נגד 2"
+      },
+      "ageAdaptations": [
+        {
+          "ageBand": "U11-U12",
+          "note": "ב־U11-U12 הארגון זהה, עם כדור מספר 4 ובפורמט המשחק של הגיל."
+        }
+      ],
+      "linkTo11v11": "אותו מצב משחק חוזר גם במשחק המלא של 11 נגד 11, עם אותה מטרה.",
+      "flow": "2 מגרשים של 22×16 מטר עם שער קטן בכל קצה. בכל מגרש משחקים 3 נגד 3 ועוד נייטרלי (ג׳וקר) שמשחק עם הקבוצה שיש לה את הכדור. המאמן פותח במסירה לאחת הקבוצות. הטריגר לסריקה הוא חבר קבוצה שמרים את הראש לפני שהוא מוסר: המקבל מציץ מעבר לכתף וקורא בקול בשם של חבר הקבוצה הפנוי לפני שהכדור מגיע. קריאה נכונה לפני הקבלה מזכה בנקודת תהליך, ושער שווה 2 נקודות. אחרי איבוד כדור הקבוצה שאיבדה מחליטה לפי מה שראתה: אם הכדור קרוב, לוחצים, ואם הוא רחוק, חוזרים למבנה. אחרי שער המאמן מוסר לקבוצה שספגה, וכל 2 דקות הנייטרלי מתחלף.",
+      "howItWorks": "2 מגרשים של 22×16 מטר עם שער קטן בכל קצה. בכל מגרש משחקים 3 נגד 3 ועוד נייטרלי (ג׳וקר) שמשחק עם הקבוצה שיש לה את הכדור. המאמן פותח במסירה לאחת הקבוצות. הטריגר לסריקה הוא חבר קבוצה שמרים את הראש לפני שהוא מוסר: המקבל מציץ מעבר לכתף וקורא בקול בשם של חבר הקבוצה הפנוי לפני שהכדור מגיע. קריאה נכונה לפני הקבלה מזכה בנקודת תהליך, ושער שווה 2 נקודות. אחרי איבוד כדור הקבוצה שאיבדה מחליטה לפי מה שראתה: אם הכדור קרוב, לוחצים, ואם הוא רחוק, חוזרים למבנה. אחרי שער המאמן מוסר לקבוצה שספגה, וכל 2 דקות הנייטרלי מתחלף.",
+      "procedure": "2 מגרשים של 22×16 מטר עם שער קטן בכל קצה. בכל מגרש משחקים 3 נגד 3 ועוד נייטרלי (ג׳וקר) שמשחק עם הקבוצה שיש לה את הכדור. המאמן פותח במסירה לאחת הקבוצות. הטריגר לסריקה הוא חבר קבוצה שמרים את הראש לפני שהוא מוסר: המקבל מציץ מעבר לכתף וקורא בקול בשם של חבר הקבוצה הפנוי לפני שהכדור מגיע. קריאה נכונה לפני הקבלה מזכה בנקודת תהליך, ושער שווה 2 נקודות. אחרי איבוד כדור הקבוצה שאיבדה מחליטה לפי מה שראתה: אם הכדור קרוב, לוחצים, ואם הוא רחוק, חוזרים למבנה. אחרי שער המאמן מוסר לקבוצה שספגה, וכל 2 דקות הנייטרלי מתחלף.",
+      "onLossRule": {
+        "type": "topic-matched-transition",
+        "he": "אחרי איבוד כדור סורקים גם לכיוון ההגנה: לוחצים או מעכבים לפי מה שרואים."
+      },
+      "onLossOfPossession": {
+        "action": "immediate-transition",
+        "actionDetail": "topic-matched-transition",
+        "text": "אחרי איבוד כדור סורקים גם לכיוון ההגנה: לוחצים או מעכבים לפי מה שרואים."
+      }
+    },
+    {
+      "id": "pop-pdm-triggers-half-01",
+      "nameEn": "Phase of play: recognising cues and triggers",
+      "primaryAgeBand": "U13",
+      "principle": "ip-play-forward",
+      "taxonomy": {
+        "mainCategory": "perception-decision-making",
+        "subCategory": "recognising-cues-and-triggers"
+      },
+      "numbers": {
+        "organisationNumbers": {
+          "attack": 6,
+          "defense": 5,
+          "neutrals": 0,
+          "gk": 2,
+          "gkAttack": 1,
+          "gkDefense": 1,
+          "totalOnPitch": 13,
+          "shape": "6v5+2GK",
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 6,
+          "defense": 5,
+          "neutrals": 0,
+          "gk": 2,
+          "shape": "6v5+2GK",
+          "totalOnPitch": 13,
+          "effectiveAttack": 6,
+          "effectiveDefense": 5,
+          "effectiveShape": "6v5+2GK"
+        },
+        "areaM": {
+          "length": 50,
+          "width": 55
+        },
+        "stations": {
+          "count": 1,
+          "min": 1,
+          "max": 1,
+          "playersPerStation": 13
+        },
+        "minPlayers": 13,
+        "maxPlayers": 18,
+        "scaling": {
+          "unit": {
+            "attack": {
+              "base": 6,
+              "min": 6,
+              "max": 7
+            },
+            "defense": {
+              "base": 5,
+              "min": 5,
+              "max": 6
+            },
+            "neutrals": {
+              "base": 0,
+              "min": 0,
+              "max": 1
+            },
+            "gk": {
+              "base": 2,
+              "min": 2,
+              "max": 2
+            }
+          },
+          "ratio": {
+            "attackMinusDefense": 1
+          },
+          "unitSize": {
+            "min": 13,
+            "max": 18
+          },
+          "units": {
+            "min": 1,
+            "max": 1
+          },
+          "surplus": [
+            "addToAttack",
+            "addToDefense",
+            "addNeutral",
+            "addTargetPlayer"
+          ],
+          "shortage": [
+            "removeNeutral",
+            "removeFromAttack",
+            "removeFromDefense"
+          ],
+          "areaPerPlayerM2": {
+            "min": 158.7,
+            "max": 285.6
+          },
+          "gkPolicy": "required",
+          "noGkReplacement": "fieldPlayer",
+          "equipmentFormula": {
+            "perUnit": {
+              "cones": 8,
+              "bibs": 11,
+              "goals": 2
+            }
+          }
+        },
+        "equipmentCounts": {
+          "balls": 6,
+          "cones": 20,
+          "bibs": 13,
+          "miniGoals": 0,
+          "goals": 2
+        },
+        "areaPerPlayerM2": 211.5
+      },
+      "name": {
+        "he": "שלב משחק: זיהוי סימנים וטריגרים",
+        "en": "Phase of play: recognising cues and triggers"
+      },
+      "description": "הקבוצה מזהה סימן (מסירה אחורה, שחקן פנוי בין הקווים או כדור פתוח) ומגיבה יחד. זה התרגיל החלופי לאימון על סריקה וקבלת החלטות.",
+      "objective": "השחקנים מזהים סימן מוסכם ומגיבים יחד, במהירות.",
+      "organisation": "מגרש אחד בגודל 50×55 מטר. משחקים 6 נגד 5 ועוד 2 שוערים, ויש 13 שחקנים על המגרש.",
+      "rules": {
+        "he": "משחקים 6 נגד 5 ועוד 2 שוערים. שער אחרי תגובה משותפת לסימן מוסכם שווה 2 נקודות.",
+        "scoring": {
+          "he": "שער אחרי תגובה משותפת לסימן מוסכם שווה 2 נקודות. שער בלי הסימן שווה נקודה אחת.",
+          "basis": "expert-recommendation",
+          "basisNote": {
+            "he": "המלצה מקצועית שלנו, ולא דרישה של אופ״א"
+          }
+        }
+      },
+      "coachingPoints": [
+        "3 סימנים מוסכמים: מסירה אחורה, שחקן פנוי בין הקווים וכדור פתוח בצד.",
+        "כולם מגיבים באותו רגע, ולא שחקן אחד לבד.",
+        "שער אחרי תגובה משותפת לסימן שווה 2 נקודות.",
+        "אחרי איבוד כדור קוראים את אותו מצב מהצד ההפוך: לוחצים או מעכבים."
+      ],
+      "progressions": {
+        "easier": "משחקים עם סימן אחד בלבד (מסירה אחורה), כדי שהתגובה המשותפת תהיה ברורה.",
+        "harder": "חובה לקרוא את הסימן בקול לפני התגובה, אחרת השער הכפול לא נספר."
+      },
+      "timings": {
+        "reps": 12,
+        "workSec": 25,
+        "restSec": 15,
+        "note": "זמני העבודה והמנוחה הם המלצה מקצועית שלנו, ולא דרישה של אופ״א."
+      },
+      "smallerVariant": {
+        "organisationNumbers": {
+          "attack": 4,
+          "defense": 3,
+          "gk": 2,
+          "neutrals": 0,
+          "totalOnPitch": 9
+        },
+        "areaM": {
+          "length": 50,
+          "width": 55
+        },
+        "name": "4 נגד 3 ועוד 2 שוערים"
+      },
+      "ageAdaptations": [
+        {
+          "ageBand": "U11-U12",
+          "note": "ב־U11-U12 הארגון זהה, עם כדור מספר 4 ובפורמט המשחק של הגיל."
+        },
+        {
+          "ageBand": "U14",
+          "note": "ב־U14 הארגון זהה, ברוחב מלא ועם כדור מספר 5."
+        }
+      ],
+      "linkTo11v11": "אותו מצב משחק חוזר גם במשחק המלא של 11 נגד 11, עם אותה מטרה.",
+      "flow": "השוער הפותח מוסר, וה־6 מחפשים אחד מ־3 סימנים: מסירה אחורה של היריב, שחקן פנוי בין הקווים או כדור פתוח באזור הצד. כשהסימן מופיע, כולם מגיבים באותו רגע: יוצאים קדימה, מחליפים צד או לוחצים מקרוב. שער אחרי תגובה משותפת לסימן שווה 2 נקודות. אחרי איבוד כדור שואלים אותה שאלה מהצד ההפוך: לוחצים או מעכבים, לפי הסימן. כל גל נמשך 25 שניות. אחר כך השוער מוסר כדור חדש, ואחרי 4 גלים מתחלף השחקן שקורא את הסימן בקול.",
+      "howItWorks": "השוער הפותח מוסר, וה־6 מחפשים אחד מ־3 סימנים: מסירה אחורה של היריב, שחקן פנוי בין הקווים או כדור פתוח באזור הצד. כשהסימן מופיע, כולם מגיבים באותו רגע: יוצאים קדימה, מחליפים צד או לוחצים מקרוב. שער אחרי תגובה משותפת לסימן שווה 2 נקודות. אחרי איבוד כדור שואלים אותה שאלה מהצד ההפוך: לוחצים או מעכבים, לפי הסימן. כל גל נמשך 25 שניות. אחר כך השוער מוסר כדור חדש, ואחרי 4 גלים מתחלף השחקן שקורא את הסימן בקול.",
+      "procedure": "השוער הפותח מוסר, וה־6 מחפשים אחד מ־3 סימנים: מסירה אחורה של היריב, שחקן פנוי בין הקווים או כדור פתוח באזור הצד. כשהסימן מופיע, כולם מגיבים באותו רגע: יוצאים קדימה, מחליפים צד או לוחצים מקרוב. שער אחרי תגובה משותפת לסימן שווה 2 נקודות. אחרי איבוד כדור שואלים אותה שאלה מהצד ההפוך: לוחצים או מעכבים, לפי הסימן. כל גל נמשך 25 שניות. אחר כך השוער מוסר כדור חדש, ואחרי 4 גלים מתחלף השחקן שקורא את הסימן בקול.",
+      "onLossRule": {
+        "type": "read-reverse-cue",
+        "he": "אחרי איבוד כדור קוראים את המצב מהצד של היריב: אם הכדור פתוח, לוחצים, ואם היריב כבר מסודר, מעכבים וחוזרים למבנה."
+      },
+      "onLossOfPossession": {
+        "action": "other",
+        "actionDetail": "read-reverse-cue",
+        "text": "אחרי איבוד כדור קוראים את המצב מהצד של היריב: אם הכדור פתוח, לוחצים, ואם היריב כבר מסודר, מעכבים וחוזרים למבנה."
+      }
+    },
+    {
+      "id": "drill-u13-unitdef-main-8v7-line",
+      "nameEn": "8v7 plus two goalkeepers — a live defensive line",
+      "primaryAgeBand": "U13",
+      "principle": "oop-keep-compact",
+      "taxonomy": {
+        "mainCategory": "positional-unit",
+        "subCategory": "defensive-line"
+      },
+      "numbers": {
+        "organisationNumbers": {
+          "attack": 8,
+          "defense": 7,
+          "neutrals": 0,
+          "gk": 2,
+          "gkAttack": 1,
+          "gkDefense": 1,
+          "totalOnPitch": 17,
+          "shape": "8v7+2GK",
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 8,
+          "defense": 7,
+          "neutrals": 0,
+          "gk": 2,
+          "shape": "8v7+2GK",
+          "totalOnPitch": 17,
+          "effectiveAttack": 8,
+          "effectiveDefense": 7,
+          "effectiveShape": "8v7"
+        },
+        "areaM": {
+          "length": 60,
+          "width": 55
+        },
+        "stations": {
+          "count": 1,
+          "min": 1,
+          "max": 1,
+          "playersPerStation": 17
+        },
+        "minPlayers": 17,
+        "maxPlayers": 22,
+        "scaling": {
+          "unit": {
+            "attack": {
+              "base": 8,
+              "min": 8,
+              "max": 9
+            },
+            "defense": {
+              "base": 7,
+              "min": 7,
+              "max": 8
+            },
+            "neutrals": {
+              "base": 0,
+              "min": 0,
+              "max": 1
+            },
+            "gk": {
+              "base": 2,
+              "min": 2,
+              "max": 2
+            }
+          },
+          "ratio": {
+            "attackMinusDefense": 1
+          },
+          "unitSize": {
+            "min": 17,
+            "max": 22
+          },
+          "units": {
+            "min": 1,
+            "max": 1
+          },
+          "surplus": [
+            "addToAttack",
+            "addToDefense",
+            "addNeutral",
+            "addTargetPlayer"
+          ],
+          "shortage": [
+            "removeNeutral",
+            "removeFromAttack",
+            "removeFromDefense"
+          ],
+          "areaPerPlayerM2": {
+            "min": 145.6,
+            "max": 262.1
+          },
+          "gkPolicy": "required",
+          "noGkReplacement": "fieldPlayer",
+          "equipmentFormula": {
+            "perUnit": {
+              "cones": 8,
+              "bibs": 15,
+              "goals": 2
+            }
+          }
+        },
+        "equipmentCounts": {
+          "balls": 11,
+          "cones": 12,
+          "bibs": 20,
+          "miniGoals": 2,
+          "goals": 2
+        },
+        "areaPerPlayerM2": 194.1
+      },
+      "name": {
+        "he": "8 נגד 7 ועוד 2 שוערים: קו הגנה במשחק חי",
+        "en": "8v7 plus two goalkeepers — a live defensive line"
+      },
+      "description": "8 נגד 7 ועוד 2 שוערים. קו ההגנה זז יחד, יוצא קדימה רק בטריגר, ומדבר על המרחב שמאחוריו ועל הצד. הלחץ בעצימות מלאה. אחרי חטיפה הקו מוציא את הכדור קדימה בצורה נקייה.",
+      "objective": "השחקנים שומרים על קו הגנה תחת לחץ אמיתי.",
+      "organisation": "מגרש אחד בגודל 60×55 מטר. משחקים 8 נגד 7 ועוד 2 שוערים, ויש 17 שחקנים על המגרש.",
+      "rules": {
+        "he": "משחקים 8 נגד 7 עם שוערים. הקו עולה ויורד יחד, ושער מאחורי הקו שווה 2 נקודות ליריב.",
+        "scoring": {
+          "he": "שער אחרי כדור לעומק מאחורי הקו שווה 2 נקודות ליריב. נבדל שנוצר בעלייה משותפת של הקו שווה נקודה אחת להגנה. שער של התוקפים מכדור קצר שווה נקודה אחת.",
+          "basis": "expert-recommendation",
+          "basisNote": {
+            "he": "המלצה מקצועית שלנו, ולא דרישה של אופ״א"
+          }
+        }
+      },
+      "coachingPoints": [
+        "מלכודת נבדל רק לפי הקריאה של הבלם המוביל.",
+        "כשתוקף רץ לעומק מאחורי הקו, המגן הקרוב מלווה אותו והקו לא עוצר.",
+        "מדברים כל הזמן: «עולים», «יורדים», «מחזיקים».",
+        "לפני הקריאה «עולים!» הבלם המוביל בודק במבט שאף תוקף לא מתחיל ריצה."
+      ],
+      "progressions": {
+        "easier": "בלי מלכודת נבדל, והקו מתרגל רק ליווי וירידה יחד.",
+        "harder": "שער מאחורי הקו שווה 2 נקודות לתוקפים. בנוסף, הקשר הקדמי של התוקפים מתחיל כל התקפה בעמדה של מגן, ורק אחרי המסירה הראשונה רץ קדימה לעומק, כך שהקו צריך לזהות ריצה מאוחרת מאחור."
+      },
+      "timings": {
+        "reps": 4,
+        "workSec": 360,
+        "restSec": 60,
+        "note": "זמני העבודה והמנוחה הם המלצה מקצועית שלנו, ולא דרישה של אופ״א."
+      },
+      "smallerVariant": {
+        "organisationNumbers": {
+          "attack": 6,
+          "defense": 5,
+          "gk": 2,
+          "neutrals": 0,
+          "totalOnPitch": 13
+        },
+        "areaM": {
+          "length": 50,
+          "width": 55
+        },
+        "name": "6 נגד 5 ועוד 2 שוערים"
+      },
+      "ageAdaptations": [
+        {
+          "ageBand": "U11-U12",
+          "note": "ב־U11-U12 הארגון זהה, עם כדור מספר 4 ובפורמט המשחק של הגיל."
+        },
+        {
+          "ageBand": "U14",
+          "note": "ב־U14 הארגון זהה, ברוחב מלא ועם כדור מספר 5."
+        }
+      ],
+      "linkTo11v11": "אותו מצב משחק חוזר גם במשחק המלא של 11 נגד 11, עם אותה מטרה.",
+      "flow": "שטח של 60×55 מטר עם 2 שערים מלאים ושוער בכל שער: 8 תוקפים מול 7, עם קו הגנה של 4. התוקפים מתחילים מהשוער שלהם. מלכודת נבדל רק באות של הבלם המוביל («עולים!»). כשתוקף רץ לעומק בלי האות, המגן הקרוב מלווה אותו והקו לא עוצר. הקו מדבר כל הזמן: «עולים», «יורדים», «מחזיקים». אחרי חטיפה המסירה הראשונה יוצאת מהבלם לקשר הפנוי. אחרי שער השוער שספג מחדש את המשחק. בתחנה שליד משחקים 3 נגד 2 לשערים קטנים, ואחרי כל סדרה של 6 דקות 5 שחקנים מתחלפים.",
+      "howItWorks": "שטח של 60×55 מטר עם 2 שערים מלאים ושוער בכל שער: 8 תוקפים מול 7, עם קו הגנה של 4. התוקפים מתחילים מהשוער שלהם. מלכודת נבדל רק באות של הבלם המוביל («עולים!»). כשתוקף רץ לעומק בלי האות, המגן הקרוב מלווה אותו והקו לא עוצר. הקו מדבר כל הזמן: «עולים», «יורדים», «מחזיקים». אחרי חטיפה המסירה הראשונה יוצאת מהבלם לקשר הפנוי. אחרי שער השוער שספג מחדש את המשחק. בתחנה שליד משחקים 3 נגד 2 לשערים קטנים, ואחרי כל סדרה של 6 דקות 5 שחקנים מתחלפים.",
+      "procedure": "שטח של 60×55 מטר עם 2 שערים מלאים ושוער בכל שער: 8 תוקפים מול 7, עם קו הגנה של 4. התוקפים מתחילים מהשוער שלהם. מלכודת נבדל רק באות של הבלם המוביל («עולים!»). כשתוקף רץ לעומק בלי האות, המגן הקרוב מלווה אותו והקו לא עוצר. הקו מדבר כל הזמן: «עולים», «יורדים», «מחזיקים». אחרי חטיפה המסירה הראשונה יוצאת מהבלם לקשר הפנוי. אחרי שער השוער שספג מחדש את המשחק. בתחנה שליד משחקים 3 נגד 2 לשערים קטנים, ואחרי כל סדרה של 6 דקות 5 שחקנים מתחלפים.",
+      "onLossRule": {
+        "type": "hold-line-then-exit",
+        "he": "אין לחץ גבוה. הקו נשאר ביחד, ואחרי חטיפה הוא יוצא קדימה בצורה נקייה."
+      },
+      "onLossOfPossession": {
+        "action": "recover-shape",
+        "actionDetail": "hold-line-then-exit",
+        "text": "אין לחץ גבוה. הקו נשאר ביחד, ואחרי חטיפה הוא יוצא קדימה בצורה נקייה."
+      }
+    },
+    {
+      "id": "drill-u15-fk-main-8v8-both",
+      "nameEn": "8v8 plus two goalkeepers — free kicks in both directions",
+      "primaryAgeBand": "U15-U16",
+      "principle": "sp-free-kicks",
+      "taxonomy": {
+        "mainCategory": "set-pieces",
+        "subCategory": "free-kicks-attacking"
+      },
+      "numbers": {
+        "organisationNumbers": {
+          "attack": 8,
+          "defense": 8,
+          "neutrals": 0,
+          "gk": 2,
+          "gkAttack": 1,
+          "gkDefense": 1,
+          "totalOnPitch": 18,
+          "shape": "8v8+2GK",
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 8,
+          "defense": 8,
+          "neutrals": 0,
+          "gk": 2,
+          "shape": "8v8+2GK",
+          "totalOnPitch": 18,
+          "effectiveAttack": 8,
+          "effectiveDefense": 8,
+          "effectiveShape": "8v8"
+        },
+        "areaM": {
+          "length": 50,
+          "width": 64
+        },
+        "stations": {
+          "count": 1,
+          "min": 1,
+          "max": 1,
+          "playersPerStation": 18
+        },
+        "minPlayers": 18,
+        "maxPlayers": 22,
+        "scaling": {
+          "unit": {
+            "attack": {
+              "base": 8,
+              "min": 8,
+              "max": 9
+            },
+            "defense": {
+              "base": 8,
+              "min": 8,
+              "max": 9
+            },
+            "neutrals": {
+              "base": 0,
+              "min": 0,
+              "max": 1
+            },
+            "gk": {
+              "base": 2,
+              "min": 2,
+              "max": 2
+            }
+          },
+          "ratio": {
+            "attackMinusDefense": 0
+          },
+          "unitSize": {
+            "min": 18,
+            "max": 23
+          },
+          "units": {
+            "min": 1,
+            "max": 1
+          },
+          "surplus": [
+            "addToAttack",
+            "addToDefense",
+            "addNeutral",
+            "addTargetPlayer"
+          ],
+          "shortage": [
+            "removeNeutral",
+            "removeFromAttack",
+            "removeFromDefense"
+          ],
+          "areaPerPlayerM2": {
+            "min": 133.3,
+            "max": 240
+          },
+          "gkPolicy": "required",
+          "noGkReplacement": "fieldPlayer",
+          "equipmentFormula": {
+            "perUnit": {
+              "cones": 8,
+              "bibs": 16,
+              "goals": 2
+            }
+          }
+        },
+        "equipmentCounts": {
+          "balls": 11,
+          "cones": 12,
+          "bibs": 20,
+          "miniGoals": 2,
+          "goals": 2
+        },
+        "areaPerPlayerM2": 177.8
+      },
+      "name": {
+        "he": "8 נגד 8 ועוד 2 שוערים: בעיטות חופשיות לשני הכיוונים",
+        "en": "8v8 plus two goalkeepers — free kicks in both directions"
+      },
+      "description": "8 נגד 8 ועוד 2 שוערים. כל גל הוא בעיטה חופשית: קודם קבוצה אחת תוקפת, ואחר כך השנייה. הבועט בוחר בין בעיטה למסירה, השחקנים זזים עם הכדור, ואחרי הבעיטה לוחצים או חוסמים את היציאה. תוקפים ומגינים באותו אימון.",
+      "objective": "השחקנים תוקפים ומגינים על בעיטה חופשית באותו משחק.",
+      "organisation": "מגרש אחד בגודל 50×64 מטר. משחקים 8 נגד 8 ועוד 2 שוערים, ויש 18 שחקנים על המגרש.",
+      "rules": {
+        "he": "משחקים 8 נגד 8 עם שוערים. הבעיטה החופשית נבעטת מול חומה, יש שחקן שעומד על הכדור, ויש טריגר לתנועה.",
+        "scoring": {
+          "he": "שער מבעיטה חופשית או מהכדור השני שלה שווה 2 נקודות. שער ממשחק פתוח שווה נקודה אחת.",
+          "basis": "expert-recommendation",
+          "basisNote": {
+            "he": "המלצה מקצועית שלנו, ולא דרישה של אופ״א"
+          }
+        }
+      },
+      "coachingPoints": [
+        "גרסה מתורגלת: מסירה קצרה מהנקודה לבועט שני בזווית אחרת.",
+        "כדור שחוזר מהחומה: הראשון שמגיע אליו בועט.",
+        "כל שחקן יודע אם הוא רץ, חוסם או שחקן איזון.",
+        "כדור חוזר: השחקן בקצה הרחבה מתחיל לזוז רק כשהכדור עוזב את הרגל של הבועט."
+      ],
+      "progressions": {
+        "easier": "בעיטה חופשית מהמאמן כל 3 דקות במקום כל 90 שניות, ושער ממשחק פתוח שווה גם הוא 2 נקודות.",
+        "harder": "שער נספר רק מבעיטה חופשית או מהכדור השני שלה. בנוסף, אחד מ־8 התוקפים עומד בקו האמצע כשחקן איזון בזמן הבעיטה, ורץ לרחבה רק אחרי שהיא נבעטת, כך שהחומה והשחקנים השומרים צריכים לזהות אותו מאוחר."
+      },
+      "timings": {
+        "reps": 4,
+        "workSec": 360,
+        "restSec": 60,
+        "note": "זמני העבודה והמנוחה הם המלצה מקצועית שלנו, ולא דרישה של אופ״א."
+      },
+      "smallerVariant": {
+        "organisationNumbers": {
+          "attack": 6,
+          "defense": 6,
+          "gk": 2,
+          "neutrals": 0,
+          "totalOnPitch": 14
+        },
+        "areaM": {
+          "length": 50,
+          "width": 64
+        },
+        "name": "6 נגד 6 ועוד 2 שוערים"
+      },
+      "ageAdaptations": [
+        {
+          "ageBand": "U14",
+          "note": "ב־U14 הארגון זהה, ברוחב מלא ועם כדור מספר 5."
+        },
+        {
+          "ageBand": "U17-U19",
+          "note": "ב־U17-U19 הארגון זהה, ברוחב מלא ועם כדור מספר 5."
+        }
+      ],
+      "linkTo11v11": "אותו מצב משחק חוזר גם במשחק המלא של 11 נגד 11, עם אותה מטרה.",
+      "flow": "מגרש של 50×64 מטר עם שער מלא ושוער בכל קצה, 8 נגד 8 במשחק חי. לידו תחנה של 20×15 מטר עם 2 נגד 2 מבעיטה חופשית מהצד: תוקף אחד מגביה מכדור נייח בצד, התוקף השני תוקף את ההגבהה מול 2 מגינים, והמגביה נכנס לכדור השני. הסיום הוא לשער קטן. המשחק חי, וכל עבירה בחצי של היריב הופכת לבעיטה חופשית. בנוסף המאמן שורק בעיטה חופשית כל 90 שניות, לסירוגין לכל קבוצה. החומה: 4 שחקנים לבעיטה מרכזית או 3 מהצד, והשוער מסדר אותה. שאר המגינים שומרים שמירה אישית. התפקידים של 8 התוקפים: 2 בועטים (ימני ושמאלי), שחקן בחומה, 3 רצים, שחקן לכדור החוזר ושחקן איזון. הטריגר הוא האות של הבועט. אחרי הבעיטה המשחק נשאר חי עד שהכדור יוצא. אחרי כל סדרה של 6 דקות 4 שחקנים מהמשחק מתחלפים עם התחנה.",
+      "howItWorks": "מגרש של 50×64 מטר עם שער מלא ושוער בכל קצה, 8 נגד 8 במשחק חי. לידו תחנה של 20×15 מטר עם 2 נגד 2 מבעיטה חופשית מהצד: תוקף אחד מגביה מכדור נייח בצד, התוקף השני תוקף את ההגבהה מול 2 מגינים, והמגביה נכנס לכדור השני. הסיום הוא לשער קטן. המשחק חי, וכל עבירה בחצי של היריב הופכת לבעיטה חופשית. בנוסף המאמן שורק בעיטה חופשית כל 90 שניות, לסירוגין לכל קבוצה. החומה: 4 שחקנים לבעיטה מרכזית או 3 מהצד, והשוער מסדר אותה. שאר המגינים שומרים שמירה אישית. התפקידים של 8 התוקפים: 2 בועטים (ימני ושמאלי), שחקן בחומה, 3 רצים, שחקן לכדור החוזר ושחקן איזון. הטריגר הוא האות של הבועט. אחרי הבעיטה המשחק נשאר חי עד שהכדור יוצא. אחרי כל סדרה של 6 דקות 4 שחקנים מהמשחק מתחלפים עם התחנה.",
+      "procedure": "מגרש של 50×64 מטר עם שער מלא ושוער בכל קצה, 8 נגד 8 במשחק חי. לידו תחנה של 20×15 מטר עם 2 נגד 2 מבעיטה חופשית מהצד: תוקף אחד מגביה מכדור נייח בצד, התוקף השני תוקף את ההגבהה מול 2 מגינים, והמגביה נכנס לכדור השני. הסיום הוא לשער קטן. המשחק חי, וכל עבירה בחצי של היריב הופכת לבעיטה חופשית. בנוסף המאמן שורק בעיטה חופשית כל 90 שניות, לסירוגין לכל קבוצה. החומה: 4 שחקנים לבעיטה מרכזית או 3 מהצד, והשוער מסדר אותה. שאר המגינים שומרים שמירה אישית. התפקידים של 8 התוקפים: 2 בועטים (ימני ושמאלי), שחקן בחומה, 3 רצים, שחקן לכדור החוזר ושחקן איזון. הטריגר הוא האות של הבועט. אחרי הבעיטה המשחק נשאר חי עד שהכדור יוצא. אחרי כל סדרה של 6 דקות 4 שחקנים מהמשחק מתחלפים עם התחנה.",
+      "onLossRule": {
+        "he": "אם ההגנה חוטפת את הכדור אחרי הבעיטה, המשחק נשאר חי, ו־2 שחקני האיזון לוחצים מיד."
+      },
+      "onLossOfPossession": {
+        "action": "immediate-transition",
+        "actionDetail": "topic-matched-transition",
+        "text": "אם ההגנה חוטפת את הכדור אחרי הבעיטה, המשחק נשאר חי, ו־2 שחקני האיזון לוחצים מיד."
+      }
+    },
+    {
+      "id": "drill-u14-oop-main-8v7-press",
+      "nameEn": "8v7 plus two goalkeepers — a high press",
+      "primaryAgeBand": "U14",
+      "principle": "oop-pressure-cover-balance",
+      "taxonomy": {
+        "mainCategory": "out-of-possession",
+        "subCategory": "high-press"
+      },
+      "numbers": {
+        "organisationNumbers": {
+          "attack": 8,
+          "defense": 7,
+          "neutrals": 0,
+          "gk": 2,
+          "gkAttack": 1,
+          "gkDefense": 1,
+          "totalOnPitch": 17,
+          "shape": "8v7+2GK",
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 8,
+          "defense": 7,
+          "neutrals": 0,
+          "gk": 2,
+          "shape": "8v7+2GK",
+          "totalOnPitch": 17,
+          "effectiveAttack": 8,
+          "effectiveDefense": 7,
+          "effectiveShape": "8v7"
+        },
+        "areaM": {
+          "length": 60,
+          "width": 64
+        },
+        "stations": {
+          "count": 1,
+          "min": 1,
+          "max": 1,
+          "playersPerStation": 17
+        },
+        "minPlayers": 17,
+        "maxPlayers": 22,
+        "scaling": {
+          "unit": {
+            "attack": {
+              "base": 8,
+              "min": 8,
+              "max": 9
+            },
+            "defense": {
+              "base": 7,
+              "min": 7,
+              "max": 8
+            },
+            "neutrals": {
+              "base": 0,
+              "min": 0,
+              "max": 1
+            },
+            "gk": {
+              "base": 2,
+              "min": 2,
+              "max": 2
+            }
+          },
+          "ratio": {
+            "attackMinusDefense": 1
+          },
+          "unitSize": {
+            "min": 17,
+            "max": 22
+          },
+          "units": {
+            "min": 1,
+            "max": 1
+          },
+          "surplus": [
+            "addToAttack",
+            "addToDefense",
+            "addNeutral",
+            "addTargetPlayer"
+          ],
+          "shortage": [
+            "removeNeutral",
+            "removeFromAttack",
+            "removeFromDefense"
+          ],
+          "areaPerPlayerM2": {
+            "min": 169.4,
+            "max": 304.9
+          },
+          "gkPolicy": "required",
+          "noGkReplacement": "fieldPlayer",
+          "equipmentFormula": {
+            "perUnit": {
+              "cones": 8,
+              "bibs": 15,
+              "goals": 2
+            }
+          }
+        },
+        "equipmentCounts": {
+          "balls": 11,
+          "cones": 12,
+          "bibs": 20,
+          "miniGoals": 2,
+          "goals": 2
+        },
+        "areaPerPlayerM2": 225.9
+      },
+      "name": {
+        "he": "8 נגד 7 ועוד 2 שוערים: לחץ גבוה",
+        "en": "8v7 plus two goalkeepers — a high press"
+      },
+      "description": "8 נגד 7 ועוד 2 שוערים. יחידת הלחץ עולה ללחץ יחד בטריגר, שומרת על קווים קצרים וסוגרת את האמצע. אחרי חטיפה גבוהה היא משחקת קדימה או שומרת על הכדור. הלחץ בעצימות מלאה.",
+      "objective": "הקבוצה לוחצת גבוה כיחידה, מול יריב שמשחק בעצימות מלאה.",
+      "organisation": "מגרש אחד בגודל 60×64 מטר. משחקים 8 נגד 7 ועוד 2 שוערים, ויש 17 שחקנים על המגרש.",
+      "rules": {
+        "he": "משחקים 8 נגד 7 עם שוערים. עולים ללחץ גבוה רק בטריגר: מסירה אחורה או כדור פתוח.",
+        "scoring": {
+          "he": "שער אחרי חטיפה בשליש של היריב שווה 2 נקודות. שער אחרי חטיפה בחצי שלנו שווה נקודה אחת. סופרים גם את החטיפות בשליש של היריב.",
+          "basis": "expert-recommendation",
+          "basisNote": {
+            "he": "המלצה מקצועית שלנו, ולא דרישה של אופ״א"
+          }
+        }
+      },
+      "coachingPoints": [
+        "אחרי כדור ארוך של היריב, הבלמים לוקחים את הכדור הראשון והקשרים את השני.",
+        "מלכודת לחץ באגף: כשהכדור יוצא לצד, 3 שחקנים סוגרים.",
+        "סופרים חטיפות בשליש של היריב.",
+        "במלכודת באגף השחקן הלוחץ על הכדור בא מבפנים החוצה ודוחף את הכדור אל קו הצד."
+      ],
+      "progressions": {
+        "easier": "גם חטיפה בחצי שלנו שווה 2 נקודות, אם ההתקפה שאחריה מסתיימת בתוך 10 שניות.",
+        "harder": "שער נספר רק אחרי חטיפה בשליש של היריב. בנוסף, אחד מ־8 הלוחצים מתחיל כל כדור מאחורי קו האמצע ומצטרף ללחץ רק אחרי המסירה הראשונה של השוער, כך שהמלכודת נסגרת קודם כול 7 נגד 7."
+      },
+      "timings": {
+        "reps": 4,
+        "workSec": 360,
+        "restSec": 60,
+        "note": "זמני העבודה והמנוחה הם המלצה מקצועית שלנו, ולא דרישה של אופ״א."
+      },
+      "smallerVariant": {
+        "organisationNumbers": {
+          "attack": 6,
+          "defense": 5,
+          "gk": 2,
+          "neutrals": 0,
+          "totalOnPitch": 13
+        },
+        "areaM": {
+          "length": 50,
+          "width": 64
+        },
+        "name": "6 נגד 5 ועוד 2 שוערים"
+      },
+      "ageAdaptations": [
+        {
+          "ageBand": "U13",
+          "note": "ב־U13 הארגון זהה, ברוחב 55 מטר ועם כדור מספר 4."
+        },
+        {
+          "ageBand": "U15-U16",
+          "note": "ב־U15-U16 הארגון זהה, ברוחב מלא ועם כדור מספר 5."
+        }
+      ],
+      "linkTo11v11": "אותו מצב משחק חוזר גם במשחק המלא של 11 נגד 11, עם אותה מטרה.",
+      "flow": "שטח של 60×64 מטר עם 2 שערים מלאים ושוער בכל שער: 8 לוחצים מול 7 בונים שמתחילים מהשוער שלהם. הלוחצים מכוונים את בניית המשחק לאגף. הטריגר הוא כדור שיוצא לצד, ו־3 שחקנים סוגרים את המלכודת: הקרוב על הכדור, השני על המסירה פנימה, והשלישי על קו הצד. אם היריב משחק ארוך, הבלמים לוקחים את הכדור הראשון והקשרים את השני. חטיפה גבוהה מסתיימת בהתקפה מהירה לשער. אחרי שער השוער שספג מחדש את המשחק. בתחנה שליד משחקים 3 נגד 2 לשערים קטנים, ואחרי כל סדרה של 6 דקות 5 שחקנים מתחלפים.",
+      "howItWorks": "שטח של 60×64 מטר עם 2 שערים מלאים ושוער בכל שער: 8 לוחצים מול 7 בונים שמתחילים מהשוער שלהם. הלוחצים מכוונים את בניית המשחק לאגף. הטריגר הוא כדור שיוצא לצד, ו־3 שחקנים סוגרים את המלכודת: הקרוב על הכדור, השני על המסירה פנימה, והשלישי על קו הצד. אם היריב משחק ארוך, הבלמים לוקחים את הכדור הראשון והקשרים את השני. חטיפה גבוהה מסתיימת בהתקפה מהירה לשער. אחרי שער השוער שספג מחדש את המשחק. בתחנה שליד משחקים 3 נגד 2 לשערים קטנים, ואחרי כל סדרה של 6 דקות 5 שחקנים מתחלפים.",
+      "procedure": "שטח של 60×64 מטר עם 2 שערים מלאים ושוער בכל שער: 8 לוחצים מול 7 בונים שמתחילים מהשוער שלהם. הלוחצים מכוונים את בניית המשחק לאגף. הטריגר הוא כדור שיוצא לצד, ו־3 שחקנים סוגרים את המלכודת: הקרוב על הכדור, השני על המסירה פנימה, והשלישי על קו הצד. אם היריב משחק ארוך, הבלמים לוקחים את הכדור הראשון והקשרים את השני. חטיפה גבוהה מסתיימת בהתקפה מהירה לשער. אחרי שער השוער שספג מחדש את המשחק. בתחנה שליד משחקים 3 נגד 2 לשערים קטנים, ואחרי כל סדרה של 6 דקות 5 שחקנים מתחלפים.",
+      "onLossRule": {
+        "type": "press-on-trigger-then-recover",
+        "he": "אם הלחץ נשבר, חוזרים למבנה צפוף, כקו אחד, ואחרי חטיפה משחקים קדימה."
+      },
+      "onLossOfPossession": {
+        "action": "press-then-play",
+        "actionDetail": "press-on-trigger-then-recover",
+        "text": "אם הלחץ נשבר, חוזרים למבנה צפוף, כקו אחד, ואחרי חטיפה משחקים קדימה."
+      }
+    },
+    {
+      "id": "drill-u17-sp-main-8v8-corners-both",
+      "nameEn": "8v8 plus two goalkeepers — corners in both directions",
+      "primaryAgeBand": "U17-U19",
+      "principle": "sp-corners",
+      "taxonomy": {
+        "mainCategory": "set-pieces",
+        "subCategory": "corners-attacking"
+      },
+      "numbers": {
+        "organisationNumbers": {
+          "attack": 8,
+          "defense": 8,
+          "neutrals": 0,
+          "gk": 2,
+          "gkAttack": 1,
+          "gkDefense": 1,
+          "totalOnPitch": 18,
+          "shape": "8v8+2GK",
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 8,
+          "defense": 8,
+          "neutrals": 0,
+          "gk": 2,
+          "shape": "8v8+2GK",
+          "totalOnPitch": 18,
+          "effectiveAttack": 8,
+          "effectiveDefense": 8,
+          "effectiveShape": "8v8"
+        },
+        "areaM": {
+          "length": 50,
+          "width": 64
+        },
+        "stations": {
+          "count": 1,
+          "min": 1,
+          "max": 1,
+          "playersPerStation": 18
+        },
+        "minPlayers": 18,
+        "maxPlayers": 22,
+        "scaling": {
+          "unit": {
+            "attack": {
+              "base": 8,
+              "min": 8,
+              "max": 9
+            },
+            "defense": {
+              "base": 8,
+              "min": 8,
+              "max": 9
+            },
+            "neutrals": {
+              "base": 0,
+              "min": 0,
+              "max": 1
+            },
+            "gk": {
+              "base": 2,
+              "min": 2,
+              "max": 2
+            }
+          },
+          "ratio": {
+            "attackMinusDefense": 0
+          },
+          "unitSize": {
+            "min": 18,
+            "max": 23
+          },
+          "units": {
+            "min": 1,
+            "max": 1
+          },
+          "surplus": [
+            "addToAttack",
+            "addToDefense",
+            "addNeutral",
+            "addTargetPlayer"
+          ],
+          "shortage": [
+            "removeNeutral",
+            "removeFromAttack",
+            "removeFromDefense"
+          ],
+          "areaPerPlayerM2": {
+            "min": 133.3,
+            "max": 240
+          },
+          "gkPolicy": "required",
+          "noGkReplacement": "fieldPlayer",
+          "equipmentFormula": {
+            "perUnit": {
+              "cones": 8,
+              "bibs": 16,
+              "goals": 2
+            }
+          }
+        },
+        "equipmentCounts": {
+          "balls": 11,
+          "cones": 12,
+          "bibs": 20,
+          "miniGoals": 2,
+          "goals": 2
+        },
+        "areaPerPlayerM2": 177.8
+      },
+      "name": {
+        "he": "8 נגד 8 ועוד 2 שוערים: קרנות לשני הכיוונים",
+        "en": "8v8 plus two goalkeepers — corners in both directions"
+      },
+      "description": "8 נגד 8 ועוד 2 שוערים. כל גל הוא קרן: קודם קבוצה אחת תוקפת, ואחר כך השנייה. לכל שחקן יש תפקיד ברור, השחקנים זזים עם הכדור, ואחרי איבוד לוחצים או חוסמים את היציאה. תוקפים ומגינים באותו אימון.",
+      "objective": "השחקנים תוקפים ומגינים על קרן באותו משחק.",
+      "organisation": "מגרש אחד בגודל 50×64 מטר. משחקים 8 נגד 8 ועוד 2 שוערים, ויש 18 שחקנים על המגרש.",
+      "rules": {
+        "he": "משחקים 8 נגד 8 עם שוערים. הקרן נבעטת עם חוסם, שחקן על הקורה, שחקן ראשון לכדור ותנועה לפי האות של הבועט.",
+        "scoring": {
+          "he": "שער מהקרן או מהכדור השני שלה שווה 2 נקודות. שער ממשחק פתוח שווה נקודה אחת.",
+          "basis": "expert-recommendation",
+          "basisNote": {
+            "he": "המלצה מקצועית שלנו, ולא דרישה של אופ״א"
+          }
+        }
+      },
+      "coachingPoints": [
+        "גרסה קצרה: מסירה לשחקן שמגיע לקרן, ואחריה הגבהה מזווית חדשה.",
+        "הבועט בוחר בין 2 האותות לפי שיטת השמירה (אזורית או אישית).",
+        "כדור שני מחוץ לרחבה: בעיטה או החזרה מהירה.",
+        "השחקן בקצה הרחבה עומד מחוץ לקשת ובועט בנגיעה אחת כדור שהורחק."
+      ],
+      "progressions": {
+        "easier": "קרן אחת מהמאמן כל 3 דקות במקום כל 90 שניות, ושער ממשחק פתוח שווה גם הוא 2 נקודות.",
+        "harder": "שער נספר רק מקרן או מהכדור השני שלה. בנוסף, אחד מ־8 התוקפים בקרן עומד בקו האמצע מול התקפת נגד, ונכנס לרחבה רק אחרי שהכדור נבעט, כך שהמגינים צריכים לזהות את הריצה המאוחרת."
+      },
+      "timings": {
+        "reps": 4,
+        "workSec": 360,
+        "restSec": 60,
+        "note": "זמני העבודה והמנוחה הם המלצה מקצועית שלנו, ולא דרישה של אופ״א."
+      },
+      "smallerVariant": {
+        "organisationNumbers": {
+          "attack": 6,
+          "defense": 6,
+          "gk": 2,
+          "neutrals": 0,
+          "totalOnPitch": 14
+        },
+        "areaM": {
+          "length": 50,
+          "width": 64
+        },
+        "name": "6 נגד 6 ועוד 2 שוערים"
+      },
+      "ageAdaptations": [
+        {
+          "ageBand": "U15-U16",
+          "note": "ב־U15-U16 הארגון זהה, ברוחב מלא ועם כדור מספר 5."
+        },
+        {
+          "ageBand": "senior",
+          "note": "בקבוצת הבוגרים הארגון זהה, ברוחב מלא ועם כדור מספר 5."
+        }
+      ],
+      "linkTo11v11": "אותו מצב משחק חוזר גם במשחק המלא של 11 נגד 11, עם אותה מטרה.",
+      "flow": "מגרש של 50×64 מטר עם שער מלא ושוער בכל קצה, 8 נגד 8 במשחק חי. לידו תחנה של 20×15 מטר עם 2 נגד 2 מכדור נייח מהצד: תוקף אחד מגביה מקו הצד, התוקף השני תוקף את ההגבהה מול 2 מגינים, והמגביה נכנס לכדור השני. הסיום הוא לשער קטן. כל כדור שיוצא מעבר לקו השער הופך לקרן, ובנוסף המאמן נותן קרן כל 90 שניות, לסירוגין. ההגנה: 4 שחקנים שומרים באזור ו־4 שומרים אישית. הבועט בוחר בין 2 אותות לפי שיטת השמירה: יד מורמת היא קרן ארוכה לקורה הרחוקה, ונגיעה בגרב היא קרן קצרה. התפקידים של 8 התוקפים: בועט, שחקן לקרן הקצרה, חוסם, 3 רצים, שחקן בקצה הרחבה ושחקן איזון. אחרי הקרן המשחק נשאר חי עד שהכדור יוצא. אחרי כל סדרה של 6 דקות 4 שחקנים מהמשחק מתחלפים עם התחנה.",
+      "howItWorks": "מגרש של 50×64 מטר עם שער מלא ושוער בכל קצה, 8 נגד 8 במשחק חי. לידו תחנה של 20×15 מטר עם 2 נגד 2 מכדור נייח מהצד: תוקף אחד מגביה מקו הצד, התוקף השני תוקף את ההגבהה מול 2 מגינים, והמגביה נכנס לכדור השני. הסיום הוא לשער קטן. כל כדור שיוצא מעבר לקו השער הופך לקרן, ובנוסף המאמן נותן קרן כל 90 שניות, לסירוגין. ההגנה: 4 שחקנים שומרים באזור ו־4 שומרים אישית. הבועט בוחר בין 2 אותות לפי שיטת השמירה: יד מורמת היא קרן ארוכה לקורה הרחוקה, ונגיעה בגרב היא קרן קצרה. התפקידים של 8 התוקפים: בועט, שחקן לקרן הקצרה, חוסם, 3 רצים, שחקן בקצה הרחבה ושחקן איזון. אחרי הקרן המשחק נשאר חי עד שהכדור יוצא. אחרי כל סדרה של 6 דקות 4 שחקנים מהמשחק מתחלפים עם התחנה.",
+      "procedure": "מגרש של 50×64 מטר עם שער מלא ושוער בכל קצה, 8 נגד 8 במשחק חי. לידו תחנה של 20×15 מטר עם 2 נגד 2 מכדור נייח מהצד: תוקף אחד מגביה מקו הצד, התוקף השני תוקף את ההגבהה מול 2 מגינים, והמגביה נכנס לכדור השני. הסיום הוא לשער קטן. כל כדור שיוצא מעבר לקו השער הופך לקרן, ובנוסף המאמן נותן קרן כל 90 שניות, לסירוגין. ההגנה: 4 שחקנים שומרים באזור ו־4 שומרים אישית. הבועט בוחר בין 2 אותות לפי שיטת השמירה: יד מורמת היא קרן ארוכה לקורה הרחוקה, ונגיעה בגרב היא קרן קצרה. התפקידים של 8 התוקפים: בועט, שחקן לקרן הקצרה, חוסם, 3 רצים, שחקן בקצה הרחבה ושחקן איזון. אחרי הקרן המשחק נשאר חי עד שהכדור יוצא. אחרי כל סדרה של 6 דקות 4 שחקנים מהמשחק מתחלפים עם התחנה.",
+      "onLossRule": {
+        "he": "אם ההגנה חוטפת את הכדור אחרי הקרן, המשחק נשאר חי, ו־2 שחקני האיזון לוחצים מיד."
+      },
+      "onLossOfPossession": {
+        "action": "immediate-transition",
+        "actionDetail": "topic-matched-transition",
+        "text": "אם ההגנה חוטפת את הכדור אחרי הקרן, המשחק נשאר חי, ו־2 שחקני האיזון לוחצים מיד."
+      }
+    },
+    {
+      "id": "drill-u9-fin-p1-3v3-finish",
+      "nameEn": "3v3 — a quick finish",
+      "primaryAgeBand": "U9-U10",
+      "principle": "ip-score-goals",
+      "taxonomy": {
+        "mainCategory": "finishing",
+        "subCategory": "finishing-under-pressure"
+      },
+      "numbers": {
+        "organisationNumbers": {
+          "attack": 3,
+          "defense": 3,
+          "neutrals": 1,
+          "gk": 0,
+          "gkAttack": 0,
+          "gkDefense": 0,
+          "totalOnPitch": 7,
+          "shape": "3v3+1N",
+          "allActive": true
+        },
+        "numericalRatio": {
+          "attack": 3,
+          "defense": 3,
+          "neutrals": 1,
+          "gk": 0,
+          "shape": "3v3+1N",
+          "totalOnPitch": 7,
+          "effectiveAttack": 3,
+          "effectiveDefense": 3,
+          "effectiveShape": "3v3"
+        },
+        "areaM": {
+          "length": 22,
+          "width": 16
+        },
+        "stations": {
+          "count": 1,
+          "min": 1,
+          "max": 2,
+          "playersPerStation": 7
+        },
+        "minPlayers": 6,
+        "maxPlayers": 22,
+        "scaling": {
+          "unit": {
+            "attack": {
+              "base": 3,
+              "min": 2,
+              "max": 4
+            },
+            "defense": {
+              "base": 3,
+              "min": 2,
+              "max": 4
+            },
+            "neutrals": {
+              "base": 1,
+              "min": 1,
+              "max": 2
+            },
+            "gk": {
+              "base": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ratio": {
+            "attackMinusDefense": 0
+          },
+          "unitSize": {
+            "min": 5,
+            "max": 10
+          },
+          "units": {
+            "min": 1,
+            "max": 3
+          },
+          "surplus": [
+            "addToAttack",
+            "addToDefense",
+            "addNeutral"
+          ],
+          "shortage": [
+            "removeNeutral",
+            "removeFromAttack",
+            "removeFromDefense",
+            "removeUnit"
+          ],
+          "areaPerPlayerM2": {
+            "min": 37.7,
+            "max": 67.9
+          },
+          "gkPolicy": "none",
+          "noGkReplacement": "fieldPlayer",
+          "equipmentFormula": {
+            "perUnit": {
+              "cones": 4,
+              "bibs": 7,
+              "goals": 2
+            }
+          }
+        },
+        "equipmentCounts": {
+          "balls": 10,
+          "cones": 8,
+          "bibs": 14,
+          "miniGoals": 4,
+          "goals": 0
+        },
+        "areaPerPlayerM2": 50.3
+      },
+      "name": {
+        "he": "3 נגד 3: מסיימים מהר",
+        "en": "3v3 — a quick finish"
+      },
+      "description": "2 מגרשים של 3 נגד 3 עם נייטרלי (ג׳וקר), לשערים קטנים. שער נספר רק אם הבעיטה מאזור הבעיטה, ושער בנגיעה השנייה באזור שווה כפול. כל 14 השחקנים משחקים.",
+      "objective": "השחקנים מסיימים מהר מתוך משחק קטן.",
+      "organisation": "מגרש אחד בגודל 22×16 מטר. משחקים 3 נגד 3 ועוד נייטרלי אחד, ויש 7 שחקנים על המגרש.",
+      "rules": {
+        "he": "משחקים 3 נגד 3. מסיימים מתוך משחק חי, ולא מתור של בעיטות.",
+        "scoring": {
+          "he": "שער בנגיעה השנייה בתוך אזור הבעיטה שווה 2 נקודות. שער אחרי יותר מ־2 נגיעות באזור שווה נקודה אחת.",
+          "basis": "expert-recommendation",
+          "basisNote": {
+            "he": "המלצה מקצועית שלנו, ולא דרישה של אופ״א"
+          }
+        }
+      },
+      "coachingPoints": [
+        "מרימים ראש ורואים את הפינה לפני הבעיטה.",
+        "בעיטה נמוכה לפינה הרחוקה טובה יותר מבעיטה חזקה לאמצע.",
+        "הנגיעה הראשונה באזור מכינה את הכדור לרגל הבועטת.",
+        "אחרי הבעיטה רצים אל הכדור החוזר."
+      ],
+      "progressions": {
+        "easier": "מגדילים את המגרש ב־5 מטר ב־3 נגד 3. הכלל נשאר: מסיימים מתוך משחק חי, ולא מתור של בעיטות.",
+        "harder": "מגבילים ל־2 נגיעות ב־3 נגד 3. הכלל נשאר: מסיימים מתוך משחק חי, ולא מתור של בעיטות."
+      },
+      "timings": {
+        "reps": 4,
+        "workSec": 100,
+        "restSec": 20,
+        "note": "זמני העבודה והמנוחה הם המלצה מקצועית שלנו, ולא דרישה של אופ״א."
+      },
+      "smallerVariant": {
+        "organisationNumbers": {
+          "attack": 2,
+          "defense": 2,
+          "gk": 0,
+          "neutrals": 0,
+          "totalOnPitch": 4
+        },
+        "areaM": {
+          "length": 18,
+          "width": 14
+        },
+        "name": "2 נגד 2"
+      },
+      "ageAdaptations": [
+        {
+          "ageBand": "U11-U12",
+          "note": "ב־U11-U12 הארגון זהה, עם כדור מספר 4 ובפורמט המשחק של הגיל."
+        }
+      ],
+      "linkTo11v11": "אותו מצב משחק חוזר גם במשחק המלא של 11 נגד 11, עם אותה מטרה.",
+      "flow": "2 מגרשים של 22×16 מטר עם שער קטן בכל קצה ואזור בעיטה של 8 מטר שמסומן בקונוסים מול כל שער. בכל מגרש משחקים 3 נגד 3 ועוד נייטרלי (ג׳וקר) באפודה כתומה, שמשחק עם הקבוצה שיש לה את הכדור. המאמן מגלגל כדור לאחת הקבוצות. אפשר להבקיע רק מתוך אזור הבעיטה. הטריגר לבעיטה הוא הנגיעה הראשונה בתוך האזור: מכינים את הכדור לרגל הבועטת ובועטים בנגיעה השנייה, נמוך לפינה הרחוקה. אחרי בעיטה, גם אם החטיאו, הבועט רץ אל הכדור החוזר. אחרי איבוד כדור הקבוצה שאיבדה מגינה על אזור הבעיטה שלה. אחרי שער המאמן מגלגל כדור לקבוצה שספגה, וכל 2 דקות הנייטרלי מתחלף.",
+      "howItWorks": "2 מגרשים של 22×16 מטר עם שער קטן בכל קצה ואזור בעיטה של 8 מטר שמסומן בקונוסים מול כל שער. בכל מגרש משחקים 3 נגד 3 ועוד נייטרלי (ג׳וקר) באפודה כתומה, שמשחק עם הקבוצה שיש לה את הכדור. המאמן מגלגל כדור לאחת הקבוצות. אפשר להבקיע רק מתוך אזור הבעיטה. הטריגר לבעיטה הוא הנגיעה הראשונה בתוך האזור: מכינים את הכדור לרגל הבועטת ובועטים בנגיעה השנייה, נמוך לפינה הרחוקה. אחרי בעיטה, גם אם החטיאו, הבועט רץ אל הכדור החוזר. אחרי איבוד כדור הקבוצה שאיבדה מגינה על אזור הבעיטה שלה. אחרי שער המאמן מגלגל כדור לקבוצה שספגה, וכל 2 דקות הנייטרלי מתחלף.",
+      "procedure": "2 מגרשים של 22×16 מטר עם שער קטן בכל קצה ואזור בעיטה של 8 מטר שמסומן בקונוסים מול כל שער. בכל מגרש משחקים 3 נגד 3 ועוד נייטרלי (ג׳וקר) באפודה כתומה, שמשחק עם הקבוצה שיש לה את הכדור. המאמן מגלגל כדור לאחת הקבוצות. אפשר להבקיע רק מתוך אזור הבעיטה. הטריגר לבעיטה הוא הנגיעה הראשונה בתוך האזור: מכינים את הכדור לרגל הבועטת ובועטים בנגיעה השנייה, נמוך לפינה הרחוקה. אחרי בעיטה, גם אם החטיאו, הבועט רץ אל הכדור החוזר. אחרי איבוד כדור הקבוצה שאיבדה מגינה על אזור הבעיטה שלה. אחרי שער המאמן מגלגל כדור לקבוצה שספגה, וכל 2 דקות הנייטרלי מתחלף.",
+      "onLossRule": {
+        "he": "אחרי איבוד כדור הקבוצה שאיבדה חוזרת אחורה כדי לסגור את אזור הבעיטה שלה."
+      },
+      "onLossOfPossession": {
+        "action": "immediate-transition",
+        "actionDetail": "topic-matched-transition",
+        "text": "אחרי איבוד כדור הקבוצה שאיבדה חוזרת אחורה כדי לסגור את אזור הבעיטה שלה."
+      }
+    }
+  ],
+  "diagramOverrides": {
+    "drill-u15-tad-prac-6v5-counterpress": {
+      "version": 2,
+      "canvas": {
+        "lengthM": 64,
+        "widthM": 50
+      },
+      "direction": "up",
+      "elements": [
+        {
+          "kind": "cone",
+          "x": 0,
+          "y": 50,
+          "station": 1
+        },
+        {
+          "kind": "cone",
+          "x": 0,
+          "y": 0,
+          "station": 1
+        },
+        {
+          "kind": "cone",
+          "x": 64,
+          "y": 50,
+          "station": 1
+        },
+        {
+          "kind": "cone",
+          "x": 64,
+          "y": 0,
+          "station": 1
+        },
+        {
+          "kind": "goal",
+          "style": "full",
+          "x": 32,
+          "y": 50,
+          "facing": "up",
+          "width": 7.32,
+          "station": 1
+        },
+        {
+          "kind": "goal",
+          "style": "full",
+          "x": 32,
+          "y": 0,
+          "facing": "down",
+          "width": 7.32,
+          "station": 1
+        },
+        {
+          "kind": "player",
+          "team": "gk",
+          "x": 31.94,
+          "y": 48.4,
+          "label": {
+            "en": "GK",
+            "he": "ש"
+          },
+          "station": 1
+        },
+        {
+          "kind": "player",
+          "team": "gk",
+          "x": 32.02,
+          "y": 1.6,
+          "label": {
+            "en": "GK",
+            "he": "ש"
+          },
+          "station": 1
+        },
+        {
+          "kind": "player",
+          "team": "attack",
+          "x": 22.06,
+          "y": 39.97,
+          "label": {
+            "en": "1",
+            "he": "1"
+          },
+          "station": 1
+        },
+        {
+          "kind": "player",
+          "team": "attack",
+          "x": 41.97,
+          "y": 40.06,
+          "label": {
+            "en": "2",
+            "he": "2"
+          },
+          "station": 1
+        },
+        {
+          "kind": "player",
+          "team": "attack",
+          "x": 32.03,
+          "y": 32,
+          "label": {
+            "en": "3",
+            "he": "3"
+          },
+          "station": 1
+        },
+        {
+          "kind": "player",
+          "team": "attack",
+          "x": 13.94,
+          "y": 15.94,
+          "label": {
+            "en": "4",
+            "he": "4"
+          },
+          "station": 1
+        },
+        {
+          "kind": "player",
+          "team": "attack",
+          "x": 32,
+          "y": 14.03,
+          "label": {
+            "en": "5",
+            "he": "5"
+          },
+          "station": 1
+        },
+        {
+          "kind": "player",
+          "team": "attack",
+          "x": 50.06,
+          "y": 15.97,
+          "label": {
+            "en": "6",
+            "he": "6"
+          },
+          "station": 1
+        },
+        {
+          "kind": "player",
+          "team": "defense",
+          "x": 19.97,
+          "y": 10.06,
+          "label": {
+            "en": "1",
+            "he": "1"
+          },
+          "station": 1
+        },
+        {
+          "kind": "player",
+          "team": "defense",
+          "x": 44.03,
+          "y": 10,
+          "label": {
+            "en": "2",
+            "he": "2"
+          },
+          "station": 1
+        },
+        {
+          "kind": "player",
+          "team": "defense",
+          "x": 31.92,
+          "y": 7.07,
+          "label": {
+            "en": "3",
+            "he": "3"
+          },
+          "station": 1
+        },
+        {
+          "kind": "player",
+          "team": "defense",
+          "x": 24,
+          "y": 22.03,
+          "label": {
+            "en": "4",
+            "he": "4"
+          },
+          "station": 1
+        },
+        {
+          "kind": "player",
+          "team": "defense",
+          "x": 40.06,
+          "y": 21.97,
+          "label": {
+            "en": "5",
+            "he": "5"
+          },
+          "station": 1
+        },
+        {
+          "kind": "ball",
+          "x": 31.94,
+          "y": 48.4,
+          "station": 1
+        },
+        {
+          "kind": "arrow",
+          "style": "pass",
+          "x1": 31.94,
+          "y1": 48.4,
+          "x2": 22.06,
+          "y2": 39.97,
+          "order": 1,
+          "station": 1
+        },
+        {
+          "kind": "arrow",
+          "style": "pass",
+          "x1": 22.06,
+          "y1": 39.97,
+          "x2": 13.94,
+          "y2": 15.94,
+          "order": 2,
+          "station": 1
+        },
+        {
+          "kind": "arrow",
+          "style": "move",
+          "x1": 19.97,
+          "y1": 10.06,
+          "x2": 14.97,
+          "y2": 14.56,
+          "order": 3,
+          "station": 1
+        },
+        {
+          "kind": "arrow",
+          "style": "move",
+          "x1": 32,
+          "y1": 14.03,
+          "x2": 18,
+          "y2": 13.53,
+          "order": 4,
+          "station": 1
+        },
+        {
+          "kind": "arrow",
+          "style": "move",
+          "x1": 50.06,
+          "y1": 15.97,
+          "x2": 40.06,
+          "y2": 13.97,
+          "order": 4,
+          "station": 1
+        }
+      ]
+    }
+  },
+  "hidden": [],
+  "unhidden": [
+    "drill-u11-sp-t2-6v5-throw-continue",
+    "drill-u11-compact-t1-3v3-shift-together-semi",
+    "drill-u11-protect-t2-3v2-plus-1n-clear-it-far",
+    "drill-u11-protect-p1-4v4-plus-1n-opponents-goal-side",
+    "drill-u9-body-p1-3v3-plus-1n-stop-get-side",
+    "drill-u11-1v1d-p2-4v3-isolated-defender",
+    "drill-u11-tad-t1-5v4-delay-or-press",
+    "drill-u15-tad-prac-6v5-counterpress",
+    "drill-u9-pdm-p1-3v3-scan",
+    "pop-pdm-triggers-half-01",
+    "drill-u13-unitdef-main-8v7-line",
+    "drill-u15-fk-main-8v8-both",
+    "drill-u14-oop-main-8v7-press",
+    "drill-u17-sp-main-8v8-corners-both",
+    "drill-u9-fin-p1-3v3-finish"
+  ]
+}

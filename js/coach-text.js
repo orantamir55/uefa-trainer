@@ -222,6 +222,7 @@ export function organisationForSession(text, { players, goalkeepers, ballSize, l
 function pushVisible(parts, v, opts = {}) {
   if (v == null || v === '') return;
   if (typeof v === 'string') {
+    if (opts.lang && !scriptFitsLang(v, opts.lang)) return;
     parts.push(faceCopy(v, opts));
     return;
   }
@@ -287,6 +288,8 @@ export function visibleSessionText(session, maybeOpts = {}) {
       pushVisible(parts, d.variations?.easier, opts);
       pushVisible(parts, d.variations?.harder, opts);
       pushVisible(parts, d.linkTo11v11Text || d.linkTo11v11, opts);
+      pushVisible(parts, d.linkTo11v11He, opts);
+      pushVisible(parts, d.questionsForPlayersHe, opts);
     }
     pushVisible(parts, p.numbersAdaptation, opts);
     pushVisible(parts, p.drillSwitchNote, opts);
@@ -356,7 +359,8 @@ export const HEBREW_LATIN_WHITELIST = [
   /^U\d{1,2}$/i,
   /^U\d{1,2}[–—-]U?\d{1,2}$/i,
   /^(P[1-4]|T[1-3])$/,  // v2.15 PTP headings (same in HE and EN; never P5)
-  /^[A-G]$/,            // v2.16 distinct-area headings
+  /^[A-Z]$/,            // area headings (A–G) and letter shapes in Hebrew copy (W hands, L runs)
+  /^MD(?:-?\d)?$/i,    // match-day minus (MD-1, MD3) — same abbreviation in HE and EN
 ];
 
 export function scanHebrewLatin(text) {

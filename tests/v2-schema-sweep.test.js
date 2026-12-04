@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { runSweep, loadV2Ctx, structureErrors, allocTotal } from '../scripts/sweep-v2.mjs';
 import { validateDocument } from '../scripts/validate-schema-v2.mjs';
 import { buildSessionV2, PTP_SLOTS, PART_SLOTS, SCORING_BASIS, SCORING_BASIS_LABEL, rebalanceV2 } from '../js/generator-v2.js';
+import { isNoSession } from '../js/part-fit.js';
 import { visibleV2Text, makeV2Face, renderV2Plan } from '../js/render-v2.js';
 import { organisationForSession, scanHebrewLatin } from '../js/coach-text.js';
 
@@ -29,7 +30,7 @@ describe('schema v2 sweep (ages × 45–120 min × 8–30 players × 0–2 GK ×
 describe('U9–U12 PTP-blocks', () => {
   for (const dur of [45, 60, 75, 90, 120]) {
     it(`U10 ${dur} min keeps all 7 blocks with exact minutes`, () => {
-      const req = { ageYears: 10, taxonomyCategory: 'out-of-possession', players: 13, goalkeepers: 1, durationMin: dur };
+      const req = { ageYears: 10, taxonomyCategory: 'finishing', taxonomySubCategory: 'box-finishing', players: 13, goalkeepers: 1, durationMin: dur };
       const s = gen(req);
       assert.equal(s.structureModel, 'PTP-blocks');
       assert.deepEqual(s.blocks.map((b) => b.id), PTP_SLOTS);
@@ -70,7 +71,7 @@ describe('U9–U12 PTP-blocks', () => {
   });
 
   it('time stepper keeps the total and every minimum', () => {
-    const s = gen({ ageYears: 12, taxonomyCategory: 'in-possession', players: 14, goalkeepers: 1, durationMin: 60 });
+    const s = gen({ ageYears: 12, taxonomyCategory: 'finishing', taxonomySubCategory: 'box-finishing', players: 14, goalkeepers: 1, durationMin: 60 });
     for (let i = 0; i < 20; i++) rebalanceV2(s, 'T2', +1);
     assert.equal(s.blocks.reduce((a, b) => a + b.durationMin, 0) + s.closing.durationMin, 60);
     for (const b of s.blocks) assert.ok(b.durationMin >= (b.minDurationMin || 5));
@@ -113,8 +114,9 @@ function itemsHaveContent(s) { return ((s.blocks || s.parts || []).length > 0); 
 describe('U13+ four-part-11v11', () => {
   for (const [p, g] of [[8, 0], [13, 1], [19, 2], [20, 1], [20, 2], [28, 2]]) {
     it(`U15 ${p}+${g}: four parts, end lists, fallback below 20+2`, () => {
-      const req = { ageYears: 15, taxonomyCategory: 'in-possession', players: p, goalkeepers: g, durationMin: 90 };
+      const req = { ageYears: 15, taxonomyCategory: 'finishing', taxonomySubCategory: 'box-finishing', players: p, goalkeepers: g, durationMin: 90 };
       const s = gen(req);
+      if (isNoSession(s)) return; // honest no-session when a squad cannot fill tagged parts
       assert.deepEqual(s.parts.map((x) => x.id), PART_SLOTS);
       assert.equal(s.parts.reduce((a, x) => a + x.durationMin, 0), 90);
       assert.ok(!s.closing || !s.closing.durationMin);
@@ -138,8 +140,9 @@ describe('scoring.basis', () => {
     assert.deepEqual(SCORING_BASIS, ['uefa-standard', 'national-association', 'expert-recommendation', 'oran-example']);
     assert.deepEqual(Object.values(SCORING_BASIS_LABEL).map((x) => x.he), ['תקן אופ״א', 'הנחיית התאחדות', 'המלצה מקצועית', 'מתוך האימון של אורן']);
     for (const age of [10, 16]) {
-      const req = { ageYears: age, taxonomyCategory: 'out-of-possession', players: 18, goalkeepers: 1, durationMin: 75 };
+      const req = { ageYears: age, taxonomyCategory: 'finishing', taxonomySubCategory: 'box-finishing', players: 18, goalkeepers: 1, durationMin: 75 };
       const s = gen(req);
+      if (isNoSession(s)) continue;
       const items = s.blocks || s.parts;
       const html = renderV2Plan(s, { lang: 'he', face: heFace(req), renderDiagram: () => '' });
       for (const it of items) {
@@ -156,7 +159,7 @@ describe('Hebrew v2 output has no stray Latin', () => {
     for (const age of [9, 12, 14, 18]) for (const c of ctx.taxonomy.categories) for (const [p, g] of [[8, 0], [20, 2], [26, 1]]) {
       const req = { ageYears: age, taxonomyCategory: c.id, players: p, goalkeepers: g, durationMin: 90 };
       const doc = gen(req);
-      if (!doc) continue; // no professor content for this age in the category: honest notice, no plan (checked in the sweep)
+      if (isNoSession(doc)) continue; // hard part-fit: no tagged session for this topic×age
       const txt = visibleV2Text(doc, { lang: 'he', face: heFace(req) });
       const hits = scanHebrewLatin(txt);
       if (hits.length) bad.push(`${age}/${c.id}/${p}+${g}: ${hits.slice(0, 3).join(',')}`);

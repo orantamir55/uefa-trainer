@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/*.test.js",
+    "test": "node --import ./scripts/preload-part-tags.mjs --test tests/*.test.js",
     "build:standalone": "node scripts/build-standalone.mjs",
     "start": "python3 -m http.server 8180 --bind 127.0.0.1",
     "print-check": "node scripts/print-check-matrix.mjs",
@@ -20,7 +20,7 @@
     "library:load": "node scripts/pin-framework.mjs --from \"$LIB\" && node scripts/import-framework.mjs && node scripts/validate-schema-v2.mjs && node scripts/validate-scaling.mjs && node scripts/build-standalone.mjs && node scripts/lint-counts.mjs --quiet --report-only",
     "lint:hebrew": "node scripts/lint-hebrew.mjs",
     "lint:counts": "node scripts/lint-counts.mjs",
-    "gates": "npm test && npm run validate:v2 && npm run build:standalone && npm run print-rtl && npm run lint:hebrew && npm run lint:counts -- --report /workspace/release-notes/v2.16-count-mismatches.md && npm run lint:diagram-fit && npm run lint:glossary && npm run lint:mobile-overlap && npm run lint:en-no-hebrew && npm run lint:token-spacing && npm run lint:viewport-fit && npm run lint:diagram-phases",
+    "gates": "npm test && npm run validate:v2 && npm run build:standalone && npm run print-rtl && npm run lint:hebrew && npm run lint:counts -- --report /workspace/release-notes/v2.17-count-mismatches.md && npm run lint:diagram-fit && npm run lint:glossary && npm run lint:mobile-overlap && npm run lint:en-no-hebrew && npm run lint:token-spacing && npm run lint:viewport-fit && npm run lint:diagram-phases && npm run lint:part-fit && npm run lint:11v11-part4",
     "merge:batch": "node scripts/merge-batch-he-en.mjs",
     "lint:diagram-fit": "node scripts/lint-diagram-fit.mjs",
     "lint:mobile-overlap": "node scripts/lint-mobile-overlap.mjs",
@@ -31,6 +31,8 @@
     "overlay:batch": "node scripts/overlay-merged-batch.mjs",
     "lint:token-spacing": "node scripts/lint-token-spacing.mjs",
     "lint:viewport-fit": "node scripts/lint-viewport-fit.mjs",
+    "lint:part-fit": "node scripts/lint-part-fit.mjs",
+    "lint:11v11-part4": "node scripts/lint-11v11-part4.mjs",
     "lint:diagram-phases": "node scripts/lint-diagram-phases.mjs"
   },
   "devDependencies": {

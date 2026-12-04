@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buildSessionV2, resolveV2Topic, PTP_SLOTS, PART_SLOTS, SCORING_BASIS, expectedSlots } from '../js/generator-v2.js';
 import { setTaxonomyData } from '../js/taxonomy.js';
+import { isNoSession } from '../js/part-fit.js';
 import { validateDocument } from './validate-schema-v2.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -114,8 +115,9 @@ export function runSweep({ sample = 0 } = {}) {
     n++;
     const topic = resolveV2Topic(req, library, { wanted: req.taxonomySubCategory || null });
     const s = buildSessionV2(req, ctx, { seed });
+    if (isNoSession(s)) { honestNone++; continue; }
     if (!topic) {
-      // v2.6: never an empty plan — build the nearest live coverage and label it.
+      // Honest no-session (part-fit) is counted above. A leftover empty plan is still an error.
       if (!s || !((s.blocks || s.parts || []).length)) {
         failures.push({ req, seed, errs: ['empty plan'] });
       } else {

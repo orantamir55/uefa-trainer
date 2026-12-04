@@ -14,6 +14,7 @@ const JS_ORDER = [
   'js/format-aliases.js',
   'js/ids.js',
   'js/drill-ids.js',
+  'js/part-fit.js',
   'js/release-config.js',
   'js/ages.js',
   'js/taxonomy.js',
@@ -61,6 +62,7 @@ const DATA_KEYS = {
   'taxonomy-tags.json': 'taxonomyTags',
   'diagram-phases.json': 'diagramPhases',
   'diagram-coord-overrides.json': 'diagramCoordOverrides',
+  'drill-part-tags.json': 'partTags',
 };
 
 function stripModuleSyntax(src, file) {

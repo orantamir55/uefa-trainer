@@ -117,9 +117,13 @@ export function playersFitDrill(drill, request, { ignoreRange = false } = {}) {
 
 export function isElevenGameDrill(drill) {
   if (!drill) return false;
+  const shape = String(drill.organisationNumbers?.shape || drill.numericalRatio?.shape || drill.numbers?.numericalRatio?.shape || '');
+  const total = Number(drill.organisationNumbers?.totalOnPitch || drill.numericalRatio?.totalOnPitch || drill.numbers?.referenceSquad || 0);
+  const fullShape = /^(11v11|10v10\+2GK)$/i.test(shape) || (total === 22 && /10v10/.test(shape));
   return !!(drill.isFull11v11 || drill.requiresFull11v11 || drill.ssgFormat === '11v11'
     || drill.drillCategory === 'full-11v11'
-    || drill.organisationNumbers?.shape === '11v11');
+    || drill.organisationNumbers?.shape === '11v11'
+    || fullShape);
   // classified by the drill's own fields only — never by its id string
 }
 
